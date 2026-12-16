@@ -1,0 +1,203 @@
+---
+issueNumber: "001"
+title: "L'Acide Absent du Bilan Standard (Dossier Démonstrateur)"
+subtitle: "Édition française démonstratrice : démasquer une acidose mixte à trou anionique élevé par la physiologie primaire"
+slug: "001-placeholder"
+abstract: "Dossier démonstrateur bilingue de bout en bout exerçant l'ensemble des composants interactifs, le registre de preuves et le bannissement d'ambiguïté de titre dans THE IMPOSSIBLE CASE."
+language: "fr"
+version: "1.0.0"
+publishDate: "2026-12-01"
+lastClinicallyReviewed: "2026-12-10"
+readingTimeMinutes: 15
+specialtyTags:
+  - "Réanimation"
+  - "Néphrologie"
+  - "Équilibre Acido-Basique"
+  - "Toxicologie"
+author:
+  name: "Équipe Prototype Éditoriale"
+  role: "Ingénierie Pédagogique & Reconstruction Documentaire"
+  credentials: "MD, PhD (Profil Contributeur Démonstrateur)"
+  affiliation: "Collectif Éditorial THE IMPOSSIBLE CASE"
+sourceLedger:
+  primaryTitle: "Physiological Approach to Assessment of Acid-Base Disturbances"
+  journal: "New England Journal of Medicine"
+  year: 2014
+  doi: "10.1056/NEJMra1003327"
+  pmid: "25295502"
+  license: "Factual-Data-Reconstruction"
+  zeroCopiedJournalPhotos: true
+  patientDignityAuditPassed: true
+errata:
+  - date: "2026-12-10"
+    version: "1.0.0"
+    change: "Version démonstratrice initiale en français publiée en attente de relecture clinique indépendante."
+evidenceLedger:
+  - id: "E1"
+    claim: "Présentation reconstruite : tachypnée aiguë avec hypobicarbonatémie sévère (HCO3- 9 mEq/L) et trou anionique élevé (27 mEq/L) à l'admission."
+    classification: "documented"
+    sourceRef: "Reconstruction clinique démonstratrice · Feuille d'admission (T+0h)"
+  - id: "E2"
+    claim: "Dans l'acidose métabolique simple, la compensation respiratoire attendue suit la formule de Winter : PaCO2 = 1,5 × [HCO3-] + 8 ± 2 mmHg."
+    classification: "established_physiology"
+    sourceRef: "Albert MS, Dell RB, Winters RW. Ann Intern Med. 1967;66(2):312-322. PMID: 6018771"
+    url: "https://pubmed.ncbi.nlm.nih.gov/6018771/"
+  - id: "E3"
+    claim: "Une PaCO2 inférieure à la borne basse de Winter signe un stimulus ventilatoire central indépendant s'ajoutant à la compensation."
+    classification: "interpretation"
+    sourceRef: "Berend K, de Vries APJ, Gans ROB. N Engl J Med. 2014;371:1434-1445. DOI: 10.1056/NEJMra1003327"
+    url: "https://doi.org/10.1056/NEJMra1003327"
+  - id: "E4"
+    claim: "La dose cumulée exacte et l'heure de la dernière prise avant l'arrivée n'ont pas été consignées au triage."
+    classification: "unknown"
+    sourceRef: "Audit des lacunes documentaires · Dossier de triage pré-hospitalier"
+  - id: "E5"
+    claim: "Les courbes pH d'Henderson-Hasselbalch et la bande de Winter sont calculées localement dans le navigateur."
+    classification: "simulation"
+    sourceRef: "Moteur quantitatif acido-basique (Henderson-Hasselbalch & Winter)"
+---
+
+import ClinicalGloss from '@/components/ClinicalGloss';
+import EvidenceBadge from '@/components/EvidenceBadge';
+import ForcedCommitment from '@/components/ForcedCommitment';
+import LabTrajectoryExplorer from '@/components/LabTrajectoryExplorer';
+import PhysiologySandbox from '@/components/PhysiologySandbox';
+import WhatThePaperCouldntTellUs from '@/components/WhatThePaperCouldntTellUs';
+import ReasoningReplay from '@/components/ReasoningReplay';
+import SevenDaysLater from '@/components/SevenDaysLater';
+
+> **Note éditoriale (Dossier démonstrateur) :** Cette édition française illustre l'architecture bilingue complète de **THE IMPOSSIBLE CASE**, y compris la bannière « Brouillon — En attente de révision clinique » lorsqu'aucun relecteur clinicien indépendant n'est encore assigné.
+
+<h2 id="act-1">Acte I : Récit — La dyspnée à saturation normale</h2>
+
+À `02 h 14`, un bibliothécaire de 54 ans est admis aux urgences pour une dyspnée progressive évoluant depuis 14 heures, accompagnée d'acouphènes et de nausées. Les constantes initiales montrent une tachycardie sinusale à `114 bpm`, une pression artérielle à `108/68 mmHg`, une apyrexie à `37,1 °C`, une `SpO₂` à `99 %` en air ambiant et une hyperventilation ample et régulière à `30 cycles/min` évoquant une <ClinicalGloss client:visible language="fr" term="dyspnée de Kussmaul" etymology="Décrite par Adolf Kussmaul (1874)" definition="Hyperventilation profonde, régulière et ample déclenchée par la stimulation des chémorécepteurs centraux face à une acidémie métabolique sévère." clinicalNote="Souvent attribuée à tort à une pathologie pulmonaire ou à une crise d'angoisse lorsque la SpO₂ atteint 99 %." />.
+
+Devant une auscultation claire et une saturation normale, la note initiale évoque une embolie pulmonaire ou une hyperventilation anxieuse. <EvidenceBadge client:visible language="fr" id="E1" classification="documented" claim="Présentation reconstruite : tachypnée aiguë avec hypobicarbonatémie sévère (HCO3- 9 mEq/L) et trou anionique élevé (27 mEq/L) à l'admission." sourceRef="Reconstruction clinique démonstratrice · Feuille d'admission (T+0h)" /> Deux éléments décisifs manquent toutefois au dossier : le patient soulageait une douleur articulaire depuis cinq jours, et la dose cumulée exacte d'antalgiques pris en automédication n'a pas été documentée. <EvidenceBadge client:visible language="fr" id="E4" classification="unknown" claim="La dose cumulée exacte et l'heure de la dernière prise avant l'arrivée n'ont pas été consignées au triage." sourceRef="Audit des lacunes documentaires · Dossier de triage pré-hospitalier" url="https://doi.org/10.1056/NEJMra1003327" />
+
+<ForcedCommitment
+  client:visible
+  issueNumber="001"
+  stageId="stage-1-triage"
+  stageLabel="Étape 1 · Triage T+0h"
+  promptQuestion="Avant de recevoir le ionogramme et les gaz du sang, engagez-vous sur votre hypothèse diagnostique initiale."
+  documentedReality="Les gaz du sang et le ionogramme révèlent une acidémie sévère (pH 7,26), PaCO₂ 17 mmHg, Na⁺ 139 mEq/L, Cl⁻ 103 mEq/L et HCO₃⁻ 9 mEq/L : une acidose métabolique à trou anionique élevé (27 mEq/L) associée à une PaCO₂ plus basse que prévu."
+  clinicalTakeaway="Une tachypnée avec SpO₂ à 99 % et auscultation normale est un signal métabolique ou central jusqu'à preuve du contraire."
+  language="fr"
+/>
+
+<h2 id="act-2">Acte II : Raisonnement clinique — Lire les valeurs ensemble</h2>
+
+Le <ClinicalGloss client:visible language="fr" term="trou anionique" etymology="TA = [Na⁺] − ([Cl⁻] + [HCO₃⁻])" definition="Estimation des anions sériques non mesurés (albumine et acides organiques ou exogènes) à partir du ionogramme standard." clinicalNote="Normale entre 8 et 12 mEq/L ; une valeur ≥ 20 mEq/L signe presque toujours l'accumulation d'un acide organique." /> atteint `27 mEq/L`. L'erreur classique consisterait à s'arrêter là. En appliquant la <ClinicalGloss client:visible language="fr" term="formule de Winter" etymology="Albert, Dell & Winters, Ann Intern Med 1967" definition="PaCO₂ attendue = 1,5 × [HCO₃⁻] + 8 ± 2 mmHg au cours d'une acidose métabolique pure." clinicalNote="Pour HCO₃⁻ = 9 mEq/L, la cible de Winter est de 19,5 à 23,5 mmHg. Une PaCO₂ mesurée à 17 mmHg est trop basse pour une simple compensation." />, on identifie un **trouble acido-basique mixte** : acidose métabolique à trou anionique élevé ET alcalose respiratoire primitive. <EvidenceBadge client:visible language="fr" id="E2" classification="established_physiology" claim="Dans l'acidose métabolique simple, la compensation respiratoire attendue suit la formule de Winter : PaCO2 = 1,5 × [HCO3-] + 8 ± 2 mmHg." sourceRef="Albert MS, Dell RB, Winters RW. Ann Intern Med. 1967;66(2):312-322. PMID: 6018771" url="https://pubmed.ncbi.nlm.nih.gov/6018771/" /> <EvidenceBadge client:visible language="fr" id="E3" classification="interpretation" claim="Une PaCO2 inférieure à la borne basse de Winter signe un stimulus ventilatoire central indépendant s'ajoutant à la compensation." sourceRef="Berend K, de Vries APJ, Gans ROB. N Engl J Med. 2014;371:1434-1445. DOI: 10.1056/NEJMra1003327" url="https://doi.org/10.1056/NEJMra1003327" />
+
+<ForcedCommitment
+  client:visible
+  issueNumber="001"
+  stageId="stage-2-abg"
+  stageLabel="Étape 2 · Gaz du sang T+0,5h"
+  promptQuestion="Devant une acidose à trou anionique élevé (27) + alcalose respiratoire primitive (PaCO₂ 17 vs Winter 20–24), lactates et cétones normaux, quel est votre diagnostic principal ?"
+  documentedReality="La salicylémie revient à 58 mg/dL (4,2 mmol/L), confirmant une intoxication aiguë sur chronique aux salicylés."
+  clinicalTakeaway="La coexistence d'une acidose métabolique à trou anionique élevé et d'une alcalose respiratoire primitive est la signature physiologique classique de l'intoxication salicylée."
+  language="fr"
+/>
+
+<LabTrajectoryExplorer
+  client:visible
+  language="fr"
+  title="Trajectoire biologique et ventilatoire sur 48 heures"
+  subtitle="Évolution sérielle reconstruite du ionogramme, des gaz du sang et des constantes sous alcalinisation par bicarbonate isotonique."
+  metrics={[
+    { key: 'hco3', label: 'HCO₃⁻', unit: 'mEq/L', normalMin: 22, normalMax: 26, minDomain: 4, maxDomain: 30, decimals: 0 },
+    { key: 'paco2', label: 'PaCO₂', unit: 'mmHg', normalMin: 35, normalMax: 45, minDomain: 12, maxDomain: 50, decimals: 0 },
+    { key: 'ph', label: 'pH artériel', unit: '', normalMin: 7.35, normalMax: 7.45, minDomain: 7.1, maxDomain: 7.55, decimals: 2 },
+    { key: 'ag', label: 'Trou anionique', unit: 'mEq/L', normalMin: 8, normalMax: 12, minDomain: 6, maxDomain: 32, decimals: 0 },
+    { key: 'k', label: 'K⁺', unit: 'mEq/L', normalMin: 3.5, normalMax: 5.0, minDomain: 2.8, maxDomain: 5.5, decimals: 1 }
+  ]}
+  timepoints={[
+    {
+      id: 't0',
+      timeLabel: 'T+0h',
+      hoursFromPresentation: 0,
+      vitals: { hr: 114, bp: '108/68', rr: 30, spo2: 99 },
+      values: { hco3: 9, paco2: 17, ph: 7.34, ag: 27, k: 3.8 },
+      clinicalNote: 'Admission : la dyspnée de Kussmaul masque la gravité de l’acidémie sur le seul pH.'
+    },
+    {
+      id: 't2',
+      timeLabel: 'T+2h',
+      hoursFromPresentation: 2,
+      vitals: { hr: 108, bp: '112/70', rr: 28, spo2: 99 },
+      intervention: 'Bicarbonate de sodium isotonique IV + supplémentation potassique',
+      values: { hco3: 11, paco2: 20, ph: 7.36, ag: 25, k: 3.4 },
+      clinicalNote: 'Salicylémie à 58 mg/dL. Surveillance rapprochée de la kaliémie sous alcalinisation.'
+    },
+    {
+      id: 't12',
+      timeLabel: 'T+12h',
+      hoursFromPresentation: 12,
+      vitals: { hr: 88, bp: '120/76', rr: 20, spo2: 98 },
+      values: { hco3: 19, paco2: 31, ph: 7.41, ag: 15, k: 4.0 },
+      clinicalNote: 'Disparition des acouphènes et fermeture progressive du trou anionique.'
+    },
+    {
+      id: 't48',
+      timeLabel: 'T+48h',
+      hoursFromPresentation: 48,
+      vitals: { hr: 74, bp: '118/74', rr: 16, spo2: 99 },
+      values: { hco3: 24, paco2: 39, ph: 7.41, ag: 10, k: 4.2 },
+      clinicalNote: 'Normalisation complète de l’équilibre acido-basique.'
+    }
+  ]}
+/>
+
+<h2 id="act-3">Acte III : Physiopathologie — Le piège de l'intubation</h2>
+
+<EvidenceBadge client:visible language="fr" id="E5" classification="simulation" claim="Les courbes pH d'Henderson-Hasselbalch et la bande de Winter sont calculées localement dans le navigateur." sourceRef="Moteur quantitatif acido-basique (Henderson-Hasselbalch & Winter)" />
+
+<PhysiologySandbox
+  client:visible
+  language="fr"
+  modelId="acid-base-hagma"
+  title="Simulateur Henderson-Hasselbalch & Formule de Winter"
+  physiologicalQuestion="Si vous sédater et ventiler ce patient à une PaCO₂ « normale » de 40 mmHg alors que HCO₃⁻ reste à 9 mEq/L, que devient le pH artériel ?"
+  initialParams={{ hco3: 9, paco2: 17, na: 139, cl: 103 }}
+/>
+
+<WhatThePaperCouldntTellUs
+  client:visible
+  language="fr"
+  gaps={[
+    "La dose cumulée exacte d'aspirine et l'heure de la dernière prise restent absentes du dossier initial.",
+    "Les valeurs intermédiaires de pH urinaire entre T+0h et T+6h ne figurent pas dans le tableau reconstruit."
+  ]}
+/>
+
+<ReasoningReplay
+  client:visible
+  issueNumber="001"
+  language="fr"
+  stages={[
+    {
+      stageId: 'stage-1-triage',
+      stageLabel: 'Étape 1 · Triage T+0h',
+      documentedReality: 'Acidose métabolique à trou anionique élevé (HCO₃⁻ 9, TA 27) + PaCO₂ 17 mmHg.',
+    },
+    {
+      stageId: 'stage-2-abg',
+      stageLabel: 'Étape 2 · Gaz du sang T+0,5h',
+      documentedReality: 'Trouble mixte (HAGMA + alcalose respiratoire primitive) lié aux salicylés (58 mg/dL).',
+    }
+  ]}
+/>
+
+<h2 id="act-4">Acte IV : 7 jours plus tard — Transfert en médecine générale</h2>
+
+<SevenDaysLater
+  client:visible
+  language="fr"
+  title="Consultation de suivi avec saturation normale"
+  setting="Cabinet de Médecine Générale · Mardi 09 h 30"
+  vignette="Sept jours plus tard, un patient de 68 ans consulte pour des acouphènes discrets et une sensation d'essoufflement à la marche. La SpO₂ est à 98 % en air ambiant, la fréquence respiratoire est à 22/min et il mentionne une prise répétée de sous-salicylate de bismuth et d'aspirine pour des douleurs d'épaule."
+  question="Quel principe physiologique tiré du cas de réanimation vous empêche de le rassurer sur la seule foi d'une saturation normale ?"
+  reasoningPrinciple="Dépistage du salicylisme chronique devant une tachypnée normoxémique"
+  clinicalTakeaway="Chez le sujet âgé, l'intoxication chronique aux salicylés débute par des acouphènes et une tachypnée à saturation normale. Un ionogramme (HCO₃⁻ et trou anionique) couplé à l'inventaire des spécialités contenant des salicylés permet d'intervenir avant la décompensation neurologique."
+/>

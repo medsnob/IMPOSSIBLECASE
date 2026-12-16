@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://theimpossiblecase.org/sitemap-index.xml

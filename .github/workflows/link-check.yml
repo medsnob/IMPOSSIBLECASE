@@ -1,0 +1,36 @@
+name: Monthly Citation & DOI Link Checker
+
+on:
+  schedule:
+    - cron: '0 6 1 * *'
+  workflow_dispatch:
+
+jobs:
+  link-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies & build site
+        run: |
+          npm ci
+          npm run build
+
+      - name: Verify PubMed, DOI, and primary literature links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --verbose
+            --no-progress
+            --max-retries 3
+            --retry-wait-time 5
+            --accept 200,206,301,302,403,429
+            --exclude "https://theimpossiblecase.org"
+            ./src/content ./dist

@@ -1,0 +1,338 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ReadingProgressBar from '@/components/ReadingProgressBar.astro';
+import EmailCapture from '@/components/EmailCapture';
+import { CLASSIFICATION_META, getUiStrings } from '@/lib/i18n';
+import { getAllIssues, type IssueEntry } from '@/lib/issues';
+import type { Language } from '@/lib/types';
+
+export async function getStaticPaths() {
+  const allIssues = await getAllIssues();
+
+  return allIssues.map((entry) => {
+    const sibling = allIssues.find(
+      (other) =>
+        other.data.issueNumber === entry.data.issueNumber &&
+        other.data.language !== entry.data.language
+    );
+
+    return {
+      params: {
+        lang: entry.data.language,
+        slug: entry.data.slug,
+      },
+      props: {
+        entry,
+        siblingSlug: sibling?.data.slug ?? null,
+        siblingLang: sibling?.data.language ?? null,
+      },
+    };
+  });
+}
+
+interface Props {
+  entry: IssueEntry;
+  siblingSlug: string | null;
+  siblingLang: Language | null;
+}
+
+const { entry, siblingSlug, siblingLang } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const lang: Language = d.language;
+const ui = getUiStrings(lang);
+
+const canonicalPath = `/${lang}/issues/${d.slug}`;
+const switchLangHref =
+  siblingSlug && siblingLang
+    ? `/${siblingLang}/issues/${siblingSlug}`
+    : lang === 'fr'
+      ? '/'
+      : '/fr';
+
+const alternates = [
+  { lang, href: canonicalPath },
+  ...(siblingSlug && siblingLang
+    ? [{ lang: siblingLang, href: `/${siblingLang}/issues/${siblingSlug}` }]
+    : []),
+  {
+    lang: 'x-default' as const,
+    href: lang === 'en' ? canonicalPath : switchLangHref,
+  },
+];
+
+const jsonLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'ScholarlyArticle',
+  headline: d.title,
+  alternativeHeadline: d.subtitle,
+  description: d.abstract,
+  inLanguage: lang,
+  version: d.version,
+  datePublished: d.publishDate,
+  dateModified: d.lastClinicallyReviewed,
+  author: {
+    '@type': 'Person',
+    name: d.author.name,
+    jobTitle: `${d.author.role} (${d.author.credentials})`,
+    affiliation: {
+      '@type': 'Organization',
+      name: d.author.affiliation,
+    },
+  },
+  ...(d.clinicalReviewer
+    ? {
+        reviewedBy: {
+          '@type': 'Person',
+          name: `${d.clinicalReviewer.name}, ${d.clinicalReviewer.credentials}`,
+          jobTitle: d.clinicalReviewer.specialty,
+          affiliation: {
+            '@type': 'Organization',
+            name: d.clinicalReviewer.affiliation,
+          },
+        },
+      }
+    : {}),
+  citation: `${d.sourceLedger.primaryTitle}. ${d.sourceLedger.journal} (${d.sourceLedger.year}). DOI: ${d.sourceLedger.doi}; PMID: ${d.sourceLedger.pmid}`,
+};
+---
+
+<BaseLayout
+  title={`${d.title} — ${ui.siteName}`}
+  description={d.abstract}
+  language={lang}
+  canonicalPath={canonicalPath}
+  alternates={alternates}
+  switchLangHref={switchLangHref}
+  jsonLd={jsonLd}
+>
+  <ReadingProgressBar readingTimeMinutes={d.readingTimeMinutes} language={lang} />
+
+  <article class="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
+    {/* Governance & Clinical Review Status Banner */}
+    {!d.clinicalReviewer ? (
+      <div
+        role="status"
+        class="mb-6 rounded border border-amber-700/45 bg-amber-50 px-4 py-3 font-sans text-xs text-amber-950"
+      >
+        <p class="font-mono font-bold tracking-wider uppercase">
+          ⚠ {ui.pendingReviewBanner}
+        </p>
+        <p class="mt-1">{ui.pendingReviewNote}</p>
+      </div>
+    ) : null}
+
+    {/* Issue Masthead */}
+    <header class="border-b border-rule pb-8">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+          <span class="font-bold tracking-wider text-crimson uppercase">
+            {ui.issueLabel} {d.issueNumber}
+          </span>
+          <span class="text-rule">·</span>
+          <span class="text-slate-muted">
+            {ui.versionLabel} {d.version}
+          </span>
+          <span class="text-rule">·</span>
+          <span class="text-slate-muted">
+            {d.readingTimeMinutes} {ui.readingTimeSuffix}
+          </span>
+        </div>
+
+        {d.clinicalReviewer && (
+          <span class="inline-flex items-center gap-1.5 rounded border border-emerald-700/35 bg-emerald-50 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-900">
+            ✓ {ui.clinicallyReviewed} · {d.clinicalReviewer.reviewedDate}
+          </span>
+        )}
+      </div>
+
+      <h1 class="mt-4 font-serif text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-5xl">
+        {d.title}
+      </h1>
+      <p class="mt-3 font-serif text-xl leading-snug text-slate-muted sm:text-2xl">
+        {d.subtitle}
+      </p>
+
+      {/* Author & Reviewer Credential Block (Explicit Scope) */}
+      <div class="mt-6 grid gap-4 rounded border border-rule bg-paper-warm p-4 font-sans text-xs sm:grid-cols-2">
+        <div>
+          <p class="font-mono text-[10px] font-semibold tracking-wider text-slate-muted uppercase">
+            {ui.authorScopeLabel}
+          </p>
+          <p class="mt-1 font-semibold text-ink">
+            {d.author.name}, {d.author.credentials}
+          </p>
+          <p class="text-slate-muted">
+            {d.author.role} · {d.author.affiliation}
+          </p>
+        </div>
+
+        <div>
+          <p class="font-mono text-[10px] font-semibold tracking-wider text-slate-muted uppercase">
+            {d.clinicalReviewer ? ui.clinicallyReviewed : ui.publishedLabel}
+          </p>
+          {d.clinicalReviewer ? (
+            <>
+              <p class="mt-1 font-semibold text-ink">
+                {d.clinicalReviewer.name}, {d.clinicalReviewer.credentials}
+              </p>
+              <p class="text-slate-muted">
+                {d.clinicalReviewer.specialty} · {d.clinicalReviewer.affiliation}
+              </p>
+            </>
+          ) : (
+            <p class="mt-1 font-mono text-slate-muted">
+              {ui.publishedLabel}: {d.publishDate}
+            </p>
+          )}
+        </div>
+      </div>
+
+      {/* Primary Source & Ethics Ledger */}
+      <details class="mt-4 rounded border border-rule bg-paper p-4 font-sans text-xs" open>
+        <summary class="cursor-pointer font-mono text-[11px] font-semibold tracking-wider text-crimson uppercase">
+          {ui.sourceLedgerHeading}
+        </summary>
+        <dl class="mt-3 grid gap-3 sm:grid-cols-2">
+          <div>
+            <dt class="font-semibold text-slate-muted">{ui.primaryPaperLabel}</dt>
+            <dd class="mt-0.5 text-ink">{d.sourceLedger.primaryTitle}</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-slate-muted">{ui.journalLabel}</dt>
+            <dd class="mt-0.5 font-mono text-[11px] text-ink">
+              {d.sourceLedger.journal} ({d.sourceLedger.year}) ·{' '}
+              <a
+                href={`https://doi.org/${d.sourceLedger.doi}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-crimson underline"
+              >
+                DOI: {d.sourceLedger.doi}
+              </a>{' '}
+              ·{' '}
+              <a
+                href={`https://pubmed.ncbi.nlm.nih.gov/${d.sourceLedger.pmid}/`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-crimson underline"
+              >
+                PMID: {d.sourceLedger.pmid}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-slate-muted">{ui.licenseLabel}</dt>
+            <dd class="mt-0.5 font-mono text-[11px] text-ink">
+              {d.sourceLedger.license}
+            </dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-slate-muted">Ethics & Media Audits</dt>
+            <dd class="mt-0.5 font-mono text-[11px] text-emerald-900">
+              {ui.photoAuditLabel}: {ui.passedLabel} · {ui.dignityAuditLabel}:{' '}
+              {ui.passedLabel}
+            </dd>
+          </div>
+        </dl>
+      </details>
+    </header>
+
+    {/* Narrative Body */}
+    <div class="tic-prose mx-auto mt-10">
+      <Content />
+    </div>
+
+    {/* Complete Evidence Ledger */}
+    <section
+      aria-labelledby="evidence-ledger-title"
+      class="tic-card mt-14 border-t border-rule pt-8"
+    >
+      <span class="font-mono text-[11px] font-semibold tracking-widest text-crimson uppercase">
+        Transparency & Citations
+      </span>
+      <h2
+        id="evidence-ledger-title"
+        class="mt-1 font-serif text-2xl font-semibold text-ink"
+      >
+        {ui.evidenceLedgerHeading}
+      </h2>
+      <p class="mt-1.5 font-sans text-sm text-slate-muted">
+        {ui.evidenceLedgerSubtitle}
+      </p>
+
+      <div class="mt-5 overflow-x-auto rounded border border-rule">
+        <table class="w-full border-collapse text-left font-sans text-xs">
+          <thead class="bg-paper-warm font-mono text-[11px] uppercase text-slate-muted">
+            <tr class="border-b border-rule">
+              <th class="px-3 py-2.5">ID</th>
+              <th class="px-3 py-2.5">Status</th>
+              <th class="px-3 py-2.5">Clinical Assertion</th>
+              <th class="px-3 py-2.5">Primary Reference</th>
+            </tr>
+          </thead>
+          <tbody>
+            {d.evidenceLedger.map((item) => {
+              const meta = CLASSIFICATION_META[item.classification];
+              return (
+                <tr class="border-b border-rule align-top last:border-b-0">
+                  <td class="px-3 py-3 font-mono font-semibold text-ink">
+                    {item.id}
+                  </td>
+                  <td class="px-3 py-3">
+                    <span
+                      class={`inline-block whitespace-nowrap rounded border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase ${meta.bgClass} ${meta.textClass} ${meta.borderClass}`}
+                    >
+                      {lang === 'fr' ? meta.labelFr : meta.labelEn}
+                    </span>
+                  </td>
+                  <td class="px-3 py-3 text-ink">{item.claim}</td>
+                  <td class="px-3 py-3 font-mono text-[11px] text-slate-muted">
+                    {item.sourceRef}
+                    {item.url && (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="ml-1.5 text-crimson underline"
+                      >
+                        ↗
+                      </a>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    {/* Public Errata & Version Log */}
+    <section aria-labelledby="errata-log-title" class="tic-card mt-10 border-t border-rule pt-8">
+      <h2 id="errata-log-title" class="font-serif text-xl font-semibold text-ink">
+        {ui.errataHeading}
+      </h2>
+      {d.errata.length === 0 ? (
+        <p class="mt-2 font-sans text-xs text-slate-muted">{ui.noErrata}</p>
+      ) : (
+        <ul class="mt-3 space-y-2 font-sans text-xs">
+          {d.errata.map((err) => (
+            <li class="rounded border border-rule bg-paper-warm px-3.5 py-2.5">
+              <span class="font-mono font-semibold text-crimson">
+                {err.date} · v{err.version}
+              </span>
+              <span class="mx-2 text-rule">|</span>
+              <span class="text-ink">{err.change}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+
+    <div id="support-publication" class="mt-10">
+      <EmailCapture client:visible language={lang} />
+    </div>
+  </article>
+</BaseLayout>

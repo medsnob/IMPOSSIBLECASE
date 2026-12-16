@@ -1,0 +1,170 @@
+---
+import '@/styles/global.css';
+import { getUiStrings } from '@/lib/i18n';
+import type { Language } from '@/lib/types';
+
+interface AlternateLink {
+  lang: Language | 'x-default';
+  href: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  language: Language;
+  canonicalPath?: string;
+  alternates?: AlternateLink[];
+  switchLangHref?: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description,
+  language,
+  canonicalPath,
+  alternates = [],
+  switchLangHref,
+  jsonLd,
+} = Astro.props;
+
+const ui = getUiStrings(language);
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || 'https://theimpossiblecase.org';
+const canonicalUrl = `${siteBase}${canonicalPath ?? Astro.url.pathname}`;
+const resolvedSwitchHref = switchLangHref ?? ui.switchLangHref;
+const archiveHref = language === 'fr' ? '/fr' : '/';
+---
+
+<!doctype html>
+<html lang={language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    {alternates.map((alt) => (
+      <link
+        rel="alternate"
+        hreflang={alt.lang}
+        href={`${siteBase}${alt.href}`}
+      />
+    ))}
+
+    <link rel="alternate" type="application/rss+xml" title={`${ui.siteName} RSS`} href={`${siteBase}/rss.xml`} />
+
+    <!-- OpenGraph / Twitter -->
+    <meta property="og:type" content={jsonLd ? 'article' : 'website'} />
+    <meta property="og:site_name" content={ui.siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={language === 'fr' ? 'fr_FR' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Editorial Typography: Newsreader + Inter + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+
+    {jsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
+
+    <!--
+      OBSERVABILITY (ZERO COOKIE BANNERS):
+      1) Cloudflare Web Analytics (cookieless, privacy-first):
+         <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "YOUR_CF_ANALYTICS_TOKEN"}'></script>
+
+      2) Sentry Client-Side Error Tracking (enable with DSN when deploying):
+         <script src="https://browser.sentry-cdn.com/8.x/bundle.min.js" crossorigin="anonymous"></script>
+         <script>
+           window.Sentry?.init({ dsn: "YOUR_SENTRY_DSN", tracesSampleRate: 0.1 });
+         </script>
+    -->
+  </head>
+
+  <body class="min-h-screen flex flex-col bg-paper text-ink">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-crimson focus:px-3 focus:py-2 focus:text-xs focus:font-semibold focus:text-paper"
+    >
+      {language === 'fr' ? 'Aller au contenu principal' : 'Skip to main content'}
+    </a>
+
+    <header class="no-print border-b border-rule bg-paper">
+      <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
+        <a href={archiveHref} class="tic-no-print-href group flex flex-col">
+          <span class="font-serif text-lg font-bold tracking-tight text-ink group-hover:text-crimson sm:text-xl">
+            {ui.siteName}
+          </span>
+          <span class="font-mono text-[10px] tracking-wider text-slate-muted uppercase">
+            {ui.tagline}
+          </span>
+        </a>
+
+        <nav aria-label="Primary" class="flex items-center gap-4 font-sans text-xs font-medium text-slate-muted sm:gap-5">
+          <a href={archiveHref} class="hover:text-ink">
+            {ui.navArchive}
+          </a>
+          <a href="/errata" class="hover:text-ink">
+            {ui.navErrata}
+          </a>
+          <a href="/rss.xml" class="hover:text-ink">
+            {ui.navRss}
+          </a>
+          <a
+            href={resolvedSwitchHref}
+            hreflang={language === 'fr' ? 'en' : 'fr'}
+            class="rounded border border-rule bg-paper-warm px-2.5 py-1 font-mono text-[11px] font-semibold text-ink transition-colors hover:border-crimson hover:text-crimson"
+          >
+            {ui.switchLangLabel}
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="mt-16 border-t border-rule bg-paper-warm">
+      <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+        <div class="rounded border border-rule bg-paper p-5">
+          <p class="font-mono text-[11px] font-semibold tracking-widest text-crimson uppercase">
+            {ui.footerDisclaimerTitle}
+          </p>
+          <p class="mt-2 font-sans text-xs leading-relaxed text-slate-muted">
+            {ui.footerDisclaimerBody}
+          </p>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-4 font-sans text-xs text-slate-muted">
+          <div class="flex flex-wrap items-center gap-4">
+            <span class="font-serif font-semibold text-ink">{ui.siteName}</span>
+            <a href="/errata" class="underline underline-offset-2 hover:text-ink">
+              {ui.errataArchiveLink}
+            </a>
+            <a href="/rss.xml" class="underline underline-offset-2 hover:text-ink">
+              {ui.rssLink}
+            </a>
+          </div>
+
+          <a
+            href="#support-publication"
+            class="no-print font-medium text-crimson underline underline-offset-2 hover:text-ink"
+          >
+            {ui.supportPublication}
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

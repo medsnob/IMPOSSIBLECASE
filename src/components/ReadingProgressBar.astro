@@ -1,0 +1,109 @@
+---
+import { getUiStrings } from '@/lib/i18n';
+import type { Language } from '@/lib/types';
+
+interface Props {
+  readingTimeMinutes: number;
+  language: Language;
+}
+
+const { readingTimeMinutes, language } = Astro.props;
+const ui = getUiStrings(language);
+---
+
+<aside
+  aria-label={ui.pacingRangeLabel}
+  class="no-print sticky top-0 z-30 border-b border-rule bg-paper/95 backdrop-blur-xs"
+>
+  <div class="h-0.5 w-full bg-paper-warm">
+    <div
+      id="tic-progress-fill"
+      class="h-full bg-crimson transition-[width] duration-75"
+      style="width: 0%"
+    ></div>
+  </div>
+
+  <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-2 gap-y-1 px-3 py-1.5 sm:flex-nowrap sm:px-6 sm:py-2">
+    <nav
+      aria-label="Issue Acts"
+      class="flex min-w-0 items-center gap-1 font-sans text-[11px] sm:gap-2"
+    >
+      {ui.acts.map((act, index) => (
+        <>
+          <a
+            href={`#${act.id}`}
+            data-act-link={act.id}
+            class="tic-no-print-href shrink-0 rounded px-1 py-0.5 font-medium text-slate-muted transition-colors hover:text-ink sm:px-1.5"
+          >
+            <span class="sm:hidden">{act.shortLabel}</span>
+            <span class="hidden sm:inline">{act.label}</span>
+          </a>
+          {index < ui.acts.length - 1 && (
+            <span aria-hidden="true" class="shrink-0 text-rule">→</span>
+          )}
+        </>
+      ))}
+    </nav>
+
+    <div class="shrink-0 font-mono text-[10px] text-slate-muted sm:text-[11px]">
+      <span id="tic-pacing-remaining">{readingTimeMinutes}</span>
+      <span class="hidden sm:inline"> / {ui.pacingRangeLabel}</span>
+      <span class="sm:hidden"> · 12–18m</span>
+    </div>
+  </div>
+</aside>
+
+<script is:inline define:vars={{ readingTimeMinutes, isFr: language === 'fr' }}>
+  (function () {
+    const fill = document.getElementById('tic-progress-fill');
+    const remEl = document.getElementById('tic-pacing-remaining');
+    const actLinks = Array.from(document.querySelectorAll('[data-act-link]'));
+    const actIds = actLinks.map((el) => el.getAttribute('data-act-link')).filter(Boolean);
+
+    function updateScroll() {
+      const doc = document.documentElement;
+      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      if (fill) {
+        fill.style.width = `${(ratio * 100).toFixed(1)}%`;
+      }
+      if (remEl) {
+        const left = Math.max(1, Math.ceil(readingTimeMinutes * (1 - ratio)));
+        remEl.textContent =
+          ratio > 0.96
+            ? isFr
+              ? '0 min rest.'
+              : '0 min left'
+            : isFr
+              ? `${left} min rest.`
+              : `${left} min left`;
+      }
+
+      let activeId = actIds[0];
+      for (const id of actIds) {
+        const target = document.getElementById(id);
+        if (target) {
+          const rect = target.getBoundingClientRect();
+          if (rect.top <= 140) {
+            activeId = id;
+          }
+        }
+      }
+
+      for (const link of actLinks) {
+        const id = link.getAttribute('data-act-link');
+        if (id === activeId) {
+          link.classList.add('text-crimson', 'font-semibold', 'bg-paper-warm');
+          link.classList.remove('text-slate-muted');
+        } else {
+          link.classList.remove('text-crimson', 'font-semibold', 'bg-paper-warm');
+          link.classList.add('text-slate-muted');
+        }
+      }
+    }
+
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    window.addEventListener('resize', updateScroll, { passive: true });
+    updateScroll();
+  })();
+</script>

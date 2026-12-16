@@ -1,0 +1,38 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getUiStrings } from '@/lib/i18n';
+
+const ui = getUiStrings('en');
+---
+
+<BaseLayout
+  title={`404: ${ui.notFoundHeading} — ${ui.siteName}`}
+  description={ui.notFoundBody}
+  language="en"
+>
+  <section class="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6">
+    <p class="font-mono text-xs font-semibold tracking-widest text-crimson uppercase">
+      HTTP 404 · Archival Index
+    </p>
+    <h1 class="mt-3 font-serif text-4xl font-semibold text-ink sm:text-5xl">
+      {ui.notFoundHeading}
+    </h1>
+    <p class="mx-auto mt-4 max-w-xl font-serif text-lg leading-relaxed text-slate-muted">
+      {ui.notFoundBody}
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-4 font-mono text-xs">
+      <a
+        href="/"
+        class="rounded bg-ink px-5 py-2.5 font-semibold text-paper uppercase transition-colors hover:bg-crimson"
+      >
+        {ui.returnArchive}
+      </a>
+      <a
+        href="/fr"
+        class="rounded border border-rule bg-paper-warm px-5 py-2.5 font-semibold text-ink uppercase transition-colors hover:border-ink"
+      >
+        Archives (FR)
+      </a>
+    </div>
+  </section>
+</BaseLayout>
