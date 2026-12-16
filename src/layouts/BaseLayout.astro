@@ -29,7 +29,7 @@ const {
 } = Astro.props;
 
 const ui = getUiStrings(language);
-const siteBase = Astro.site?.toString().replace(/\/$/, '') || 'https://theimpossiblecase.org';
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || 'https://impossiblecase.vercel.app';
 const canonicalUrl = `${siteBase}${canonicalPath ?? Astro.url.pathname}`;
 const resolvedSwitchHref = switchLangHref ?? ui.switchLangHref;
 const archiveHref = language === 'fr' ? '/fr' : '/';

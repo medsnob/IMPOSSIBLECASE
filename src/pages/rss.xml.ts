@@ -14,7 +14,7 @@ export async function GET(context: APIContext) {
     title: 'THE IMPOSSIBLE CASE',
     description:
       'Primary-literature-backed medical documentary publication and active clinical reasoning engine.',
-    site: context.site ?? 'https://theimpossiblecase.org',
+    site: context.site ?? 'https://impossiblecase.vercel.app',
     items: sorted.map((entry) => ({
       title: `[${entry.data.language.toUpperCase()}] Issue ${entry.data.issueNumber}: ${entry.data.title}`,
       pubDate: new Date(entry.data.publishDate),

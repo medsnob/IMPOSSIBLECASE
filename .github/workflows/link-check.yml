@@ -32,5 +32,5 @@ jobs:
             --max-retries 3
             --retry-wait-time 5
             --accept 200,206,301,302,403,429
-            --exclude "https://theimpossiblecase.org"
+            --exclude "https://impossiblecase.vercel.app"
             ./src/content ./dist

@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: process.env.PUBLIC_SITE_URL || 'https://theimpossiblecase.org',
+  site: process.env.PUBLIC_SITE_URL || 'https://impossiblecase.vercel.app',
   output: 'static',
   integrations: [
     react(),
