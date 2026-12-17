@@ -1,16 +1,13 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import EmailCapture from '@/components/EmailCapture';
-import { getUiStrings } from '@/lib/i18n';
-import { getIssuesByLanguage } from '@/lib/issues';
+import Analytics from '@vercel/analytics/astro';
 
-const sortedIssues = await getIssuesByLanguage('fr');
-const ui = getUiStrings('fr');
 const siteUrl = 'https://www.readimpossiblecase.com';
-const frTitle =
-  'THE IMPOSSIBLE CASE — Récits médicaux sourcés & cas cliniques ECG (FR)';
-const frDescription =
-  'Publication documentaire médicale bilingue (FR / EN) : artéfact de frissons imitant une fibrillation ventriculaire, greffe cardiaque hétérotopique et raisonnement clinique actif.';
+const canonicalUrl = `${siteUrl}/fr/`;
+const ogImageUrl = `${siteUrl}/images/og-wide-awake.jpg`;
+const pageTitle =
+  'The Impossible Case — Récits médicaux sourcés & énigmes ECG (FR)';
+const pageDescription =
+  'Publication médicale indépendante bilingue (FR / EN) dédiée aux cas cliniques extraordinaires issus de la littérature : artéfact de frissons imitant une fibrillation ventriculaire et double rythme sur greffe cardiaque hétérotopique.';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -20,14 +17,15 @@ const jsonLd = {
       '@id': `${siteUrl}/#website`,
       name: 'The Impossible Case',
       url: `${siteUrl}/`,
+      description: pageDescription,
       inLanguage: ['en', 'fr'],
     },
     {
       '@type': 'CollectionPage',
       '@id': `${siteUrl}/fr/#collection`,
-      url: `${siteUrl}/fr/`,
-      name: frTitle,
-      description: frDescription,
+      url: canonicalUrl,
+      name: pageTitle,
+      description: pageDescription,
       isPartOf: { '@id': `${siteUrl}/#website` },
       inLanguage: 'fr',
       mainEntity: {
@@ -39,12 +37,6 @@ const jsonLd = {
             url: `${siteUrl}/wide-awake/`,
             name: 'Numéro 001 : Les yeux ouverts — Artéfact de frissons vs greffe cardiaque hétérotopique',
           },
-          ...sortedIssues.map((entry, idx) => ({
-            '@type': 'ListItem',
-            position: idx + 2,
-            url: `${siteUrl}/fr/issues/${entry.data.slug}/`,
-            name: entry.data.title,
-          })),
         ],
       },
     },
@@ -52,156 +44,599 @@ const jsonLd = {
 };
 ---
 
-<BaseLayout
-  title={frTitle}
-  description={frDescription}
-  language="fr"
-  canonicalPath="/fr/"
-  alternates={[
-    { lang: 'en', href: '/' },
-    { lang: 'fr', href: '/fr/' },
-    { lang: 'x-default', href: '/' },
-  ]}
-  switchLangHref="/"
-  ogType="website"
-  jsonLd={jsonLd}
->
-  <section class="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
-    <div class="max-w-3xl border-b border-rule pb-8">
-      <p class="font-mono text-xs font-semibold tracking-widest text-crimson uppercase">
-        Documentaire Médical en Accès Libre · 0 € Paywall
-      </p>
-      <h1 class="mt-3 font-serif text-4xl font-semibold leading-tight tracking-tight text-ink sm:text-5xl">
-        Chaque Cas Extraordinaire, Ramené à la Physiologie Primaire.
-      </h1>
-      <p class="mt-4 font-serif text-lg leading-relaxed text-slate-muted sm:text-xl">
-        Aucun indice de QCM. Aucune ambiguïté sur les titres cliniques. Chaque dossier distingue
-        les faits documentés de l’interprétation, vous invite à formuler votre hypothèse avant
-        la révélation, et expose honnêtement ce que la publication originale ne pouvait pas dire.
-      </p>
-    </div>
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>{pageTitle}</title>
+    <link rel="icon" type="image/png" href="/IC_Obsidian.png" />
+    <link rel="apple-touch-icon" href="/IC_Obsidian.png" />
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={`${siteUrl}/`} />
+    <link rel="alternate" hreflang="fr" href={canonicalUrl} />
+    <link rel="alternate" hreflang="x-default" href={`${siteUrl}/`} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="The Impossible Case RSS"
+      href={`${siteUrl}/rss.xml`}
+    />
 
-    <div class="mt-10">
-      <div class="flex items-baseline justify-between gap-4">
-        <h2 class="font-mono text-xs font-semibold tracking-widest text-slate-muted uppercase">
-          Dossiers Publiés
-        </h2>
-        <span class="font-mono text-xs text-slate-muted">
-          {sortedIssues.length} {sortedIssues.length === 1 ? 'Numéro' : 'Numéros'}
-        </span>
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="The Impossible Case" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <style>
+      @font-face {
+        font-family: Bod;
+        font-weight: 400;
+        font-display: swap;
+        src: url(/fonts/bodoni-moda-400.ttf) format('truetype');
+      }
+      @font-face {
+        font-family: Bod;
+        font-weight: 700;
+        font-display: swap;
+        src: url(/fonts/bodoni-moda-700.ttf) format('truetype');
+      }
+      @font-face {
+        font-family: DM;
+        font-weight: 400;
+        font-display: swap;
+        src: url(/fonts/dm-sans-400.ttf) format('truetype');
+      }
+      @font-face {
+        font-family: DM;
+        font-weight: 700;
+        font-display: swap;
+        src: url(/fonts/dm-sans-700.ttf) format('truetype');
+      }
+
+      :root {
+        --coal: #08090a;
+        --surface: #0e0f11;
+        --tan: #fff3de;
+        --ink: #f2eee6;
+        --body: #dfdace;
+        --hint: #b6b1a8;
+        --dim: #8f8a82;
+        --orange: #ff821f;
+        --orange-soft: #ffa052;
+        --rule: #2a2926;
+        --rule-strong: #4b4741;
+        --serif: Bod, Georgia, serif;
+        --sans: DM, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+        --mono: 'SFMono-Regular', ui-monospace, Consolas, 'Liberation Mono', monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        background: var(--coal);
+        color: var(--ink);
+        font: 18px/1.6 var(--sans);
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        background: var(--coal);
+        color: var(--ink);
+        overflow-x: hidden;
+      }
+
+      ::selection {
+        background: var(--orange);
+        color: #120b05;
+      }
+
+      a {
+        color: inherit;
+        text-decoration-color: var(--orange);
+        text-underline-offset: 4px;
+      }
+
+      a:focus-visible {
+        outline: 2px solid var(--orange);
+        outline-offset: 4px;
+        border-radius: 2px;
+      }
+
+      p,
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+      }
+
+      h1,
+      h2 {
+        font-family: var(--serif);
+        color: var(--tan);
+        font-weight: 700;
+        text-wrap: balance;
+      }
+
+      /* Header */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(8, 9, 10, 0.88);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .header-inner {
+        width: min(1180px, 90%);
+        margin: 0 auto;
+        min-height: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font: 700 clamp(17px, 1.7vw, 22px)/1.05 var(--serif);
+        letter-spacing: -0.045em;
+        color: var(--tan);
+        text-decoration: none;
+      }
+
+      .brand svg {
+        width: 24px;
+        height: auto;
+        flex: none;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+      }
+
+      .nav-link {
+        font: 12px var(--mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--hint);
+        text-decoration: none;
+        padding: 8px 0;
+        transition: color 0.15s;
+      }
+
+      .nav-link:hover {
+        color: var(--orange);
+      }
+
+      main {
+        flex: 1;
+      }
+
+      /* Masthead */
+      .masthead {
+        width: min(1180px, 90%);
+        margin: 0 auto;
+        padding: clamp(54px, 9vh, 96px) 0 clamp(44px, 7vh, 72px);
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .kicker {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font: 12px/1.4 var(--mono);
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+        color: var(--orange);
+      }
+
+      .kicker i {
+        display: inline-block;
+        width: 34px;
+        height: 1px;
+        background: #6c6257;
+      }
+
+      h1.title {
+        font-size: clamp(54px, 7.6vw, 112px);
+        line-height: 0.96;
+        letter-spacing: -0.065em;
+        margin: 18px 0 22px -0.03em;
+      }
+
+      .dot {
+        color: var(--orange);
+      }
+
+      .dek {
+        font-size: clamp(18px, 1.5vw, 22px);
+        line-height: 1.5;
+        color: var(--body);
+        max-width: 34em;
+        letter-spacing: -0.01em;
+        text-wrap: pretty;
+      }
+
+      /* Issues Index */
+      .issues-wrap {
+        width: min(1180px, 90%);
+        margin: 0 auto;
+        padding: clamp(44px, 7vh, 72px) 0 clamp(56px, 8vh, 88px);
+      }
+
+      .section-label {
+        font: 12px/1.4 var(--mono);
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+        color: var(--dim);
+        margin-bottom: 20px;
+      }
+
+      .issue-card {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: center;
+        gap: clamp(24px, 4vw, 56px);
+        background: var(--surface);
+        border: 1px solid var(--rule-strong);
+        border-top: 2px solid var(--orange);
+        border-radius: 4px;
+        padding: clamp(26px, 4vw, 48px);
+        text-decoration: none;
+        transition: border-color 0.2s, background-color 0.2s;
+      }
+
+      .issue-card:hover {
+        border-color: var(--orange);
+        background: #111214;
+      }
+
+      .issue-eyebrow {
+        font: 12px/1.4 var(--mono);
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+        color: var(--orange);
+      }
+
+      .issue-title {
+        font-family: var(--serif);
+        font-size: clamp(42px, 5.2vw, 72px);
+        line-height: 0.98;
+        letter-spacing: -0.055em;
+        color: var(--tan);
+        margin: 14px 0 16px -0.02em;
+      }
+
+      .issue-dek {
+        font-size: clamp(17px, 1.3vw, 20px);
+        line-height: 1.5;
+        color: var(--body);
+        max-width: 24em;
+        text-wrap: pretty;
+      }
+
+      .issue-topics {
+        margin-top: 14px;
+        font: 11.5px/1.45 var(--mono);
+        letter-spacing: 0.04em;
+        color: var(--dim);
+      }
+
+      .issue-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 28px;
+        font: 700 14px/1 var(--mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--orange);
+        transition: color 0.15s, transform 0.15s;
+      }
+
+      .issue-card:hover .issue-cta {
+        color: var(--orange-soft);
+        transform: translateX(3px);
+      }
+
+      .issue-art {
+        position: relative;
+        aspect-ratio: 1122 / 815;
+        overflow: hidden;
+        pointer-events: none;
+        mix-blend-mode: lighten;
+        -webkit-mask-image: radial-gradient(
+          ellipse 78% 76% at 50% 50%,
+          #000 46%,
+          transparent 94%
+        );
+        mask-image: radial-gradient(
+          ellipse 78% 76% at 50% 50%,
+          #000 46%,
+          transparent 94%
+        );
+      }
+
+      .issue-art img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: contrast(1.04);
+      }
+
+      /* Forthcoming list */
+      .upcoming {
+        margin-top: clamp(44px, 6vh, 64px);
+      }
+
+      .upcoming-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid var(--rule);
+      }
+
+      .upcoming-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 18px 0;
+        border-bottom: 1px solid var(--rule);
+        opacity: 0.56;
+        user-select: none;
+      }
+
+      .upcoming-title {
+        display: flex;
+        align-items: baseline;
+        gap: 16px;
+      }
+
+      .upcoming-num {
+        font: 12px/1 var(--mono);
+        letter-spacing: 0.1em;
+        color: var(--dim);
+      }
+
+      .upcoming-name {
+        font-family: var(--serif);
+        font-size: clamp(20px, 2vw, 24px);
+        letter-spacing: -0.025em;
+        color: var(--hint);
+      }
+
+      .upcoming-status {
+        font: 12px/1 var(--mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--dim);
+        white-space: nowrap;
+      }
+
+      /* Footer */
+      footer {
+        width: min(1180px, 90%);
+        margin: 0 auto;
+        border-top: 1px solid var(--rule);
+        padding: 22px 0 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-size: 13.5px;
+        color: var(--dim);
+      }
+
+      .foot-link {
+        font: 13px var(--mono);
+        letter-spacing: 0.06em;
+        color: var(--hint);
+        text-decoration: underline;
+        text-decoration-color: var(--rule-strong);
+        text-underline-offset: 4px;
+        transition: color 0.15s;
+      }
+
+      .foot-link:hover {
+        color: var(--orange);
+      }
+
+      .foot-links {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+
+      @media (max-width: 860px) {
+        .issue-card {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+        .issue-art {
+          order: -1;
+          width: min(100%, 420px);
+          margin: 0 auto;
+        }
+      }
+
+      @media (max-width: 640px) {
+        html {
+          font-size: 16.5px;
+        }
+        .header-inner {
+          min-height: 60px;
+        }
+        nav {
+          gap: 14px;
+        }
+        .nav-link {
+          font-size: 11px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .issue-card,
+        .issue-cta {
+          transition: none;
+        }
+      }
+    </style>
+    <Analytics />
+  </head>
+
+  <body>
+    <header>
+      <div class="header-inner">
+        <a class="brand" href="/fr/">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="40"
+            height="49"
+            viewBox="139 89 424 526"
+            aria-hidden="true"
+          >
+            <path
+              fill="#F5F2E9"
+              d="M172 124 H330 V132 C297 134 289 145 289 176 V303 H263 V330 H236 V375 H263 V393 H172 V384 C205 383 212 372 212 340 V176 C212 145 205 134 172 132 Z"
+            />
+            <path
+              fill="#F5F2E9"
+              d="M308 308 C333 286 368 271 412 271 C464 271 487 294 502 294 C510 294 513 284 516 273 H526 L527 373 H517 C501 317 471 284 426 284 C372 284 339 334 339 427 C339 516 371 567 426 567 C472 567 507 529 521 470 H531 L532 578 H522 C519 562 515 551 506 551 C491 551 467 580 415 580 C326 580 260 522 260 426 C260 417 261 409 262.25 402 H308 V375 H335 V330 H308 Z"
+            />
+            <path
+              fill="#E47818"
+              d="M272 312 H299 V339 H326 V366 H299 V393 H272 V366 H245 V339 H272 Z"
+            />
+          </svg>
+          <span>The Impossible Case</span>
+        </a>
+
+        <nav aria-label="Navigation principale">
+          <a class="nav-link" href="#issues">Numéros</a>
+          <a class="nav-link" href="/" hreflang="en">EN</a>
+          <a
+            class="nav-link"
+            href="https://www.instagram.com/readimpossiblecase/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            @readimpossiblecase
+          </a>
+        </nav>
       </div>
+    </header>
 
-      <div class="mt-5 grid gap-6">
-        <article class="rounded border border-crimson/40 bg-paper-warm p-6 transition-colors hover:border-crimson">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
-              <span class="font-bold text-crimson">Numéro 001</span>
-              <span class="text-rule">·</span>
-              <span class="text-slate-muted">3 min de lecture · FR / EN</span>
-            </div>
-            <span class="rounded border border-emerald-700/35 bg-emerald-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-900">
-              ✓ Sources primaires vérifiées
-            </span>
+    <main>
+      <section class="masthead" aria-label="Publication">
+        <div class="kicker">
+          Publication Médicale Indépendante <i></i> FR / EN
+        </div>
+        <h1 class="title">
+          The Impossible Case<span class="dot">.</span>
+        </h1>
+        <p class="dek">
+          Récits médicaux authentiques issus de la littérature scientifique, ramenés à l'instant où tout bascule.
+        </p>
+      </section>
+
+      <section class="issues-wrap" id="issues" aria-label="Numéros">
+        <div class="section-label">Publié</div>
+
+        <a class="issue-card" href="/wide-awake/">
+          <div>
+            <div class="issue-eyebrow">NUMÉRO 001 · 3 MIN · FR / EN</div>
+            <h2 class="issue-title">
+              Les yeux ouverts<span class="dot">.</span>
+            </h2>
+            <p class="issue-dek">
+              Le moniteur évoquait une fibrillation ventriculaire. Le patient, lui, les regardait droit dans les yeux.
+            </p>
+            <p class="issue-topics">
+              Artéfact de frissons imitant une FV · Double rythme ECG sur greffe cardiaque hétérotopique
+            </p>
+            <span class="issue-cta">Lire le numéro →</span>
           </div>
-
-          <h3 class="mt-3 font-serif text-2xl font-semibold leading-snug text-ink sm:text-3xl">
-            <a href="/wide-awake/" class="hover:text-crimson hover:underline underline-offset-4">
-              Les yeux ouverts (Wide awake) — Artéfact de frissons vs greffe cardiaque hétérotopique
-            </a>
-          </h3>
-          <p class="mt-1.5 font-serif text-base text-slate-muted sm:text-lg">
-            Le moniteur évoquait une fibrillation ventriculaire. Le patient les regardait droit dans les yeux.
-          </p>
-          <p class="mt-3 font-sans text-sm leading-relaxed text-ink/90">
-            Deux patients conscients avec tracé évoquant une FV : artéfact musculaire de frissons (Heart Views, 2021)
-            face à un double rythme simultané sur greffe cardiaque hétérotopique à 220/min (JACC Case Reports, 2026).
-          </p>
-
-          <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-4 font-sans text-xs text-slate-muted">
-            <div>Heart Views (2021) · JACC Case Reports (2026)</div>
-            <a
-              href="/wide-awake/"
-              class="font-mono text-xs font-semibold text-crimson underline underline-offset-4 hover:text-ink"
-            >
-              Ouvrir le numéro 001 →
-            </a>
+          <div class="issue-art" aria-hidden="true">
+            <img
+              src="/images/wide-awake-eye.webp"
+              width="1122"
+              height="815"
+              alt=""
+            />
           </div>
-        </article>
+        </a>
 
-        {sortedIssues.map((entry) => {
-          const d = entry.data;
-          const href = `/fr/issues/${d.slug}/`;
-          return (
-            <article class="rounded border border-rule bg-paper-warm p-6 transition-colors hover:border-ink/40">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
-                  <span class="font-bold text-crimson">
-                    {ui.issueLabel} {d.issueNumber}
-                  </span>
-                  <span class="text-rule">·</span>
-                  <span class="text-slate-muted">v{d.version}</span>
-                  <span class="text-rule">·</span>
-                  <span class="text-slate-muted">
-                    {d.readingTimeMinutes} {ui.readingTimeSuffix}
-                  </span>
-                </div>
-
-                {d.clinicalReviewer ? (
-                  <span class="rounded border border-emerald-700/35 bg-emerald-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-900">
-                    ✓ {ui.clinicallyReviewed}
-                  </span>
-                ) : (
-                  <span class="rounded border border-amber-700/40 bg-amber-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-amber-950">
-                    {ui.pendingReviewBanner}
-                  </span>
-                )}
+        <div class="upcoming">
+          <div class="section-label">À paraître</div>
+          <ul class="upcoming-list">
+            <li class="upcoming-row">
+              <div class="upcoming-title">
+                <span class="upcoming-num">002</span>
+                <span class="upcoming-name">À venir</span>
               </div>
-
-              <h3 class="mt-3 font-serif text-2xl font-semibold leading-snug text-ink sm:text-3xl">
-                <a href={href} class="hover:text-crimson hover:underline underline-offset-4">
-                  {d.title}
-                </a>
-              </h3>
-              <p class="mt-1.5 font-serif text-base text-slate-muted sm:text-lg">
-                {d.subtitle}
-              </p>
-              <p class="mt-3 font-sans text-sm leading-relaxed text-ink/90">
-                {d.abstract}
-              </p>
-
-              <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-4 font-sans text-xs text-slate-muted">
-                <div>
-                  <span class="font-medium text-ink">{d.author.name}</span>
-                  <span> ({d.author.credentials}) · {d.author.role}</span>
-                </div>
-                <div class="font-mono text-[11px]">
-                  {d.sourceLedger.journal} ({d.sourceLedger.year}) · PMID {d.sourceLedger.pmid}
-                </div>
+              <span class="upcoming-status">En préparation</span>
+            </li>
+            <li class="upcoming-row">
+              <div class="upcoming-title">
+                <span class="upcoming-num">003</span>
+                <span class="upcoming-name">À venir</span>
               </div>
+              <span class="upcoming-status">En préparation</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
 
-              <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
-                <div class="flex flex-wrap gap-1.5">
-                  {d.specialtyTags.map((tag) => (
-                    <span class="rounded border border-rule bg-paper px-2 py-0.5 font-mono text-[11px] text-slate-muted">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <a
-                  href={href}
-                  class="font-mono text-xs font-semibold text-crimson underline underline-offset-4 hover:text-ink"
-                >
-                  Ouvrir le dossier interactif →
-                </a>
-              </div>
-            </article>
-          );
-        })}
+    <footer>
+      <span>The Impossible Case · Indépendant &amp; fondé sur la littérature</span>
+      <div class="foot-links">
+        <a class="foot-link" href="/errata/">Errata</a>
+        <a class="foot-link" href="/rss.xml">RSS</a>
+        <a
+          class="foot-link"
+          href="https://www.instagram.com/readimpossiblecase/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          @readimpossiblecase ↗
+        </a>
       </div>
-    </div>
-
-    <div id="support-publication" class="mt-12">
-      <EmailCapture client:visible language="fr" />
-    </div>
-  </section>
-</BaseLayout>
+    </footer>
+  </body>
+</html>
