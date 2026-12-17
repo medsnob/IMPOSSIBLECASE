@@ -2,6 +2,7 @@
 import '@/styles/global.css';
 import { getUiStrings } from '@/lib/i18n';
 import type { Language } from '@/lib/types';
+import Analytics from '@vercel/analytics/astro';
 
 interface AlternateLink {
   lang: Language | 'x-default';
@@ -41,6 +42,7 @@ const archiveHref = language === 'fr' ? '/fr' : '/';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
+    <Analytics />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
