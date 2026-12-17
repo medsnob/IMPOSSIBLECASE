@@ -11,6 +11,7 @@ export default defineConfig({
     react(),
     mdx(),
     sitemap({
+      customPages: ['https://impossiblecase.vercel.app/wide-awake/'],
       i18n: {
         defaultLocale: 'en',
         locales: {
