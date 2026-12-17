@@ -1,5 +1,6 @@
 ---
 import '@/styles/global.css';
+import Analytics from '@vercel/analytics/astro';
 import { getUiStrings } from '@/lib/i18n';
 import type { Language } from '@/lib/types';
 
@@ -77,6 +78,7 @@ const archiveHref = language === 'fr' ? '/fr' : '/';
     {jsonLd && (
       <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     )}
+    <Analytics />
 
     <!--
       OBSERVABILITY (ZERO COOKIE BANNERS):
