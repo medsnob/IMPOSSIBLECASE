@@ -757,6 +757,15 @@ h2.reveal-title{
 }
 .ro-val.is-donor{color:var(--orange-soft)}
 .ro-val.is-native{color:var(--teal)}
+.single-lead-note{
+  margin-top:12px;
+  padding:9px 12px;
+  border-left:2px solid var(--orange);
+  background:var(--coal);
+  font-size:13px!important;
+  line-height:1.48!important;
+  color:var(--hint)!important;
+}
 
 .diagram-caption{
   margin-top:14px;
@@ -896,6 +905,38 @@ h2.reveal-title{
   color:var(--dim)!important;
 }
 .safety strong{color:var(--hint)}
+
+/* Quiet editorial sign-off strip */
+.signoff{
+  width:min(1180px,90%);
+  margin:0 auto;
+  border-top:1px solid var(--rule);
+  padding:18px 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px 20px;
+  flex-wrap:wrap;
+  font-size:13px;
+  color:var(--hint);
+}
+.signoff-links{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  flex-wrap:wrap;
+  font:12px var(--mono);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.signoff-links a{
+  color:var(--dim);
+  text-decoration:underline;
+  text-decoration-color:var(--rule-strong);
+  text-underline-offset:4px;
+  transition:color .15s,text-decoration-color .15s;
+}
+.signoff-links a:hover{color:var(--orange);text-decoration-color:var(--orange)}
 
 /* Footer */
 footer{
@@ -1348,6 +1389,8 @@ dialog>p{font-size:14.5px;color:var(--hint);line-height:1.55}
           </div>
         </div>
 
+        <p class="single-lead-note" id="single-lead-note" hidden aria-live="polite"></p>
+
         <figcaption class="diagram-caption">
           <p id="diag-cap" aria-live="polite"></p>
           <span class="meta" id="diag-tag"></span>
@@ -1406,6 +1449,14 @@ dialog>p{font-size:14.5px;color:var(--hint);line-height:1.55}
       </div>
     </section>
   </div>
+
+  <section class="signoff" aria-label="Editorial sign-off">
+    <span id="signoff-copy"></span>
+    <div class="signoff-links">
+      <a href="/" id="signoff-index"></a>
+      <a href="/rss.xml" id="signoff-rss"></a>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -1531,6 +1582,7 @@ const COPY = {
     diagCap36: 'V3 through V6 sit over the patient’s native heart on the left, anchoring a regular sinus trace while the donor tachycardia still bleeds faintly across.',
     diagCapDonorPhys: 'Donor-heart isolation: the heterotopic graft in the right chest is firing polymorphic VT at 220/min, driving V1–V2 and bleeding faintly leftward.',
     diagCapNativePhys: 'Native-heart isolation: the patient’s own left-chest heart remains in regular sinus rhythm, preserving blood pressure and consciousness despite the graft arrhythmia.',
+    singleLeadNote: 'Single-channel note: High-frequency baseline tremor or shivering fires asynchronously across one electrode pair, mimicking chaotic VF; spreading across 12 leads reveals organized depolarization when a viable rhythm is present.',
     diagTag: 'Illustration · [2]',
     hcDEye: 'Donor heart · Right chest',
     hcDTitle: 'Polymorphic VT, 220/min',
@@ -1554,6 +1606,9 @@ const COPY = {
     ],
     epigraph: 'Sometimes a lethal tracing is shivering muscle. Sometimes the chest is playing two rhythms at once.',
     safety: '<strong>Bedside note:</strong> In a real emergency, assess the patient immediately. If an adult is unresponsive and not breathing normally—with no definite pulse within 10 seconds—start CPR and defibrillate VF promptly without pausing to hunt for artifact. <span style="opacity:.8">[3, 4]</span>',
+    signoffCopy: 'The Impossible Case · Issue 001 — Independent medical storytelling from primary literature.',
+    signoffIndex: 'All issues ↗',
+    signoffRss: 'RSS feed ↗',
     footRestart: 'Read again ↑',
     footAll: 'All issues',
     footRefs: 'Sources',
@@ -1670,6 +1725,7 @@ const COPY = {
     diagCap36: 'V3 à V6 regardent le cœur natif à gauche, ancrant un rythme sinusal régulier tandis que la tachycardie du greffon reste faiblement visible.',
     diagCapDonorPhys: 'Isolement du greffon : placé dans l’hémithorax droit, il est en TV polymorphe à 220/min, dominant V1–V2 avec un faible écho vers la gauche.',
     diagCapNativePhys: 'Isolement du cœur natif : le cœur du patient à gauche reste en rythme sinusal régulier, maintenant la pression artérielle et la conscience malgré l’arythmie du greffon.',
+    singleLeadNote: 'Note monocanal : Les parasites musculaires ou frissons à haute fréquence s’additionnent sur une seule paire d’électrodes en imitant une FV ; l’analyse sur 12 dérivations révèle une dépolarisation organisée dès qu’un rythme viable existe.',
     diagTag: 'Illustration · [2]',
     hcDEye: 'Greffon · Hémithorax droit',
     hcDTitle: 'TV polymorphe, 220/min',
@@ -1693,6 +1749,9 @@ const COPY = {
     ],
     epigraph: 'Parfois un tracé mortel n’est qu’un muscle qui tremble. Parfois le thorax joue deux partitions à la fois.',
     safety: '<strong>Note clinique :</strong> En situation d’urgence réelle, évaluez le patient sans délai. Chez un adulte inconscient sans respiration normale ni pouls certain en 10 secondes, débutez immédiatement la RCP et défibrillez rapidement une FV sans attendre de rechercher un artéfact. <span style="opacity:.8">[3, 4]</span>',
+    signoffCopy: 'The Impossible Case · Numéro 001 — Récits médicaux indépendants fondés sur la littérature primaire.',
+    signoffIndex: 'Tous les numéros ↗',
+    signoffRss: 'Flux RSS ↗',
     footRestart: 'Relire depuis le début ↑',
     footAll: 'Tous les numéros',
     footRefs: 'Sources',
@@ -1777,6 +1836,7 @@ function renderCopy() {
   $('ro-trace-lbl').textContent = c.roTraceLbl;
   $('ro-perf-lbl').textContent = c.roPerfLbl;
   $('ro-yield-lbl').textContent = c.roYieldLbl;
+  $('single-lead-note').textContent = c.singleLeadNote;
   $('svg-title').textContent = c.svgTitle;
   $('svg-desc').textContent = c.svgDesc;
   $('diag-tag').textContent = c.diagTag;
@@ -1795,6 +1855,9 @@ function renderCopy() {
   ).join('');
   $('epigraph').textContent = c.epigraph;
   $('safety').innerHTML = c.safety;
+  $('signoff-copy').textContent = c.signoffCopy;
+  $('signoff-index').textContent = c.signoffIndex;
+  $('signoff-rss').textContent = c.signoffRss;
   $('foot-restart').textContent = c.footRestart;
   $('foot-all').textContent = c.footAll;
   $('foot-refs').textContent = c.footRefs;
@@ -1868,6 +1931,7 @@ function renderFocus() {
   const dimDonor = physMode === 'native' || (physMode === 'combined' && leadView === 'twelve' && focusMode === 'v36');
   $('card-donor').classList.toggle('dimmed-card', dimDonor);
   $('card-native').classList.toggle('dimmed-card', dimNative);
+  $('single-lead-note').hidden = leadView !== 'single';
 
   const traceEl = $('ro-trace-val');
   const perfEl = $('ro-perf-val');
