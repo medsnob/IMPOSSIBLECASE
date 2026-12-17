@@ -8,7 +8,9 @@ export async function getAllIssues(): Promise<IssueEntry[]> {
     getCollection('issuesEn'),
     getCollection('issuesFr'),
   ]);
-  return [...enIssues, ...frIssues];
+  return [...enIssues, ...frIssues].filter(
+    (entry) => !entry.data.slug.includes('placeholder')
+  );
 }
 
 export async function getIssuesByLanguage(lang: Language): Promise<IssueEntry[]> {
@@ -16,7 +18,7 @@ export async function getIssuesByLanguage(lang: Language): Promise<IssueEntry[]>
     lang === 'fr'
       ? await getCollection('issuesFr')
       : await getCollection('issuesEn');
-  return [...list].sort((a, b) =>
-    b.data.issueNumber.localeCompare(a.data.issueNumber)
-  );
+  return list
+    .filter((entry) => !entry.data.slug.includes('placeholder'))
+    .sort((a, b) => b.data.issueNumber.localeCompare(a.data.issueNumber));
 }

@@ -3,7 +3,9 @@ import type { APIContext } from 'astro';
 import { getAllIssues } from '@/lib/issues';
 
 export async function GET(context: APIContext) {
-  const issues = await getAllIssues();
+  const issues = (await getAllIssues()).filter(
+    (entry) => !entry.data.slug.includes('placeholder')
+  );
   const sorted = [...issues].sort(
     (a, b) =>
       new Date(b.data.publishDate).getTime() -

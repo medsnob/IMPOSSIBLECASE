@@ -1,13 +1,15 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
+import Analytics from '@vercel/analytics/astro';
 import { getAllIssues } from '@/lib/issues';
 
-const allIssues = await getAllIssues();
-const sorted = [...allIssues].sort((a, b) =>
-  a.data.issueNumber.localeCompare(b.data.issueNumber)
-);
+const publishedIssues = (await getAllIssues())
+  .filter((entry) => !entry.data.slug.includes('placeholder'))
+  .sort((a, b) => a.data.issueNumber.localeCompare(b.data.issueNumber));
+
 const siteUrl = 'https://www.readimpossiblecase.com';
-const errataTitle = 'Public Errata & Correction Log — THE IMPOSSIBLE CASE';
+const canonicalUrl = `${siteUrl}/errata/`;
+const ogImageUrl = `${siteUrl}/images/og-wide-awake.jpg`;
+const errataTitle = 'Public Errata & Correction Log — The Impossible Case';
 const errataDescription =
   'Transparent, versioned public correction log and clinical review accountability record for every issue in THE IMPOSSIBLE CASE.';
 
@@ -16,7 +18,7 @@ const jsonLd = {
   '@type': 'WebPage',
   name: errataTitle,
   description: errataDescription,
-  url: `${siteUrl}/errata/`,
+  url: canonicalUrl,
   inLanguage: 'en',
   isPartOf: {
     '@type': 'WebSite',
@@ -26,80 +28,525 @@ const jsonLd = {
 };
 ---
 
-<BaseLayout
-  title={errataTitle}
-  description={errataDescription}
-  language="en"
-  canonicalPath="/errata/"
-  ogType="website"
-  jsonLd={jsonLd}
->
-  <section class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
-    <p class="font-mono text-xs font-semibold tracking-widest text-crimson uppercase">
-      Editorial Accountability
-    </p>
-    <h1 class="mt-2 font-serif text-3xl font-semibold text-ink sm:text-4xl">
-      Public Errata & Version Log
-    </h1>
-    <p class="mt-3 font-serif text-lg leading-relaxed text-slate-muted">
-      Every clinical, statistical, or citation correction is recorded permanently alongside
-      semantic version bumps from Day 1.
-    </p>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>{errataTitle}</title>
+    <link rel="icon" type="image/png" href="/IC_Obsidian.png" />
+    <link rel="apple-touch-icon" href="/IC_Obsidian.png" />
+    <meta name="description" content={errataDescription} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="The Impossible Case RSS"
+      href={`${siteUrl}/rss.xml`}
+    />
 
-    <div class="mt-8 space-y-6">
-      <div class="rounded border border-rule bg-paper-warm p-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-rule pb-3">
-          <a
-            href="/wide-awake/"
-            class="font-serif text-xl font-semibold text-ink hover:text-crimson hover:underline"
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="The Impossible Case" />
+    <meta property="og:title" content={errataTitle} />
+    <meta property="og:description" content={errataDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={errataTitle} />
+    <meta name="twitter:description" content={errataDescription} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <style>
+      @font-face {
+        font-family: Bod;
+        font-weight: 400;
+        font-display: swap;
+        src: url(/fonts/bodoni-moda-400.ttf) format('truetype');
+      }
+      @font-face {
+        font-family: Bod;
+        font-weight: 700;
+        font-display: swap;
+        src: url(/fonts/bodoni-moda-700.ttf) format('truetype');
+      }
+      @font-face {
+        font-family: DM;
+        font-weight: 400;
+        font-display: swap;
+        src: url(/fonts/dm-sans-400.ttf) format('truetype');
+      }
+      @font-face {
+        font-family: DM;
+        font-weight: 700;
+        font-display: swap;
+        src: url(/fonts/dm-sans-700.ttf) format('truetype');
+      }
+
+      :root {
+        --coal: #08090a;
+        --surface: #0e0f11;
+        --tan: #fff3de;
+        --ink: #f2eee6;
+        --body: #dfdace;
+        --hint: #b6b1a8;
+        --dim: #8f8a82;
+        --orange: #ff821f;
+        --orange-soft: #ffa052;
+        --rule: #2a2926;
+        --rule-strong: #4b4741;
+        --serif: Bod, Georgia, serif;
+        --sans: DM, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+        --mono: 'SFMono-Regular', ui-monospace, Consolas, 'Liberation Mono', monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        background: var(--coal);
+        color: var(--ink);
+        font: 18px/1.6 var(--sans);
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        background: var(--coal);
+        color: var(--ink);
+        overflow-x: hidden;
+      }
+
+      ::selection {
+        background: var(--orange);
+        color: #120b05;
+      }
+
+      a {
+        color: inherit;
+        text-decoration-color: var(--orange);
+        text-underline-offset: 4px;
+      }
+
+      a:focus-visible {
+        outline: 2px solid var(--orange);
+        outline-offset: 4px;
+        border-radius: 2px;
+      }
+
+      p,
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+      }
+
+      h1,
+      h2 {
+        font-family: var(--serif);
+        color: var(--tan);
+        font-weight: 700;
+        text-wrap: balance;
+      }
+
+      /* Header */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(8, 9, 10, 0.88);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .header-inner {
+        width: min(1180px, 90%);
+        margin: 0 auto;
+        min-height: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font: 700 clamp(17px, 1.7vw, 22px)/1.05 var(--serif);
+        letter-spacing: -0.045em;
+        color: var(--tan);
+        text-decoration: none;
+      }
+
+      .brand svg {
+        width: 24px;
+        height: auto;
+        flex: none;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+      }
+
+      .nav-link {
+        font: 12px var(--mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--hint);
+        text-decoration: none;
+        padding: 8px 0;
+        transition: color 0.15s;
+      }
+
+      .nav-link:hover {
+        color: var(--orange);
+      }
+
+      main {
+        flex: 1;
+      }
+
+      /* Masthead */
+      .masthead {
+        width: min(1180px, 90%);
+        margin: 0 auto;
+        padding: clamp(54px, 9vh, 96px) 0 clamp(44px, 7vh, 72px);
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .kicker {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font: 12px/1.4 var(--mono);
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+        color: var(--orange);
+      }
+
+      .kicker i {
+        display: inline-block;
+        width: 34px;
+        height: 1px;
+        background: #6c6257;
+      }
+
+      h1.title {
+        font-size: clamp(48px, 6.4vw, 92px);
+        line-height: 0.98;
+        letter-spacing: -0.055em;
+        margin: 18px 0 22px -0.03em;
+      }
+
+      .dot {
+        color: var(--orange);
+      }
+
+      .dek {
+        font-size: clamp(18px, 1.5vw, 22px);
+        line-height: 1.5;
+        color: var(--body);
+        max-width: 36em;
+        letter-spacing: -0.01em;
+        text-wrap: pretty;
+      }
+
+      /* Errata Log */
+      .errata-wrap {
+        width: min(1180px, 90%);
+        margin: 0 auto;
+        padding: clamp(44px, 7vh, 72px) 0 clamp(56px, 8vh, 88px);
+      }
+
+      .section-label {
+        font: 12px/1.4 var(--mono);
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+        color: var(--dim);
+        margin-bottom: 20px;
+      }
+
+      .errata-stack {
+        display: grid;
+        gap: 20px;
+      }
+
+      .errata-card {
+        background: var(--surface);
+        border: 1px solid var(--rule-strong);
+        border-top: 2px solid var(--orange);
+        border-radius: 4px;
+        padding: clamp(22px, 3vw, 32px);
+      }
+
+      .errata-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px 24px;
+        flex-wrap: wrap;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .errata-title {
+        font-family: var(--serif);
+        font-size: clamp(22px, 2.2vw, 28px);
+        line-height: 1.15;
+        letter-spacing: -0.03em;
+        color: var(--tan);
+        text-decoration: none;
+        transition: color 0.15s;
+      }
+
+      .errata-title:hover {
+        color: var(--orange);
+      }
+
+      .errata-meta {
+        font: 12px/1.4 var(--mono);
+        letter-spacing: 0.06em;
+        color: var(--dim);
+      }
+
+      .errata-note {
+        margin-top: 16px;
+        font-size: 15.5px;
+        line-height: 1.55;
+        color: var(--body);
+      }
+
+      .errata-list {
+        list-style: none;
+        margin: 16px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      .errata-item {
+        background: var(--coal);
+        border: 1px solid var(--rule);
+        border-radius: 3px;
+        padding: 12px 14px;
+        font-size: 15px;
+        line-height: 1.5;
+        color: var(--body);
+      }
+
+      .errata-stamp {
+        font: 700 12px/1.4 var(--mono);
+        letter-spacing: 0.06em;
+        color: var(--orange);
+      }
+
+      .errata-sep {
+        margin: 0 8px;
+        color: var(--rule-strong);
+      }
+
+      /* Footer */
+      footer {
+        width: min(1180px, 90%);
+        margin: 0 auto;
+        border-top: 1px solid var(--rule);
+        padding: 22px 0 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-size: 13.5px;
+        color: var(--dim);
+      }
+
+      .foot-link {
+        font: 13px var(--mono);
+        letter-spacing: 0.06em;
+        color: var(--hint);
+        text-decoration: underline;
+        text-decoration-color: var(--rule-strong);
+        text-underline-offset: 4px;
+        transition: color 0.15s;
+      }
+
+      .foot-link:hover {
+        color: var(--orange);
+      }
+
+      .foot-links {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+
+      @media (max-width: 640px) {
+        html {
+          font-size: 16.5px;
+        }
+        .header-inner {
+          min-height: 60px;
+        }
+        nav {
+          gap: 14px;
+        }
+        .nav-link {
+          font-size: 11px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .errata-title {
+          transition: none;
+        }
+      }
+    </style>
+    <Analytics />
+  </head>
+
+  <body>
+    <header>
+      <div class="header-inner">
+        <a class="brand" href="/">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="40"
+            height="49"
+            viewBox="139 89 424 526"
+            aria-hidden="true"
           >
-            Issue 001 (EN / FR): Wide awake — Shivering Artifact vs. Heterotopic Heart Transplant
-          </a>
-          <span class="font-mono text-xs text-slate-muted">
-            v1.0.0 · Heart Views (2021) &amp; JACC Case Reports (2026)
-          </span>
-        </div>
-        <p class="mt-3 font-sans text-xs text-slate-muted">
-          No post-publication corrections issued. Primary references linked inline in the Sources modal.
-        </p>
-      </div>
+            <path
+              fill="#F5F2E9"
+              d="M172 124 H330 V132 C297 134 289 145 289 176 V303 H263 V330 H236 V375 H263 V393 H172 V384 C205 383 212 372 212 340 V176 C212 145 205 134 172 132 Z"
+            />
+            <path
+              fill="#F5F2E9"
+              d="M308 308 C333 286 368 271 412 271 C464 271 487 294 502 294 C510 294 513 284 516 273 H526 L527 373 H517 C501 317 471 284 426 284 C372 284 339 334 339 427 C339 516 371 567 426 567 C472 567 507 529 521 470 H531 L532 578 H522 C519 562 515 551 506 551 C491 551 467 580 415 580 C326 580 260 522 260 426 C260 417 261 409 262.25 402 H308 V375 H335 V330 H308 Z"
+            />
+            <path
+              fill="#E47818"
+              d="M272 312 H299 V339 H326 V366 H299 V393 H272 V366 H245 V339 H272 Z"
+            />
+          </svg>
+          <span>The Impossible Case</span>
+        </a>
 
-      {sorted.map((entry) => {
-        const d = entry.data;
-        return (
-          <div class="rounded border border-rule bg-paper-warm p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-rule pb-3">
-              <a
-                href={`/${d.language}/issues/${d.slug}/`}
-                class="font-serif text-xl font-semibold text-ink hover:text-crimson hover:underline"
-              >
-                Issue {d.issueNumber} ({d.language.toUpperCase()}): {d.title}
+        <nav aria-label="Primary">
+          <a class="nav-link" href="/#issues">Issues</a>
+          <a class="nav-link" href="/fr/" hreflang="fr">FR</a>
+          <a
+            class="nav-link"
+            href="https://www.instagram.com/readimpossiblecase/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            @readimpossiblecase
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="masthead" aria-label="Editorial Accountability">
+        <div class="kicker">
+          Editorial Accountability <i></i> Version Log
+        </div>
+        <h1 class="title">
+          Public Errata<span class="dot">.</span>
+        </h1>
+        <p class="dek">
+          Every clinical, statistical, or citation correction is recorded permanently alongside semantic version bumps from Day 1.
+        </p>
+      </section>
+
+      <section class="errata-wrap" aria-label="Published Issues">
+        <div class="section-label">Published Issues</div>
+
+        <div class="errata-stack">
+          <article class="errata-card">
+            <div class="errata-head">
+              <a class="errata-title" href="/wide-awake/">
+                Issue 001 (EN / FR): Wide awake — Shivering Artifact vs. Heterotopic Heart Transplant
               </a>
-              <span class="font-mono text-xs text-slate-muted">
-                v{d.version} · Reviewed {d.lastClinicallyReviewed}
+              <span class="errata-meta">
+                v1.0.0 · Heart Views (2021) &amp; JACC Case Reports (2026)
               </span>
             </div>
+            <p class="errata-note">
+              No post-publication corrections issued. Primary references linked inline in the Sources modal.
+            </p>
+          </article>
 
-            {d.errata.length === 0 ? (
-              <p class="mt-3 font-sans text-xs text-slate-muted">
-                No post-publication corrections required for v{d.version}.
-              </p>
-            ) : (
-              <ul class="mt-3 space-y-2 font-sans text-xs">
-                {d.errata.map((item) => (
-                  <li class="rounded border border-rule bg-paper px-3 py-2">
-                    <span class="font-mono font-semibold text-crimson">
-                      {item.date} · v{item.version}
-                    </span>
-                    <span class="mx-2 text-rule">—</span>
-                    <span class="text-ink">{item.change}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        );
-      })}
-    </div>
-  </section>
-</BaseLayout>
+          {publishedIssues.map((entry) => {
+            const d = entry.data;
+            return (
+              <article class="errata-card">
+                <div class="errata-head">
+                  <a class="errata-title" href={`/${d.language}/issues/${d.slug}/`}>
+                    Issue {d.issueNumber} ({d.language.toUpperCase()}): {d.title}
+                  </a>
+                  <span class="errata-meta">
+                    v{d.version} · Reviewed {d.lastClinicallyReviewed}
+                  </span>
+                </div>
+
+                {d.errata.length === 0 ? (
+                  <p class="errata-note">
+                    No post-publication corrections required for v{d.version}.
+                  </p>
+                ) : (
+                  <ul class="errata-list">
+                    {d.errata.map((item) => (
+                      <li class="errata-item">
+                        <span class="errata-stamp">
+                          {item.date} · v{item.version}
+                        </span>
+                        <span class="errata-sep">—</span>
+                        <span>{item.change}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>The Impossible Case · Independent &amp; literature-grounded</span>
+      <div class="foot-links">
+        <a class="foot-link" href="/">Issues</a>
+        <a class="foot-link" href="/errata/">Errata</a>
+        <a class="foot-link" href="/rss.xml">RSS</a>
+        <a
+          class="foot-link"
+          href="https://www.instagram.com/readimpossiblecase/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          @readimpossiblecase ↗
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>

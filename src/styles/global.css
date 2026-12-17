@@ -1,23 +1,63 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-@theme {
-  --color-paper: #FAF9F6;
-  --color-paper-warm: #F3F1EA;
-  --color-ink: #141413;
-  --color-slate-muted: #57534E;
-  --color-crimson: #991B1B;
-  --color-crimson-soft: #FEF2F2;
-  --color-rule: #E4E1D8;
+@font-face {
+  font-family: "Bod";
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/bodoni-moda-400.ttf) format("truetype");
+}
 
-  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+@font-face {
+  font-family: "Bod";
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/bodoni-moda-700.ttf) format("truetype");
+}
+
+@font-face {
+  font-family: "DM";
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/dm-sans-400.ttf) format("truetype");
+}
+
+@font-face {
+  font-family: "DM";
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/dm-sans-700.ttf) format("truetype");
+}
+
+@theme {
+  /* Dark Swiss Modernist Palette */
+  --color-coal: #08090a;
+  --color-surface: #0e0f11;
+  --color-tan: #fff3de;
+  --color-ink: #f2eee6;
+  --color-body: #dfdace;
+  --color-hint: #b6b1a8;
+  --color-dim: #8f8a82;
+  --color-orange: #ff821f;
+  --color-orange-soft: #ffa052;
+  --color-rule: #2a2926;
+  --color-rule-strong: #4b4741;
+
+  /* Semantic Aliases for Legacy Component Tokens */
+  --color-paper: #08090a;
+  --color-paper-warm: #0e0f11;
+  --color-slate-muted: #b6b1a8;
+  --color-crimson: #ff821f;
+  --color-crimson-soft: rgba(255, 130, 31, 0.12);
+
+  --font-serif: "Bod", Georgia, serif;
+  --font-sans: "DM", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  --font-mono: "SFMono-Regular", ui-monospace, Consolas, "Liberation Mono", monospace;
 }
 
 @layer base {
   html {
-    background-color: var(--color-paper);
+    background-color: var(--color-coal);
     color: var(--color-ink);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
@@ -26,23 +66,23 @@
   }
 
   body {
-    background-color: var(--color-paper);
+    background-color: var(--color-coal);
     color: var(--color-ink);
     overflow-x: clip;
   }
 
   ::selection {
-    background-color: rgba(153, 27, 27, 0.14);
-    color: var(--color-ink);
+    background-color: var(--color-orange);
+    color: #120b05;
   }
 }
 
-/* Editorial prose typography (New Yorker x NEJM x The Pudding) */
+/* Editorial prose typography */
 .tic-prose {
   font-family: var(--font-serif);
   font-size: 1.15rem;
   line-height: 1.72;
-  color: var(--color-ink);
+  color: var(--color-body);
   max-width: 68ch;
 }
 
@@ -60,11 +100,11 @@
 
 .tic-prose h2 {
   font-family: var(--font-serif);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 1.65rem;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-  color: var(--color-ink);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--color-tan);
   margin-top: 2.75rem;
   margin-bottom: 1rem;
   padding-top: 1.25rem;
@@ -79,23 +119,23 @@
 }
 
 .tic-prose h3 {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: 0.92rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.85rem;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-crimson);
+  letter-spacing: 0.09em;
+  color: var(--color-orange);
   margin-top: 2rem;
   margin-bottom: 0.75rem;
   scroll-margin-top: 5.5rem;
 }
 
 .tic-prose blockquote {
-  border-left: 2px solid var(--color-crimson);
+  border-left: 2px solid var(--color-orange);
   padding-left: 1.25rem;
   margin: 1.75rem 0;
   font-style: italic;
-  color: #292524;
+  color: var(--color-ink);
 }
 
 .tic-prose ul,
@@ -118,20 +158,23 @@
 }
 
 .tic-prose a {
-  color: var(--color-crimson);
+  color: var(--color-orange);
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  text-underline-offset: 4px;
 }
 
 .tic-prose a:hover {
+  color: var(--color-orange-soft);
   text-decoration-thickness: 2px;
 }
 
 .tic-prose code {
   font-family: var(--font-mono);
   font-size: 0.86em;
-  background-color: var(--color-paper-warm);
+  background-color: var(--color-surface);
+  color: var(--color-tan);
+  border: 1px solid var(--color-rule);
   padding: 0.12em 0.35em;
   border-radius: 3px;
 }
@@ -148,7 +191,7 @@
 }
 
 .tic-slider:focus-visible {
-  outline: 2px solid var(--color-crimson);
+  outline: 2px solid var(--color-orange);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -156,7 +199,7 @@
 .tic-slider::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 9999px;
-  background: #D6D3CB;
+  background: var(--color-rule-strong);
 }
 
 .tic-slider::-webkit-slider-thumb {
@@ -165,25 +208,25 @@
   width: 20px;
   height: 20px;
   border-radius: 9999px;
-  background: var(--color-crimson);
-  border: 2px solid var(--color-paper);
-  box-shadow: 0 1px 3px rgba(20, 20, 19, 0.32);
+  background: var(--color-orange);
+  border: 2px solid var(--color-coal);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
   margin-top: -8px;
 }
 
 .tic-slider::-moz-range-track {
   height: 4px;
   border-radius: 9999px;
-  background: #D6D3CB;
+  background: var(--color-rule-strong);
 }
 
 .tic-slider::-moz-range-thumb {
   width: 20px;
   height: 20px;
   border-radius: 9999px;
-  background: var(--color-crimson);
-  border: 2px solid var(--color-paper);
-  box-shadow: 0 1px 3px rgba(20, 20, 19, 0.32);
+  background: var(--color-orange);
+  border: 2px solid var(--color-coal);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
 }
 
 /* Utility classes for print vs screen */
