@@ -490,6 +490,32 @@ h2.reveal-title{
   border-top:2px solid var(--orange);
   border-radius:4px;
 }
+.gate.secondary{
+  margin:36px auto 0;
+  border-top-color:var(--teal);
+}
+.gate-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.lock-badge{
+  font:11px/1 var(--mono);
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:var(--orange);
+  border:1px solid rgba(255,130,31,.45);
+  background:rgba(255,130,31,.1);
+  padding:4px 8px;
+  border-radius:2px;
+}
+.gate.secondary .lock-badge{
+  color:var(--teal);
+  border-color:rgba(166,217,213,.45);
+  background:rgba(166,217,213,.1);
+}
 .gate-q{
   font-family:var(--serif);
   font-size:clamp(25px,2.4vw,34px);
@@ -516,15 +542,29 @@ h2.reveal-title{
   align-items:center;
   justify-content:space-between;
   gap:12px;
-  transition:border-color .15s,background .15s,color .15s,transform .12s;
+  transition:border-color .15s,background .15s,color .15s,opacity .15s;
 }
 .choice span{font-family:var(--mono);font-size:14px;color:var(--orange);font-weight:400}
-.choice:hover{border-color:var(--orange);background:#1b130b}
+.choice:hover:not(:disabled){border-color:var(--orange);background:#1b130b}
 .choice[aria-pressed="true"]{
   background:#28190b;
   border-color:var(--orange);
   color:#fff;
 }
+.choice:disabled{
+  cursor:default;
+}
+.choice:disabled:not([aria-pressed="true"]){
+  opacity:.42;
+}
+.gate.secondary .choice:hover:not(:disabled){border-color:var(--teal);background:#0c1717}
+.gate.secondary .choice[aria-pressed="true"]{
+  background:#0f2020;
+  border-color:var(--teal);
+  color:#fff;
+}
+.gate.secondary .choice span{color:var(--teal)}
+.gate.secondary .gate-reaction strong{color:var(--teal)}
 .skip-wrap{
   margin-top:16px;
   display:flex;
@@ -602,9 +642,30 @@ h2.reveal-title{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:14px;
+  gap:12px;
   flex-wrap:wrap;
   margin-bottom:14px;
+}
+.diagram-controls{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:14px 18px;
+  flex-wrap:wrap;
+  padding-bottom:16px;
+  margin-bottom:14px;
+  border-bottom:1px solid var(--rule);
+}
+.ctrl-group{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.ctrl-label{
+  font:10.5px/1 var(--mono);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--dim);
 }
 .focus-pills{
   display:inline-flex;
@@ -615,22 +676,26 @@ h2.reveal-title{
   background:var(--coal);
 }
 .focus-pills button{
-  font:12px/1 var(--mono);
-  letter-spacing:.07em;
+  font:11.5px/1 var(--mono);
+  letter-spacing:.06em;
   text-transform:uppercase;
-  padding:8px 11px;
+  padding:8px 10px;
   border-radius:2px;
   color:var(--hint);
-  transition:background .15s,color .15s;
+  transition:background .15s,color .15s,opacity .15s;
 }
-.focus-pills button:hover:not([aria-pressed="true"]){color:var(--tan)}
+.focus-pills button:hover:not([aria-pressed="true"]):not(:disabled){color:var(--tan)}
+.focus-pills button:disabled{opacity:.36;cursor:not-allowed}
 .focus-pills button[aria-pressed="true"]{
   background:var(--tan);
   color:#15110d;
   font-weight:700;
 }
-.focus-pills button[data-focus="v12"][aria-pressed="true"]{background:var(--orange);color:#140c05}
-.focus-pills button[data-focus="v36"][aria-pressed="true"]{background:var(--teal);color:#091716}
+.focus-pills button[data-focus="v12"][aria-pressed="true"],
+.focus-pills button[data-phys="donor"][aria-pressed="true"],
+.focus-pills button[data-lead="single"][aria-pressed="true"]{background:var(--orange);color:#140c05}
+.focus-pills button[data-focus="v36"][aria-pressed="true"],
+.focus-pills button[data-phys="native"][aria-pressed="true"]{background:var(--teal);color:#091716}
 
 .chest-svg{
   display:block;
@@ -639,17 +704,59 @@ h2.reveal-title{
   max-width:740px;
   margin:0 auto;
 }
-.chest-svg .grp-donor,.chest-svg .grp-native,.chest-svg .grp-crosstalk,.chest-svg .lead-node,.chest-svg .bracket{
+.chest-svg .grp-donor,.chest-svg .grp-native,.chest-svg .grp-crosstalk,.chest-svg .lead-node,.chest-svg .bracket,.chest-svg .grp-single-lead{
   transition:opacity .28s ease;
 }
-.chest-svg[data-focus="v12"] .grp-native,
-.chest-svg[data-focus="v12"] .leads-left,
-.chest-svg[data-focus="v12"] .bracket-left{opacity:.22}
-.chest-svg[data-focus="v12"] .grp-crosstalk{opacity:.18}
-.chest-svg[data-focus="v36"] .grp-donor,
-.chest-svg[data-focus="v36"] .leads-right,
-.chest-svg[data-focus="v36"] .bracket-right{opacity:.22}
-.chest-svg[data-focus="v36"] .grp-crosstalk{opacity:.62}
+.chest-svg .grp-single-lead{opacity:0;pointer-events:none}
+.chest-svg[data-lead-view="single"] .grp-single-lead{opacity:1}
+.chest-svg[data-lead-view="single"] .leads-right,
+.chest-svg[data-lead-view="single"] .leads-left,
+.chest-svg[data-lead-view="single"] .bracket-right,
+.chest-svg[data-lead-view="single"] .bracket-left{opacity:.14}
+
+.chest-svg[data-lead-view="twelve"][data-focus="v12"] .grp-native,
+.chest-svg[data-lead-view="twelve"][data-focus="v12"] .leads-left,
+.chest-svg[data-lead-view="twelve"][data-focus="v12"] .bracket-left{opacity:.22}
+.chest-svg[data-lead-view="twelve"][data-focus="v12"] .grp-crosstalk{opacity:.18}
+.chest-svg[data-lead-view="twelve"][data-focus="v36"] .grp-donor,
+.chest-svg[data-lead-view="twelve"][data-focus="v36"] .leads-right,
+.chest-svg[data-lead-view="twelve"][data-focus="v36"] .bracket-right{opacity:.22}
+.chest-svg[data-lead-view="twelve"][data-focus="v36"] .grp-crosstalk{opacity:.62}
+
+.chest-svg[data-phys="donor"] .grp-native,
+.chest-svg[data-phys="donor"] .leads-left,
+.chest-svg[data-phys="donor"] .bracket-left{opacity:.18}
+.chest-svg[data-phys="donor"] .grp-crosstalk{opacity:.24}
+.chest-svg[data-phys="native"] .grp-donor,
+.chest-svg[data-phys="native"] .leads-right,
+.chest-svg[data-phys="native"] .bracket-right{opacity:.18}
+.chest-svg[data-phys="native"] .grp-crosstalk{opacity:.52}
+
+.phys-readouts{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:16px;
+}
+.ro-item{
+  background:var(--coal);
+  border:1px solid var(--rule);
+  border-radius:3px;
+  padding:11px 13px;
+}
+.ro-lbl{
+  font:10.5px/1.2 var(--mono);
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:var(--dim);
+}
+.ro-val{
+  margin-top:5px;
+  font:700 13.5px/1.35 var(--sans);
+  color:var(--tan);
+}
+.ro-val.is-donor{color:var(--orange-soft)}
+.ro-val.is-native{color:var(--teal)}
 
 .diagram-caption{
   margin-top:14px;
@@ -899,10 +1006,11 @@ dialog>p{font-size:14.5px;color:var(--hint);line-height:1.55}
   nav{gap:14px}
   .nav-link{font-size:12px}
   #refs::before{display:none}
-  .gate-btns,.clue-strip,.heart-cards{grid-template-columns:1fr}
+  .gate-btns,.clue-strip,.heart-cards,.phys-readouts{grid-template-columns:1fr}
   .diagram-head{flex-direction:column;align-items:flex-start}
+  .diagram-controls{flex-direction:column;align-items:stretch}
   .focus-pills{width:100%}
-  .focus-pills button{flex:1;padding:9px 6px;font-size:11px}
+  .focus-pills button{flex:1;padding:9px 5px;font-size:10.5px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -984,7 +1092,10 @@ dialog>p{font-size:14.5px;color:var(--hint);line-height:1.55}
     <button class="src-btn" data-act="refs" id="p2-src"></button>
 
     <div class="gate" id="gate">
-      <div class="eyebrow" id="gate-eye"></div>
+      <div class="gate-head">
+        <div class="eyebrow" id="gate-eye"></div>
+        <span class="lock-badge" id="gate-lock" hidden></span>
+      </div>
       <p class="gate-q" id="gate-q"></p>
       <div class="gate-btns" role="group" id="gate-group">
         <button class="choice" data-act="pick" data-choice="artifact" aria-pressed="false">
@@ -996,7 +1107,7 @@ dialog>p{font-size:14.5px;color:var(--hint);line-height:1.55}
           <span aria-hidden="true">↓</span>
         </button>
       </div>
-      <div class="skip-wrap">
+      <div class="skip-wrap" id="skip-wrap">
         <button class="skip-link" data-act="skip" id="skip-btn"></button>
       </div>
       <p class="gate-reaction" id="gate-reaction" hidden aria-live="polite"></p>
@@ -1031,14 +1142,37 @@ dialog>p{font-size:14.5px;color:var(--hint);line-height:1.55}
       <figure class="diagram-card">
         <div class="diagram-head">
           <span class="eyebrow" id="diag-eye"></span>
-          <div class="focus-pills" role="group" id="focus-group">
-            <button data-act="focus" data-focus="all" aria-pressed="true" id="f-all"></button>
-            <button data-act="focus" data-focus="v12" aria-pressed="false" id="f-12">V1 – V2</button>
-            <button data-act="focus" data-focus="v36" aria-pressed="false" id="f-36">V3 – V6</button>
+        </div>
+
+        <div class="diagram-controls">
+          <div class="ctrl-group">
+            <span class="ctrl-label" id="ctrl-lead-lbl"></span>
+            <div class="focus-pills" role="group" id="lead-group">
+              <button data-act="lead" data-lead="single" aria-pressed="false" id="l-single"></button>
+              <button data-act="lead" data-lead="twelve" aria-pressed="true" id="l-twelve"></button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <span class="ctrl-label" id="ctrl-phys-lbl"></span>
+            <div class="focus-pills" role="group" id="phys-group">
+              <button data-act="phys" data-phys="combined" aria-pressed="true" id="p-comb"></button>
+              <button data-act="phys" data-phys="donor" aria-pressed="false" id="p-donor"></button>
+              <button data-act="phys" data-phys="native" aria-pressed="false" id="p-native"></button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <span class="ctrl-label" id="ctrl-focus-lbl"></span>
+            <div class="focus-pills" role="group" id="focus-group">
+              <button data-act="focus" data-focus="all" aria-pressed="true" id="f-all"></button>
+              <button data-act="focus" data-focus="v12" aria-pressed="false" id="f-12">V1 – V2</button>
+              <button data-act="focus" data-focus="v36" aria-pressed="false" id="f-36">V3 – V6</button>
+            </div>
           </div>
         </div>
 
-        <svg class="chest-svg" id="chest-svg" data-focus="all" viewBox="0 0 680 392" role="img" aria-labelledby="svg-title svg-desc">
+        <svg class="chest-svg" id="chest-svg" data-focus="all" data-lead-view="twelve" data-phys="combined" viewBox="0 0 680 392" role="img" aria-labelledby="svg-title svg-desc">
           <title id="svg-title">Heterotopic heart transplant chest diagram showing donor heart on the right and native heart on the left under ECG leads V1 through V6</title>
           <desc id="svg-desc">Anterior chest view. The donor heart sits in the patient's right chest (viewer's left) under leads V1 and V2, in polymorphic VT at 220/min. The native heart sits in the patient's left chest (viewer's right) under leads V3 through V6, in sinus rhythm.</desc>
           <defs>
@@ -1187,9 +1321,32 @@ dialog>p{font-size:14.5px;color:var(--hint);line-height:1.55}
             <text x="537" y="250" fill="#fff3de" font-family="SFMono-Regular,Consolas,monospace" font-size="11.5" font-weight="700" text-anchor="start" class="heart-label-halo">V6</text>
           </g>
 
+          <!-- Single-lead dipole projection overlay (active when Lead View = single) -->
+          <g class="grp-single-lead">
+            <line x1="162" y1="158" x2="518" y2="278" stroke="#ff821f" stroke-width="2" stroke-dasharray="6 5" opacity=".88"/>
+            <circle cx="162" cy="158" r="5" fill="#0e0f11" stroke="#ff821f" stroke-width="2"/>
+            <circle cx="518" cy="278" r="5" fill="#0e0f11" stroke="#ff821f" stroke-width="2"/>
+            <text x="340" y="96" fill="#ff9f50" font-family="SFMono-Regular,Consolas,monospace" font-size="10.5" letter-spacing="1" text-anchor="middle" class="heart-label-halo" id="lbl-single-lead">SINGLE-LEAD VECTOR · SUMMED SIGNAL</text>
+          </g>
+
           <!-- Bottom anatomical cue -->
           <text x="340" y="374" fill="#6f6b64" font-family="SFMono-Regular,Consolas,monospace" font-size="10.5" letter-spacing="1.2" text-anchor="middle" id="lbl-scale">CONCEPTUAL CHEST LAYOUT · NOT TO SCALE</text>
         </svg>
+
+        <div class="phys-readouts" aria-live="polite">
+          <div class="ro-item">
+            <div class="ro-lbl" id="ro-trace-lbl"></div>
+            <div class="ro-val" id="ro-trace-val"></div>
+          </div>
+          <div class="ro-item">
+            <div class="ro-lbl" id="ro-perf-lbl"></div>
+            <div class="ro-val" id="ro-perf-val"></div>
+          </div>
+          <div class="ro-item">
+            <div class="ro-lbl" id="ro-yield-lbl"></div>
+            <div class="ro-val" id="ro-yield-val"></div>
+          </div>
+        </div>
 
         <figcaption class="diagram-caption">
           <p id="diag-cap" aria-live="polite"></p>
@@ -1207,6 +1364,27 @@ dialog>p{font-size:14.5px;color:var(--hint);line-height:1.55}
           <div class="eyebrow teal" id="hc-n-eye"></div>
           <h3 id="hc-n-title"></h3>
           <p id="hc-n-txt"></p>
+        </div>
+      </div>
+
+      <div class="narrow">
+        <div class="gate secondary" id="gate-2">
+          <div class="gate-head">
+            <div class="eyebrow" style="color:var(--teal)" id="gate2-eye"></div>
+            <span class="lock-badge" id="gate2-lock" hidden></span>
+          </div>
+          <p class="gate-q" id="gate2-q"></p>
+          <div class="gate-btns" role="group" id="gate2-group">
+            <button class="choice" data-act="pick2" data-choice="rules-out" aria-pressed="false">
+              <span class="choice-label" id="btn2-yes-label" style="font-family:var(--sans);font-size:17px;font-weight:700;color:var(--tan)"></span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <button class="choice" data-act="pick2" data-choice="not-ruled-out" aria-pressed="false">
+              <span class="choice-label" id="btn2-no-label" style="font-family:var(--sans);font-size:17px;font-weight:700;color:var(--tan)"></span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <p class="gate-reaction" id="gate2-reaction" hidden aria-live="polite"></p>
         </div>
       </div>
     </section>
@@ -1247,7 +1425,10 @@ dialog>p{font-size:14.5px;color:var(--hint);line-height:1.55}
 const $ = id => document.getElementById(id);
 let fr = false;
 let picked = null;       // null | 'artifact' | 'other' | 'skip'
+let picked2 = null;      // null | 'rules-out' | 'not-ruled-out'
 let isOpen = false;
+let leadView = 'twelve'; // 'single' | 'twelve'
+let physMode = 'combined'; // 'combined' | 'donor' | 'native'
 let focusMode = 'all';   // 'all' | 'v12' | 'v36'
 
 const COPY = {
@@ -1277,14 +1458,22 @@ const COPY = {
       '<p>When the emergency physician attaches a single ECG lead, the man is alert, oriented, and talking. The tracing suggests ventricular fibrillation.</p>'
     ].join(''),
     p2Src: 'Source [2] · JACC Case Reports, 2026 ↗',
-    gateEye: 'Before you scroll',
-    gateQ: 'What’s your instinct right now?',
-    btnArtifact: 'Artifact again',
-    btnOther: 'Something else',
+    gateEye: 'Forced commitment 01 · Lead verification',
+    gateLock: 'Locked',
+    gateQ: 'Single lead suggests VF, patient is talking. What is your next step?',
+    btnArtifact: 'Treat as artifact again',
+    btnOther: 'Verify with a 12-lead ECG',
     skipBtn: 'Skip straight to the reveal ↓',
-    reactArtifact: '<strong>You’re in good company.</strong> That first case quietly primed you to reach for artifact. Keep scrolling.',
-    reactOther: '<strong>Good instinct.</strong> Same contradiction on the screen—a completely different reason beneath it.',
-    reactSkip: 'Here’s what turned up on the hospital 12-lead ECG.',
+    reactArtifact: '<strong>Locked: Artifact assumption.</strong> That first case quietly primed you to stop at a single lead. If you don’t verify with a full 12-lead, a real regional tachyarrhythmia hides underneath.',
+    reactOther: '<strong>Locked: Verify with 12-lead.</strong> Good instinct—an alert patient rules out complete circulatory arrest, not an electrical crisis. A full 12-lead exposes what one lead blurs together.',
+    reactSkip: 'Here’s what turned up when the hospital recorded a full 12-lead ECG.',
+    gate2Eye: 'Forced commitment 02 · Clinical reasoning',
+    gate2Lock: 'Locked',
+    gate2Q: 'In a heterotopic transplant, does an awake, talking patient rule out true ventricular arrhythmia?',
+    btn2Yes: 'Yes — VF always causes collapse',
+    btn2No: 'No — the second heart can still perfuse',
+    react2Yes: '<strong>Locked: Ruled out.</strong> That holds for a single heart—not two in parallel. Twenty days later, the donor graft entered documented VF while he stayed conscious at first on his native heart.',
+    react2No: '<strong>Locked: Not ruled out.</strong> Exactly. Because both hearts pump in parallel, the native heart maintained cerebral perfusion even when the donor graft ran at 220/min—and later entered true VF.',
     revClueEye: 'On arrival / 12-lead ECG',
     revClueLead: '<p class="lead">At the hospital, the single lead wasn’t enough. A full 12-lead ECG caught something no shivering artifact could explain: two different rhythms happening at the exact same instant.</p>',
     clue12Big: '220 beats/min',
@@ -1297,7 +1486,15 @@ const COPY = {
       '<p class="lead">Six years before that night, surgeons had placed a donor heart on the right side of his chest, alongside his own—a heterotopic (“piggyback”) transplant.</p>',
       '<p>The two hearts pumped in parallel, each keeping its own electrical rhythm. Every electrode on his chest wall listened to both organs at once, in different proportions depending on which one sat closer underneath.</p>'
     ].join(''),
-    diagEye: 'Chest diagram / Surface leads',
+    diagEye: 'Chest diagram / Lead & physiology explorer',
+    ctrlLeadLbl: 'Lead view',
+    lSingle: 'Single-lead',
+    lTwelve: '12-lead / Chest',
+    ctrlPhysLbl: 'Dual-heart physiology',
+    pComb: 'Combined picture',
+    pDonor: 'Donor heart',
+    pNative: 'Native heart',
+    ctrlFocusLbl: 'Precordial focus',
     fAll: 'Both',
     lblPRight: 'PATIENT’S RIGHT',
     lblAnt: 'ANTERIOR VIEW',
@@ -1308,10 +1505,32 @@ const COPY = {
     lblNative2: 'SINUS',
     brk12: 'V1–V2 · GRAFT',
     brk36: 'V3–V6 · NATIVE + ECHO',
+    lblSingleLead: 'SINGLE-LEAD VECTOR · SUMMED SIGNAL',
     lblScale: 'CONCEPTUAL CHEST LAYOUT · NOT TO SCALE',
-    diagCapAll: 'Right-sided chest leads (V1–V2) sit closest to the donor graft and capture its rapid polymorphic VT. Left-sided leads (V3–V6) sit over his native heart, recording a steady sinus rhythm with a faint echo of the graft’s tachycardia bleeding through.',
+    roTraceLbl: 'Surface ECG trace',
+    roPerfLbl: 'Cerebral perfusion',
+    roYieldLbl: 'Diagnostic yield',
+    roTraceSingleCombined: 'Single summed VF-like trace',
+    roTraceSingleDonor: 'Donor polymorphic VT dominates',
+    roTraceSingleNative: 'Native sinus masked by graft',
+    roTraceTwelveAll: 'V1–V2: VT 220/min · V3–V6: Sinus',
+    roTraceTwelve12: 'V1–V2: Polymorphic VT (220/min)',
+    roTraceTwelve36: 'V3–V6: Sinus + faint graft echo',
+    roTraceTwelveDonor: 'Right chest: Polymorphic VT 220/min',
+    roTraceTwelveNative: 'Left chest: Regular sinus rhythm',
+    roPerfCombined: 'Maintained by native heart',
+    roPerfDonor: 'Donor graft output compromised',
+    roPerfNative: 'Native LV sustains alertness',
+    roYieldSingle: 'Cannot separate two sources',
+    roYieldTwelve: 'Localizes right vs. left rhythms',
+    diagCapSingleCombined: 'In Single-lead view, one electrode pair sums electrical activity across the entire chest—blending the right-chest graft’s rapid VT and the left-chest native sinus rhythm into a single alarming VF-like trace.',
+    diagCapSingleDonor: 'In Single-lead view, the donor graft’s high-frequency polymorphic VT (220/min) overwhelms the summed vector, mimicking lethal global arrest on screen.',
+    diagCapSingleNative: 'In Single-lead view, the calm native sinus beat is buried beneath the donor graft’s electrical noise—hiding the reason the patient is still talking.',
+    diagCapAll: '12-lead / Chest view separates right-sided leads (V1–V2) closest to the donor graft from left-sided leads (V3–V6) over the native heart, revealing two simultaneous rhythms.',
     diagCap12: 'V1 and V2 sit right next to the donor heart in the right chest—so its 220/min polymorphic VT overwhelms those leads.',
     diagCap36: 'V3 through V6 sit over the patient’s native heart on the left, anchoring a regular sinus trace while the donor tachycardia still bleeds faintly across.',
+    diagCapDonorPhys: 'Donor-heart isolation: the heterotopic graft in the right chest is firing polymorphic VT at 220/min, driving V1–V2 and bleeding faintly leftward.',
+    diagCapNativePhys: 'Native-heart isolation: the patient’s own left-chest heart remains in regular sinus rhythm, preserving blood pressure and consciousness despite the graft arrhythmia.',
     diagTag: 'Illustration · [2]',
     hcDEye: 'Donor heart · Right chest',
     hcDTitle: 'Polymorphic VT, 220/min',
@@ -1378,14 +1597,22 @@ const COPY = {
       '<p>Lorsque le médecin urgentiste pose une unique dérivation d’ECG, le patient est conscient, orienté et parle. Le tracé évoque une fibrillation ventriculaire.</p>'
     ].join(''),
     p2Src: 'Source [2] · JACC Case Reports, 2026 ↗',
-    gateEye: 'Avant de continuer',
-    gateQ: 'Quel est votre premier réflexe ?',
-    btnArtifact: 'Encore un artéfact',
-    btnOther: 'Autre chose',
+    gateEye: 'Engagement forcé 01 · Vérification des dérivations',
+    gateLock: 'Verrouillé',
+    gateQ: 'Une dérivation évoque une FV, le patient parle. Quelle est votre étape suivante ?',
+    btnArtifact: 'Traiter comme un artéfact',
+    btnOther: 'Vérifier par un ECG 12 dérivations',
     skipBtn: 'Passer directement à la révélation ↓',
-    reactArtifact: '<strong>Vous n’êtes pas seul.</strong> Le premier cas vous a discrètement tendu ce piège. Descendez voir la suite.',
-    reactOther: '<strong>Bon réflexe.</strong> Même contradiction sur l’écran—explication totalement différente dessous.',
-    reactSkip: 'Voici ce qu’a montré l’ECG à 12 dérivations à l’hôpital.',
+    reactArtifact: '<strong>Verrouillé : Hypothèse d’artéfact.</strong> Le premier cas vous a discrètement incité à vous arrêter à une seule dérivation. Sans ECG 12 dérivations, une arythmie régionale réelle passe inaperçue.',
+    reactOther: '<strong>Verrouillé : Vérification 12 dérivations.</strong> Bon réflexe : un patient conscient écarte un arrêt circulatoire total, pas une crise électrique. Le 12 dérivations sépare ce qu’une dérivation confond.',
+    reactSkip: 'Voici ce qu’a révélé l’ECG complet à 12 dérivations à l’hôpital.',
+    gate2Eye: 'Engagement forcé 02 · Raisonnement clinique',
+    gate2Lock: 'Verrouillé',
+    gate2Q: 'Dans une greffe hétérotopique, un patient éveillé qui parle exclut-il une véritable arythmie ventriculaire ?',
+    btn2Yes: 'Oui — une FV provoque toujours un collapsus',
+    btn2No: 'Non — le second cœur peut maintenir la perfusion',
+    react2Yes: '<strong>Verrouillé : Exclue.</strong> C’est vrai avec un seul cœur, pas avec deux cœurs en parallèle. Vingt jours plus tard, le greffon est entré en FV documentée alors que le patient restait d’abord conscient grâce à son cœur natif.',
+    react2No: '<strong>Verrouillé : Non exclue.</strong> Exact. Les deux cœurs pompant en parallèle, le cœur natif a maintenu la perfusion cérébrale malgré le greffon à 220/min—et même au début de la vraie FV.',
     revClueEye: 'À l’arrivée / ECG à 12 dérivations',
     revClueLead: '<p class="lead">À l’hôpital, une seule dérivation ne suffisait plus. L’ECG complet a capté ce qu’aucun frisson ne pouvait expliquer : deux rythmes différents au même instant.</p>',
     clue12Big: '220 batt./min',
@@ -1398,7 +1625,15 @@ const COPY = {
       '<p class="lead">Six ans avant cette nuit, les chirurgiens avaient placé un cœur de donneur dans la partie droite de son thorax, à côté du sien : une greffe hétérotopique.</p>',
       '<p>Les deux cœurs pompaient en parallèle, chacun à son propre rythme électrique. Chaque électrode posée sur la poitrine captait les deux organes en même temps, selon celui qui se trouvait le plus près dessous.</p>'
     ].join(''),
-    diagEye: 'Schéma thoracique / Dérivations',
+    diagEye: 'Schéma thoracique / Dérivations & physiologie',
+    ctrlLeadLbl: 'Vue des dérivations',
+    lSingle: '1 dérivation',
+    lTwelve: '12 dérivations / Thorax',
+    ctrlPhysLbl: 'Physiologie des deux cœurs',
+    pComb: 'Tableau combiné',
+    pDonor: 'Greffon',
+    pNative: 'Cœur natif',
+    ctrlFocusLbl: 'Ciblage précordial',
     fAll: 'Les deux',
     lblPRight: 'DROITE DU PATIENT',
     lblAnt: 'VUE ANTÉRIEURE',
@@ -1409,10 +1644,32 @@ const COPY = {
     lblNative2: 'SINUSAL',
     brk12: 'V1–V2 · GREFFON',
     brk36: 'V3–V6 · NATIF + ÉCHO',
+    lblSingleLead: 'VECTEUR UNIQUE · SIGNAL SOMMÉ',
     lblScale: 'SCHÉMA THORACIQUE CONCEPTUEL · HORS ÉCHELLE',
-    diagCapAll: 'Les dérivations droites (V1–V2) sont au plus près du greffon et captent sa TV polymorphe rapide. Les dérivations gauches (V3–V6) regardent le cœur natif : un rythme sinusal régulier, traversé par un faible écho du greffon.',
+    roTraceLbl: 'Tracé de surface',
+    roPerfLbl: 'Perfusion cérébrale',
+    roYieldLbl: 'Apport diagnostique',
+    roTraceSingleCombined: 'Tracé unique sommé évoquant une FV',
+    roTraceSingleDonor: 'La TV polymorphe du greffon domine',
+    roTraceSingleNative: 'Rythme sinusal masqué par le greffon',
+    roTraceTwelveAll: 'V1–V2 : TV 220/min · V3–V6 : Sinusal',
+    roTraceTwelve12: 'V1–V2 : TV polymorphe (220/min)',
+    roTraceTwelve36: 'V3–V6 : Sinusal + faible écho',
+    roTraceTwelveDonor: 'Thorax droit : TV polymorphe 220/min',
+    roTraceTwelveNative: 'Thorax gauche : Rythme sinusal régulier',
+    roPerfCombined: 'Assurée par le cœur natif',
+    roPerfDonor: 'Débit du greffon compromis',
+    roPerfNative: 'Le VG natif maintient la conscience',
+    roYieldSingle: 'Ne peut séparer deux foyers',
+    roYieldTwelve: 'Localise foyer droit vs gauche',
+    diagCapSingleCombined: 'En vue 1 dérivation, une seule paire d’électrodes somme l’activité électrique de tout le thorax—mélangeant la TV rapide du greffon et le rythme sinusal du cœur natif en un tracé évoquant une FV.',
+    diagCapSingleDonor: 'En vue 1 dérivation, la TV polymorphe rapide du greffon (220/min) écrase le vecteur unique et imite un arrêt global à l’écran.',
+    diagCapSingleNative: 'En vue 1 dérivation, le rythme sinusal calme du cœur natif reste noyé sous les parasites du greffon—masquant pourquoi le patient parle encore.',
+    diagCapAll: 'La vue 12 dérivations sépare les dérivations droites (V1–V2), proches du greffon, des dérivations gauches (V3–V6), en regard du cœur natif, révélant deux rythmes simultanés.',
     diagCap12: 'V1 et V2 se trouvent juste à côté du greffon dans l’hémithorax droit : sa TV polymorphe à 220/min y domine le tracé.',
     diagCap36: 'V3 à V6 regardent le cœur natif à gauche, ancrant un rythme sinusal régulier tandis que la tachycardie du greffon reste faiblement visible.',
+    diagCapDonorPhys: 'Isolement du greffon : placé dans l’hémithorax droit, il est en TV polymorphe à 220/min, dominant V1–V2 avec un faible écho vers la gauche.',
+    diagCapNativePhys: 'Isolement du cœur natif : le cœur du patient à gauche reste en rythme sinusal régulier, maintenant la pression artérielle et la conscience malgré l’arythmie du greffon.',
     diagTag: 'Illustration · [2]',
     hcDEye: 'Greffon · Hémithorax droit',
     hcDTitle: 'TV polymorphe, 220/min',
@@ -1477,10 +1734,16 @@ function renderCopy() {
   $('p2-body').innerHTML = c.p2Body;
   $('p2-src').textContent = c.p2Src;
   $('gate-eye').textContent = c.gateEye;
+  $('gate-lock').textContent = c.gateLock;
   $('gate-q').textContent = c.gateQ;
   $('btn-art-label').textContent = c.btnArtifact;
   $('btn-oth-label').textContent = c.btnOther;
   $('skip-btn').textContent = c.skipBtn;
+  $('gate2-eye').textContent = c.gate2Eye;
+  $('gate2-lock').textContent = c.gate2Lock;
+  $('gate2-q').textContent = c.gate2Q;
+  $('btn2-yes-label').textContent = c.btn2Yes;
+  $('btn2-no-label').textContent = c.btn2No;
   $('rev-clue-eye').textContent = c.revClueEye;
   $('rev-clue-lead').innerHTML = c.revClueLead;
   $('clue-12-big').textContent = c.clue12Big;
@@ -1491,6 +1754,14 @@ function renderCopy() {
   $('rev-title').innerHTML = c.revTitle;
   $('rev-body').innerHTML = c.revBody;
   $('diag-eye').textContent = c.diagEye;
+  $('ctrl-lead-lbl').textContent = c.ctrlLeadLbl;
+  $('l-single').textContent = c.lSingle;
+  $('l-twelve').textContent = c.lTwelve;
+  $('ctrl-phys-lbl').textContent = c.ctrlPhysLbl;
+  $('p-comb').textContent = c.pComb;
+  $('p-donor').textContent = c.pDonor;
+  $('p-native').textContent = c.pNative;
+  $('ctrl-focus-lbl').textContent = c.ctrlFocusLbl;
   $('f-all').textContent = c.fAll;
   $('lbl-pright').textContent = c.lblPRight;
   $('lbl-ant').textContent = c.lblAnt;
@@ -1501,7 +1772,11 @@ function renderCopy() {
   $('lbl-native-t2').textContent = c.lblNative2;
   $('brk-12').textContent = c.brk12;
   $('brk-36').textContent = c.brk36;
+  $('lbl-single-lead').textContent = c.lblSingleLead;
   $('lbl-scale').textContent = c.lblScale;
+  $('ro-trace-lbl').textContent = c.roTraceLbl;
+  $('ro-perf-lbl').textContent = c.roPerfLbl;
+  $('ro-yield-lbl').textContent = c.roYieldLbl;
   $('svg-title').textContent = c.svgTitle;
   $('svg-desc').textContent = c.svgDesc;
   $('diag-tag').textContent = c.diagTag;
@@ -1534,8 +1809,14 @@ function renderReaction() {
   const el = $('gate-reaction');
   const artBtn = document.querySelector('[data-choice="artifact"]');
   const othBtn = document.querySelector('[data-choice="other"]');
+  const locked1 = picked !== null;
   artBtn.setAttribute('aria-pressed', String(picked === 'artifact'));
   othBtn.setAttribute('aria-pressed', String(picked === 'other'));
+  artBtn.disabled = locked1;
+  othBtn.disabled = locked1;
+  $('skip-wrap').hidden = locked1;
+  $('gate-lock').hidden = !(picked === 'artifact' || picked === 'other');
+
   if (!picked) {
     el.hidden = true;
     el.innerHTML = '';
@@ -1543,18 +1824,100 @@ function renderReaction() {
     el.hidden = false;
     el.innerHTML = picked === 'artifact' ? c.reactArtifact : picked === 'other' ? c.reactOther : c.reactSkip;
   }
+
+  const el2 = $('gate2-reaction');
+  const yesBtn = document.querySelector('[data-choice="rules-out"]');
+  const noBtn = document.querySelector('[data-choice="not-ruled-out"]');
+  const locked2 = picked2 !== null;
+  yesBtn.setAttribute('aria-pressed', String(picked2 === 'rules-out'));
+  noBtn.setAttribute('aria-pressed', String(picked2 === 'not-ruled-out'));
+  yesBtn.disabled = locked2;
+  noBtn.disabled = locked2;
+  $('gate2-lock').hidden = !locked2;
+
+  if (!picked2) {
+    el2.hidden = true;
+    el2.innerHTML = '';
+  } else {
+    el2.hidden = false;
+    el2.innerHTML = picked2 === 'rules-out' ? c.react2Yes : c.react2No;
+  }
+
   $('foot-restart').hidden = !isOpen;
 }
 
 function renderFocus() {
   const c = COPY[fr ? 'fr' : 'en'];
-  $('chest-svg').setAttribute('data-focus', focusMode);
+  const svg = $('chest-svg');
+  svg.setAttribute('data-lead-view', leadView);
+  svg.setAttribute('data-phys', physMode);
+  svg.setAttribute('data-focus', focusMode);
+
+  document.querySelectorAll('#lead-group button').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.lead === leadView));
+  });
+  document.querySelectorAll('#phys-group button').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.phys === physMode));
+  });
   document.querySelectorAll('#focus-group button').forEach(btn => {
     btn.setAttribute('aria-pressed', String(btn.dataset.focus === focusMode));
+    btn.disabled = leadView === 'single';
   });
-  $('card-donor').classList.toggle('dimmed-card', focusMode === 'v36');
-  $('card-native').classList.toggle('dimmed-card', focusMode === 'v12');
-  $('diag-cap').textContent = focusMode === 'v12' ? c.diagCap12 : focusMode === 'v36' ? c.diagCap36 : c.diagCapAll;
+
+  const dimNative = physMode === 'donor' || (physMode === 'combined' && leadView === 'twelve' && focusMode === 'v12');
+  const dimDonor = physMode === 'native' || (physMode === 'combined' && leadView === 'twelve' && focusMode === 'v36');
+  $('card-donor').classList.toggle('dimmed-card', dimDonor);
+  $('card-native').classList.toggle('dimmed-card', dimNative);
+
+  const traceEl = $('ro-trace-val');
+  const perfEl = $('ro-perf-val');
+  const yieldEl = $('ro-yield-val');
+  traceEl.className = 'ro-val';
+  perfEl.className = 'ro-val';
+  yieldEl.className = 'ro-val';
+
+  if (leadView === 'single') {
+    traceEl.textContent = physMode === 'donor' ? c.roTraceSingleDonor : physMode === 'native' ? c.roTraceSingleNative : c.roTraceSingleCombined;
+    if (physMode === 'donor') traceEl.classList.add('is-donor');
+    if (physMode === 'native') traceEl.classList.add('is-native');
+    yieldEl.textContent = c.roYieldSingle;
+    yieldEl.classList.add('is-donor');
+  } else {
+    if (physMode === 'donor') {
+      traceEl.textContent = c.roTraceTwelveDonor;
+      traceEl.classList.add('is-donor');
+    } else if (physMode === 'native') {
+      traceEl.textContent = c.roTraceTwelveNative;
+      traceEl.classList.add('is-native');
+    } else {
+      traceEl.textContent = focusMode === 'v12' ? c.roTraceTwelve12 : focusMode === 'v36' ? c.roTraceTwelve36 : c.roTraceTwelveAll;
+      if (focusMode === 'v12') traceEl.classList.add('is-donor');
+      if (focusMode === 'v36') traceEl.classList.add('is-native');
+    }
+    yieldEl.textContent = c.roYieldTwelve;
+    yieldEl.classList.add('is-native');
+  }
+
+  if (physMode === 'donor') {
+    perfEl.textContent = c.roPerfDonor;
+    perfEl.classList.add('is-donor');
+  } else if (physMode === 'native') {
+    perfEl.textContent = c.roPerfNative;
+    perfEl.classList.add('is-native');
+  } else {
+    perfEl.textContent = c.roPerfCombined;
+    perfEl.classList.add('is-native');
+  }
+
+  if (leadView === 'single') {
+    $('diag-cap').textContent = physMode === 'donor' ? c.diagCapSingleDonor : physMode === 'native' ? c.diagCapSingleNative : c.diagCapSingleCombined;
+  } else if (physMode === 'donor') {
+    $('diag-cap').textContent = c.diagCapDonorPhys;
+  } else if (physMode === 'native') {
+    $('diag-cap').textContent = c.diagCapNativePhys;
+  } else {
+    $('diag-cap').textContent = focusMode === 'v12' ? c.diagCap12 : focusMode === 'v36' ? c.diagCap36 : c.diagCapAll;
+  }
 }
 
 function openReveal(choice) {
@@ -1616,12 +1979,25 @@ document.addEventListener('click', e => {
   } else if (act === 'start') {
     $('patient-one').scrollIntoView({ behavior: 'smooth', block: 'start' });
   } else if (act === 'pick') {
-    openReveal(b.dataset.choice);
+    if (picked === null) openReveal(b.dataset.choice);
+  } else if (act === 'pick2') {
+    if (picked2 === null) {
+      picked2 = b.dataset.choice;
+      renderReaction();
+    }
   } else if (act === 'skip') {
-    openReveal('skip');
-  } else if (act === 'focus') {
-    focusMode = b.dataset.focus;
+    if (picked === null) openReveal('skip');
+  } else if (act === 'lead') {
+    leadView = b.dataset.lead;
     renderFocus();
+  } else if (act === 'phys') {
+    physMode = b.dataset.phys;
+    renderFocus();
+  } else if (act === 'focus') {
+    if (leadView !== 'single') {
+      focusMode = b.dataset.focus;
+      renderFocus();
+    }
   } else if (act === 'lang') {
     fr = !fr;
     renderCopy();
@@ -1631,7 +2007,10 @@ document.addEventListener('click', e => {
     $('modal').close();
   } else if (act === 'restart') {
     picked = null;
+    picked2 = null;
     isOpen = false;
+    leadView = 'twelve';
+    physMode = 'combined';
     focusMode = 'all';
     $('reveal').hidden = true;
     $('reveal').classList.remove('just-opened');
