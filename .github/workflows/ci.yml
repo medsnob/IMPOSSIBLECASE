@@ -26,3 +26,6 @@ jobs:
 
       - name: Build static production bundle
         run: npm run build
+
+      - name: Run site verification checks
+        run: npm run verify

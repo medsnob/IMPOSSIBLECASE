@@ -1,0 +1,767 @@
+---
+import Analytics from '@vercel/analytics/astro';
+import { getPublishedIssues } from '@/data/issues';
+
+const publishedIssues = getPublishedIssues();
+const latestIssue = publishedIssues[0];
+
+const siteUrl = 'https://www.readimpossiblecase.com';
+const canonicalUrl = `${siteUrl}/editorial/`;
+const ogImageUrl = `${siteUrl}/images/og-wide-awake.jpg`;
+const pageTitle = 'Editorial Standards — The Impossible Case';
+const pageDescription =
+  'Aims, primary-literature provenance, human editorial verification, AI tooling disclosure, and public corrections policy for The Impossible Case.';
+
+const latestSourcesCitation = latestIssue
+  ? latestIssue.en.primarySources
+      .map(
+        (s) =>
+          `${s.journal} (${s.year})${s.doi ? `, DOI: ${s.doi}` : ''}`
+      )
+      .join('; ')
+  : '';
+
+const copyableCitation = latestIssue
+  ? `The Impossible Case, Issue ${latestIssue.number} (v${latestIssue.version}, ${latestIssue.publishedAt}): "${latestIssue.en.title}." Primary literature: ${latestSourcesCitation}. ${siteUrl}${latestIssue.url}`
+  : `The Impossible Case. ${siteUrl}/`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${canonicalUrl}#webpage`,
+  name: pageTitle,
+  description: pageDescription,
+  url: canonicalUrl,
+  inLanguage: 'en',
+  isPartOf: {
+    '@type': 'WebSite',
+    '@id': `${siteUrl}/#website`,
+    name: 'The Impossible Case',
+    url: `${siteUrl}/`,
+  },
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>{pageTitle}</title>
+    <link rel="icon" type="image/png" href="/IC_Obsidian.png" />
+    <link rel="apple-touch-icon" href="/IC_Obsidian.png" />
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="The Impossible Case RSS"
+      href={`${siteUrl}/rss.xml`}
+    />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="The Impossible Case" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <style>
+      @font-face {
+        font-family: Bod;
+        font-weight: 400;
+        font-display: swap;
+        src: url(/fonts/bodoni-moda-400.ttf) format('truetype');
+      }
+      @font-face {
+        font-family: Bod;
+        font-weight: 700;
+        font-display: swap;
+        src: url(/fonts/bodoni-moda-700.ttf) format('truetype');
+      }
+      @font-face {
+        font-family: DM;
+        font-weight: 400;
+        font-display: swap;
+        src: url(/fonts/dm-sans-400.ttf) format('truetype');
+      }
+      @font-face {
+        font-family: DM;
+        font-weight: 700;
+        font-display: swap;
+        src: url(/fonts/dm-sans-700.ttf) format('truetype');
+      }
+
+      :root {
+        --coal: #111214;
+        --surface: #18191d;
+        --tan: #f5f3ee;
+        --ink: #eae7e0;
+        --body: #c8c5bd;
+        --hint: #a9a69f;
+        --dim: #99968f;
+        --orange: #ff821f;
+        --orange-soft: #ffa052;
+        --rule: #2c2d33;
+        --rule-strong: #474850;
+        --serif: Bod, Georgia, serif;
+        --sans: DM, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+        --mono: 'SFMono-Regular', ui-monospace, Consolas, 'Liberation Mono', monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        background: var(--coal);
+        color: var(--ink);
+        font: 500 18px/1.42 var(--sans);
+        font-variant-numeric: tabular-nums;
+        text-align: left;
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        background: var(--coal);
+        color: var(--ink);
+        font-weight: 500;
+        overflow-x: hidden;
+      }
+
+      ::selection {
+        background: var(--orange);
+        color: #120b05;
+      }
+
+      a {
+        color: inherit;
+        text-decoration-color: var(--rule-strong);
+        text-underline-offset: 4px;
+      }
+
+      a:focus-visible {
+        outline: 2px solid var(--orange);
+        outline-offset: 4px;
+        border-radius: 2px;
+      }
+
+      p,
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+      }
+
+      h1,
+      h2 {
+        font-family: var(--serif);
+        color: var(--tan);
+        font-weight: 700;
+        text-wrap: balance;
+      }
+
+      /* Header */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(17, 18, 20, 0.9);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .header-inner {
+        width: min(1180px, 90%);
+        margin: 0 auto;
+        min-height: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font: 700 clamp(17px, 1.5vw, 20px)/1.1 var(--sans);
+        letter-spacing: -0.02em;
+        color: var(--tan);
+        text-decoration: none;
+      }
+
+      .brand svg {
+        width: 24px;
+        height: auto;
+        flex: none;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .nav-link {
+        font: 500 14px/1.2 var(--sans);
+        color: var(--hint);
+        text-decoration: none;
+        padding: 8px 0;
+        transition: color 0.15s;
+      }
+
+      .nav-link:hover {
+        color: var(--orange);
+      }
+
+      main {
+        flex: 1;
+      }
+
+      /* Masthead */
+      .masthead {
+        width: min(1180px, 90%);
+        margin: 0 auto;
+        padding: clamp(54px, 9vh, 96px) 0 clamp(44px, 7vh, 72px);
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .kicker {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font: 500 14px/1.4 var(--mono);
+        letter-spacing: 0.03em;
+        color: var(--hint);
+      }
+
+      .kicker i {
+        display: inline-block;
+        width: 34px;
+        height: 1px;
+        background: var(--rule-strong);
+      }
+
+      h1.title {
+        font-size: clamp(46px, 6.2vw, 88px);
+        line-height: 0.98;
+        letter-spacing: -0.05em;
+        margin: 18px 0 22px -0.03em;
+      }
+
+      .dek {
+        font-size: clamp(18px, 1.4vw, 21px);
+        line-height: 1.42;
+        font-weight: 500;
+        color: var(--body);
+        max-width: 62ch;
+        text-align: left;
+        text-wrap: pretty;
+      }
+
+      /* Governance Sections */
+      .policy-wrap {
+        width: min(1180px, 90%);
+        margin: 0 auto;
+        padding: clamp(44px, 7vh, 72px) 0 clamp(64px, 9vh, 96px);
+        display: grid;
+        gap: 24px;
+      }
+
+      .policy-card {
+        background: var(--surface);
+        border: 1px solid var(--rule-strong);
+        border-top: 2px solid var(--tan);
+        border-radius: 4px;
+        padding: clamp(24px, 3.2vw, 36px);
+        scroll-margin-top: 84px;
+      }
+
+      .policy-eyebrow {
+        font: 500 14px/1.4 var(--mono);
+        color: var(--hint);
+      }
+
+      .policy-title {
+        font-family: var(--sans);
+        font-weight: 700;
+        font-size: clamp(22px, 2.2vw, 28px);
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        color: var(--tan);
+        margin: 10px 0 16px;
+      }
+
+      .policy-copy {
+        display: grid;
+        gap: 14px;
+        max-width: 65ch;
+        font-size: 17px;
+        line-height: 1.42;
+        color: var(--body);
+      }
+
+      .policy-list {
+        list-style: none;
+        margin: 16px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 12px;
+        max-width: 65ch;
+      }
+
+      .policy-item {
+        background: var(--coal);
+        border: 1px solid var(--rule);
+        border-radius: 3px;
+        padding: 14px 16px;
+        font-size: 16px;
+        line-height: 1.42;
+        color: var(--body);
+      }
+
+      .policy-tag {
+        display: inline-block;
+        margin-right: 10px;
+        font: 700 14px/1.3 var(--mono);
+        color: var(--tan);
+      }
+
+      .policy-link {
+        color: var(--orange);
+        text-decoration: underline;
+        text-decoration-color: var(--rule-strong);
+        text-underline-offset: 4px;
+        transition: color 0.15s;
+      }
+
+      .policy-link:hover {
+        color: var(--orange-soft);
+      }
+
+      .cite-box {
+        margin-top: 18px;
+        max-width: 65ch;
+        background: var(--coal);
+        border: 1px solid var(--rule);
+        border-radius: 3px;
+        padding: 16px 18px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .cite-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .cite-label {
+        font: 500 14px/1.3 var(--mono);
+        color: var(--hint);
+      }
+
+      .cite-copy {
+        cursor: pointer;
+        background: var(--orange);
+        color: #120b05;
+        border: 1px solid var(--orange);
+        border-radius: 3px;
+        padding: 8px 14px;
+        font: 700 14px/1.1 var(--sans);
+        transition: background-color 0.15s, border-color 0.15s;
+      }
+
+      .cite-copy:hover {
+        background: var(--orange-soft);
+        border-color: var(--orange-soft);
+      }
+
+      .cite-copy:focus-visible {
+        outline: 2px solid var(--orange);
+        outline-offset: 3px;
+      }
+
+      .cite-code {
+        margin: 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font: 500 14px/1.45 var(--mono);
+        color: var(--tan);
+        user-select: all;
+      }
+
+      /* Footer */
+      footer {
+        width: min(1180px, 90%);
+        margin: 0 auto;
+        border-top: 1px solid var(--rule);
+        padding: 24px 0 34px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-size: 14px;
+        line-height: 1.45;
+        color: var(--dim);
+      }
+
+      .foot-link {
+        font: 500 14px/1.3 var(--sans);
+        color: var(--hint);
+        text-decoration: underline;
+        text-decoration-color: var(--rule-strong);
+        text-underline-offset: 4px;
+        transition: color 0.15s;
+      }
+
+      .foot-link:hover {
+        color: var(--orange);
+      }
+
+      .foot-link[aria-current='page'] {
+        color: var(--tan);
+        text-decoration-color: var(--tan);
+      }
+
+      .foot-links {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+
+      @media (max-width: 640px) {
+        html {
+          font-size: 17px;
+        }
+        .header-inner {
+          min-height: 60px;
+        }
+        nav {
+          gap: 12px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .nav-link,
+        .foot-link,
+        .policy-link,
+        .cite-copy {
+          transition: none;
+        }
+      }
+
+      @media print {
+        @page {
+          size: auto;
+          margin: 16mm 14mm;
+        }
+        html,
+        body {
+          background: #fff !important;
+          color: #000 !important;
+          font-size: 10.5pt;
+        }
+        header,
+        nav,
+        .cite-copy,
+        .foot-links {
+          display: none !important;
+        }
+        .masthead,
+        .policy-card,
+        .policy-item,
+        .cite-box,
+        footer {
+          background: #fff !important;
+          color: #000 !important;
+          border-color: #ccc !important;
+        }
+        .kicker,
+        h1.title,
+        .policy-eyebrow,
+        .policy-title,
+        .policy-tag,
+        .cite-code,
+        .policy-link,
+        strong {
+          color: #000 !important;
+        }
+        .dek,
+        .policy-copy,
+        .policy-item,
+        .cite-label,
+        footer {
+          color: #333 !important;
+        }
+        .policy-card,
+        .policy-item,
+        .cite-box {
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+        a[href^='http']::after {
+          content: ' (' attr(href) ')';
+          font-size: 8pt;
+          color: #444;
+        }
+      }
+    </style>
+    <Analytics />
+  </head>
+
+  <body>
+    <header>
+      <div class="header-inner">
+        <a class="brand" href="/">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="40"
+            height="49"
+            viewBox="139 89 424 526"
+            aria-hidden="true"
+          >
+            <path
+              fill="#F5F2E9"
+              d="M172 124 H330 V132 C297 134 289 145 289 176 V303 H263 V330 H236 V375 H263 V393 H172 V384 C205 383 212 372 212 340 V176 C212 145 205 134 172 132 Z"
+            />
+            <path
+              fill="#F5F2E9"
+              d="M308 308 C333 286 368 271 412 271 C464 271 487 294 502 294 C510 294 513 284 516 273 H526 L527 373 H517 C501 317 471 284 426 284 C372 284 339 334 339 427 C339 516 371 567 426 567 C472 567 507 529 521 470 H531 L532 578 H522 C519 562 515 551 506 551 C491 551 467 580 415 580 C326 580 260 522 260 426 C260 417 261 409 262.25 402 H308 V375 H335 V330 H308 Z"
+            />
+            <path
+              fill="#E47818"
+              d="M272 312 H299 V339 H326 V366 H299 V393 H272 V366 H245 V339 H272 Z"
+            />
+          </svg>
+          <span>The Impossible Case</span>
+        </a>
+
+        <nav aria-label="Primary">
+          <a class="nav-link" href="/#issues">Issues</a>
+          <a class="nav-link" href="/fr/" hreflang="fr" aria-label="Version française">FR</a>
+          <a
+            class="nav-link"
+            href="https://www.instagram.com/readimpossiblecase/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="The Impossible Case on Instagram"
+          >
+            @readimpossiblecase
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="masthead" aria-label="Editorial Standards and Governance">
+        <div class="kicker">
+          Governance <i></i> Editorial Standards
+        </div>
+        <h1 class="title">
+          Editorial Standards.
+        </h1>
+        <p class="dek">
+          How each issue is selected, verified against primary clinical literature, illustrated without patient-identifying media, and maintained after publication.
+        </p>
+      </section>
+
+      <section class="policy-wrap" aria-label="Standards and Policies">
+        <article class="policy-card">
+          <div class="policy-eyebrow">01 · Aims &amp; Scope</div>
+          <h2 class="policy-title">Peer-reviewed cases, reconstructed for clinical reasoning</h2>
+          <div class="policy-copy">
+            <p>
+              <strong>The Impossible Case</strong> is an independent bilingual (English and French) medical documentary publication dissecting extraordinary cases where bedside presentation, waveform interpretation, and physiology diverge from textbook expectation.
+            </p>
+            <p>
+              Every issue centers on authenticated peer-reviewed literature paired with interactive physiology or ECG exploration designed to test clinical hypotheses rather than spoil the mechanism upfront.
+            </p>
+          </div>
+          <ul class="policy-list">
+            <li class="policy-item">
+              <span class="policy-tag">Patient Dignity</span>
+              No copied journal clinical photographs, identifiable patient imagery, or sensationalized case framing. Diagrams and visual models are original educational reconstructions derived strictly from published measurements and anatomical descriptions.
+            </li>
+            <li class="policy-item">
+              <span class="policy-tag">Zero Paywall</span>
+              All issues, bilingual editions, source ledgers, and interactive tools are published openly without ads, tracking banners, or subscription walls.
+            </li>
+          </ul>
+        </article>
+
+        <article class="policy-card">
+          <div class="policy-eyebrow">02 · Source Provenance &amp; Verification</div>
+          <h2 class="policy-title">Human editorial verification, clinical precision &amp; tooling disclosure</h2>
+          <div class="policy-copy">
+            <p>
+              Every published claim in our <a class="policy-link" href="/errata/#provenance">Editorial &amp; Provenance Ledger</a> is audited against its primary paper—including page numbers, figures, DOIs, and guideline editions—and explicitly labeled so readers know what comes directly from the chart versus educational synthesis.
+            </p>
+          </div>
+          <ul class="policy-list">
+            <li class="policy-item">
+              <span class="policy-tag">Reported</span>
+              Clinical facts, timings, ECG rates, interventions, and patient outcomes documented directly in the cited peer-reviewed case report.
+            </li>
+            <li class="policy-item">
+              <span class="policy-tag">Derived</span>
+              Original anatomical schematics, rhythm simulations, or physiological models reconstructed strictly from published spatial or quantitative data.
+            </li>
+            <li class="policy-item">
+              <span class="policy-tag">Discrepancy</span>
+              Explicit timeline distinctions or nuances between initial presentation and follow-up reports (for instance, arrival rhythm vs. subsequent documented events).
+            </li>
+            <li class="policy-item">
+              <span class="policy-tag">Signal Physics &amp; Vector Standards</span>
+              ECG discussions specify bandwidth collisions (such as shivering at 5–15 Hz overlapping P-wave 5–30 Hz and QRS 10–50 Hz frequencies) and vector localization rules (femoral pulse artifact spares Lead I; isolated Lead I distortion implicates LA–RA; P waves confined to V1 raise artifact suspicion; bedside troubleshooting pairs RL/LL torso repositioning with light skin abrasion).
+            </li>
+            <li class="policy-item">
+              <span class="policy-tag">Terminology Guardrails</span>
+              Ventricular fibrillation (VF) is defined strictly as uncontrolled ventricular muscle firing incompatible with systemic perfusion—never as a rapid irregular heartbeat. In future issues, Ashman beats in atrial fibrillation are never termed premature, DDD pacing spikes are tied explicitly to absent intrinsic sensing, and awake rhythm traps explicitly contrast artifact or heterotopic dual-rhythm against witnessed immediate-shock VF and CPR-induced consciousness.
+            </li>
+            <li class="policy-item">
+              <span class="policy-tag">2-Stage Forced Commitment</span>
+              Clinical pauses separate observation from synthesis: Gate 1 (Descriptive Eyes) tests raw waveform reading before clinical framing, and Gate 2 (Diagnostic Eyes) tests perfusion correlation and anti-anchoring judgment.
+            </li>
+            <li class="policy-item">
+              <span class="policy-tag">AI &amp; Tooling Disclosure</span>
+              Modern software and AI tools may assist with static-site engineering, layout scaffolding, and bilingual phrasing drafts. Every clinical claim, physiological explanation, citation, DOI link, and timeline nuance is independently verified by a human editor against the primary peer-reviewed PDF prior to publication.
+            </li>
+            <li class="policy-item">
+              <span class="policy-tag">Non-Medical-Advice Scope</span>
+              All publications are intended solely for medical education, diagnostic curiosity, and critical reading of the literature. Nothing on this site constitutes medical advice or directs clinical resuscitation or emergency care.
+            </li>
+          </ul>
+        </article>
+
+        <article class="policy-card">
+          <div class="policy-eyebrow">03 · Corrections &amp; Version Control</div>
+          <h2 class="policy-title">Semantic versioning &amp; permanent public errata</h2>
+          <div class="policy-copy">
+            <p>
+              Errors in clinical storytelling erode trust silently if edits are pushed invisibly. Every published issue carries a semantic version (<code>MAJOR.MINOR.PATCH</code>), and any clinical, statistical, timeline, or citation correction increments the version and records a permanent entry on the <a class="policy-link" href="/errata/">Public Errata &amp; Correction Log</a>.
+            </p>
+            <p>
+              To report a factual discrepancy, broken primary citation, or security issue, contact{' '}
+              <a class="policy-link" href="mailto:hello@readimpossiblecase.com">
+                hello@readimpossiblecase.com
+              </a>
+              , or follow updates via our{' '}
+              <a class="policy-link" href="/rss.xml">
+                RSS feed
+              </a>
+              .
+            </p>
+          </div>
+        </article>
+
+        <article class="policy-card" id="provenance-summary">
+          <div class="policy-eyebrow">04 · Provenance Summary &amp; Citation</div>
+          <h2 class="policy-title">How claims, models, and errata versions stay synchronized</h2>
+          <div class="policy-copy">
+            <p>
+              Every issue entry is tracked in a single typed manifest that pairs bilingual metadata with primary case-report citations, explicit <code>reported</code> vs. <code>derived</code> vs. <code>discrepancy</code> provenance notes, and semantic errata versions rendered directly on{' '}
+              <a class="policy-link" href="/errata/#provenance">
+                /errata/#provenance
+              </a>
+              .
+            </p>
+          </div>
+
+          <div class="cite-box">
+            <div class="cite-head">
+              <span class="cite-label">Suggested Issue Citation</span>
+              <button
+                type="button"
+                class="cite-copy"
+                id="copy-citation-btn"
+                aria-live="polite"
+              >
+                Copy citation
+              </button>
+            </div>
+            <pre class="cite-code" id="citation-text">{copyableCitation}</pre>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script is:inline>
+      (() => {
+        const btn = document.getElementById('copy-citation-btn');
+        const textEl = document.getElementById('citation-text');
+        if (!btn || !textEl) return;
+
+        btn.addEventListener('click', async () => {
+          const text = textEl.textContent?.trim() || '';
+          if (!text) return;
+          if (navigator.clipboard?.writeText) {
+            try {
+              await navigator.clipboard.writeText(text);
+              btn.textContent = 'Copied ✓';
+              window.setTimeout(() => {
+                btn.textContent = 'Copy citation';
+              }, 2000);
+              return;
+            } catch {
+              // Fall through to text selection
+            }
+          }
+          const range = document.createRange();
+          range.selectNodeContents(textEl);
+          const selection = window.getSelection();
+          selection?.removeAllRanges();
+          selection?.addRange(range);
+          btn.textContent = 'Selected';
+          window.setTimeout(() => {
+            btn.textContent = 'Copy citation';
+          }, 2000);
+        });
+      })();
+    </script>
+
+    <footer>
+      <span>The Impossible Case · Independent &amp; literature-grounded</span>
+      <div class="foot-links">
+        <a class="foot-link" href="/">Issues</a>
+        <a class="foot-link" href="/editorial/" aria-current="page">Editorial</a>
+        <a class="foot-link" href="/errata/">Errata</a>
+        <a class="foot-link" href="/rss.xml">RSS</a>
+        <a
+          class="foot-link"
+          href="https://www.instagram.com/readimpossiblecase/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="The Impossible Case on Instagram"
+        >
+          @readimpossiblecase ↗
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>

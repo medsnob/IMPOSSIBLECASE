@@ -30,23 +30,24 @@
 }
 
 @theme {
-  /* Dark Swiss Modernist Palette */
-  --color-coal: #08090a;
-  --color-surface: #0e0f11;
-  --color-tan: #fff3de;
-  --color-ink: #f2eee6;
-  --color-body: #dfdace;
-  --color-hint: #b6b1a8;
-  --color-dim: #8f8a82;
+  /* Calibrated Off-Black / Off-White Dark Swiss Palette */
+  --color-coal: #111214;
+  --color-surface: #18191d;
+  --color-surface-2: #1f2025;
+  --color-tan: #f5f3ee;
+  --color-ink: #eae7e0;
+  --color-body: #c8c5bd;
+  --color-hint: #a9a69f;
+  --color-dim: #99968f;
   --color-orange: #ff821f;
   --color-orange-soft: #ffa052;
-  --color-rule: #2a2926;
-  --color-rule-strong: #4b4741;
+  --color-rule: #2c2d33;
+  --color-rule-strong: #474850;
 
   /* Semantic Aliases for Legacy Component Tokens */
-  --color-paper: #08090a;
-  --color-paper-warm: #0e0f11;
-  --color-slate-muted: #b6b1a8;
+  --color-paper: #111214;
+  --color-paper-warm: #18191d;
+  --color-slate-muted: #a9a69f;
   --color-crimson: #ff821f;
   --color-crimson-soft: rgba(255, 130, 31, 0.12);
 
@@ -60,14 +61,22 @@
     background-color: var(--color-coal);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.42;
+    font-variant-numeric: tabular-nums;
+    text-align: left;
     scroll-behavior: smooth;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
   }
 
   body {
     background-color: var(--color-coal);
     color: var(--color-ink);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    text-align: left;
     overflow-x: clip;
   }
 
@@ -75,38 +84,48 @@
     background-color: var(--color-orange);
     color: #120b05;
   }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
 }
 
-/* Editorial prose typography */
+/* Editorial prose typography (Didone restricted strictly to large display headlines) */
 .tic-prose {
-  font-family: var(--font-serif);
-  font-size: 1.15rem;
-  line-height: 1.72;
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.42;
   color: var(--color-body);
-  max-width: 68ch;
+  max-width: 65ch;
+  text-align: left;
 }
 
 @media (min-width: 768px) {
   .tic-prose {
-    font-size: 1.215rem;
-    line-height: 1.75;
+    font-size: 1.06rem;
+    line-height: 1.44;
   }
 }
 
 .tic-prose p {
-  margin-top: 1.35em;
-  margin-bottom: 1.35em;
+  margin-top: 1.15em;
+  margin-bottom: 1.15em;
+  text-align: left;
 }
 
 .tic-prose h2 {
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 1.65rem;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+  font-size: 1.9rem;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
   color: var(--color-tan);
-  margin-top: 2.75rem;
-  margin-bottom: 1rem;
+  margin-top: 2.5rem;
+  margin-bottom: 0.9rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--color-rule);
   scroll-margin-top: 5.5rem;
@@ -114,33 +133,32 @@
 
 @media (min-width: 768px) {
   .tic-prose h2 {
-    font-size: 1.95rem;
+    font-size: 2.2rem;
   }
 }
 
 .tic-prose h3 {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-  color: var(--color-orange);
-  margin-top: 2rem;
-  margin-bottom: 0.75rem;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  color: var(--color-tan);
+  margin-top: 1.85rem;
+  margin-bottom: 0.7rem;
   scroll-margin-top: 5.5rem;
 }
 
 .tic-prose blockquote {
-  border-left: 2px solid var(--color-orange);
+  border-left: 2px solid var(--color-rule-strong);
   padding-left: 1.25rem;
-  margin: 1.75rem 0;
-  font-style: italic;
+  margin: 1.5rem 0;
   color: var(--color-ink);
+  text-align: left;
 }
 
 .tic-prose ul,
 .tic-prose ol {
-  margin: 1.25rem 0;
+  margin: 1.15rem 0;
   padding-left: 1.4rem;
 }
 
@@ -171,7 +189,8 @@
 
 .tic-prose code {
   font-family: var(--font-mono);
-  font-size: 0.86em;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9em;
   background-color: var(--color-surface);
   color: var(--color-tan);
   border: 1px solid var(--color-rule);
@@ -274,7 +293,7 @@
   .tic-prose {
     max-width: 100% !important;
     font-size: 11pt;
-    line-height: 1.55;
+    line-height: 1.5;
     color: #000000;
   }
 

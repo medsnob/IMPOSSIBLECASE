@@ -11,26 +11,26 @@ const ui = getUiStrings('en');
   language="en"
   noindex={true}
 >
-  <section class="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6">
-    <p class="font-mono text-xs tracking-[0.11em] text-orange uppercase">
+  <section class="mx-auto max-w-3xl px-4 py-20 text-left sm:px-6">
+    <p class="font-mono text-sm tracking-[0.06em] text-hint">
       HTTP 404 · Archival Index
     </p>
     <h1 class="mt-4 font-serif text-4xl font-bold tracking-tight text-tan sm:text-5xl">
-      {ui.notFoundHeading}<span class="text-orange">.</span>
+      {ui.notFoundHeading}.
     </h1>
-    <p class="mx-auto mt-4 max-w-xl font-sans text-base leading-relaxed text-body sm:text-lg">
+    <p class="mt-4 max-w-[65ch] font-sans text-lg font-medium leading-[1.42] text-body">
       {ui.notFoundBody}
     </p>
-    <div class="mt-8 flex flex-wrap justify-center gap-4 font-mono text-xs">
+    <div class="mt-8 flex flex-wrap gap-4 font-sans text-sm">
       <a
         href="/"
-        class="rounded border border-orange bg-orange px-5 py-2.5 font-bold text-[#120b05] uppercase transition-colors hover:bg-orange-soft"
+        class="rounded border border-orange bg-orange px-5 py-2.5 font-bold text-[#120b05] transition-colors hover:bg-orange-soft"
       >
         {ui.returnArchive}
       </a>
       <a
         href="/fr/"
-        class="rounded border border-rule-strong bg-surface px-5 py-2.5 font-bold text-ink uppercase transition-colors hover:border-orange hover:text-orange"
+        class="rounded border border-rule-strong bg-surface px-5 py-2.5 font-bold text-ink transition-colors hover:border-orange hover:text-orange"
       >
         Archives (FR)
       </a>

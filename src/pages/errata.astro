@@ -1,10 +1,8 @@
 ---
 import Analytics from '@vercel/analytics/astro';
-import { getAllIssues } from '@/lib/issues';
+import { getPublishedIssues } from '@/data/issues';
 
-const publishedIssues = (await getAllIssues())
-  .filter((entry) => !entry.data.slug.includes('placeholder'))
-  .sort((a, b) => a.data.issueNumber.localeCompare(b.data.issueNumber));
+const publishedIssues = getPublishedIssues();
 
 const siteUrl = 'https://www.readimpossiblecase.com';
 const canonicalUrl = `${siteUrl}/errata/`;
@@ -16,12 +14,14 @@ const errataDescription =
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
+  '@id': `${canonicalUrl}#webpage`,
   name: errataTitle,
   description: errataDescription,
   url: canonicalUrl,
   inLanguage: 'en',
   isPartOf: {
     '@type': 'WebSite',
+    '@id': `${siteUrl}/#website`,
     name: 'The Impossible Case',
     url: `${siteUrl}/`,
   },
@@ -89,17 +89,17 @@ const jsonLd = {
       }
 
       :root {
-        --coal: #08090a;
-        --surface: #0e0f11;
-        --tan: #fff3de;
-        --ink: #f2eee6;
-        --body: #dfdace;
-        --hint: #b6b1a8;
-        --dim: #8f8a82;
+        --coal: #111214;
+        --surface: #18191d;
+        --tan: #f5f3ee;
+        --ink: #eae7e0;
+        --body: #c8c5bd;
+        --hint: #a9a69f;
+        --dim: #99968f;
         --orange: #ff821f;
         --orange-soft: #ffa052;
-        --rule: #2a2926;
-        --rule-strong: #4b4741;
+        --rule: #2c2d33;
+        --rule-strong: #474850;
         --serif: Bod, Georgia, serif;
         --sans: DM, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
         --mono: 'SFMono-Regular', ui-monospace, Consolas, 'Liberation Mono', monospace;
@@ -112,7 +112,9 @@ const jsonLd = {
       html {
         background: var(--coal);
         color: var(--ink);
-        font: 18px/1.6 var(--sans);
+        font: 500 18px/1.42 var(--sans);
+        font-variant-numeric: tabular-nums;
+        text-align: left;
         scroll-behavior: smooth;
         -webkit-text-size-adjust: 100%;
       }
@@ -124,6 +126,7 @@ const jsonLd = {
         flex-direction: column;
         background: var(--coal);
         color: var(--ink);
+        font-weight: 500;
         overflow-x: hidden;
       }
 
@@ -134,7 +137,7 @@ const jsonLd = {
 
       a {
         color: inherit;
-        text-decoration-color: var(--orange);
+        text-decoration-color: var(--rule-strong);
         text-underline-offset: 4px;
       }
 
@@ -164,7 +167,7 @@ const jsonLd = {
         position: sticky;
         top: 0;
         z-index: 30;
-        background: rgba(8, 9, 10, 0.88);
+        background: rgba(17, 18, 20, 0.9);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
         border-bottom: 1px solid var(--rule);
@@ -184,8 +187,8 @@ const jsonLd = {
         display: inline-flex;
         align-items: center;
         gap: 12px;
-        font: 700 clamp(17px, 1.7vw, 22px)/1.05 var(--serif);
-        letter-spacing: -0.045em;
+        font: 700 clamp(17px, 1.5vw, 20px)/1.1 var(--sans);
+        letter-spacing: -0.02em;
         color: var(--tan);
         text-decoration: none;
       }
@@ -199,13 +202,12 @@ const jsonLd = {
       nav {
         display: flex;
         align-items: center;
-        gap: 22px;
+        gap: 20px;
+        flex-wrap: wrap;
       }
 
       .nav-link {
-        font: 12px var(--mono);
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
+        font: 500 14px/1.2 var(--sans);
         color: var(--hint);
         text-decoration: none;
         padding: 8px 0;
@@ -232,36 +234,32 @@ const jsonLd = {
         display: flex;
         align-items: center;
         gap: 12px;
-        font: 12px/1.4 var(--mono);
-        letter-spacing: 0.11em;
-        text-transform: uppercase;
-        color: var(--orange);
+        font: 500 14px/1.4 var(--mono);
+        letter-spacing: 0.03em;
+        color: var(--hint);
       }
 
       .kicker i {
         display: inline-block;
         width: 34px;
         height: 1px;
-        background: #6c6257;
+        background: var(--rule-strong);
       }
 
       h1.title {
-        font-size: clamp(48px, 6.4vw, 92px);
+        font-size: clamp(46px, 6.4vw, 90px);
         line-height: 0.98;
-        letter-spacing: -0.055em;
+        letter-spacing: -0.05em;
         margin: 18px 0 22px -0.03em;
       }
 
-      .dot {
-        color: var(--orange);
-      }
-
       .dek {
-        font-size: clamp(18px, 1.5vw, 22px);
-        line-height: 1.5;
+        font-size: clamp(18px, 1.4vw, 21px);
+        line-height: 1.42;
+        font-weight: 500;
         color: var(--body);
-        max-width: 36em;
-        letter-spacing: -0.01em;
+        max-width: 62ch;
+        text-align: left;
         text-wrap: pretty;
       }
 
@@ -269,14 +267,13 @@ const jsonLd = {
       .errata-wrap {
         width: min(1180px, 90%);
         margin: 0 auto;
-        padding: clamp(44px, 7vh, 72px) 0 clamp(56px, 8vh, 88px);
+        padding: clamp(44px, 7vh, 72px) 0 clamp(44px, 6vh, 64px);
       }
 
       .section-label {
-        font: 12px/1.4 var(--mono);
-        letter-spacing: 0.11em;
-        text-transform: uppercase;
-        color: var(--dim);
+        font: 700 14px/1.4 var(--sans);
+        letter-spacing: 0.02em;
+        color: var(--hint);
         margin-bottom: 20px;
       }
 
@@ -286,11 +283,12 @@ const jsonLd = {
       }
 
       .errata-card {
+        min-width: 0;
         background: var(--surface);
         border: 1px solid var(--rule-strong);
-        border-top: 2px solid var(--orange);
+        border-top: 2px solid var(--tan);
         border-radius: 4px;
-        padding: clamp(22px, 3vw, 32px);
+        padding: clamp(22px, 3vw, 34px);
       }
 
       .errata-head {
@@ -304,10 +302,11 @@ const jsonLd = {
       }
 
       .errata-title {
-        font-family: var(--serif);
-        font-size: clamp(22px, 2.2vw, 28px);
-        line-height: 1.15;
-        letter-spacing: -0.03em;
+        font-family: var(--sans);
+        font-weight: 700;
+        font-size: clamp(20px, 2vw, 24px);
+        line-height: 1.25;
+        letter-spacing: -0.02em;
         color: var(--tan);
         text-decoration: none;
         transition: color 0.15s;
@@ -318,15 +317,16 @@ const jsonLd = {
       }
 
       .errata-meta {
-        font: 12px/1.4 var(--mono);
-        letter-spacing: 0.06em;
+        font: 500 14px/1.4 var(--mono);
         color: var(--dim);
+        overflow-wrap: anywhere;
       }
 
       .errata-note {
         margin-top: 16px;
-        font-size: 15.5px;
-        line-height: 1.55;
+        max-width: 65ch;
+        font-size: 16px;
+        line-height: 1.42;
         color: var(--body);
       }
 
@@ -343,15 +343,14 @@ const jsonLd = {
         border: 1px solid var(--rule);
         border-radius: 3px;
         padding: 12px 14px;
-        font-size: 15px;
-        line-height: 1.5;
+        font-size: 16px;
+        line-height: 1.42;
         color: var(--body);
       }
 
       .errata-stamp {
-        font: 700 12px/1.4 var(--mono);
-        letter-spacing: 0.06em;
-        color: var(--orange);
+        font: 700 14px/1.4 var(--mono);
+        color: var(--tan);
       }
 
       .errata-sep {
@@ -359,24 +358,182 @@ const jsonLd = {
         color: var(--rule-strong);
       }
 
+      .prov-wrap {
+        width: min(1180px, 90%);
+        margin: 0 auto;
+        padding: 0 0 clamp(64px, 9vh, 96px);
+        scroll-margin-top: 84px;
+      }
+
+      .prov-intro {
+        margin: -8px 0 24px;
+        max-width: 65ch;
+        font-size: 16px;
+        line-height: 1.42;
+        color: var(--hint);
+      }
+
+      .prov-notes,
+      .prov-sources {
+        list-style: none;
+        margin: 16px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 12px;
+      }
+
+      .prov-note {
+        min-width: 0;
+        background: var(--coal);
+        border: 1px solid var(--rule);
+        border-radius: 3px;
+        padding: 14px 16px;
+        font-size: 16px;
+        line-height: 1.42;
+        color: var(--body);
+        overflow-wrap: anywhere;
+      }
+
+      .prov-note > p {
+        max-width: 65ch;
+      }
+
+      .prov-note-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 12px;
+        margin-bottom: 8px;
+      }
+
+      .prov-badge {
+        display: inline-block;
+        padding: 3px 9px;
+        border-radius: 2px;
+        border: 1px solid var(--rule-strong);
+        font: 700 14px/1.2 var(--mono);
+        color: var(--tan);
+      }
+
+      .prov-note-meta {
+        font: 500 14px/1.3 var(--mono);
+        color: var(--dim);
+      }
+
+      .prov-badge[data-type='discrepancy'] {
+        border-color: var(--orange);
+        color: var(--orange);
+      }
+
+      .prov-badge[data-type='derived'] {
+        border-color: var(--rule);
+        color: var(--hint);
+      }
+
+      .prov-bilingual {
+        margin-top: 10px;
+        display: grid;
+        gap: 6px;
+        max-width: 65ch;
+      }
+
+      .prov-subnote {
+        font-size: 15px;
+        line-height: 1.42;
+        color: var(--hint);
+      }
+
+      .prov-lang {
+        display: inline-block;
+        margin-right: 8px;
+        font: 700 14px/1 var(--mono);
+        color: var(--dim);
+      }
+
+      .prov-ref {
+        display: block;
+        margin-top: 10px;
+        font: 500 14px/1.4 var(--mono);
+        color: var(--dim);
+        overflow-wrap: anywhere;
+      }
+
+      .prov-sources-wrap {
+        margin-top: 22px;
+        padding-top: 18px;
+        border-top: 1px solid var(--rule);
+      }
+
+      .prov-sources-label {
+        font: 700 14px/1.4 var(--sans);
+        color: var(--hint);
+      }
+
+      .prov-source-item {
+        min-width: 0;
+        background: var(--coal);
+        border: 1px solid var(--rule);
+        border-radius: 3px;
+        padding: 14px 16px;
+        display: grid;
+        gap: 6px;
+      }
+
+      .prov-source-title {
+        font: 700 15px/1.35 var(--sans);
+        color: var(--tan);
+      }
+
+      .prov-source-cite {
+        max-width: 65ch;
+        font-size: 15px;
+        line-height: 1.42;
+        color: var(--body);
+      }
+
+      .prov-source-meta {
+        min-width: 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 14px;
+        font: 500 14px/1.4 var(--mono);
+        color: var(--dim);
+        overflow-wrap: anywhere;
+      }
+
+      .prov-source-link {
+        font: 500 14px/1.4 var(--mono);
+        color: var(--orange);
+        text-decoration: underline;
+        text-decoration-color: var(--rule-strong);
+        text-underline-offset: 4px;
+        overflow-wrap: anywhere;
+        transition: color 0.15s;
+      }
+
+      .prov-source-link:hover {
+        color: var(--orange-soft);
+      }
+
       /* Footer */
       footer {
         width: min(1180px, 90%);
         margin: 0 auto;
         border-top: 1px solid var(--rule);
-        padding: 22px 0 32px;
+        padding: 24px 0 34px;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 16px;
         flex-wrap: wrap;
-        font-size: 13.5px;
+        font-size: 14px;
+        line-height: 1.45;
         color: var(--dim);
       }
 
       .foot-link {
-        font: 13px var(--mono);
-        letter-spacing: 0.06em;
+        font: 500 14px/1.3 var(--sans);
         color: var(--hint);
         text-decoration: underline;
         text-decoration-color: var(--rule-strong);
@@ -388,6 +545,11 @@ const jsonLd = {
         color: var(--orange);
       }
 
+      .foot-link[aria-current='page'] {
+        color: var(--tan);
+        text-decoration-color: var(--tan);
+      }
+
       .foot-links {
         display: flex;
         align-items: center;
@@ -397,16 +559,13 @@ const jsonLd = {
 
       @media (max-width: 640px) {
         html {
-          font-size: 16.5px;
+          font-size: 17px;
         }
         .header-inner {
           min-height: 60px;
         }
         nav {
-          gap: 14px;
-        }
-        .nav-link {
-          font-size: 11px;
+          gap: 12px;
         }
       }
 
@@ -414,8 +573,71 @@ const jsonLd = {
         html {
           scroll-behavior: auto;
         }
-        .errata-title {
+        .nav-link,
+        .foot-link,
+        .errata-title,
+        .prov-source-link {
           transition: none;
+        }
+      }
+
+      @media print {
+        @page {
+          size: auto;
+          margin: 16mm 14mm;
+        }
+        html,
+        body {
+          background: #fff !important;
+          color: #000 !important;
+          font-size: 10.5pt;
+        }
+        header,
+        nav,
+        .foot-links {
+          display: none !important;
+        }
+        .masthead,
+        .errata-card,
+        .prov-note,
+        .prov-source-item,
+        .errata-item,
+        footer {
+          background: #fff !important;
+          color: #000 !important;
+          border-color: #ccc !important;
+        }
+        .kicker,
+        h1.title,
+        .errata-title,
+        .errata-stamp,
+        .prov-badge,
+        .prov-source-title,
+        .prov-source-link,
+        strong {
+          color: #000 !important;
+        }
+        .dek,
+        .errata-meta,
+        .errata-note,
+        .prov-intro,
+        .prov-subnote,
+        .prov-lang,
+        .prov-ref,
+        .prov-source-cite,
+        .prov-source-meta {
+          color: #333 !important;
+        }
+        .errata-card,
+        .prov-note,
+        .prov-source-item {
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+        a[href^='http']::after {
+          content: ' (' attr(href) ')';
+          font-size: 8pt;
+          color: #444;
         }
       }
     </style>
@@ -451,12 +673,13 @@ const jsonLd = {
 
         <nav aria-label="Primary">
           <a class="nav-link" href="/#issues">Issues</a>
-          <a class="nav-link" href="/fr/" hreflang="fr">FR</a>
+          <a class="nav-link" href="/fr/" hreflang="fr" aria-label="Version française">FR</a>
           <a
             class="nav-link"
             href="https://www.instagram.com/readimpossiblecase/"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="The Impossible Case on Instagram"
           >
             @readimpossiblecase
           </a>
@@ -470,7 +693,7 @@ const jsonLd = {
           Editorial Accountability <i></i> Version Log
         </div>
         <h1 class="title">
-          Public Errata<span class="dot">.</span>
+          Public Errata.
         </h1>
         <p class="dek">
           Every clinical, statistical, or citation correction is recorded permanently alongside semantic version bumps from Day 1.
@@ -481,46 +704,35 @@ const jsonLd = {
         <div class="section-label">Published Issues</div>
 
         <div class="errata-stack">
-          <article class="errata-card">
-            <div class="errata-head">
-              <a class="errata-title" href="/wide-awake/">
-                Issue 001 (EN / FR): Wide awake — Shivering Artifact vs. Heterotopic Heart Transplant
-              </a>
-              <span class="errata-meta">
-                v1.0.0 · Heart Views (2021) &amp; JACC Case Reports (2026)
-              </span>
-            </div>
-            <p class="errata-note">
-              No post-publication corrections issued. Primary references linked inline in the Sources modal.
-            </p>
-          </article>
+          {publishedIssues.map((issue) => {
+            const sourcesLabel = issue.en.primarySources
+              .map((s) => `${s.journal} (${s.year})`)
+              .join(' & ');
 
-          {publishedIssues.map((entry) => {
-            const d = entry.data;
             return (
               <article class="errata-card">
                 <div class="errata-head">
-                  <a class="errata-title" href={`/${d.language}/issues/${d.slug}/`}>
-                    Issue {d.issueNumber} ({d.language.toUpperCase()}): {d.title}
+                  <a class="errata-title" href={issue.url}>
+                    Issue {issue.number} (EN / FR): {issue.en.title}
                   </a>
                   <span class="errata-meta">
-                    v{d.version} · Reviewed {d.lastClinicallyReviewed}
+                    v{issue.version} · {sourcesLabel}
                   </span>
                 </div>
 
-                {d.errata.length === 0 ? (
+                {issue.changelog.length === 0 ? (
                   <p class="errata-note">
-                    No post-publication corrections required for v{d.version}.
+                    No post-publication corrections issued for v{issue.version}. Primary references and provenance verification are listed below.
                   </p>
                 ) : (
                   <ul class="errata-list">
-                    {d.errata.map((item) => (
+                    {issue.changelog.map((item) => (
                       <li class="errata-item">
                         <span class="errata-stamp">
-                          {item.date} · v{item.version}
+                          {item.date} · v{item.version} · {item.kind}
                         </span>
                         <span class="errata-sep">—</span>
-                        <span>{item.change}</span>
+                        <span>{item.noteEn}</span>
                       </li>
                     ))}
                   </ul>
@@ -530,19 +742,114 @@ const jsonLd = {
           })}
         </div>
       </section>
+
+      <section
+        class="prov-wrap"
+        id="provenance"
+        aria-label="Editorial and Provenance Verification"
+      >
+        <div class="section-label">Editorial &amp; Provenance Ledger</div>
+        <p class="prov-intro">
+          Every published claim is audited against its primary clinical report and tagged as{' '}
+          <strong>reported</strong> (directly documented in the case report),{' '}
+          <strong>derived</strong> (original schematic or physiological reconstruction), or{' '}
+          <strong>discrepancy</strong> (explicit timeline or presentation nuance across follow-up).
+        </p>
+
+        <div class="errata-stack">
+          {publishedIssues.map((issue) => (
+            <article class="errata-card">
+              <div class="errata-head">
+                <a class="errata-title" href={issue.url}>
+                  Issue {issue.number}: {issue.en.title} · {issue.fr.title}
+                </a>
+                <span class="errata-meta">
+                  v{issue.version} · Updated {issue.updatedAt}
+                </span>
+              </div>
+
+              <ul class="prov-notes">
+                {issue.provenanceNotes.map((note) => (
+                  <li class="prov-note">
+                    <div class="prov-note-head">
+                      <span class="prov-badge" data-type={note.type}>
+                        {note.type}
+                      </span>
+                      {(note.id || note.section) && (
+                        <span class="prov-note-meta">
+                          {[note.id, note.section].filter(Boolean).join(' · ')}
+                        </span>
+                      )}
+                    </div>
+                    <p>{note.claim}</p>
+                    {(note.notesEn || note.notesFr) && (
+                      <div class="prov-bilingual">
+                        {note.notesEn && (
+                          <p class="prov-subnote">
+                            <span class="prov-lang">EN</span>
+                            {note.notesEn}
+                          </p>
+                        )}
+                        {note.notesFr && (
+                          <p class="prov-subnote">
+                            <span class="prov-lang">FR</span>
+                            {note.notesFr}
+                          </p>
+                        )}
+                      </div>
+                    )}
+                    <span class="prov-ref">{note.sourceRef}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="prov-sources-wrap">
+                <div class="prov-sources-label">Primary Literature</div>
+                <ul class="prov-sources">
+                  {issue.en.primarySources.map((src) => (
+                    <li class="prov-source-item">
+                      {src.citationText && (
+                        <span class="prov-source-title">{src.citationText}</span>
+                      )}
+                      <span class="prov-source-cite">{src.citation}</span>
+                      <div class="prov-source-meta">
+                        <span>
+                          {src.journal} · {src.year}
+                        </span>
+                        {src.doi && <span>DOI: {src.doi}</span>}
+                        {src.pmid && <span>PMID: {src.pmid}</span>}
+                        <a
+                          class="prov-source-link"
+                          href={src.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Open primary paper ↗
+                        </a>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
     </main>
 
     <footer>
       <span>The Impossible Case · Independent &amp; literature-grounded</span>
       <div class="foot-links">
         <a class="foot-link" href="/">Issues</a>
-        <a class="foot-link" href="/errata/">Errata</a>
+        <a class="foot-link" href="/editorial/">Editorial</a>
+        <a class="foot-link" href="/errata/" aria-current="page">Errata</a>
         <a class="foot-link" href="/rss.xml">RSS</a>
         <a
           class="foot-link"
           href="https://www.instagram.com/readimpossiblecase/"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="The Impossible Case on Instagram"
         >
           @readimpossiblecase ↗
         </a>

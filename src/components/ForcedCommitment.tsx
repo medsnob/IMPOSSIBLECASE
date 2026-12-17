@@ -11,6 +11,7 @@ export interface ForcedCommitmentProps {
   issueNumber: string;
   stageId: string;
   stageLabel: string;
+  stageType?: 'descriptive' | 'diagnostic';
   promptQuestion: string;
   documentedReality: string;
   clinicalTakeaway: string;
@@ -21,6 +22,7 @@ function ForcedCommitmentInner({
   issueNumber,
   stageId,
   stageLabel,
+  stageType,
   promptQuestion,
   documentedReality,
   clinicalTakeaway,
@@ -40,6 +42,19 @@ function ForcedCommitmentInner({
   const confId = useId();
 
   const isFr = language === 'fr';
+
+  const stageTypeBadge =
+    stageType === 'descriptive'
+      ? isFr
+        ? 'Étape 1\u00A0— Regard descriptif'
+        : 'Gate 1 — Descriptive Eyes'
+      : stageType === 'diagnostic'
+        ? isFr
+          ? 'Étape 2\u00A0— Regard diagnostique'
+          : 'Gate 2 — Diagnostic Eyes'
+        : isFr
+          ? 'Point d’inflexion clinique'
+          : 'Clinical Inflection Point';
 
   useEffect(() => {
     const syncFromStorage = () => {
@@ -70,7 +85,7 @@ function ForcedCommitmentInner({
     if (!leadingHypothesis.trim() || !dangerousAlternative.trim()) {
       setValidationError(
         isFr
-          ? 'Veuillez saisir votre hypothèse principale et l’alternative la plus dangereuse (ou utiliser « Passer à la révélation »).'
+          ? 'Veuillez saisir votre hypothèse principale et l’alternative la plus dangereuse (ou utiliser «\u00A0Passer à la révélation\u00A0»).'
           : 'Please enter both your leading hypothesis and most dangerous alternative (or choose "Skip to Reveal").'
       );
       return;
@@ -118,20 +133,20 @@ function ForcedCommitmentInner({
   return (
     <section
       aria-labelledby={headingId}
-      className="tic-card my-8 rounded border border-rule bg-paper-warm p-5 font-sans sm:p-6"
+      className="tic-card my-8 rounded border border-rule-strong border-t-2 border-t-tan bg-surface p-5 font-sans sm:p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule pb-3">
-        <span className="font-mono text-[11px] font-semibold tracking-widest text-crimson uppercase">
-          {isFr ? 'Point d’inflexion clinique' : 'Clinical Inflection Point'} · {stageLabel}
+        <span className="font-mono text-sm font-semibold text-tan">
+          {stageTypeBadge} · {stageLabel}
         </span>
-        <span className="font-mono text-[11px] text-slate-muted">
+        <span className="font-mono text-sm text-hint">
           {isFr ? 'Aucun indice QCM' : 'Zero Multiple-Choice Hints'}
         </span>
       </div>
 
       <h3
         id={headingId}
-        className="mt-3 font-serif text-xl font-semibold leading-snug text-ink"
+        className="mt-3 font-sans text-xl font-bold leading-snug text-tan"
       >
         {promptQuestion}
       </h3>
@@ -141,7 +156,7 @@ function ForcedCommitmentInner({
           <div>
             <label
               htmlFor={hypId}
-              className="block text-xs font-semibold tracking-wide text-ink uppercase"
+              className="block text-sm font-semibold text-ink"
             >
               {isFr ? '(a) Hypothèse principale' : '(a) Leading Hypothesis'}
             </label>
@@ -152,17 +167,17 @@ function ForcedCommitmentInner({
               onChange={(e) => setLeadingHypothesis(e.target.value)}
               placeholder={
                 isFr
-                  ? 'Quel mécanisme ou diagnostic explique le mieux le tableau actuel ?'
+                  ? 'Quel mécanisme ou diagnostic explique le mieux le tableau actuel\u00A0?'
                   : 'What single diagnosis or mechanism best explains the presentation?'
               }
-              className="mt-1.5 w-full rounded border border-rule bg-paper px-3 py-2 text-sm text-ink placeholder:text-slate-muted/70 focus:border-crimson focus:outline-none"
+              className="mt-1.5 w-full rounded border border-rule bg-coal px-3 py-2.5 text-base text-ink placeholder:text-dim focus:border-orange focus:outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor={altId}
-              className="block text-xs font-semibold tracking-wide text-ink uppercase"
+              className="block text-sm font-semibold text-ink"
             >
               {isFr
                 ? '(b) Alternative la plus dangereuse à ne pas manquer'
@@ -175,17 +190,17 @@ function ForcedCommitmentInner({
               onChange={(e) => setDangerousAlternative(e.target.value)}
               placeholder={
                 isFr
-                  ? 'Quel diagnostic mortel ou urgent faut-il écarter activement ?'
+                  ? 'Quel diagnostic mortel ou urgent faut-il écarter activement\u00A0?'
                   : 'Which time-critical or fatal condition must not be missed?'
               }
-              className="mt-1.5 w-full rounded border border-rule bg-paper px-3 py-2 text-sm text-ink placeholder:text-slate-muted/70 focus:border-crimson focus:outline-none"
+              className="mt-1.5 w-full rounded border border-rule bg-coal px-3 py-2.5 text-base text-ink placeholder:text-dim focus:border-orange focus:outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor={falsifyId}
-              className="block text-xs font-semibold tracking-wide text-ink uppercase"
+              className="block text-sm font-semibold text-ink"
             >
               {isFr
                 ? '(c) Donnée qui vous ferait changer d’avis'
@@ -198,10 +213,10 @@ function ForcedCommitmentInner({
               onChange={(e) => setFalsifyingFinding(e.target.value)}
               placeholder={
                 isFr
-                  ? 'Quel signe clinique ou résultat biologique réfuterait votre hypothèse ?'
+                  ? 'Quel signe clinique ou résultat biologique réfuterait votre hypothèse\u00A0?'
                   : 'Which lab value, vital sign, or exam finding would falsify your hypothesis?'
               }
-              className="mt-1.5 w-full rounded border border-rule bg-paper px-3 py-2 text-sm text-ink placeholder:text-slate-muted/70 focus:border-crimson focus:outline-none"
+              className="mt-1.5 w-full rounded border border-rule bg-coal px-3 py-2.5 text-base text-ink placeholder:text-dim focus:border-orange focus:outline-none"
             />
           </div>
 
@@ -209,11 +224,11 @@ function ForcedCommitmentInner({
             <div className="flex items-center justify-between gap-2">
               <label
                 htmlFor={confId}
-                className="text-xs font-semibold tracking-wide text-ink uppercase"
+                className="text-sm font-semibold text-ink"
               >
                 {isFr ? '(d) Niveau de confiance diagnostique' : '(d) Diagnostic Confidence'}
               </label>
-              <span className="font-mono text-sm font-semibold text-crimson">
+              <span className="font-mono text-sm font-bold tabular-nums text-orange">
                 {confidence}%
               </span>
             </div>
@@ -230,7 +245,7 @@ function ForcedCommitmentInner({
               aria-valuenow={confidence}
               className="tic-slider mt-1"
             />
-            <div className="flex justify-between font-mono text-[10px] text-slate-muted">
+            <div className="flex justify-between font-mono text-sm tabular-nums text-dim">
               <span>0% ({isFr ? 'Incertitude totale' : 'Pure uncertainty'})</span>
               <span>50%</span>
               <span>100% ({isFr ? 'Certitude' : 'Certainty'})</span>
@@ -238,7 +253,7 @@ function ForcedCommitmentInner({
           </div>
 
           {validationError && (
-            <p role="alert" className="text-xs font-medium text-crimson">
+            <p role="alert" className="text-sm font-semibold text-orange">
               {validationError}
             </p>
           )}
@@ -246,7 +261,7 @@ function ForcedCommitmentInner({
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <button
               type="submit"
-              className="cursor-pointer rounded bg-ink px-4 py-2 text-xs font-semibold tracking-wide text-paper uppercase transition-colors hover:bg-crimson focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson"
+              className="cursor-pointer rounded bg-orange px-4 py-2.5 text-sm font-bold text-[#120b05] transition-colors hover:bg-orange-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
             >
               {isFr ? 'Verrouiller mon raisonnement & Révéler' : 'Lock Hypothesis & Reveal'}
             </button>
@@ -254,7 +269,7 @@ function ForcedCommitmentInner({
             <button
               type="button"
               onClick={handleSkipToReveal}
-              className="cursor-pointer rounded border border-rule bg-paper px-3.5 py-2 text-xs font-medium text-slate-muted transition-colors hover:border-ink hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson"
+              className="cursor-pointer rounded border border-rule-strong bg-coal px-4 py-2.5 text-sm font-medium text-hint transition-colors hover:border-tan hover:text-tan focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
             >
               {isFr ? 'Passer à la révélation' : 'Skip to Reveal'}
             </button>
@@ -262,23 +277,23 @@ function ForcedCommitmentInner({
         </form>
       ) : (
         <div className="mt-4 space-y-4">
-          <div className="rounded border border-rule bg-paper p-4">
+          <div className="rounded border border-rule bg-coal p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-[11px] font-semibold tracking-wider text-slate-muted uppercase">
+              <span className="font-mono text-sm font-semibold text-hint">
                 {isFr ? 'Votre engagement enregistré' : 'Your Recorded Commitment'}
               </span>
               <div className="flex items-center gap-3">
-                <span className="font-mono text-xs font-semibold text-crimson">
+                <span className="font-mono text-sm font-bold tabular-nums text-orange">
                   {savedRecord.skipped
                     ? isFr
                       ? 'Passé'
                       : 'Skipped'
-                    : `${isFr ? 'Confiance' : 'Confidence'}: ${savedRecord.confidence}%`}
+                    : `${isFr ? 'Confiance\u00A0: ' : 'Confidence: '}${savedRecord.confidence}%`}
                 </span>
                 <button
                   type="button"
                   onClick={handleEdit}
-                  className="no-print cursor-pointer font-mono text-[11px] text-slate-muted underline hover:text-ink"
+                  className="no-print cursor-pointer font-mono text-sm text-hint underline hover:text-tan"
                 >
                   {isFr ? 'Modifier' : 'Revise'}
                 </button>
@@ -286,39 +301,39 @@ function ForcedCommitmentInner({
             </div>
 
             {!savedRecord.skipped && (
-              <dl className="mt-2.5 grid gap-2 text-xs sm:grid-cols-3">
+              <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-3">
                 <div>
-                  <dt className="font-semibold text-slate-muted">
+                  <dt className="font-semibold text-hint">
                     {isFr ? 'Hypothèse principale' : 'Leading Hypothesis'}
                   </dt>
-                  <dd className="mt-0.5 text-ink">{savedRecord.leadingHypothesis}</dd>
+                  <dd className="mt-1 text-ink">{savedRecord.leadingHypothesis}</dd>
                 </div>
                 <div>
-                  <dt className="font-semibold text-slate-muted">
+                  <dt className="font-semibold text-hint">
                     {isFr ? 'Alternative dangereuse' : 'Dangerous Alternative'}
                   </dt>
-                  <dd className="mt-0.5 text-ink">{savedRecord.dangerousAlternative}</dd>
+                  <dd className="mt-1 text-ink">{savedRecord.dangerousAlternative}</dd>
                 </div>
                 <div>
-                  <dt className="font-semibold text-slate-muted">
+                  <dt className="font-semibold text-hint">
                     {isFr ? 'Critère de réfutation' : 'Change-My-Mind Finding'}
                   </dt>
-                  <dd className="mt-0.5 text-ink">{savedRecord.falsifyingFinding}</dd>
+                  <dd className="mt-1 text-ink">{savedRecord.falsifyingFinding}</dd>
                 </div>
               </dl>
             )}
           </div>
 
-          <div className="rounded border-l-4 border-crimson bg-paper p-4">
-            <p className="font-mono text-[11px] font-semibold tracking-wider text-crimson uppercase">
+          <div className="rounded border-l-4 border-orange bg-coal p-4">
+            <p className="font-mono text-sm font-bold text-orange">
               {isFr ? 'Réalité clinique documentée' : 'Documented Clinical Reality'}
             </p>
-            <p className="mt-1.5 font-serif text-base leading-relaxed text-ink">
+            <p className="mt-1.5 font-sans text-base leading-[1.42] text-ink">
               {documentedReality}
             </p>
-            <p className="mt-2 border-t border-rule pt-2 text-xs leading-relaxed text-slate-muted">
-              <strong className="text-ink">
-                {isFr ? 'Enseignement clinique : ' : 'Reasoning Anchor: '}
+            <p className="mt-2.5 border-t border-rule pt-2.5 text-sm leading-[1.45] text-hint">
+              <strong className="text-tan">
+                {isFr ? 'Enseignement clinique\u00A0: ' : 'Reasoning Anchor: '}
               </strong>
               {clinicalTakeaway}
             </p>
@@ -328,12 +343,12 @@ function ForcedCommitmentInner({
 
       {/* Print fallback when reader hasn't submitted interactively */}
       {!savedRecord && (
-        <div className="print-only mt-4 rounded border border-rule bg-paper p-4 text-xs">
-          <p className="font-mono font-semibold uppercase">
+        <div className="print-only mt-4 rounded border border-rule bg-coal p-4 text-sm">
+          <p className="font-mono font-bold">
             {isFr ? 'Réalité clinique documentée (Imprimé)' : 'Documented Clinical Reality (Print Summary)'}
           </p>
-          <p className="mt-1 text-sm">{documentedReality}</p>
-          <p className="mt-1 text-slate-muted">{clinicalTakeaway}</p>
+          <p className="mt-1 text-base">{documentedReality}</p>
+          <p className="mt-1 text-hint">{clinicalTakeaway}</p>
         </div>
       )}
     </section>
