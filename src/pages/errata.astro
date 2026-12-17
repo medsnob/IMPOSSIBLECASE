@@ -6,13 +6,33 @@ const allIssues = await getAllIssues();
 const sorted = [...allIssues].sort((a, b) =>
   a.data.issueNumber.localeCompare(b.data.issueNumber)
 );
+const siteUrl = 'https://www.readimpossiblecase.com';
+const errataTitle = 'Public Errata & Correction Log — THE IMPOSSIBLE CASE';
+const errataDescription =
+  'Transparent, versioned public correction log and clinical review accountability record for every issue in THE IMPOSSIBLE CASE.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: errataTitle,
+  description: errataDescription,
+  url: `${siteUrl}/errata/`,
+  inLanguage: 'en',
+  isPartOf: {
+    '@type': 'WebSite',
+    name: 'The Impossible Case',
+    url: `${siteUrl}/`,
+  },
+};
 ---
 
 <BaseLayout
-  title="Public Errata & Correction Log — THE IMPOSSIBLE CASE"
-  description="Transparent, versioned public correction log for every published dossier in THE IMPOSSIBLE CASE."
+  title={errataTitle}
+  description={errataDescription}
   language="en"
-  canonicalPath="/errata"
+  canonicalPath="/errata/"
+  ogType="website"
+  jsonLd={jsonLd}
 >
   <section class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
     <p class="font-mono text-xs font-semibold tracking-widest text-crimson uppercase">
@@ -27,13 +47,30 @@ const sorted = [...allIssues].sort((a, b) =>
     </p>
 
     <div class="mt-8 space-y-6">
+      <div class="rounded border border-rule bg-paper-warm p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-rule pb-3">
+          <a
+            href="/wide-awake/"
+            class="font-serif text-xl font-semibold text-ink hover:text-crimson hover:underline"
+          >
+            Issue 001 (EN / FR): Wide awake — Shivering Artifact vs. Heterotopic Heart Transplant
+          </a>
+          <span class="font-mono text-xs text-slate-muted">
+            v1.0.0 · Heart Views (2021) &amp; JACC Case Reports (2026)
+          </span>
+        </div>
+        <p class="mt-3 font-sans text-xs text-slate-muted">
+          No post-publication corrections issued. Primary references linked inline in the Sources modal.
+        </p>
+      </div>
+
       {sorted.map((entry) => {
         const d = entry.data;
         return (
           <div class="rounded border border-rule bg-paper-warm p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-rule pb-3">
               <a
-                href={`/${d.language}/issues/${d.slug}`}
+                href={`/${d.language}/issues/${d.slug}/`}
                 class="font-serif text-xl font-semibold text-ink hover:text-crimson hover:underline"
               >
                 Issue {d.issueNumber} ({d.language.toUpperCase()}): {d.title}

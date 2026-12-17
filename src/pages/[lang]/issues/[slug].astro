@@ -43,18 +43,19 @@ const d = entry.data;
 const lang: Language = d.language;
 const ui = getUiStrings(lang);
 
-const canonicalPath = `/${lang}/issues/${d.slug}`;
+const siteUrl = 'https://www.readimpossiblecase.com';
+const canonicalPath = `/${lang}/issues/${d.slug}/`;
 const switchLangHref =
   siblingSlug && siblingLang
-    ? `/${siblingLang}/issues/${siblingSlug}`
+    ? `/${siblingLang}/issues/${siblingSlug}/`
     : lang === 'fr'
       ? '/'
-      : '/fr';
+      : '/fr/';
 
 const alternates = [
   { lang, href: canonicalPath },
   ...(siblingSlug && siblingLang
-    ? [{ lang: siblingLang, href: `/${siblingLang}/issues/${siblingSlug}` }]
+    ? [{ lang: siblingLang, href: `/${siblingLang}/issues/${siblingSlug}/` }]
     : []),
   {
     lang: 'x-default' as const,
@@ -64,14 +65,25 @@ const alternates = [
 
 const jsonLd: Record<string, unknown> = {
   '@context': 'https://schema.org',
-  '@type': 'ScholarlyArticle',
+  '@type': ['ScholarlyArticle', 'MedicalWebPage'],
   headline: d.title,
   alternativeHeadline: d.subtitle,
   description: d.abstract,
+  url: `${siteUrl}${canonicalPath}`,
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': `${siteUrl}${canonicalPath}`,
+  },
+  image: `${siteUrl}/images/og-wide-awake.jpg`,
   inLanguage: lang,
   version: d.version,
   datePublished: d.publishDate,
   dateModified: d.lastClinicallyReviewed,
+  publisher: {
+    '@type': 'Organization',
+    name: 'The Impossible Case',
+    url: `${siteUrl}/`,
+  },
   author: {
     '@type': 'Person',
     name: d.author.name,
@@ -105,6 +117,7 @@ const jsonLd: Record<string, unknown> = {
   canonicalPath={canonicalPath}
   alternates={alternates}
   switchLangHref={switchLangHref}
+  ogType="article"
   jsonLd={jsonLd}
 >
   <ReadingProgressBar readingTimeMinutes={d.readingTimeMinutes} language={lang} />

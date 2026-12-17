@@ -5,13 +5,16 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: process.env.PUBLIC_SITE_URL || 'https://impossiblecase.vercel.app',
+  site: process.env.PUBLIC_SITE_URL || 'https://www.readimpossiblecase.com',
   output: 'static',
   integrations: [
     react(),
     mdx(),
     sitemap({
-      customPages: ['https://impossiblecase.vercel.app/wide-awake/'],
+      customPages: [
+        'https://www.readimpossiblecase.com/wide-awake/',
+        'https://www.readimpossiblecase.com/rss.xml',
+      ],
       i18n: {
         defaultLocale: 'en',
         locales: {

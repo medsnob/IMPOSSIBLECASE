@@ -3,23 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="dark">
-<title>Wide awake · The Impossible Case · 001</title>
-<meta name="description" content="The monitor suggested ventricular fibrillation. The patient was looking right back at them.">
-<link rel="canonical" href="https://impossiblecase.vercel.app/wide-awake/">
+<title>Wide Awake (Issue 001) — Shivering Artifact vs. Heterotopic Heart Transplant ECG | The Impossible Case</title>
+<meta name="description" content="Two awake patients with ventricular fibrillation-like ECG tracings: shivering artifact mimicking VF (Heart Views, 2021) vs. heterotopic heart transplant dual-rhythm polymorphic VT at 220/min (JACC Case Reports, 2026).">
+<link rel="canonical" href="https://www.readimpossiblecase.com/wide-awake/">
+<link rel="alternate" hreflang="en" href="https://www.readimpossiblecase.com/wide-awake/">
+<link rel="alternate" hreflang="fr" href="https://www.readimpossiblecase.com/wide-awake/">
+<link rel="alternate" hreflang="x-default" href="https://www.readimpossiblecase.com/wide-awake/">
+<link rel="alternate" type="application/rss+xml" title="The Impossible Case RSS" href="https://www.readimpossiblecase.com/rss.xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="The Impossible Case">
-<meta property="og:title" content="Wide awake · The Impossible Case · 001">
-<meta property="og:description" content="The monitor suggested ventricular fibrillation. The patient was looking right back at them.">
-<meta property="og:url" content="https://impossiblecase.vercel.app/wide-awake/">
-<meta property="og:image" content="https://impossiblecase.vercel.app/images/og-wide-awake.jpg">
+<meta property="og:title" content="Wide Awake (Issue 001) — Shivering Artifact vs. Heterotopic Heart Transplant ECG | The Impossible Case">
+<meta property="og:description" content="The monitor suggested ventricular fibrillation. The patient was looking right back at them. Interactive EN/FR dissection of shivering artifact vs. heterotopic two-heart ECG.">
+<meta property="og:url" content="https://www.readimpossiblecase.com/wide-awake/">
+<meta property="og:image" content="https://www.readimpossiblecase.com/images/og-wide-awake.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Wide awake · The Impossible Case · 001">
-<meta name="twitter:description" content="The monitor suggested ventricular fibrillation. The patient was looking right back at them.">
-<meta name="twitter:image" content="https://impossiblecase.vercel.app/images/og-wide-awake.jpg">
+<meta name="twitter:title" content="Wide Awake (Issue 001) — Shivering Artifact vs. Heterotopic Heart Transplant ECG">
+<meta name="twitter:description" content="The monitor suggested ventricular fibrillation. The patient was looking right back at them. Interactive EN/FR case dissection.">
+<meta name="twitter:image" content="https://www.readimpossiblecase.com/images/og-wide-awake.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["Article", "MedicalWebPage"],
+  "headline": "Wide awake: Shivering Artifact vs. Heterotopic Heart Transplant Dual-Rhythm ECG (Issue 001)",
+  "description": "Two awake patients with ventricular fibrillation-like ECG tracings: shivering artifact mimicking VF (Heart Views, 2021) vs. heterotopic heart transplant dual-rhythm polymorphic VT at 220/min (JACC Case Reports, 2026).",
+  "url": "https://www.readimpossiblecase.com/wide-awake/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.readimpossiblecase.com/wide-awake/"
+  },
+  "image": "https://www.readimpossiblecase.com/images/og-wide-awake.jpg",
+  "inLanguage": ["en", "fr"],
+  "datePublished": "2026-12-17",
+  "publisher": {
+    "@type": "Organization",
+    "name": "The Impossible Case",
+    "url": "https://www.readimpossiblecase.com/"
+  },
+  "about": [
+    "Shivering artifact mimicking ventricular fibrillation on ECG",
+    "Heterotopic heart transplant dual-rhythm electrocardiogram"
+  ],
+  "citation": [
+    "Abdelghani et al., Heart Views 2021, DOI: 10.4103/HEARTVIEWS.HEARTVIEWS_221_20",
+    "Zernikow et al., JACC Case Reports 2026, DOI: 10.1016/j.jaccas.2026.107732"
+  ]
+}
+</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <style>
 @font-face{font-family:Bod;font-weight:400;font-display:swap;src:url(/fonts/bodoni-moda-400.ttf) format('truetype')}
@@ -1454,6 +1489,8 @@ dialog>p{font-size:14.5px;color:var(--hint);line-height:1.55}
     <span id="signoff-copy"></span>
     <div class="signoff-links">
       <a href="/" id="signoff-index"></a>
+      <a href="/fr/" id="signoff-fr"></a>
+      <a href="/errata/" id="signoff-errata"></a>
       <a href="/rss.xml" id="signoff-rss"></a>
     </div>
   </section>
@@ -1484,7 +1521,7 @@ let focusMode = 'all';   // 'all' | 'v12' | 'v36'
 
 const COPY = {
   en: {
-    docTitle: 'Wide awake · The Impossible Case · 001',
+    docTitle: 'Wide Awake (Issue 001) — Shivering Artifact vs. Heterotopic Heart Transplant ECG | The Impossible Case',
     langBtn: 'FR',
     langAria: 'Lire en français',
     navRefs: 'Sources',
@@ -1608,6 +1645,8 @@ const COPY = {
     safety: '<strong>Bedside note:</strong> In a real emergency, assess the patient immediately. If an adult is unresponsive and not breathing normally—with no definite pulse within 10 seconds—start CPR and defibrillate VF promptly without pausing to hunt for artifact. <span style="opacity:.8">[3, 4]</span>',
     signoffCopy: 'The Impossible Case · Issue 001 — Independent medical storytelling from primary literature.',
     signoffIndex: 'All issues ↗',
+    signoffFr: 'Archive FR ↗',
+    signoffErrata: 'Errata ↗',
     signoffRss: 'RSS feed ↗',
     footRestart: 'Read again ↑',
     footAll: 'All issues',
@@ -1627,7 +1666,7 @@ const COPY = {
     ]
   },
   fr: {
-    docTitle: 'Les yeux ouverts · The Impossible Case · 001',
+    docTitle: 'Les yeux ouverts (Numéro 001) — Artéfact de frissons vs greffe cardiaque hétérotopique | The Impossible Case',
     langBtn: 'EN',
     langAria: 'Read in English',
     navRefs: 'Sources',
@@ -1751,6 +1790,8 @@ const COPY = {
     safety: '<strong>Note clinique :</strong> En situation d’urgence réelle, évaluez le patient sans délai. Chez un adulte inconscient sans respiration normale ni pouls certain en 10 secondes, débutez immédiatement la RCP et défibrillez rapidement une FV sans attendre de rechercher un artéfact. <span style="opacity:.8">[3, 4]</span>',
     signoffCopy: 'The Impossible Case · Numéro 001 — Récits médicaux indépendants fondés sur la littérature primaire.',
     signoffIndex: 'Tous les numéros ↗',
+    signoffFr: 'Archives FR ↗',
+    signoffErrata: 'Errata ↗',
     signoffRss: 'Flux RSS ↗',
     footRestart: 'Relire depuis le début ↑',
     footAll: 'Tous les numéros',
@@ -1857,6 +1898,8 @@ function renderCopy() {
   $('safety').innerHTML = c.safety;
   $('signoff-copy').textContent = c.signoffCopy;
   $('signoff-index').textContent = c.signoffIndex;
+  $('signoff-fr').textContent = c.signoffFr;
+  $('signoff-errata').textContent = c.signoffErrata;
   $('signoff-rss').textContent = c.signoffRss;
   $('foot-restart').textContent = c.footRestart;
   $('foot-all').textContent = c.footAll;

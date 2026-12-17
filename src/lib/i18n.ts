@@ -47,7 +47,7 @@ const EN_STRINGS: UiStrings = {
   navErrata: 'Errata',
   navRss: 'RSS',
   switchLangLabel: 'FR',
-  switchLangHref: '/fr',
+  switchLangHref: '/fr/',
   clinicallyReviewed: 'Clinically Reviewed',
   pendingReviewBanner: 'Draft — Pending Clinical Review',
   pendingReviewNote:
