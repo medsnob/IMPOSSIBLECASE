@@ -71,12 +71,12 @@ export const ISSUES: IssueManifest[] = [
       subtitle:
         'The monitor suggested ventricular fibrillation. The patient was looking right back at them.',
       summary:
-        'Two conscious patients, two rhythms: shivering artifact versus a heterotopic heart transplant.',
+        'Two monitors suggested ventricular fibrillation. Both patients were awake. Would you make the same call twice?',
       primarySources: [
         {
           citationText: 'Abdelghani et al., Heart Views (2021), Case 1, pp. 134–135',
           citation:
-            'Abdelghani et al., Case 1, pp. 134–135: shivering artifact mimicking ventricular fibrillation (uncontrolled ventricular firing incompatible with perfusion), two shocks, and resolution after lead adjustment and warming blankets.',
+            'Abdelghani et al., Case 1, pp. 134–135: shivering artifact mimicking ventricular fibrillation, two shocks delivered, awake response, and resolution after lead adjustment and warming blankets.',
           journal: 'Heart Views',
           year: 2021,
           doi: '10.4103/HEARTVIEWS.HEARTVIEWS_221_20',
@@ -84,9 +84,9 @@ export const ISSUES: IssueManifest[] = [
         },
         {
           citationText:
-            'Zernikow et al., JACC Case Reports (2026), Figure 1 & pp. 2–4',
+            'Zernikow et al., JACC Case Reports (2026), Figure 1, Visual Summary & pp. 2–4',
           citation:
-            'Zernikow et al., Figure 1 and pp. 2–4: home single-lead tracing suggesting VF, arrival 12-lead ECG in heterotopic transplant (donor polymorphic VT at 220/min, native sinus rhythm sustaining perfusion), documented donor VF 20 days later, and discharge.',
+            'Zernikow et al.: home single-lead ECG tracing suggesting VF (Figure 1), arrival 12-lead ECG and heterotopic transplant anatomy with severe native LV dysfunction (Visual Summary & pp. 2–4), documented donor VF 20 days later, and discharge.',
           journal: 'JACC Case Reports',
           year: 2026,
           doi: '10.1016/j.jaccas.2026.107732',
@@ -99,12 +99,12 @@ export const ISSUES: IssueManifest[] = [
       subtitle:
         'Le moniteur évoquait une fibrillation ventriculaire. Le patient, lui, les regardait droit dans les yeux.',
       summary:
-        'Deux patients conscients, deux rythmes\u00A0: artéfact de frissons contre greffe cardiaque hétérotopique.',
+        'Deux moniteurs évoquaient une fibrillation ventriculaire. Les deux patients étaient éveillés. Feriez-vous deux fois le même choix\u00A0?',
       primarySources: [
         {
           citationText: 'Abdelghani et al., Heart Views (2021), Cas 1, p. 134–135',
           citation:
-            'Abdelghani et al., Cas 1, p. 134–135\u00A0: frissons imitant une fibrillation ventriculaire (activation myocardique désorganisée, incompatible avec une perfusion systémique), deux chocs et disparition du tracé après ajustement des électrodes et réchauffement.',
+            'Abdelghani et al., Cas 1, p. 134–135\u00A0: artéfact de frissons imitant une fibrillation ventriculaire, deux chocs délivrés, patient conscient et disparition du tracé après ajustement des électrodes et réchauffement.',
           journal: 'Heart Views',
           year: 2021,
           doi: '10.4103/HEARTVIEWS.HEARTVIEWS_221_20',
@@ -112,9 +112,9 @@ export const ISSUES: IssueManifest[] = [
         },
         {
           citationText:
-            'Zernikow et al., JACC Case Reports (2026), Figure 1 & p. 2–4',
+            'Zernikow et al., JACC Case Reports (2026), Figure 1, Visual Summary & p. 2–4',
           citation:
-            'Zernikow et al., Figure 1 et p. 2–4\u00A0: tracé à domicile évoquant une FV, ECG 12 dérivations à l’arrivée sur greffe hétérotopique (TV polymorphe du greffon à 220/min, rythme sinusal natif maintenant la perfusion), FV du greffon documentée 20 jours plus tard et sortie.',
+            'Zernikow et al.\u00A0: tracé monocanal à domicile évoquant une FV (Figure 1), ECG 12 dérivations à l’arrivée et anatomie de greffe hétérotopique avec dysfonction sévère du VG natif (Visual Summary & p. 2–4), FV documentée du greffon 20 jours plus tard et sortie.',
           journal: 'JACC Case Reports',
           year: 2026,
           doi: '10.1016/j.jaccas.2026.107732',
@@ -137,15 +137,15 @@ export const ISSUES: IssueManifest[] = [
       },
       {
         id: 'WA-02',
-        section: 'Case 2 · Dual-Rhythm ECG',
+        section: 'Case 2 · Dual-Rhythm ECG & Native LV',
         type: 'reported',
         claim:
-          'Case 2 showed dual precordial rhythms in a heterotopic transplant recipient: donor polymorphic VT at 220/min under V1–V2 and native sinus rhythm under V3–V6.',
-        sourceRef: 'Zernikow et al., JACC Case Reports (2026), Figure 1 & pp. 2–4',
+          'Case 2 showed dual precordial rhythms in a heterotopic transplant recipient (donor polymorphic VT at 220/min under V1–V2 and native sinus rhythm under V3–V6), even though follow-up examinations had documented severe dysfunction of his native left ventricle.',
+        sourceRef: 'Zernikow et al., JACC Case Reports (2026), Visual Summary & pp. 2–4',
         notesEn:
-          'Precordial lead split reflects right-chest donor heart proximity (V1–V2) versus left-chest native ventricle (V3–V6) sustaining systemic perfusion.',
+          'Figure 1 documents the home single-lead ECG trace; the arrival 12-lead localization and severe native LV dysfunction are documented in pp. 2–4 and the Visual Summary.',
         notesFr:
-          'La séparation précordiale reflète la proximité du greffon en hémithorax droit (V1–V2) face au ventricule natif à gauche (V3–V6) qui assure la perfusion systémique.',
+          'La Figure 1 présente le tracé monocanal réalisé à domicile\u00A0; la localisation sur 12 dérivations et la dysfonction sévère du VG natif figurent aux p. 2–4 et dans le Visual Summary.',
       },
       {
         id: 'WA-03',
@@ -153,7 +153,7 @@ export const ISSUES: IssueManifest[] = [
         type: 'discrepancy',
         claim:
           'Timeline distinction: the home single-lead monitor suggested VF, arrival 12-lead ECG captured donor polymorphic VT at 220/min, and documented donor VF occurred 20 days later before discharge.',
-        sourceRef: 'Zernikow et al., JACC Case Reports (2026), pp. 2–4',
+        sourceRef: 'Zernikow et al., JACC Case Reports (2026), Figure 1 & pp. 2–4',
         notesEn:
           'Kept explicit so readers do not conflate the arrival VT (220/min) with the documented donor VF episode 20 days post-presentation.',
         notesFr:
@@ -164,12 +164,12 @@ export const ISSUES: IssueManifest[] = [
         section: 'Interactive Chest Diagram',
         type: 'derived',
         claim:
-          'The interactive anterior chest schematic is an original educational reconstruction grounded in the published right-donor (V1–V2) and left-native (V3–V6) lead localization.',
-        sourceRef: 'Zernikow et al., JACC Case Reports (2026), Figure 1',
+          'The interactive anterior chest schematic is an original educational reconstruction grounded in the published right-donor (V1–V2) and left-native (V3–V6) anatomical layout.',
+        sourceRef: 'Zernikow et al., JACC Case Reports (2026), Visual Summary & pp. 2–4',
         notesEn:
-          'Zero copied journal images; vector anatomy and precordial toggle states were authored independently from published descriptions.',
+          'Zero copied journal images. Figure 1 in Zernikow et al. shows the home single-lead ECG; chest anatomy is reconstructed independently from the Visual Summary and case text.',
         notesFr:
-          'Aucune image copiée de la revue\u00A0; le schéma vectoriel et les états de dérivation ont été reconstruits à partir du texte publié.',
+          'Aucune image copiée de la revue. La Figure 1 de Zernikow et al. montre l’ECG monocanal à domicile\u00A0; l’anatomie thoracique est reconstruite à partir du Visual Summary et du texte publié.',
       },
       {
         id: 'WA-05',

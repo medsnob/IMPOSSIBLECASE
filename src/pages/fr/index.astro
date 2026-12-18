@@ -6,7 +6,7 @@ const canonicalUrl = `${siteUrl}/fr/`;
 const ogImageUrl = `${siteUrl}/images/og-wide-awake-fr.jpg`;
 const pageTitle = 'The Impossible Case';
 const pageDescription =
-  'Cas médicaux évalués par les pairs, explorés par la littérature primaire et la physiologie interactive.';
+  'Récits médicaux interactifs adaptés de cas publiés dans des revues à comité de lecture.';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -247,78 +247,41 @@ const jsonLd = {
         flex: 1;
       }
 
-      /* Masthead */
-      .masthead {
+      /* Editorial Intro Strip */
+      .pub-intro {
         width: min(1180px, 90%);
         margin: 0 auto;
-        padding: clamp(54px, 9vh, 96px) 0 clamp(44px, 7vh, 72px);
+        padding: clamp(18px, 3vh, 28px) 0 16px;
         border-bottom: 1px solid var(--rule);
       }
 
-      .kicker {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        font: 500 14px/1.4 var(--mono);
-        letter-spacing: 0.03em;
-        color: var(--hint);
-      }
-
-      .kicker i {
-        display: inline-block;
-        width: 34px;
-        height: 1px;
-        background: var(--rule-strong);
-        flex-shrink: 0;
-      }
-
-      .kicker-lang {
-        white-space: nowrap;
-        flex-shrink: 0;
-      }
-
-      h1.title {
-        font-size: clamp(52px, 7.6vw, 110px);
-        line-height: 0.96;
-        letter-spacing: -0.055em;
-        margin: 18px 0 22px -0.03em;
-      }
-
-      .dek {
-        font-size: clamp(18px, 1.4vw, 21px);
+      .pub-sub {
+        font-size: clamp(15px, 1.15vw, 17px);
         line-height: 1.42;
         font-weight: 500;
-        color: var(--body);
-        max-width: 60ch;
+        color: var(--hint);
+        max-width: 64ch;
         text-align: left;
-        text-wrap: pretty;
       }
 
       /* Issues Index */
       .issues-wrap {
         width: min(1180px, 90%);
         margin: 0 auto;
-        padding: clamp(44px, 7vh, 72px) 0 clamp(56px, 8vh, 88px);
+        padding: clamp(22px, 3.6vh, 36px) 0 clamp(32px, 4.5vh, 48px);
         scroll-margin-top: 84px;
-      }
-
-      .section-label {
-        font: 700 14px/1.4 var(--sans);
-        letter-spacing: 0.02em;
-        color: var(--hint);
-        margin-bottom: 20px;
       }
 
       .issue-card {
         display: grid;
         grid-template-columns: 1.05fr 0.95fr;
         align-items: center;
-        gap: clamp(24px, 4vw, 56px);
+        gap: clamp(20px, 3.6vw, 48px);
         background: var(--surface);
         border: 1px solid var(--rule-strong);
         border-top: 2px solid var(--tan);
         border-radius: 4px;
-        padding: clamp(26px, 4vw, 48px);
+        padding: clamp(24px, 3.4vw, 42px);
         text-decoration: none;
         transition: border-color 0.2s, background-color 0.2s;
       }
@@ -336,34 +299,28 @@ const jsonLd = {
 
       .issue-title {
         font-family: var(--serif);
-        font-size: clamp(42px, 5.2vw, 72px);
+        font-size: clamp(36px, 4.6vw, 62px);
         line-height: 0.98;
         letter-spacing: -0.05em;
         color: var(--tan);
-        margin: 14px 0 16px -0.02em;
+        margin: 10px 0 14px -0.02em;
       }
 
       .issue-dek {
-        font-size: clamp(17px, 1.3vw, 19px);
+        font-size: clamp(16.5px, 1.3vw, 19px);
         line-height: 1.42;
         font-weight: 500;
         color: var(--body);
-        max-width: 48ch;
+        max-width: 46ch;
         text-align: left;
         text-wrap: pretty;
-      }
-
-      .issue-topics {
-        margin-top: 14px;
-        font: 500 14px/1.45 var(--sans);
-        color: var(--dim);
       }
 
       .issue-cta {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        margin-top: 26px;
+        margin-top: 22px;
         font: 700 15px/1.2 var(--sans);
         color: var(--orange);
         transition: color 0.15s, transform 0.15s;
@@ -621,11 +578,12 @@ const jsonLd = {
       @media (max-width: 860px) {
         .issue-card {
           grid-template-columns: 1fr;
-          gap: 20px;
+          gap: 14px;
+          padding: 20px;
         }
         .issue-art {
           order: -1;
-          width: min(100%, 420px);
+          width: min(100%, 270px);
           margin: 0 auto;
         }
         .alert-card {
@@ -657,13 +615,22 @@ const jsonLd = {
         nav {
           gap: 14px;
         }
-        .kicker i,
-        .kicker-lang {
-          display: none;
+        .pub-intro {
+          padding: 14px 0 12px;
         }
-        .upcoming-row {
-          flex-direction: column;
-          gap: 8px;
+        .issues-wrap {
+          padding: 16px 0 28px;
+        }
+        .issue-title {
+          font-size: 34px;
+          margin: 8px 0 10px -0.02em;
+        }
+        .issue-dek {
+          font-size: 16px;
+          line-height: 1.38;
+        }
+        .issue-cta {
+          margin-top: 14px;
         }
         .alert-form {
           flex-direction: column;
@@ -734,34 +701,23 @@ const jsonLd = {
     </header>
 
     <main>
-      <section class="masthead" aria-label="Publication">
-        <div class="kicker">
-          Publication médicale indépendante <i></i> <span class="kicker-lang">FR / EN</span>
-        </div>
-        <h1 class="title">
-          The Impossible Case.
-        </h1>
-        <p class="dek">
-          Récits médicaux authentiques issus de la littérature scientifique, ramenés à l’instant où tout bascule.
+      <div class="pub-intro">
+        <p class="pub-sub">
+          Récits médicaux interactifs adaptés de cas publiés dans des revues à comité de lecture.
         </p>
-      </section>
+      </div>
 
       <section class="issues-wrap" id="issues" aria-label="Numéros">
-        <div class="section-label">Publié</div>
-
         <a class="issue-card" href="/fr/wide-awake/">
           <div>
-            <div class="issue-eyebrow">Numéro 001 · 3 min · FR / EN</div>
-            <h2 class="issue-title">
+            <div class="issue-eyebrow">Numéro 001</div>
+            <h1 class="issue-title">
               Les yeux ouverts.
-            </h2>
+            </h1>
             <p class="issue-dek">
-              Le moniteur évoquait une fibrillation ventriculaire. Le patient, lui, les regardait droit dans les yeux.
+              Deux moniteurs évoquaient une fibrillation ventriculaire. Les deux patients étaient éveillés. Feriez-vous deux fois le même choix&nbsp;?
             </p>
-            <p class="issue-topics">
-              Artéfact de frissons imitant une FV · Double rythme ECG sur greffe cardiaque hétérotopique
-            </p>
-            <span class="issue-cta">Lire le numéro →</span>
+            <span class="issue-cta">Ouvrir le cas → · 3 min</span>
           </div>
           <div class="issue-art">
             <img
@@ -772,28 +728,12 @@ const jsonLd = {
             />
           </div>
         </a>
-
-        <div class="upcoming">
-          <div class="section-label">À paraître</div>
-          <ul class="upcoming-list">
-            <li class="upcoming-row">
-              <div class="upcoming-title">
-                <span class="upcoming-num">002</span>
-                <div>
-                  <div class="upcoming-name">Numéro 002 — En préparation</div>
-                  <p class="upcoming-note">Prochain cas issu de la littérature en cours de vérification clinique.</p>
-                </div>
-              </div>
-              <span class="upcoming-status">Prochainement</span>
-            </li>
-          </ul>
-        </div>
       </section>
 
       <section class="alert-wrap" id="release-alert" aria-labelledby="alert-eyebrow">
         <div class="alert-card">
           <div class="alert-copy">
-            <div class="alert-eyebrow" id="alert-eyebrow">Prochain numéro</div>
+            <div class="alert-eyebrow" id="alert-eyebrow">Numéro 002</div>
             <p>Un seul e-mail à la sortie du Numéro 002. Zéro newsletter hebdomadaire.</p>
           </div>
           <form
@@ -802,12 +742,10 @@ const jsonLd = {
             action="https://buttondown.com/api/emails/embed-subscribe/impossiblecase"
             method="post"
             target="_blank"
-            novalidate
           >
             <label class="sr-only" for="alert-email">Adresse e-mail</label>
             <input type="hidden" name="embed" value="1" />
             <input type="hidden" name="tag" value="fr" />
-            <input class="hp-field" type="text" data-hp="1" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <input
               class="alert-input"
               id="alert-email"
@@ -819,20 +757,20 @@ const jsonLd = {
             />
             <button class="alert-btn" type="submit" id="alert-btn">Me prévenir</button>
           </form>
-          <p class="alert-msg" id="alert-msg" hidden aria-live="polite"></p>
         </div>
       </section>
     </main>
 
     <footer>
       <div class="foot-meta">
-        <span>The Impossible Case · Indépendant &amp; fondé sur la littérature</span>
+        <span>The Impossible Case · Récits médicaux interactifs adaptés de cas publiés</span>
         <span class="foot-disclaimer">À visée pédagogique uniquement — ne constitue pas un avis médical.</span>
       </div>
       <div class="foot-links">
-        <a class="foot-link" href="/editorial/">Éditorial</a>
-        <a class="foot-link" href="/errata/">Errata</a>
+        <a class="foot-link" href="/fr/#issues">Numéros</a>
+        <a class="foot-link" href="/fr/wide-awake/">Numéro 001</a>
         <a class="foot-link" href="/rss.xml">RSS</a>
+        <a class="foot-link" href="/" hreflang="en">EN</a>
         <a
           class="foot-link"
           href="https://www.instagram.com/readimpossiblecase/"
@@ -844,43 +782,5 @@ const jsonLd = {
         </a>
       </div>
     </footer>
-
-    <script is:inline>
-      (function () {
-        const form = document.getElementById('alert-form');
-        if (!form) return;
-        const emailEl = document.getElementById('alert-email');
-        const msg = document.getElementById('alert-msg');
-
-        form.addEventListener('submit', function (e) {
-          const hp = form.querySelector('input[data-hp="1"]');
-          if (hp && hp.value.trim()) {
-            e.preventDefault();
-            msg.hidden = false;
-            msg.dataset.state = 'ok';
-            msg.textContent =
-              'Confirmez dans l’onglet qui vient de s’ouvrir puis dans votre boîte mail pour le Numéro 002.';
-            form.reset();
-            return;
-          }
-          const email = emailEl.value.trim();
-          if (!emailEl.checkValidity() || !email) {
-            e.preventDefault();
-            msg.hidden = false;
-            msg.dataset.state = 'err';
-            msg.textContent = 'Veuillez saisir une adresse e-mail valide.';
-            emailEl.focus();
-            return;
-          }
-          msg.hidden = false;
-          msg.dataset.state = 'ok';
-          msg.textContent =
-            'Confirmez dans l’onglet qui vient de s’ouvrir puis dans votre boîte mail pour le Numéro 002.';
-          setTimeout(function () {
-            form.reset();
-          }, 300);
-        });
-      })();
-    </script>
   </body>
 </html>

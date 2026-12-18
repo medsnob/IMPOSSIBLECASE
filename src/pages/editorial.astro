@@ -8,9 +8,9 @@ const latestIssue = publishedIssues[0];
 const siteUrl = 'https://www.readimpossiblecase.com';
 const canonicalUrl = `${siteUrl}/editorial/`;
 const ogImageUrl = `${siteUrl}/images/og-wide-awake.jpg`;
-const pageTitle = 'Editorial Standards — The Impossible Case';
+const pageTitle = 'Editorial & Authorship — The Impossible Case';
 const pageDescription =
-  'Aims, primary-literature provenance, human editorial verification, AI tooling disclosure, and public corrections policy for The Impossible Case.';
+  'Interactive medical stories adapted from peer-reviewed case reports — editorial method, primary-source verification, authorship, and corrections.';
 
 const latestSourcesCitation = latestIssue
   ? latestIssue.en.primarySources
@@ -22,7 +22,7 @@ const latestSourcesCitation = latestIssue
   : '';
 
 const copyableCitation = latestIssue
-  ? `The Impossible Case, Issue ${latestIssue.number} (v${latestIssue.version}, ${latestIssue.publishedAt}): "${latestIssue.en.title}." Primary literature: ${latestSourcesCitation}. ${siteUrl}${latestIssue.url}`
+  ? `Hamadi M. "${latestIssue.en.title}." The Impossible Case, Issue ${latestIssue.number} (${latestIssue.publishedAt}). Adapted from: ${latestSourcesCitation}. ${siteUrl}${latestIssue.url}`
   : `The Impossible Case. ${siteUrl}/`;
 
 const jsonLd = {
@@ -621,117 +621,83 @@ const jsonLd = {
     </header>
 
     <main>
-      <section class="masthead" aria-label="Editorial Standards and Governance">
+      <section class="masthead" aria-label="Editorial and Authorship">
         <div class="kicker">
-          Governance <i></i> Editorial Standards
+          Editorial <i></i> Authorship &amp; Verification
         </div>
         <h1 class="title">
-          Editorial Standards.
+          Editorial Note.
         </h1>
         <p class="dek">
-          How each issue is selected, verified against primary clinical literature, illustrated without patient-identifying media, and maintained after publication.
+          Interactive medical stories adapted from peer-reviewed case reports — verified line by line against primary manuscripts and open to public correction.
         </p>
       </section>
 
-      <section class="policy-wrap" aria-label="Standards and Policies">
+      <section class="policy-wrap" aria-label="Editorial Process and Authorship">
         <article class="policy-card">
-          <div class="policy-eyebrow">01 · Aims &amp; Scope</div>
-          <h2 class="policy-title">Peer-reviewed cases, reconstructed for clinical reasoning</h2>
+          <div class="policy-eyebrow">01 · Selection &amp; Adaptation</div>
+          <h2 class="policy-title">How cases are chosen from the literature</h2>
           <div class="policy-copy">
             <p>
-              <strong>The Impossible Case</strong> is an independent bilingual (English and French) medical documentary publication dissecting extraordinary cases where bedside presentation, waveform interpretation, and physiology diverge from textbook expectation.
+              <strong>The Impossible Case</strong> publishes interactive medical stories adapted from peer-reviewed case reports. Each issue starts with a published clinical observation where bedside findings, waveforms, or physiology appear to contradict what clinicians expect to see.
             </p>
             <p>
-              Every issue centers on authenticated peer-reviewed literature paired with interactive physiology or ECG exploration designed to test clinical hypotheses rather than spoil the mechanism upfront.
+              Narrative beats are structured so readers weigh the dilemma before seeing the explanation, paired with original schematics built strictly from published findings—never copied clinical photographs or patient-identifying details.
             </p>
           </div>
           <ul class="policy-list">
             <li class="policy-item">
-              <span class="policy-tag">Patient Dignity</span>
-              No copied journal clinical photographs, identifiable patient imagery, or sensationalized case framing. Diagrams and visual models are original educational reconstructions derived strictly from published measurements and anatomical descriptions.
+              <span class="policy-tag">Patient Privacy</span>
+              No identifiable patient imagery or journal clinical photographs are reproduced. Rhythm and anatomical diagrams are original educational illustrations based on published descriptions.
             </li>
             <li class="policy-item">
-              <span class="policy-tag">Zero Paywall</span>
-              All issues, bilingual editions, source ledgers, and interactive tools are published openly without ads, tracking banners, or subscription walls.
+              <span class="policy-tag">Open Access</span>
+              Every issue, bilingual edition (English and French), source ledger, and diagram is readable without subscriptions, ads, or paywalls.
             </li>
           </ul>
         </article>
 
         <article class="policy-card">
-          <div class="policy-eyebrow">02 · Source Provenance &amp; Verification</div>
-          <h2 class="policy-title">Human editorial verification, clinical precision &amp; tooling disclosure</h2>
+          <div class="policy-eyebrow">02 · Verification &amp; Authorship</div>
+          <h2 class="policy-title">Grounded against original manuscripts</h2>
           <div class="policy-copy">
             <p>
-              Every published claim in our <a class="policy-link" href="/errata/#provenance">Editorial &amp; Provenance Ledger</a> is audited against its primary paper—including page numbers, figures, DOIs, and guideline editions—and explicitly labeled so readers know what comes directly from the chart versus educational synthesis.
+              Every timeline, heart rate, ECG lead finding, and diagnostic distinction in an issue is checked directly against the primary published paper—including page numbers, figures, Visual Summaries, and DOIs—and documented in our{' '}
+              <a class="policy-link" href="/errata/#provenance">Sources &amp; Provenance Ledger</a>.
+            </p>
+            <p>
+              <strong>Author:</strong> Written and researched by <strong>Mohamed Hamadi</strong> — Medical student, Faculty of Medicine, Pharmacy and Dentistry of Fès (FMPDF), Morocco. Independent physician reviewers will be credited by name only when they participate in reviewing a given issue.
             </p>
           </div>
           <ul class="policy-list">
             <li class="policy-item">
-              <span class="policy-tag">Reported</span>
-              Clinical facts, timings, ECG rates, interventions, and patient outcomes documented directly in the cited peer-reviewed case report.
+              <span class="policy-tag">Reported Facts</span>
+              Clinical timelines, symptoms, ECG rates, interventions, and outcomes documented directly in the cited case reports.
             </li>
             <li class="policy-item">
-              <span class="policy-tag">Derived</span>
-              Original anatomical schematics, rhythm simulations, or physiological models reconstructed strictly from published spatial or quantitative data.
+              <span class="policy-tag">Original Diagrams</span>
+              Interactive conceptual rhythm and chest schematics constructed to visualize spatial relationships described in the primary literature.
             </li>
             <li class="policy-item">
-              <span class="policy-tag">Discrepancy</span>
-              Explicit timeline distinctions or nuances between initial presentation and follow-up reports (for instance, arrival rhythm vs. subsequent documented events).
-            </li>
-            <li class="policy-item">
-              <span class="policy-tag">Signal Physics &amp; Vector Standards</span>
-              ECG discussions specify bandwidth collisions (such as shivering at 5–15 Hz overlapping P-wave 5–30 Hz and QRS 10–50 Hz frequencies) and vector localization rules (femoral pulse artifact spares Lead I; isolated Lead I distortion implicates LA–RA; P waves confined to V1 raise artifact suspicion; bedside troubleshooting pairs RL/LL torso repositioning with light skin abrasion).
-            </li>
-            <li class="policy-item">
-              <span class="policy-tag">Terminology Guardrails</span>
-              Ventricular fibrillation (VF) is defined strictly as uncontrolled ventricular muscle firing incompatible with systemic perfusion—never as a rapid irregular heartbeat. In future issues, Ashman beats in atrial fibrillation are never termed premature, DDD pacing spikes are tied explicitly to absent intrinsic sensing, and awake rhythm traps explicitly contrast artifact or heterotopic dual-rhythm against witnessed immediate-shock VF and CPR-induced consciousness.
-            </li>
-            <li class="policy-item">
-              <span class="policy-tag">2-Stage Forced Commitment</span>
-              Clinical pauses separate observation from synthesis: Gate 1 (Descriptive Eyes) tests raw waveform reading before clinical framing, and Gate 2 (Diagnostic Eyes) tests perfusion correlation and anti-anchoring judgment.
-            </li>
-            <li class="policy-item">
-              <span class="policy-tag">AI &amp; Tooling Disclosure</span>
-              Modern software and AI tools may assist with static-site engineering, layout scaffolding, and bilingual phrasing drafts. Every clinical claim, physiological explanation, citation, DOI link, and timeline nuance is independently verified by a human editor against the primary peer-reviewed PDF prior to publication.
-            </li>
-            <li class="policy-item">
-              <span class="policy-tag">Non-Medical-Advice Scope</span>
-              All publications are intended solely for medical education, diagnostic curiosity, and critical reading of the literature. Nothing on this site constitutes medical advice or directs clinical resuscitation or emergency care.
+              <span class="policy-tag">Educational Scope</span>
+              The Impossible Case is an independent medical-education publication and is not itself a peer-reviewed journal. Nothing on this site constitutes medical advice or guides emergency care.
             </li>
           </ul>
-        </article>
-
-        <article class="policy-card">
-          <div class="policy-eyebrow">03 · Corrections &amp; Version Control</div>
-          <h2 class="policy-title">Semantic versioning &amp; permanent public errata</h2>
-          <div class="policy-copy">
-            <p>
-              Errors in clinical storytelling erode trust silently if edits are pushed invisibly. Every published issue carries a semantic version (<code>MAJOR.MINOR.PATCH</code>), and any clinical, statistical, timeline, or citation correction increments the version and records a permanent entry on the <a class="policy-link" href="/errata/">Public Errata &amp; Correction Log</a>.
-            </p>
-            <p>
-              To report a factual discrepancy, broken primary citation, or security issue, contact{' '}
-              <a class="policy-link" href="mailto:hello@readimpossiblecase.com">
-                hello@readimpossiblecase.com
-              </a>
-              , or follow updates via our{' '}
-              <a class="policy-link" href="/rss.xml">
-                RSS feed
-              </a>
-              .
-            </p>
-          </div>
         </article>
 
         <article class="policy-card" id="provenance-summary">
-          <div class="policy-eyebrow">04 · Provenance Summary &amp; Citation</div>
-          <h2 class="policy-title">How claims, models, and errata versions stay synchronized</h2>
+          <div class="policy-eyebrow">03 · Submitting Errata &amp; Citation</div>
+          <h2 class="policy-title">Public corrections &amp; academic reference</h2>
           <div class="policy-copy">
             <p>
-              Every issue entry is tracked in a single typed manifest that pairs bilingual metadata with primary case-report citations, explicit <code>reported</code> vs. <code>derived</code> vs. <code>discrepancy</code> provenance notes, and semantic errata versions rendered directly on{' '}
-              <a class="policy-link" href="/errata/#provenance">
-                /errata/#provenance
+              If you spot a clinical ambiguity, timeline discrepancy, or broken citation, write to{' '}
+              <a class="policy-link" href="mailto:hello@readimpossiblecase.com">
+                hello@readimpossiblecase.com
               </a>
-              .
+              . Substantive updates are logged openly on the{' '}
+              <a class="policy-link" href="/errata/">Public Errata Log</a>{' '}
+              and syndicated via{' '}
+              <a class="policy-link" href="/rss.xml">RSS</a>.
             </p>
           </div>
 
@@ -788,7 +754,7 @@ const jsonLd = {
     </script>
 
     <footer>
-      <span>The Impossible Case · Independent &amp; literature-grounded</span>
+      <span>The Impossible Case · Interactive medical stories adapted from peer-reviewed case reports · Educational use only</span>
       <div class="foot-links">
         <a class="foot-link" href="/">Issues</a>
         <a class="foot-link" href="/editorial/" aria-current="page">Editorial</a>

@@ -8,7 +8,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: 'The Impossible Case',
     description:
-      'Peer-reviewed medical cases dissected through primary literature and interactive physiology.',
+      'Interactive medical stories adapted from peer-reviewed case reports.',
     site: context.site ?? 'https://www.readimpossiblecase.com/',
     xmlns: {
       atom: 'http://www.w3.org/2005/Atom',
