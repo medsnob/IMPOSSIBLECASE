@@ -442,10 +442,133 @@ const jsonLd = {
         color: var(--hint);
       }
 
+      .upcoming-note {
+        margin-top: 4px;
+        font: 400 15px/1.45 var(--sans);
+        color: var(--dim);
+      }
+
       .upcoming-status {
         font: 500 14px/1.2 var(--sans);
         color: var(--dim);
         white-space: nowrap;
+      }
+
+      /* Release Alert Strip */
+      .alert-wrap {
+        width: min(1180px, 90%);
+        margin: 0 auto 48px;
+      }
+
+      .alert-card {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 18px 32px;
+        background: var(--surface);
+        border: 1px solid var(--rule);
+        border-radius: 4px;
+        padding: 20px 24px;
+      }
+
+      .alert-eyebrow {
+        font: 500 14px/1.3 var(--mono);
+        color: var(--hint);
+      }
+
+      .alert-copy p {
+        margin-top: 6px;
+        font: 500 15px/1.45 var(--sans);
+        color: var(--ink);
+        max-width: 52ch;
+      }
+
+      .alert-form {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: nowrap;
+      }
+
+      .hp-field {
+        position: absolute;
+        left: -9999px;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .alert-input {
+        min-width: 220px;
+        height: 40px;
+        padding: 0 12px;
+        background: var(--coal);
+        border: 1px solid var(--rule-strong);
+        border-radius: 3px;
+        font: 400 14px/1 var(--mono);
+        color: var(--tan);
+      }
+
+      .alert-input::placeholder {
+        color: var(--dim);
+      }
+
+      .alert-input:focus-visible {
+        outline: 2px solid var(--orange);
+        outline-offset: 2px;
+        border-color: var(--orange);
+      }
+
+      .alert-btn {
+        height: 40px;
+        padding: 0 16px;
+        background: var(--coal);
+        border: 1px solid var(--rule-strong);
+        border-radius: 3px;
+        font: 600 14px/1 var(--sans);
+        color: var(--tan);
+        white-space: nowrap;
+        cursor: pointer;
+        transition: border-color 0.15s, color 0.15s;
+      }
+
+      .alert-btn:hover,
+      .alert-btn:focus-visible {
+        border-color: var(--orange);
+        color: var(--orange);
+      }
+
+      .alert-btn:disabled {
+        opacity: 0.55;
+        cursor: wait;
+      }
+
+      .alert-msg {
+        grid-column: 1 / -1;
+        margin: 0;
+        font: 500 14px/1.4 var(--mono);
+        color: var(--hint);
+      }
+
+      .alert-msg[data-state='ok'] {
+        color: var(--tan);
+      }
+
+      .alert-msg[data-state='err'] {
+        color: var(--orange-soft);
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
       }
 
       /* Footer */
@@ -462,6 +585,17 @@ const jsonLd = {
         font-size: 14px;
         line-height: 1.45;
         color: var(--dim);
+      }
+
+      .foot-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .foot-disclaimer {
+        font-size: 14px;
+        color: var(--hint);
       }
 
       .foot-link {
@@ -494,6 +628,9 @@ const jsonLd = {
           width: min(100%, 420px);
           margin: 0 auto;
         }
+        .alert-card {
+          grid-template-columns: 1fr;
+        }
       }
 
       @media (max-width: 767px) {
@@ -523,6 +660,18 @@ const jsonLd = {
         .kicker i,
         .kicker-lang {
           display: none;
+        }
+        .upcoming-row {
+          flex-direction: column;
+          gap: 8px;
+        }
+        .alert-form {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .alert-input,
+        .alert-btn {
+          width: 100%;
         }
       }
 
@@ -630,24 +779,47 @@ const jsonLd = {
             <li class="upcoming-row">
               <div class="upcoming-title">
                 <span class="upcoming-num">002</span>
-                <span class="upcoming-name">Forthcoming</span>
+                <div>
+                  <div class="upcoming-name">Issue 002 — In preparation</div>
+                  <p class="upcoming-note">Next peer-reviewed case currently in clinical verification.</p>
+                </div>
               </div>
-              <span class="upcoming-status">In preparation</span>
-            </li>
-            <li class="upcoming-row">
-              <div class="upcoming-title">
-                <span class="upcoming-num">003</span>
-                <span class="upcoming-name">Forthcoming</span>
-              </div>
-              <span class="upcoming-status">In preparation</span>
+              <span class="upcoming-status">Forthcoming</span>
             </li>
           </ul>
+        </div>
+      </section>
+
+      <section class="alert-wrap" id="release-alert" aria-labelledby="alert-eyebrow">
+        <div class="alert-card">
+          <div class="alert-copy">
+            <div class="alert-eyebrow" id="alert-eyebrow">Next issue</div>
+            <p>One email when Issue 002 drops. No weekly digests, no noise.</p>
+          </div>
+          <form class="alert-form" id="alert-form" novalidate>
+            <label class="sr-only" for="alert-email">Email address</label>
+            <input class="hp-field" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <input
+              class="alert-input"
+              id="alert-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+              placeholder="you@hospital.org"
+            />
+            <button class="alert-btn" type="submit" id="alert-btn">Notify me</button>
+          </form>
+          <p class="alert-msg" id="alert-msg" hidden aria-live="polite"></p>
         </div>
       </section>
     </main>
 
     <footer>
-      <span>The Impossible Case · Independent &amp; literature-grounded</span>
+      <div class="foot-meta">
+        <span>The Impossible Case · Independent &amp; literature-grounded</span>
+        <span class="foot-disclaimer">For medical education only — not clinical advice.</span>
+      </div>
       <div class="foot-links">
         <a class="foot-link" href="/editorial/">Editorial</a>
         <a class="foot-link" href="/errata/">Errata</a>
@@ -663,5 +835,65 @@ const jsonLd = {
         </a>
       </div>
     </footer>
+
+    <script is:inline>
+      (function () {
+        const SUBSCRIBE_ENDPOINT = '';
+        const form = document.getElementById('alert-form');
+        if (!form) return;
+        const emailEl = document.getElementById('alert-email');
+        const btn = document.getElementById('alert-btn');
+        const msg = document.getElementById('alert-msg');
+
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const hp = form.querySelector('input[name="website"]');
+          if (hp && hp.value.trim()) {
+            msg.hidden = false;
+            msg.dataset.state = 'ok';
+            msg.textContent = 'Added. You will receive one email when Issue 002 publishes.';
+            form.reset();
+            return;
+          }
+          const email = emailEl.value.trim();
+          if (!emailEl.checkValidity() || !email) {
+            msg.hidden = false;
+            msg.dataset.state = 'err';
+            msg.textContent = 'Enter a valid email address.';
+            emailEl.focus();
+            return;
+          }
+          if (!SUBSCRIBE_ENDPOINT) {
+            msg.hidden = false;
+            msg.dataset.state = 'ok';
+            msg.textContent = 'Release alerts go live once SUBSCRIBE_ENDPOINT is configured; follow updates via /rss.xml.';
+            form.reset();
+            return;
+          }
+          btn.disabled = true;
+          btn.textContent = 'Sending...';
+          msg.hidden = true;
+          try {
+            const res = await fetch(SUBSCRIBE_ENDPOINT, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({ email: email, lang: 'en', page: '/' }),
+            });
+            if (!res.ok) throw new Error('Request failed');
+            msg.hidden = false;
+            msg.dataset.state = 'ok';
+            msg.textContent = 'Added. You will receive one email when Issue 002 publishes.';
+            form.reset();
+          } catch {
+            msg.hidden = false;
+            msg.dataset.state = 'err';
+            msg.textContent = 'Subscription failed right now — you can follow releases via /rss.xml.';
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Notify me';
+          }
+        });
+      })();
+    </script>
   </body>
 </html>

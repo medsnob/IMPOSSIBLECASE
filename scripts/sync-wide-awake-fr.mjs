@@ -21,14 +21,14 @@ function main() {
   html = replaceExact(html, '<html lang="en">', '<html lang="fr">', 'html lang');
   html = replaceExact(
     html,
-    '<title>Wide Awake — The Impossible Case</title>',
-    '<title>Les yeux ouverts — The Impossible Case</title>',
+    '<title>Wide Awake — Shivering Artifact vs. Dual-Heart VF | The Impossible Case</title>',
+    '<title>Les yeux ouverts — Artéfact de frissons vs double cœur sur ECG | The Impossible Case</title>',
     'title'
   );
   html = replaceExact(
     html,
-    '<meta name="description" content="Two conscious patients, two rhythms: shivering artifact versus a heterotopic heart transplant.">',
-    '<meta name="description" content="Deux patients conscients, deux rythmes\u00A0: artéfact de frissons contre greffe cardiaque hétérotopique.">',
+    '<meta name="description" content="Awake ventricular fibrillation on ECG: two peer-reviewed cases comparing 5–15 Hz shivering artifact with polymorphic VT in a heterotopic heart transplant on single-lead vs 12-lead ECG.">',
+    '<meta name="description" content="Patient conscient en fibrillation ventriculaire sur ECG\u00A0: deux cas publiés comparant l’artéfact de tremblement à la tachycardie ventriculaire d’une transplantation cardiaque hétérotopique sur ECG 12 dérivations.">',
     'meta description'
   );
   html = replaceExact(
@@ -40,8 +40,8 @@ function main() {
 
   html = replaceExact(
     html,
-    `<meta property="og:title" content="Wide Awake — The Impossible Case">
-<meta property="og:description" content="Two conscious patients, two rhythms: shivering artifact versus a heterotopic heart transplant.">
+    `<meta property="og:title" content="Wide Awake — Shivering Artifact vs. Dual-Heart VF | The Impossible Case">
+<meta property="og:description" content="Awake ventricular fibrillation on ECG: two peer-reviewed cases comparing 5–15 Hz shivering artifact with polymorphic VT in a heterotopic heart transplant on single-lead vs 12-lead ECG.">
 <meta property="og:url" content="https://www.readimpossiblecase.com/wide-awake/">
 <meta property="og:image" content="https://www.readimpossiblecase.com/images/og-wide-awake.jpg">
 <meta property="og:image:width" content="1200">
@@ -49,15 +49,15 @@ function main() {
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Wide Awake — The Impossible Case">
-<meta name="twitter:description" content="Two conscious patients, two rhythms: shivering artifact versus a heterotopic heart transplant.">
+<meta name="twitter:title" content="Wide Awake — Shivering Artifact vs. Dual-Heart VF | The Impossible Case">
+<meta name="twitter:description" content="Awake ventricular fibrillation on ECG: two peer-reviewed cases comparing 5–15 Hz shivering artifact with polymorphic VT in a heterotopic heart transplant on single-lead vs 12-lead ECG.">
 <meta name="twitter:image" content="https://www.readimpossiblecase.com/images/og-wide-awake.jpg">
 <meta name="citation_title" content="Wide Awake">
 <meta name="citation_publication_date" content="2026/12/17">
 <meta name="citation_language" content="en">
 <meta name="citation_public_url" content="https://www.readimpossiblecase.com/wide-awake/">`,
-    `<meta property="og:title" content="Les yeux ouverts — The Impossible Case">
-<meta property="og:description" content="Deux patients conscients, deux rythmes\u00A0: artéfact de frissons contre greffe cardiaque hétérotopique.">
+    `<meta property="og:title" content="Les yeux ouverts — Artéfact de frissons vs double cœur sur ECG | The Impossible Case">
+<meta property="og:description" content="Patient conscient en fibrillation ventriculaire sur ECG\u00A0: deux cas publiés comparant l’artéfact de tremblement à la tachycardie ventriculaire d’une transplantation cardiaque hétérotopique sur ECG 12 dérivations.">
 <meta property="og:url" content="https://www.readimpossiblecase.com/fr/wide-awake/">
 <meta property="og:image" content="https://www.readimpossiblecase.com/images/og-wide-awake-fr.jpg">
 <meta property="og:image:width" content="1200">
@@ -65,8 +65,8 @@ function main() {
 <meta property="og:locale" content="fr_FR">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Les yeux ouverts — The Impossible Case">
-<meta name="twitter:description" content="Deux patients conscients, deux rythmes\u00A0: artéfact de frissons contre greffe cardiaque hétérotopique.">
+<meta name="twitter:title" content="Les yeux ouverts — Artéfact de frissons vs double cœur sur ECG | The Impossible Case">
+<meta name="twitter:description" content="Patient conscient en fibrillation ventriculaire sur ECG\u00A0: deux cas publiés comparant l’artéfact de tremblement à la tachycardie ventriculaire d’une transplantation cardiaque hétérotopique sur ECG 12 dérivations.">
 <meta name="twitter:image" content="https://www.readimpossiblecase.com/images/og-wide-awake-fr.jpg">
 <meta name="citation_title" content="Les yeux ouverts">
 <meta name="citation_publication_date" content="2026/12/17">
@@ -87,7 +87,7 @@ function main() {
       "@type": "MedicalScholarlyArticle",
       "@id": "https://www.readimpossiblecase.com/fr/wide-awake/#article",
       "headline": "Les yeux ouverts",
-      "description": "Deux patients conscients, deux rythmes\\u00A0: artéfact de frissons contre greffe cardiaque hétérotopique.",
+      "description": "Patient conscient en fibrillation ventriculaire sur ECG\\u00A0: deux cas publiés comparant l’artéfact de tremblement à la tachycardie ventriculaire d’une transplantation cardiaque hétérotopique sur ECG 12 dérivations.",
       "url": "https://www.readimpossiblecase.com/fr/wide-awake/",
       "mainEntityOfPage": {
         "@type": "WebPage",
@@ -118,8 +118,16 @@ function main() {
         }
       },
       "about": [
-        "Artéfact de frissons imitant une fibrillation ventriculaire sur ECG",
-        "Électrocardiogramme à double rythme après greffe cardiaque hétérotopique"
+        "Artéfact de tremblement imitant une fibrillation ventriculaire sur ECG",
+        "Patient conscient en fibrillation ventriculaire sur ECG",
+        "Transplantation cardiaque hétérotopique et tachycardie ventriculaire polymorphe",
+        "Comparaison ECG monocanal et ECG 12 dérivations"
+      ],
+      "keywords": [
+        "artefact tremblement fibrillation ventriculaire",
+        "patient conscient fibrillation ventriculaire ECG",
+        "transplantation cardiaque hétérotopique tachycardie ventriculaire",
+        "ECG 12 dérivations"
       ],
       "citation": [
         "Abdelghani et al., Heart Views 2021, DOI: 10.4103/HEARTVIEWS.HEARTVIEWS_221_20",
@@ -194,6 +202,34 @@ function main() {
 
   html = replaceExact(
     html,
+    '<button type="button" class="diag-copy-btn" data-act="copy-diag" id="copy-diag">Copy diagram link</button>',
+    '<button type="button" class="diag-copy-btn" data-act="copy-diag" id="copy-diag">Copier le lien du schéma</button>',
+    'copy diagram link button'
+  );
+
+  html = replaceExact(
+    html,
+    `<span class="eyebrow" id="alert-eyebrow">Next issue</span>
+        <p id="alert-line">One email when Issue 002 drops. No weekly digests, no noise.</p>
+      </div>
+      <form class="alert-form" id="alert-form" novalidate>
+        <label class="sr-only" for="alert-email" id="alert-email-lbl">Email address</label>
+        <input class="hp-field" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input class="alert-input" id="alert-email" name="email" type="email" autocomplete="email" required placeholder="you@hospital.org">
+        <button class="alert-btn" type="submit" id="alert-btn">Notify me</button>`,
+    `<span class="eyebrow" id="alert-eyebrow">Prochain numéro</span>
+        <p id="alert-line">Un seul e-mail à la sortie du Numéro 002. Zéro newsletter hebdomadaire.</p>
+      </div>
+      <form class="alert-form" id="alert-form" novalidate>
+        <label class="sr-only" for="alert-email" id="alert-email-lbl">Adresse e-mail</label>
+        <input class="hp-field" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input class="alert-input" id="alert-email" name="email" type="email" autocomplete="email" required placeholder="vous@chu.fr">
+        <button class="alert-btn" type="submit" id="alert-btn">Me prévenir</button>`,
+    'release alert strip'
+  );
+
+  html = replaceExact(
+    html,
     `<span class="eyebrow" id="cite-heading">Cite this issue</span>
       <div class="cite-controls">
         <div class="cite-fmt" role="group" id="cite-fmt-group" aria-label="Citation format">
@@ -202,6 +238,7 @@ function main() {
           <button type="button" data-act="cite-fmt" data-fmt="bibtex" aria-pressed="false" id="cite-fmt-bibtex">BibTeX</button>
         </div>
         <button type="button" class="cite-copy-btn" data-act="cite-copy" id="cite-copy">Copy citation</button>
+        <button type="button" class="cite-copy-btn" data-act="share-case" id="share-case">Share this case</button>
       </div>`,
     `<span class="eyebrow" id="cite-heading">Citer ce numéro</span>
       <div class="cite-controls">
@@ -211,6 +248,7 @@ function main() {
           <button type="button" data-act="cite-fmt" data-fmt="bibtex" aria-pressed="false" id="cite-fmt-bibtex">BibTeX</button>
         </div>
         <button type="button" class="cite-copy-btn" data-act="cite-copy" id="cite-copy">Copier la citation</button>
+        <button type="button" class="cite-copy-btn" data-act="share-case" id="share-case">Partager ce cas</button>
       </div>`,
     'cite block labels'
   );
@@ -225,9 +263,13 @@ function main() {
   html = replaceExact(
     html,
     `<span id="foot-left">The Impossible Case · Issue 001 · @readimpossiblecase</span>
+    <span class="foot-disclaimer" id="foot-disclaimer">For medical education only — not clinical advice.</span>
+  </div>
   <div class="foot-actions">
     <a href="/" id="foot-all"></a>`,
     `<span id="foot-left">The Impossible Case · Numéro 001 · @readimpossiblecase</span>
+    <span class="foot-disclaimer" id="foot-disclaimer">À visée pédagogique uniquement — ne constitue pas un avis médical.</span>
+  </div>
   <div class="foot-actions">
     <a href="/fr/" id="foot-all"></a>`,
     'footer links'

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="dark">
-<title>Les yeux ouverts — The Impossible Case</title>
+<title>Les yeux ouverts — Artéfact de frissons vs double cœur sur ECG | The Impossible Case</title>
 <link rel="icon" type="image/png" href="/IC_Obsidian.png">
 <link rel="apple-touch-icon" href="/IC_Obsidian.png">
-<meta name="description" content="Deux patients conscients, deux rythmes : artéfact de frissons contre greffe cardiaque hétérotopique.">
+<meta name="description" content="Patient conscient en fibrillation ventriculaire sur ECG : deux cas publiés comparant l’artéfact de tremblement à la tachycardie ventriculaire d’une transplantation cardiaque hétérotopique sur ECG 12 dérivations.">
 <link rel="canonical" href="https://www.readimpossiblecase.com/fr/wide-awake/">
 <link rel="alternate" hreflang="en" href="https://www.readimpossiblecase.com/wide-awake/">
 <link rel="alternate" hreflang="fr" href="https://www.readimpossiblecase.com/fr/wide-awake/">
@@ -16,8 +16,8 @@
 <link rel="alternate" type="application/rss+xml" title="The Impossible Case RSS" href="https://www.readimpossiblecase.com/rss.xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="The Impossible Case">
-<meta property="og:title" content="Les yeux ouverts — The Impossible Case">
-<meta property="og:description" content="Deux patients conscients, deux rythmes : artéfact de frissons contre greffe cardiaque hétérotopique.">
+<meta property="og:title" content="Les yeux ouverts — Artéfact de frissons vs double cœur sur ECG | The Impossible Case">
+<meta property="og:description" content="Patient conscient en fibrillation ventriculaire sur ECG : deux cas publiés comparant l’artéfact de tremblement à la tachycardie ventriculaire d’une transplantation cardiaque hétérotopique sur ECG 12 dérivations.">
 <meta property="og:url" content="https://www.readimpossiblecase.com/fr/wide-awake/">
 <meta property="og:image" content="https://www.readimpossiblecase.com/images/og-wide-awake-fr.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,8 +25,8 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Les yeux ouverts — The Impossible Case">
-<meta name="twitter:description" content="Deux patients conscients, deux rythmes : artéfact de frissons contre greffe cardiaque hétérotopique.">
+<meta name="twitter:title" content="Les yeux ouverts — Artéfact de frissons vs double cœur sur ECG | The Impossible Case">
+<meta name="twitter:description" content="Patient conscient en fibrillation ventriculaire sur ECG : deux cas publiés comparant l’artéfact de tremblement à la tachycardie ventriculaire d’une transplantation cardiaque hétérotopique sur ECG 12 dérivations.">
 <meta name="twitter:image" content="https://www.readimpossiblecase.com/images/og-wide-awake-fr.jpg">
 <meta name="citation_title" content="Les yeux ouverts">
 <meta name="citation_publication_date" content="2026/12/17">
@@ -42,7 +42,7 @@
       "@type": "MedicalScholarlyArticle",
       "@id": "https://www.readimpossiblecase.com/fr/wide-awake/#article",
       "headline": "Les yeux ouverts",
-      "description": "Deux patients conscients, deux rythmes\u00A0: artéfact de frissons contre greffe cardiaque hétérotopique.",
+      "description": "Patient conscient en fibrillation ventriculaire sur ECG\u00A0: deux cas publiés comparant l’artéfact de tremblement à la tachycardie ventriculaire d’une transplantation cardiaque hétérotopique sur ECG 12 dérivations.",
       "url": "https://www.readimpossiblecase.com/fr/wide-awake/",
       "mainEntityOfPage": {
         "@type": "WebPage",
@@ -73,8 +73,16 @@
         }
       },
       "about": [
-        "Artéfact de frissons imitant une fibrillation ventriculaire sur ECG",
-        "Électrocardiogramme à double rythme après greffe cardiaque hétérotopique"
+        "Artéfact de tremblement imitant une fibrillation ventriculaire sur ECG",
+        "Patient conscient en fibrillation ventriculaire sur ECG",
+        "Transplantation cardiaque hétérotopique et tachycardie ventriculaire polymorphe",
+        "Comparaison ECG monocanal et ECG 12 dérivations"
+      ],
+      "keywords": [
+        "artefact tremblement fibrillation ventriculaire",
+        "patient conscient fibrillation ventriculaire ECG",
+        "transplantation cardiaque hétérotopique tachycardie ventriculaire",
+        "ECG 12 dérivations"
       ],
       "citation": [
         "Abdelghani et al., Heart Views 2021, DOI: 10.4103/HEARTVIEWS.HEARTVIEWS_221_20",
@@ -397,13 +405,16 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:nowrap;flex-shrink:0}
 }
 #lang:hover,#lang:focus-visible{border-color:var(--orange);color:var(--orange)}
 #readbar{
-  position:absolute;
+  position:fixed;
+  top:0;
   left:0;
-  bottom:-1px;
+  width:100%;
   height:2px;
-  width:0%;
-  background:var(--tan);
-  transition:width .08s linear;
+  z-index:60;
+  background:var(--orange);
+  transform-origin:0 50%;
+  transform:scaleX(0);
+  will-change:transform;
   pointer-events:none;
 }
 
@@ -792,14 +803,33 @@ details.clin-note[open] .clin-note-body{
   border:1px solid var(--rule-strong);
   border-radius:6px;
   padding:clamp(18px,3.2vw,32px);
+  scroll-margin-top:76px;
 }
 .diagram-head{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:12px;
+  gap:10px 16px;
   flex-wrap:wrap;
   margin-bottom:14px;
+}
+.diag-copy-btn{
+  border:1px solid var(--rule-strong);
+  border-radius:3px;
+  padding:6px 11px;
+  font:500 14px/1.2 var(--mono);
+  color:var(--hint);
+  background:var(--coal);
+  white-space:nowrap;
+  transition:border-color .15s,color .15s;
+}
+.diag-copy-btn:hover,.diag-copy-btn:focus-visible{
+  border-color:var(--orange);
+  color:var(--tan);
+}
+.diag-copy-btn[data-copied="true"]{
+  border-color:var(--orange);
+  color:var(--orange);
 }
 .diagram-controls{
   display:flex;
@@ -1037,6 +1067,95 @@ details.clin-note[open] .clin-note-body{
 }
 .safety strong{color:var(--tan)}
 
+/* Whisper-quiet release alert strip */
+.alert-strip{
+  width:min(1180px,90%);
+  margin:0 auto;
+  border-top:1px solid var(--rule);
+  padding:28px 0;
+}
+.alert-inner{
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  gap:18px 32px;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:3px;
+  padding:20px 22px;
+}
+.alert-copy p{
+  margin:6px 0 0;
+  font:500 15px/1.45 var(--sans);
+  color:var(--ink);
+  max-width:52ch;
+}
+.alert-form{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:nowrap;
+}
+.hp-field{
+  position:absolute;
+  left:-9999px;
+  width:1px;
+  height:1px;
+  opacity:0;
+  pointer-events:none;
+}
+.alert-input{
+  min-width:220px;
+  height:40px;
+  padding:0 12px;
+  background:var(--coal);
+  border:1px solid var(--rule-strong);
+  border-radius:3px;
+  font:400 14px/1 var(--mono);
+  color:var(--tan);
+}
+.alert-input::placeholder{color:var(--dim)}
+.alert-input:focus-visible{
+  outline:2px solid var(--orange);
+  outline-offset:2px;
+  border-color:var(--orange);
+}
+.alert-btn{
+  height:40px;
+  padding:0 16px;
+  border:1px solid var(--rule-strong);
+  border-radius:3px;
+  background:var(--coal);
+  font:600 14px/1 var(--sans);
+  color:var(--tan);
+  white-space:nowrap;
+  transition:border-color .15s,color .15s;
+}
+.alert-btn:hover,.alert-btn:focus-visible{
+  border-color:var(--orange);
+  color:var(--orange);
+}
+.alert-btn:disabled{opacity:.55;cursor:wait}
+.alert-msg{
+  grid-column:1 / -1;
+  margin:0;
+  font:500 14px/1.4 var(--mono);
+  color:var(--hint);
+}
+.alert-msg[data-state="ok"]{color:var(--tan)}
+.alert-msg[data-state="err"]{color:var(--orange-soft)}
+.sr-only{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+
 /* Compact citation block */
 .cite-box{
   width:min(1180px,90%);
@@ -1152,6 +1271,15 @@ footer{
   line-height:1.45;
   color:var(--dim);
 }
+.foot-meta{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.foot-disclaimer{
+  font-size:14px;
+  color:var(--hint);
+}
 .foot-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 footer button,footer a{
   color:var(--ink);
@@ -1239,6 +1367,9 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
     left:-5px;
   }
 }
+@media(max-width:860px){
+  .alert-inner{grid-template-columns:1fr}
+}
 @media(max-width:640px){
   html{font-size:17px}
   .header-inner{min-height:56px;gap:12px}
@@ -1252,17 +1383,20 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
   .diagram-controls{flex-direction:column;align-items:stretch}
   .focus-pills{width:100%}
   .focus-pills button{flex:1;padding:10px 6px;font-size:14px}
+  .alert-form{flex-direction:column;align-items:stretch}
+  .alert-input,.alert-btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
+  #readbar{display:none}
   .pulse-donor,.pulse-native{animation:none;opacity:0}
   #reveal.just-opened,details.clin-note[open] .clin-note-body{animation:none}
 }
 @media print{
   @page{size:auto;margin:16mm 14mm}
   html,body{background:#fff !important;color:#111 !important;font-size:10.5pt;line-height:1.45}
-  header,nav,#readbar,.scroll-cue,.gate-btns,.skip-wrap,.src-btn,.diagram-controls,.focus-pills,.cite-controls,#cite-copy,.signoff-links,.foot-actions,dialog{display:none !important}
+  header,nav,#readbar,.scroll-cue,.diag-copy-btn,.gate-btns,.skip-wrap,.src-btn,.diagram-controls,.focus-pills,.alert-strip,.cite-controls,#cite-copy,#share-case,.signoff-links,.foot-actions,dialog{display:none !important}
   #reveal[hidden]{display:block !important}
   main,section,.hero,.chapter,.chapter-wide,.gate,.clue-box,.diagram-card,.phys-readouts,.ro-item,.hcard,.tstep,details.clin-note,.safety,.cite-box,.cite-code,.signoff,footer{
     background:#fff !important;
@@ -1285,6 +1419,7 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
 </style>
 </head>
 <body>
+<div id="readbar" aria-hidden="true"></div>
 <header>
   <div class="header-inner">
     <a class="brand" href="/fr/"><svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
@@ -1320,7 +1455,6 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
       <a id="lang" href="/wide-awake/" hreflang="en" aria-label="Read in English">EN</a>
     </nav>
   </div>
-  <div id="readbar" aria-hidden="true"></div>
 </header>
 
 <main id="main">
@@ -1408,9 +1542,10 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
         <div id="rev-body"></div>
       </div>
 
-      <figure class="diagram-card">
+      <figure class="diagram-card" id="chest-explorer">
         <div class="diagram-head">
           <span class="eyebrow" id="diag-eye"></span>
+          <button type="button" class="diag-copy-btn" data-act="copy-diag" id="copy-diag">Copier le lien du schéma</button>
         </div>
 
         <div class="diagram-controls">
@@ -1684,6 +1819,22 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
     </section>
   </div>
 
+  <section class="alert-strip" id="release-alert" aria-labelledby="alert-eyebrow">
+    <div class="alert-inner">
+      <div class="alert-copy">
+        <span class="eyebrow" id="alert-eyebrow">Prochain numéro</span>
+        <p id="alert-line">Un seul e-mail à la sortie du Numéro 002. Zéro newsletter hebdomadaire.</p>
+      </div>
+      <form class="alert-form" id="alert-form" novalidate>
+        <label class="sr-only" for="alert-email" id="alert-email-lbl">Adresse e-mail</label>
+        <input class="hp-field" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input class="alert-input" id="alert-email" name="email" type="email" autocomplete="email" required placeholder="vous@chu.fr">
+        <button class="alert-btn" type="submit" id="alert-btn">Me prévenir</button>
+      </form>
+      <p class="alert-msg" id="alert-msg" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
   <section class="cite-box" id="cite" aria-labelledby="cite-heading">
     <div class="cite-head">
       <span class="eyebrow" id="cite-heading">Citer ce numéro</span>
@@ -1694,6 +1845,7 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
           <button type="button" data-act="cite-fmt" data-fmt="bibtex" aria-pressed="false" id="cite-fmt-bibtex">BibTeX</button>
         </div>
         <button type="button" class="cite-copy-btn" data-act="cite-copy" id="cite-copy">Copier la citation</button>
+        <button type="button" class="cite-copy-btn" data-act="share-case" id="share-case">Partager ce cas</button>
       </div>
     </div>
     <pre class="cite-code"><code id="cite-text"></code></pre>
@@ -1711,7 +1863,10 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
 </main>
 
 <footer>
-  <span id="foot-left">The Impossible Case · Numéro 001 · @readimpossiblecase</span>
+  <div class="foot-meta">
+    <span id="foot-left">The Impossible Case · Numéro 001 · @readimpossiblecase</span>
+    <span class="foot-disclaimer" id="foot-disclaimer">À visée pédagogique uniquement — ne constitue pas un avis médical.</span>
+  </div>
   <div class="foot-actions">
     <a href="/fr/" id="foot-all"></a>
     <button data-act="restart" id="foot-restart" hidden></button>
@@ -1724,6 +1879,7 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
 <script>
 'use strict';
 
+const SUBSCRIBE_ENDPOINT = ''; // Buttondown or Formspree POST endpoint
 const $ = id => document.getElementById(id);
 let fr = true;
 let picked = null;       // null | 'artifact' | 'other' | 'skip'
@@ -1734,11 +1890,14 @@ let physMode = 'combined'; // 'combined' | 'donor' | 'native'
 let focusMode = 'all';   // 'all' | 'v12' | 'v36'
 let citeFmt = 'plain';   // 'plain' | 'ama' | 'bibtex'
 let citeCopyTimer = null;
+let diagCopyTimer = null;
+let shareCopyTimer = null;
+let barRaf = 0;
 
 const COPY = {
   en: {
-    docTitle: 'Wide Awake — The Impossible Case',
-    docDesc: 'Two conscious patients, two rhythms: shivering artifact versus a heterotopic heart transplant.',
+    docTitle: 'Wide Awake — Shivering Artifact vs. Dual-Heart VF | The Impossible Case',
+    docDesc: 'Awake ventricular fibrillation on ECG: two peer-reviewed cases comparing 5–15 Hz shivering artifact with polymorphic VT in a heterotopic heart transplant on single-lead vs 12-lead ECG.',
     langBtn: 'FR',
     langAria: 'Lire en français',
     navRefs: 'Sources',
@@ -1863,6 +2022,21 @@ const COPY = {
     signoffFr: 'Archive FR ↗',
     signoffErrata: 'Errata ↗',
     signoffRss: 'RSS feed ↗',
+    copyDiag: 'Copy diagram link',
+    copyDiagDone: 'Copied \u2713',
+    alertEyebrow: 'Next issue',
+    alertLine: 'One email when Issue 002 drops. No weekly digests, no noise.',
+    alertEmailLbl: 'Email address',
+    alertPlaceholder: 'you@hospital.org',
+    alertBtn: 'Notify me',
+    alertSending: 'Sending...',
+    alertOk: 'Added. You will receive one email when Issue 002 publishes.',
+    alertInvalid: 'Enter a valid email address.',
+    alertErr: 'Subscription failed right now — you can follow releases via /rss.xml.',
+    alertUnconfigured: 'Release alerts go live once SUBSCRIBE_ENDPOINT is configured; follow updates via /rss.xml.',
+    shareCase: 'Share this case',
+    shareCaseDone: 'Link copied \u2713',
+    shareText: 'The monitor read ventricular fibrillation. The patient was looking right back at them—two published cases on why.',
     citeHeading: 'Cite this issue',
     citeFmtPlain: 'Plain text',
     citeFmtAma: 'AMA',
@@ -1875,6 +2049,7 @@ const COPY = {
       bibtex: '@article{impossiblecase2026wideawake,\n  title = {Wide Awake},\n  author = {{The Impossible Case Editorial Team}},\n  journal = {The Impossible Case},\n  year = {2026},\n  number = {001},\n  url = {https://www.readimpossiblecase.com/wide-awake/},\n  note = {Primary cases: Abdelghani et al., Heart Views 2021 (DOI: 10.4103/HEARTVIEWS.HEARTVIEWS_221_20); Zernikow et al., JACC Case Reports 2026 (DOI: 10.1016/j.jaccas.2026.107732).}\n}'
     },
     footLeft: 'The Impossible Case · Issue 001 · @readimpossiblecase',
+    footDisclaimer: 'For medical education only — not clinical advice.',
     footRestart: 'Read again ↑',
     footAll: 'All issues',
     footRefs: 'Sources',
@@ -1893,8 +2068,8 @@ const COPY = {
     ]
   },
   fr: {
-    docTitle: 'Les yeux ouverts — The Impossible Case',
-    docDesc: 'Deux patients conscients, deux rythmes\u00A0: artéfact de frissons contre greffe cardiaque hétérotopique.',
+    docTitle: 'Les yeux ouverts — Artéfact de frissons vs double cœur sur ECG | The Impossible Case',
+    docDesc: 'Patient conscient en fibrillation ventriculaire sur ECG\u00A0: deux cas publiés comparant l’artéfact de tremblement à la tachycardie ventriculaire d’une transplantation cardiaque hétérotopique sur ECG 12 dérivations.',
     langBtn: 'EN',
     langAria: 'Read in English',
     navRefs: 'Sources',
@@ -2019,6 +2194,21 @@ const COPY = {
     signoffFr: 'Archives FR ↗',
     signoffErrata: 'Errata ↗',
     signoffRss: 'Flux RSS ↗',
+    copyDiag: 'Copier le lien du schéma',
+    copyDiagDone: 'Copié \u2713',
+    alertEyebrow: 'Prochain numéro',
+    alertLine: 'Un seul e-mail à la sortie du Numéro 002. Zéro newsletter hebdomadaire.',
+    alertEmailLbl: 'Adresse e-mail',
+    alertPlaceholder: 'vous@chu.fr',
+    alertBtn: 'Me prévenir',
+    alertSending: 'Envoi...',
+    alertOk: 'Inscrit. Vous recevrez un unique e-mail à la parution du Numéro 002.',
+    alertInvalid: 'Veuillez saisir une adresse e-mail valide.',
+    alertErr: 'Inscription impossible pour le moment — suivez les sorties via /rss.xml.',
+    alertUnconfigured: 'L’alerte e-mail sera activée dès la configuration du endpoint — suivez les sorties via /rss.xml.',
+    shareCase: 'Partager ce cas',
+    shareCaseDone: 'Lien copié \u2713',
+    shareText: 'Le moniteur indiquait une fibrillation ventriculaire. Le patient les regardait droit dans les yeux — deux cas publiés expliquent pourquoi.',
     citeHeading: 'Citer ce numéro',
     citeFmtPlain: 'Texte brut',
     citeFmtAma: 'AMA',
@@ -2031,6 +2221,7 @@ const COPY = {
       bibtex: '@article{impossiblecase2026lesyeuxouverts,\n  title = {Les yeux ouverts},\n  author = {{Comité éditorial de The Impossible Case}},\n  journal = {The Impossible Case},\n  year = {2026},\n  number = {001},\n  url = {https://www.readimpossiblecase.com/fr/wide-awake/},\n  note = {Cas cliniques sources\u00A0: Abdelghani et al., Heart Views 2021 (DOI\u00A0: 10.4103/HEARTVIEWS.HEARTVIEWS_221_20)\u00A0; Zernikow et al., JACC Case Reports 2026 (DOI\u00A0: 10.1016/j.jaccas.2026.107732).}\n}'
     },
     footLeft: 'The Impossible Case · Numéro 001 · @readimpossiblecase',
+    footDisclaimer: 'À visée pédagogique uniquement — ne constitue pas un avis médical.',
     footRestart: 'Relire depuis le début ↑',
     footAll: 'Tous les numéros',
     footRefs: 'Sources',
@@ -2148,12 +2339,20 @@ function renderCopy() {
   $('signoff-fr').textContent = c.signoffFr;
   $('signoff-errata').textContent = c.signoffErrata;
   $('signoff-rss').textContent = c.signoffRss;
+  $('copy-diag').textContent = c.copyDiag;
+  $('alert-eyebrow').textContent = c.alertEyebrow;
+  $('alert-line').textContent = c.alertLine;
+  $('alert-email-lbl').textContent = c.alertEmailLbl;
+  $('alert-email').setAttribute('placeholder', c.alertPlaceholder);
+  $('alert-btn').textContent = c.alertBtn;
   $('cite-heading').textContent = c.citeHeading;
   $('cite-fmt-plain').textContent = c.citeFmtPlain;
   $('cite-fmt-ama').textContent = c.citeFmtAma;
   $('cite-fmt-bibtex').textContent = c.citeFmtBibtex;
   $('cite-copy').textContent = c.citeCopy;
+  $('share-case').textContent = c.shareCase;
   $('foot-left').textContent = c.footLeft;
+  $('foot-disclaimer').textContent = c.footDisclaimer;
   $('foot-restart').textContent = c.footRestart;
   $('foot-all').textContent = c.footAll;
   $('foot-refs').textContent = c.footRefs;
@@ -2324,8 +2523,35 @@ function showRefs() {
 function updateBar() {
   const doc = document.documentElement;
   const max = doc.scrollHeight - doc.clientHeight;
-  const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
-  $('readbar').style.width = pct.toFixed(1) + '%';
+  const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+  $('readbar').style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+}
+
+function scheduleBar() {
+  if (barRaf) return;
+  barRaf = requestAnimationFrame(() => {
+    barRaf = 0;
+    updateBar();
+  });
+}
+
+function copyText(text, done) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => {});
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      done();
+    } catch {}
+    document.body.removeChild(ta);
+  }
 }
 
 document.addEventListener('click', e => {
@@ -2356,6 +2582,39 @@ document.addEventListener('click', e => {
       focusMode = b.dataset.focus;
       renderFocus();
     }
+  } else if (act === 'copy-diag') {
+    const c = COPY[fr ? 'fr' : 'en'];
+    const btn = $('copy-diag');
+    const url = window.location.origin + window.location.pathname + '#chest-explorer';
+    copyText(url, () => {
+      btn.textContent = c.copyDiagDone;
+      btn.dataset.copied = 'true';
+      if (diagCopyTimer) clearTimeout(diagCopyTimer);
+      diagCopyTimer = setTimeout(() => {
+        btn.textContent = c.copyDiag;
+        delete btn.dataset.copied;
+      }, 2000);
+    });
+  } else if (act === 'share-case') {
+    const c = COPY[fr ? 'fr' : 'en'];
+    const btn = $('share-case');
+    const url = window.location.origin + window.location.pathname;
+    const flashCopied = () => {
+      btn.textContent = c.shareCaseDone;
+      btn.dataset.copied = 'true';
+      if (shareCopyTimer) clearTimeout(shareCopyTimer);
+      shareCopyTimer = setTimeout(() => {
+        btn.textContent = c.shareCase;
+        delete btn.dataset.copied;
+      }, 2000);
+    };
+    if (navigator.share) {
+      navigator.share({ title: c.docTitle, text: c.shareText, url }).catch(err => {
+        if (err && err.name !== 'AbortError') copyText(url, flashCopied);
+      });
+    } else {
+      copyText(url, flashCopied);
+    }
   } else if (act === 'cite-fmt') {
     citeFmt = b.dataset.fmt || 'plain';
     renderCitation();
@@ -2363,7 +2622,7 @@ document.addEventListener('click', e => {
     const c = COPY[fr ? 'fr' : 'en'];
     const text = $('cite-text').textContent || '';
     const copyBtn = $('cite-copy');
-    const markCopied = () => {
+    copyText(text, () => {
       copyBtn.textContent = c.citeCopied;
       copyBtn.dataset.copied = 'true';
       if (citeCopyTimer) clearTimeout(citeCopyTimer);
@@ -2371,23 +2630,7 @@ document.addEventListener('click', e => {
         copyBtn.textContent = c.citeCopy;
         delete copyBtn.dataset.copied;
       }, 1800);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(markCopied).catch(() => {});
-    } else {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        markCopied();
-      } catch {}
-      document.body.removeChild(ta);
-    }
+    });
   } else if (act === 'refs') {
     showRefs();
   } else if (act === 'close') {
@@ -2419,11 +2662,78 @@ $('modal').addEventListener('click', e => {
   if (e.target === $('modal')) $('modal').close();
 });
 
-window.addEventListener('scroll', updateBar, { passive: true });
-window.addEventListener('resize', updateBar, { passive: true });
+const alertForm = $('alert-form');
+if (alertForm) {
+  alertForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const c = COPY[fr ? 'fr' : 'en'];
+    const msg = $('alert-msg');
+    const btn = $('alert-btn');
+    const emailEl = $('alert-email');
+    const hp = alertForm.querySelector('input[name="website"]');
+    if (hp && hp.value.trim()) {
+      msg.hidden = false;
+      msg.dataset.state = 'ok';
+      msg.textContent = c.alertOk;
+      alertForm.reset();
+      return;
+    }
+    const email = emailEl.value.trim();
+    if (!emailEl.checkValidity() || !email) {
+      msg.hidden = false;
+      msg.dataset.state = 'err';
+      msg.textContent = c.alertInvalid;
+      emailEl.focus();
+      return;
+    }
+    if (!SUBSCRIBE_ENDPOINT) {
+      msg.hidden = false;
+      msg.dataset.state = 'ok';
+      msg.textContent = c.alertUnconfigured;
+      alertForm.reset();
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = c.alertSending;
+    msg.hidden = true;
+    try {
+      const res = await fetch(SUBSCRIBE_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ email, lang: fr ? 'fr' : 'en', issue: '001' })
+      });
+      if (!res.ok) throw new Error('Request failed');
+      msg.hidden = false;
+      msg.dataset.state = 'ok';
+      msg.textContent = c.alertOk;
+      alertForm.reset();
+    } catch {
+      msg.hidden = false;
+      msg.dataset.state = 'err';
+      msg.textContent = c.alertErr;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = c.alertBtn;
+    }
+  });
+}
+
+window.addEventListener('scroll', scheduleBar, { passive: true });
+window.addEventListener('resize', scheduleBar, { passive: true });
 
 renderCopy();
-updateBar();
+if (window.location.hash === '#chest-explorer') {
+  isOpen = true;
+  picked = 'skip';
+  $('reveal').hidden = false;
+  renderReaction();
+  requestAnimationFrame(() => {
+    $('chest-explorer').scrollIntoView({ behavior: 'auto', block: 'start' });
+    updateBar();
+  });
+} else {
+  updateBar();
+}
 </script>
 </body>
 </html>
