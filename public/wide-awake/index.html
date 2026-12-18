@@ -330,6 +330,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   --dim:#a8a7a2;
   --orange:#ff821f;
   --orange-soft:#ffa052;
+  --slate:#7fa6c9;
   --teal:#d4d1c9;
   --rule:#2c2d33;
   --rule-strong:#474850;
@@ -337,6 +338,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   --surface-quiet:#141519;
   --gutter:clamp(20px,5vw,56px);
   --container:min(1160px,calc(100% - 2 * var(--gutter)));
+  --space-1:8px;
+  --space-2:16px;
+  --space-3:24px;
+  --space-4:32px;
+  --space-6:48px;
   --serif:Bod,Georgia,serif;
   --sans:DM,-apple-system,BlinkMacSystemFont,Arial,sans-serif;
   --mono:'SFMono-Regular',ui-monospace,Consolas,'Liberation Mono',monospace;
@@ -345,7 +351,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 html{
   background:var(--coal);
   color:var(--ink);
-  font:400 18px/1.5 var(--sans);
+  font:400 18px/1.58 var(--sans);
+  font-kerning:normal;
+  font-feature-settings:"kern" 1,"liga" 1;
   font-variant-numeric:tabular-nums;
   text-align:left;
   scroll-behavior:smooth;
@@ -377,6 +385,7 @@ main:focus,h1:focus,h2:focus,[tabindex="-1"]:focus{outline:0}
 a{text-decoration-color:var(--rule-strong);text-underline-offset:4px}
 p,h1,h2,h3,figure,blockquote{margin:0}
 h1,h2{font-family:var(--serif);color:var(--tan);font-weight:700;text-wrap:balance}
+h1{margin-left:-0.025em}
 h3{font-family:var(--sans);color:var(--tan);font-weight:700}
 [hidden]{display:none!important}
 .js #reveal-ecg:not([data-unlocked="true"]),

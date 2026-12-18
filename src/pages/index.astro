@@ -135,6 +135,11 @@ const jsonLd = {
         --surface-quiet: #141519;
         --gutter: clamp(20px, 5vw, 56px);
         --container: min(1160px, calc(100% - 2 * var(--gutter)));
+        --space-1: 8px;
+        --space-2: 16px;
+        --space-3: 24px;
+        --space-4: 32px;
+        --space-6: 48px;
         --serif: Bod, Georgia, serif;
         --sans: DM, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
         --mono: 'SFMono-Regular', ui-monospace, Consolas, 'Liberation Mono', monospace;
@@ -148,6 +153,8 @@ const jsonLd = {
         background: var(--coal);
         color: var(--ink);
         font: 400 18px/1.5 var(--sans);
+        font-kerning: normal;
+        font-feature-settings: 'kern' 1, 'liga' 1;
         font-variant-numeric: tabular-nums;
         text-align: left;
         scroll-behavior: smooth;
