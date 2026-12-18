@@ -18,9 +18,9 @@ export const AUTHOR = {
   affiliationShortFr:
     'Faculté de Médecine, de Pharmacie et de Médecine Dentaire de Fès (FMPDF)',
   bylineEn:
-    'Interactive edition by Mohamed Hamadi — Medical student, Faculty of Medicine, Pharmacy and Dentistry of Fès (FMPDF), Morocco. Adapted from published peer-reviewed case reports.',
+    'Interactive edition by Mohamed Hamadi — Medical student, FMPDF, Morocco. Adapted from peer-reviewed case reports.',
   bylineFr:
-    'Édition interactive par Mohamed Hamadi — Étudiant en médecine, Faculté de Médecine, de Pharmacie et de Médecine Dentaire de Fès (FMPDF), Maroc. Adapté de cas cliniques publiés dans des revues à comité de lecture.',
+    'Édition interactive par Mohamed Hamadi — Étudiant en médecine, FMPDF, Maroc. Adapté de cas cliniques publiés dans des revues à comité de lecture.',
 } as const;
 
 export const PUBLISHER = {

@@ -29,7 +29,7 @@ const matchOne = (s,pattern,fn,label) => {
 export const ldpattern = () => /(<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>)([\s\S]*?)(<\/script\s*>)/gi;
 export const nodes = obj => obj['@graph'] || (Array.isArray(obj) ? obj : [obj]);
 const marker = '<!-- ic-author-v1 -->';
-const authorCss = '<style data-ic-credit>.ic-credit[rel="author"]{color:inherit;text-decoration:underline;text-decoration-color:#ff9139;text-underline-offset:.22em;text-decoration-thickness:1px}.ic-credit[rel="author"]:hover{color:#ff9139}.ic-credit[rel="author"]:focus-visible{outline:2px solid #ff9139;outline-offset:3px}.ic-home-author{display:block;color:#bcbab4;font:400 15px/1.5 var(--sans,Arial,sans-serif);margin-top:5px}.ic-home-author>.ic-credit[rel="author"]{color:#f5f2e9}</style>';
+const authorCss = '<style data-ic-credit>.ic-credit[rel="author"]{color:inherit;text-decoration:underline;text-decoration-color:#ff9139;text-underline-offset:.22em;text-decoration-thickness:1px}.ic-credit[rel="author"]:hover{color:#ff9139}.ic-credit[rel="author"]:focus-visible{outline:2px solid #ff9139;outline-offset:3px}</style>';
 function metadata(input,page) {
   const {kind,path,lang,id} = page;
   const c = copy[lang];
@@ -90,12 +90,8 @@ export function patch(input,page){
   const link = '<a class="ic-credit" href="'+profile(lang)+'" rel="author">'+name+'</a>';
   let html = metadata(input,page);
   if(kind==='home'){
-    const credit='<span class="ic-home-author">'+(lang==='fr'?'Une création de ':'Created by ')+link+'</span>';
-    // Optional data-ic-byline is a dedicated slot for the split-screen redesign.
-    if(/<span\b[^>]*\bdata-ic-byline\b[^>]*><\/span>/i.test(html)){
-      return matchOne(html,/<span\b[^>]*\bdata-ic-byline\b[^>]*><\/span>/gi,()=>credit,path+' author slot');
-    }
-    return matchOne(html,/(<p\b[^>]*class="[^"]*\bpub-sub\b[^"]*"[^>]*>[^<]*<\/p>)/gi,(_,p)=>p+credit,path+' introduction');
+    return matchOne(html,/(<span\b[^>]*\bid="home-byline"[^>]*>[^<]*)Mohamed Hamadi([^<]*<\/span>)/gi,
+      (_,op,cl)=>op+link+cl,path+' footer byline');
   }
   if(kind==='editorial'){
     return matchOne(html,/(<strong\b[^>]*>)Mohamed Hamadi(<\/strong>)/gi,(_,op,cl)=>op+link+cl,path+' editor');
