@@ -60,6 +60,8 @@ const jsonLd = {
     <title>{errataTitle}</title>
     <link rel="icon" type="image/png" href="/IC_Obsidian.png" />
     <link rel="apple-touch-icon" href="/IC_Obsidian.png" />
+    <link rel="preload" href="/fonts/bodoni-moda-700.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/fonts/dm-sans-400.ttf" as="font" type="font/ttf" crossorigin />
     <meta name="description" content={errataDescription} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang="en" href={canonicalUrl} />
@@ -120,8 +122,8 @@ const jsonLd = {
         --tan: #f5f3ee;
         --ink: #eae7e0;
         --body: #c8c5bd;
-        --hint: #a9a69f;
-        --dim: #99968f;
+        --hint: #b0ada6;
+        --dim: #a8a7a2;
         --orange: #ff821f;
         --orange-soft: #ffa052;
         --rule: #2c2d33;
@@ -171,6 +173,30 @@ const jsonLd = {
         outline: 2px solid var(--orange);
         outline-offset: 4px;
         border-radius: 2px;
+      }
+
+      main:focus {
+        outline: 0;
+      }
+
+      .skip-to-main {
+        position: fixed;
+        top: -120px;
+        left: 12px;
+        z-index: 100;
+        background: var(--tan);
+        color: var(--coal);
+        font: 700 14px/1 var(--sans);
+        padding: 12px 16px;
+        border-radius: 3px;
+        text-decoration: none;
+      }
+
+      .skip-to-main:focus,
+      .skip-to-main:focus-visible {
+        top: 10px;
+        outline: 2px solid var(--orange);
+        outline-offset: 2px;
       }
 
       p,
@@ -237,6 +263,9 @@ const jsonLd = {
       }
 
       .nav-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
         font: 500 14px/1.2 var(--sans);
         color: var(--hint);
         text-decoration: none;
@@ -563,6 +592,7 @@ const jsonLd = {
       .submit-box summary {
         list-style: none;
         cursor: pointer;
+        min-height: 44px;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -655,6 +685,7 @@ const jsonLd = {
       }
 
       .submit-btn {
+        min-height: 44px;
         border: 1px solid var(--orange);
         background: transparent;
         color: var(--tan);
@@ -711,6 +742,9 @@ const jsonLd = {
       }
 
       .foot-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
         font: 500 14px/1.3 var(--sans);
         color: var(--hint);
         text-decoration: underline;
@@ -838,6 +872,7 @@ const jsonLd = {
   </head>
 
   <body>
+    <a class="skip-to-main" href="#main">Skip to main content</a>
     <header>
       <div class="header-inner">
         <a class="brand" href="/">
@@ -880,7 +915,7 @@ const jsonLd = {
       </div>
     </header>
 
-    <main>
+    <main id="main" tabindex="-1">
       <section class="masthead" aria-label="Corrections and Sources">
         <div class="kicker">
           Corrections <i></i> Primary Sources
@@ -1118,6 +1153,8 @@ const jsonLd = {
           }
           btn.disabled = true;
           statusEl.textContent = 'Sending...';
+          var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          var tid = ctl ? setTimeout(function () { ctl.abort(); }, 8000) : null;
           try {
             var res = await fetch('/api/submissions', {
               method: 'POST',
@@ -1128,7 +1165,8 @@ const jsonLd = {
                 message: message,
                 contact: contact || undefined,
                 website: website || ''
-              })
+              }),
+              signal: ctl ? ctl.signal : undefined
             });
             var payload = {};
             try { payload = await res.json(); } catch (_) {}
@@ -1138,12 +1176,16 @@ const jsonLd = {
               form.reset();
             } else {
               statusEl.classList.add('is-err');
-              statusEl.textContent = payload.error || 'Could not submit right now. Try again shortly.';
+              var errMsg = (payload.error && payload.error.message) || (typeof payload.error === 'string' ? payload.error : '');
+              statusEl.textContent = errMsg || 'Could not submit right now. Try again shortly.';
             }
-          } catch (_) {
+          } catch (err) {
             statusEl.classList.add('is-err');
-            statusEl.textContent = 'Network error. Check your connection and try again.';
+            statusEl.textContent = (err && err.name === 'AbortError')
+              ? 'Request timed out. Please try again.'
+              : 'Network error. Check your connection and try again.';
           } finally {
+            if (tid) clearTimeout(tid);
             btn.disabled = false;
           }
         });

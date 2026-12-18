@@ -9,6 +9,8 @@
 <title>Les yeux ouverts — The Impossible Case</title>
 <link rel="icon" type="image/png" href="/IC_Obsidian.png">
 <link rel="apple-touch-icon" href="/IC_Obsidian.png">
+<link rel="preload" href="/fonts/bodoni-moda-700.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/fonts/dm-sans-400.ttf" as="font" type="font/ttf" crossorigin>
 <meta name="description" content="Deux moniteurs évoquaient une fibrillation ventriculaire. Les deux patients étaient éveillés. Cas interactif adapté de revues médicales.">
 <link rel="canonical" href="https://www.readimpossiblecase.com/fr/wide-awake/">
 <link rel="alternate" hreflang="en" href="https://www.readimpossiblecase.com/wide-awake/">
@@ -323,8 +325,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   --tan:#f5f3ee;
   --ink:#eae7e0;
   --body:#c8c5bd;
-  --hint:#a9a69f;
-  --dim:#99968f;
+  --hint:#b0ada6;
+  --dim:#a8a7a2;
   --orange:#ff821f;
   --orange-soft:#ffa052;
   --teal:#d4d1c9;
@@ -349,6 +351,24 @@ body{margin:0;font-weight:500;overflow-x:hidden}
 button,a{font:inherit;color:inherit}
 button{border:0;background:none;padding:0;cursor:pointer;line-height:1.25}
 button:focus-visible,a:focus-visible{outline:2px solid var(--orange);outline-offset:4px;border-radius:2px}
+main:focus,h1:focus,h2:focus,[tabindex="-1"]:focus{outline:0}
+.skip-to-main{
+  position:fixed;
+  top:-120px;
+  left:12px;
+  z-index:100;
+  background:var(--tan);
+  color:var(--coal);
+  font:700 14px/1 var(--sans);
+  padding:12px 16px;
+  border-radius:3px;
+  text-decoration:none;
+}
+.skip-to-main:focus,.skip-to-main:focus-visible{
+  top:10px;
+  outline:2px solid var(--orange);
+  outline-offset:2px;
+}
 a{text-decoration-color:var(--rule-strong);text-underline-offset:4px}
 p,h1,h2,h3,figure,blockquote{margin:0}
 h1,h2{font-family:var(--serif);color:var(--tan);font-weight:700;text-wrap:balance}
@@ -393,6 +413,9 @@ header{
 .brand svg{width:24px;height:auto;flex:none}
 nav{display:flex;align-items:center;gap:20px;flex-wrap:nowrap;flex-shrink:0}
 .nav-link{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
   font:500 14px/1.2 var(--sans);
   color:var(--hint);
   padding:8px 0;
@@ -406,6 +429,8 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:nowrap;flex-shrink:0}
   display:inline-flex;
   align-items:center;
   justify-content:center;
+  min-height:44px;
+  min-width:44px;
   border:1px solid var(--rule-strong);
   border-radius:3px;
   padding:7px 12px;
@@ -490,6 +515,7 @@ h1.mega{
   display:inline-flex;
   align-items:center;
   gap:10px;
+  min-height:46px;
   background:var(--orange);
   color:#150d06;
   font-weight:700;
@@ -556,7 +582,7 @@ h2.reveal-title{
 .chapter p,.narrow p{
   color:var(--body);
   font-size:clamp(17px,1.2vw,18.5px);
-  line-height:1.42;
+  line-height:1.58;
   font-weight:500;
   max-width:65ch;
   text-align:left;
@@ -566,7 +592,7 @@ h2.reveal-title{
 .lead{
   font-size:clamp(18px,1.35vw,21px)!important;
   color:var(--ink)!important;
-  line-height:1.42!important;
+  line-height:1.52!important;
 }
 .pull{
   margin:28px 0 24px;
@@ -579,8 +605,11 @@ h2.reveal-title{
   color:var(--tan);
 }
 .src-btn{
-  display:inline-block;
-  margin-top:20px;
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  margin-top:16px;
+  padding:6px 0;
   font:500 14px/1.3 var(--mono);
   color:var(--hint);
   text-decoration:underline;
@@ -590,7 +619,7 @@ h2.reveal-title{
 }
 .src-btn:hover{color:var(--orange);text-decoration-color:var(--orange)}
 details.clin-note{
-  margin-top:26px;
+  margin-top:24px;
   background:var(--surface);
   border:1px solid var(--rule);
   border-left:2px solid var(--rule-strong);
@@ -603,11 +632,12 @@ details.clin-note[open]{
 details.clin-note > summary{
   list-style:none;
   cursor:pointer;
+  min-height:44px;
   display:flex;
   align-items:baseline;
   gap:10px;
   padding:12px 16px;
-  font:500 14px/1.35 var(--sans);
+  font:500 14.5px/1.35 var(--sans);
   color:var(--hint);
   transition:color .15s;
 }
@@ -637,10 +667,10 @@ details.clin-note > summary:focus-visible{
 }
 .clin-note-body p{
   font-size:15.5px!important;
-  line-height:1.48!important;
+  line-height:1.56!important;
   font-weight:500;
   color:var(--body)!important;
-  max-width:65ch;
+  max-width:62ch;
 }
 @keyframes clinFade{
   from{opacity:0;transform:translateY(3px)}
@@ -707,10 +737,11 @@ details.clin-note[open] .clin-note-body{
   grid-template-columns:1fr;
 }
 .choice{
+  min-height:44px;
   border:1px solid var(--rule-strong);
   background:var(--coal);
   border-radius:3px;
-  padding:17px 18px;
+  padding:14px 18px;
   text-align:left;
   font-size:16px;
   font-weight:700;
@@ -733,7 +764,7 @@ details.clin-note[open] .clin-note-body{
   cursor:default;
 }
 .choice:disabled:not([aria-pressed="true"]){
-  opacity:.42;
+  opacity:.68;
 }
 .gate.secondary .choice:hover:not(:disabled){border-color:var(--orange);background:#1f1912}
 .gate.secondary .choice[aria-pressed="true"]{
@@ -772,6 +803,10 @@ details.clin-note[open] .clin-note-body{
   flex-wrap:wrap;
 }
 .skip-link{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:8px 0;
   font:500 14px/1.3 var(--mono);
   color:var(--hint);
   text-decoration:underline;
@@ -783,7 +818,7 @@ details.clin-note[open] .clin-note-body{
   padding-top:16px;
   border-top:1px solid var(--rule);
   font-size:16px!important;
-  line-height:1.42!important;
+  line-height:1.54!important;
   color:var(--tan)!important;
 }
 .gate-reaction strong{color:var(--orange)}
@@ -810,10 +845,10 @@ details.clin-note[open] .clin-note-body{
 /* Reveal wrapper animation & dramatic transition */
 #reveal-ecg,#reveal-hearts{scroll-margin-top:84px}
 #reveal-ecg.just-opened,#reveal-hearts.just-opened{
-  animation:fadeUp .55s cubic-bezier(.22,1,.36,1) both;
+  animation:fadeUp 220ms ease-out both;
 }
 @keyframes fadeUp{
-  from{opacity:0;transform:translateY(18px)}
+  from{opacity:0;transform:translateY(4px)}
   to{opacity:1;transform:none}
 }
 .continue-wrap{
@@ -826,6 +861,7 @@ details.clin-note[open] .clin-note-body{
   display:inline-flex;
   align-items:center;
   gap:10px;
+  min-height:44px;
   background:var(--orange);
   color:#150d06;
   font-weight:700;
@@ -913,7 +949,7 @@ details.clin-note[open] .clin-note-body{
 }
 .clue-box p{
   font-size:16px!important;
-  line-height:1.42!important;
+  line-height:1.52!important;
   color:var(--body)!important;
 }
 
@@ -935,9 +971,12 @@ details.clin-note[open] .clin-note-body{
   margin-bottom:14px;
 }
 .diag-copy-btn{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
   border:1px solid var(--rule-strong);
   border-radius:3px;
-  padding:6px 11px;
+  padding:8px 13px;
   font:500 14px/1.2 var(--mono);
   color:var(--hint);
   background:var(--coal);
@@ -981,13 +1020,14 @@ details.clin-note[open] .clin-note-body{
 }
 .focus-pills button{
   font:700 14px/1.1 var(--sans);
-  padding:9px 11px;
+  min-height:44px;
+  padding:10px 12px;
   border-radius:2px;
   color:var(--hint);
   transition:background .15s,color .15s,opacity .15s;
 }
 .focus-pills button:hover:not([aria-pressed="true"]):not(:disabled){color:var(--tan)}
-.focus-pills button:disabled{opacity:.36;cursor:not-allowed}
+.focus-pills button:disabled{opacity:.55;cursor:not-allowed}
 .focus-pills button[aria-pressed="true"]{
   background:var(--tan);
   color:#111214;
@@ -1121,11 +1161,11 @@ details.clin-note[open] .clin-note-body{
 }
 .hcard p{
   font-size:16px!important;
-  line-height:1.42!important;
+  line-height:1.52!important;
   color:var(--body)!important;
 }
 .hcard .eyebrow.teal{color:var(--hint)}
-.dimmed-card{opacity:.4}
+.dimmed-card{opacity:.62}
 
 /* Timeline */
 .timeline{
@@ -1161,7 +1201,7 @@ details.clin-note[open] .clin-note-body{
 }
 .tstep p{
   font-size:15px!important;
-  line-height:1.42!important;
+  line-height:1.52!important;
   color:var(--body)!important;
 }
 
@@ -1227,6 +1267,10 @@ details.clin-note[open] .clin-note-body{
   max-width:54ch;
 }
 .share-action-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
   border:1px solid var(--rule-strong);
   border-radius:3px;
   padding:10px 18px;
@@ -1281,7 +1325,8 @@ details.clin-note[open] .clin-note-body{
 }
 .alert-input{
   min-width:220px;
-  height:40px;
+  min-height:44px;
+  height:44px;
   padding:0 12px;
   background:var(--coal);
   border:1px solid var(--rule-strong);
@@ -1296,7 +1341,8 @@ details.clin-note[open] .clin-note-body{
   border-color:var(--orange);
 }
 .alert-btn{
-  height:40px;
+  min-height:44px;
+  height:44px;
   padding:0 16px;
   border:1px solid var(--rule-strong);
   border-radius:3px;
@@ -1391,21 +1437,31 @@ details.clin-note[open] .clin-note-body{
   align-items:center;
   justify-content:space-between;
   gap:12px;
+  min-height:44px;
   cursor:pointer;
   font:500 14px/1.25 var(--mono);
   letter-spacing:.08em;
   text-transform:uppercase;
   color:var(--hint);
-  padding:4px 0;
+  padding:8px 0;
 }
 .cite-summary::-webkit-details-marker{display:none}
-.cite-summary::after{
-  content:'+';
-  font:600 16px/1 var(--mono);
+.cite-summary-right{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  flex-shrink:0;
+}
+.cite-spoiler{
+  font:400 12.5px/1.2 var(--sans);
+  letter-spacing:0;
+  text-transform:none;
   color:var(--dim);
 }
+.cite-spoiler[hidden]{display:none}
+.cite-plus::after{content:'+';font:600 16px/1 var(--mono);color:var(--dim)}
 .cite-box[open] .cite-summary{color:var(--tan);margin-bottom:14px}
-.cite-box[open] .cite-summary::after{content:'−';color:var(--orange)}
+.cite-box[open] .cite-plus::after{content:'−';color:var(--orange)}
 .cite-summary:hover{color:var(--tan)}
 .cite-summary:focus-visible{outline:2px solid var(--orange);outline-offset:4px;border-radius:2px}
 .cite-head{
@@ -1430,7 +1486,11 @@ details.clin-note[open] .clin-note-body{
   background:var(--surface);
 }
 .cite-fmt button{
-  padding:6px 12px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:8px 14px;
   border-radius:2px;
   font:600 14px/1.2 var(--sans);
   color:var(--hint);
@@ -1442,9 +1502,13 @@ details.clin-note[open] .clin-note-body{
   color:#111214;
 }
 .cite-copy-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
   border:1px solid var(--rule-strong);
   border-radius:3px;
-  padding:7px 13px;
+  padding:8px 14px;
   font:600 14px/1.2 var(--sans);
   color:var(--tan);
   background:var(--surface);
@@ -1500,6 +1564,9 @@ details.clin-note[open] .clin-note-body{
   font:500 14px/1.3 var(--sans);
 }
 .signoff-links a{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
   color:var(--hint);
   text-decoration:underline;
   text-decoration-color:var(--rule-strong);
@@ -1534,6 +1601,9 @@ footer{
 }
 .foot-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 footer button,footer a{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
   color:var(--ink);
   text-decoration:underline;
   text-decoration-color:var(--rule-strong);
@@ -1548,10 +1618,10 @@ dialog{
   color:var(--ink);
   border:1px solid var(--rule-strong);
   border-radius:4px;
-  width:min(640px,92%);
+  width:min(660px,92vw);
   max-width:calc(100vw - 24px);
-  padding:clamp(22px,4vw,38px);
-  max-height:86svh;
+  padding:clamp(22px,4vw,34px);
+  max-height:88svh;
   overflow-x:hidden;
 }
 dialog a,dialog p{overflow-wrap:anywhere}
@@ -1563,6 +1633,10 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(4px)}
   gap:12px;
 }
 .modal-close{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:6px 0;
   font:500 14px/1.2 var(--mono);
   color:var(--hint);
   text-decoration:underline;
@@ -1675,6 +1749,7 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
 </style>
 </head>
 <body>
+<a class="skip-to-main" id="skip-to-main" href="#main">Aller au contenu principal</a>
 <div id="readbar" aria-hidden="true"></div>
 <header>
   <div class="header-inner">
@@ -1713,7 +1788,10 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
+  <noscript>
+    <p class="safety" id="noscript-note" style="width:min(65ch,90%);margin:24px auto 0">Les pauses interactives et les filtres du schéma sont désactivés sans JavaScript — le récit complet et les références restent lisibles ci-dessous.</p>
+  </noscript>
   <!-- HERO -->
   <section class="hero" aria-label="Ouverture">
     <div class="hero-copy">
@@ -1796,36 +1874,36 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
             <span class="eyebrow" id="schem-eye">Enregistrements séparés</span>
             <span class="ecg-schematic-note" id="schem-note">Schéma conceptuel · Pas un tracé patient · Moments d’enregistrement distincts</span>
           </div>
-          <svg class="ecg-schematic-svg" viewBox="0 0 680 284" role="img" aria-labelledby="schem-title schem-desc">
+          <svg class="ecg-schematic-svg" width="680" height="284" viewBox="0 0 680 284" role="img" aria-labelledby="schem-title schem-desc">
             <title id="schem-title">Schéma conceptuel séparant le tracé monocanal à domicile des dérivations V1 et V5 enregistrées plus tard à l’arrivée</title>
             <desc id="schem-desc">En haut, le tracé monocanal antérieur enregistré à domicile. Après une ligne de séparation temporelle, le panneau du bas montre deux dérivations enregistrées au même instant à l’hôpital : V1 sur l’hémithorax droit présente une onde rapide dominante, tandis que V5 à gauche montre ce signal rapide s’atténuer et un rythme régulier devenir plus net.</desc>
             <rect x="0" y="0" width="680" height="284" rx="3" fill="#111214"/>
 
             <!-- Panel A: Earlier at home (single lead) -->
-            <text x="16" y="24" fill="#a9a69f" font-family="SFMono-Regular,Consolas,monospace" font-size="11" letter-spacing=".8" id="schem-t1">PANNEAU A · PLUS TÔT À DOMICILE</text>
+            <text x="16" y="24" fill="#b0ada6" font-family="SFMono-Regular,Consolas,monospace" font-size="11" letter-spacing=".8" id="schem-t1">PANNEAU A · PLUS TÔT À DOMICILE</text>
             <text x="16" y="48" fill="#d4d1c9" font-family="SFMono-Regular,Consolas,monospace" font-size="12" font-weight="600" id="schem-l1">Tracé d’alarme (1 voie)</text>
-            <text x="16" y="66" fill="#99968f" font-family="SFMono-Regular,Consolas,monospace" font-size="11" id="schem-s1">Une dérivation de surface</text>
+            <text x="16" y="66" fill="#a8a7a2" font-family="SFMono-Regular,Consolas,monospace" font-size="11" id="schem-s1">Une dérivation de surface</text>
             <line x1="210" y1="30" x2="210" y2="82" stroke="#1b1c22" stroke-width="1" stroke-dasharray="2 4"/>
             <path d="M224 54 L232 32 L240 72 L247 40 L254 66 L261 30 L269 70 L277 38 L285 62 L292 36 L300 73 L308 34 L316 65 L324 41 L332 68 L340 31 L348 71 L356 39 L364 63 L372 35 L380 72 L388 32 L396 67 L404 43 L412 66 L420 30 L428 70 L436 37 L444 64 L452 34 L460 73 L468 39 L476 65 L484 32 L492 69 L500 38 L508 66 L516 31 L524 71 L532 36 L540 64 L548 33 L556 70 L564 40 L572 67 L580 34 L588 71 L596 37 L604 64 L612 32 L620 69 L628 38 L636 65 L644 35 L652 68 L660 42" fill="none" stroke="#ff9d4d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
 
             <!-- Temporal separator between earlier home trace and later arrival 12-lead -->
             <line x1="16" y1="98" x2="664" y2="98" stroke="#2c2d33" stroke-width="1" stroke-dasharray="4 4"/>
             <rect x="226" y="88" width="228" height="20" fill="#111214"/>
-            <text x="340" y="102" fill="#99968f" font-family="SFMono-Regular,Consolas,monospace" font-size="10.5" letter-spacing=".9" text-anchor="middle" id="schem-gap">PLUS TARD · AUTRE ENREGISTREMENT</text>
+            <text x="340" y="102" fill="#a8a7a2" font-family="SFMono-Regular,Consolas,monospace" font-size="10.5" letter-spacing=".9" text-anchor="middle" id="schem-gap">PLUS TARD · AUTRE ENREGISTREMENT</text>
 
             <!-- Panel B: Later on arrival (12-lead recorded at the same instant, blind lead labels only) -->
-            <text x="16" y="128" fill="#a9a69f" font-family="SFMono-Regular,Consolas,monospace" font-size="11" letter-spacing=".8" id="schem-t2">PANNEAU B · ECG 12 DÉRIVATIONS (MÊME INSTANT)</text>
+            <text x="16" y="128" fill="#b0ada6" font-family="SFMono-Regular,Consolas,monospace" font-size="11" letter-spacing=".8" id="schem-t2">PANNEAU B · ECG 12 DÉRIVATIONS (MÊME INSTANT)</text>
             <line x1="210" y1="138" x2="210" y2="266" stroke="#1b1c22" stroke-width="1" stroke-dasharray="2 4"/>
             <line x1="0" y1="202" x2="680" y2="202" stroke="#1b1c22" stroke-width="1"/>
 
             <!-- Lead V1 (fast signal prominent, zero interpretation text) -->
             <text x="16" y="162" fill="#ff821f" font-family="SFMono-Regular,Consolas,monospace" font-size="12" font-weight="700" id="schem-l2">Dérivation V1</text>
-            <text x="16" y="180" fill="#99968f" font-family="SFMono-Regular,Consolas,monospace" font-size="11" id="schem-s2">Précordiale droite</text>
+            <text x="16" y="180" fill="#a8a7a2" font-family="SFMono-Regular,Consolas,monospace" font-size="11" id="schem-s2">Précordiale droite</text>
             <path d="M224 168 L231 143 L238 189 L245 147 L252 186 L259 145 L266 190 L273 149 L280 184 L287 142 L294 190 L301 150 L308 186 L315 144 L322 189 L329 148 L336 185 L343 143 L350 190 L357 149 L364 187 L371 145 L378 189 L385 147 L392 185 L399 142 L406 190 L413 150 L420 187 L427 144 L434 189 L441 148 L448 185 L455 143 L462 190 L469 149 L476 186 L483 145 L490 189 L497 147 L504 185 L511 142 L518 190 L525 150 L532 186 L539 144 L546 189 L553 148 L560 185 L567 143 L574 190 L581 149 L588 186 L595 145 L602 189 L609 147 L616 185 L623 143 L630 189 L637 149 L644 186 L651 145 L658 188" fill="none" stroke="#ff821f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 
             <!-- Lead V5 (fast signal fades, regular deflections clearer, zero interpretation text) -->
             <text x="16" y="232" fill="#f5f3ee" font-family="SFMono-Regular,Consolas,monospace" font-size="12" font-weight="700" id="schem-l3">Dérivation V5</text>
-            <text x="16" y="250" fill="#99968f" font-family="SFMono-Regular,Consolas,monospace" font-size="11" id="schem-s3">Précordiale gauche</text>
+            <text x="16" y="250" fill="#a8a7a2" font-family="SFMono-Regular,Consolas,monospace" font-size="11" id="schem-s3">Précordiale gauche</text>
             <path d="M224 240 L238 238 L252 242 L266 239 L282 241 L298 238 L314 242 L330 239 L346 241 L362 238 L378 242 L394 239 L410 241 L426 238 L442 242 L458 239 L474 241 L490 238 L506 242 L522 239 L538 241 L554 238 L570 242 L586 239 L602 241 L618 238 L634 242 L650 239 L660 240" fill="none" stroke="#ff821f" stroke-width="1.2" opacity=".4"/>
             <path d="M224 240 L244 240 Q250 234 256 240 L268 240 L272 244 L277 210 L282 248 L286 240 L298 240 Q308 229 320 240 L344 240 Q350 234 356 240 L368 240 L372 244 L377 210 L382 248 L386 240 L398 240 Q408 229 420 240 L444 240 Q450 234 456 240 L468 240 L472 244 L477 210 L482 248 L486 240 L498 240 Q508 229 520 240 L544 240 Q550 234 556 240 L568 240 L572 244 L577 210 L582 248 L586 240 L598 240 Q608 229 620 240 L660 240" fill="none" stroke="#f5f3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
@@ -1923,7 +2001,7 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
           </div>
         </div>
 
-        <svg class="chest-svg" id="chest-svg" data-focus="all" data-lead-view="twelve" data-phys="combined" viewBox="0 0 680 392" role="img" aria-labelledby="svg-title svg-desc">
+        <svg class="chest-svg" id="chest-svg" data-focus="all" data-lead-view="twelve" data-phys="combined" width="680" height="392" viewBox="0 0 680 392" role="img" aria-labelledby="svg-title svg-desc">
           <title id="svg-title">Heterotopic heart transplant chest diagram showing donor heart on the right and native heart on the left under ECG leads V1 through V6</title>
           <desc id="svg-desc">Anterior chest view. The donor heart sits in the patient's right chest (viewer's left) under leads V1 and V2, in polymorphic VT at 220/min. The native heart sits in the patient's left chest (viewer's right) under leads V3 through V6, in sinus rhythm.</desc>
           <defs>
@@ -1938,9 +2016,9 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
           </defs>
 
           <!-- Top orientation labels (standard anterior anatomical view) -->
-          <text x="150" y="34" fill="#a9a69f" font-family="SFMono-Regular,Consolas,monospace" font-size="12" letter-spacing="1.1" text-anchor="middle" id="lbl-pright">PATIENT’S RIGHT</text>
-          <text x="340" y="34" fill="#99968f" font-family="SFMono-Regular,Consolas,monospace" font-size="11.5" letter-spacing="1.1" text-anchor="middle" id="lbl-ant">ANTERIOR VIEW</text>
-          <text x="530" y="34" fill="#a9a69f" font-family="SFMono-Regular,Consolas,monospace" font-size="12" letter-spacing="1.1" text-anchor="middle" id="lbl-pleft">PATIENT’S LEFT</text>
+          <text x="150" y="34" fill="#b0ada6" font-family="SFMono-Regular,Consolas,monospace" font-size="12" letter-spacing="1.1" text-anchor="middle" id="lbl-pright">PATIENT’S RIGHT</text>
+          <text x="340" y="34" fill="#a8a7a2" font-family="SFMono-Regular,Consolas,monospace" font-size="11.5" letter-spacing="1.1" text-anchor="middle" id="lbl-ant">ANTERIOR VIEW</text>
+          <text x="530" y="34" fill="#b0ada6" font-family="SFMono-Regular,Consolas,monospace" font-size="12" letter-spacing="1.1" text-anchor="middle" id="lbl-pleft">PATIENT’S LEFT</text>
 
           <!-- Torso & thoracic frame -->
           <g fill="none" stroke="#2c2d33" stroke-width="1.4">
@@ -2067,7 +2145,7 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
           </g>
 
           <!-- Bottom anatomical cue -->
-          <text x="340" y="374" fill="#99968f" font-family="SFMono-Regular,Consolas,monospace" font-size="11.5" letter-spacing=".9" text-anchor="middle" id="lbl-scale">Conceptual chest layout · Not to scale</text>
+          <text x="340" y="374" fill="#a8a7a2" font-family="SFMono-Regular,Consolas,monospace" font-size="11.5" letter-spacing=".9" text-anchor="middle" id="lbl-scale">Conceptual chest layout · Not to scale</text>
         </svg>
 
         <div class="phys-readouts" aria-live="polite">
@@ -2202,7 +2280,13 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
 
   <!-- 4. COLLAPSED CITATION DRAWER -->
   <details class="cite-box" id="cite">
-    <summary class="cite-summary" id="cite-heading">Citer les cas originaux</summary>
+    <summary class="cite-summary" id="cite-heading">
+      <span id="cite-heading-txt">Citer les cas originaux</span>
+      <span class="cite-summary-right">
+        <span class="cite-spoiler" id="cite-spoiler">Les titres révèlent la suite</span>
+        <span class="cite-plus" aria-hidden="true"></span>
+      </span>
+    </summary>
     <div class="cite-head">
       <div class="cite-controls">
         <div class="cite-fmt" role="group" id="cite-fmt-group" aria-label="Format de citation">
@@ -2244,6 +2328,7 @@ Zernikow J, Hintz I, Spethmann S, Gröschel J, Dagres N, Schoenrath F, Hindricks
 </footer>
 
 <dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<div class="sr-only" id="live-status" aria-live="polite"></div>
 
 <script>
 'use strict';
@@ -2266,9 +2351,11 @@ let shareCopyTimer = null;
 let barRaf = 0;
 const ISSUE_SLUG = 'wide-awake';
 let voteCache = null;
+let lastModalTrigger = null;
 
 const COPY = {
   en: {
+    skipMain: 'Skip to main content',
     docTitle: 'Wide Awake — The Impossible Case',
     docDesc: 'Two monitors suggested ventricular fibrillation. Both patients were awake. An interactive case adapted from peer-reviewed reports.',
     langBtn: 'FR',
@@ -2430,6 +2517,7 @@ const COPY = {
     res2Link: 'Zernikow et al. · JACC Case Reports, 2026 ↗',
     res2Desc: 'Figure 1 (home single-lead tracing), Visual Summary & In-hospital Management (pp. 2–4: heterotopic transplant layout, severe native LV dysfunction, day-20 VF).',
     citeHeading: 'Cite the original cases',
+    citeSpoiler: 'Titles reveal outcome',
     citeFmtPlain: 'Plain text',
     citeFmtAma: 'AMA',
     citeFmtBibtex: 'BibTeX',
@@ -2474,6 +2562,7 @@ const COPY = {
     ]
   },
   fr: {
+    skipMain: 'Aller au contenu principal',
     docTitle: 'Les yeux ouverts — The Impossible Case',
     docDesc: 'Deux moniteurs évoquaient une fibrillation ventriculaire. Les deux patients étaient éveillés. Cas interactif adapté de revues médicales.',
     langBtn: 'EN',
@@ -2635,6 +2724,7 @@ const COPY = {
     res2Link: 'Zernikow et al. · JACC Case Reports, 2026 ↗',
     res2Desc: 'Figure 1 (tracé monocanal à domicile), Visual Summary & In-hospital Management (p. 2–4\u00A0: anatomie, dysfonction sévère du VG natif, FV à J20).',
     citeHeading: 'Citer les cas originaux',
+    citeSpoiler: 'Les titres révèlent la suite',
     citeFmtPlain: 'Texte brut',
     citeFmtAma: 'AMA',
     citeFmtBibtex: 'BibTeX',
@@ -2684,6 +2774,8 @@ function renderCopy() {
   const c = COPY[fr ? 'fr' : 'en'];
   document.documentElement.lang = fr ? 'fr' : 'en';
   document.title = c.docTitle;
+  const skipEl = $('skip-to-main');
+  if (skipEl) skipEl.textContent = c.skipMain;
   const metaDesc = document.querySelector('meta[name="description"]');
   if (metaDesc) metaDesc.setAttribute('content', c.docDesc);
   $('lang').textContent = c.langBtn;
@@ -2803,7 +2895,8 @@ function renderCopy() {
   $('res-1-desc').textContent = c.res1Desc;
   $('res-2-link').textContent = c.res2Link;
   $('res-2-desc').textContent = c.res2Desc;
-  $('cite-heading').textContent = c.citeHeading;
+  $('cite-heading-txt').textContent = c.citeHeading;
+  if ($('cite-spoiler')) $('cite-spoiler').textContent = c.citeSpoiler;
   $('cite-fmt-plain').textContent = c.citeFmtPlain;
   $('cite-fmt-ama').textContent = c.citeFmtAma;
   $('cite-fmt-bibtex').textContent = c.citeFmtBibtex;
@@ -2927,6 +3020,8 @@ function renderReaction() {
     renderConsensus('q2', 'gate2-consensus');
   }
 
+  const cs = $('cite-spoiler');
+  if (cs) cs.hidden = isOpen2;
   $('foot-restart').hidden = !(picked !== null || isOpen1);
 }
 
@@ -2962,15 +3057,19 @@ function renderConsensus(qId, elId) {
 }
 
 async function fetchVotes() {
+  const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const tid = ctl ? setTimeout(() => ctl.abort(), 6000) : null;
   try {
-    const res = await fetch('/api/votes?issue=' + ISSUE_SLUG);
+    const res = await fetch('/api/votes?issue=' + ISSUE_SLUG, ctl ? { signal: ctl.signal } : undefined);
     if (!res.ok) return;
     const payload = await res.json();
     if (!payload || payload.unavailable || !payload.questions) return;
     voteCache = payload.questions;
     if (picked) renderConsensus('q1', 'gate1-consensus');
     if (picked2) renderConsensus('q2', 'gate2-consensus');
-  } catch {}
+  } catch {} finally {
+    if (tid) clearTimeout(tid);
+  }
 }
 
 async function submitVote(qId, optKey) {
@@ -2982,11 +3081,14 @@ async function submitVote(qId, optKey) {
     if (!voteCache) fetchVotes();
     return;
   }
+  const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const tid = ctl ? setTimeout(() => ctl.abort(), 6000) : null;
   try {
     const res = await fetch('/api/votes', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ issue: ISSUE_SLUG, questionId: qId, option: optKey }),
+      signal: ctl ? ctl.signal : undefined,
     });
     if (!res.ok) return;
     const payload = await res.json();
@@ -2995,7 +3097,9 @@ async function submitVote(qId, optKey) {
     if (!voteCache) voteCache = {};
     voteCache[qId] = { total: payload.total, options: payload.options };
     renderConsensus(qId, qId === 'q1' ? 'gate1-consensus' : 'gate2-consensus');
-  } catch {}
+  } catch {} finally {
+    if (tid) clearTimeout(tid);
+  }
 }
 
 function renderFocus() {
@@ -3075,7 +3179,12 @@ function unlockStage1(scrollTarget) {
   }
   if (scrollTarget) {
     setTimeout(() => {
-      $('the-ecg').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const target = $('the-ecg');
+      if (target) {
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        target.focus({ preventScroll: true });
+      }
     }, 60);
   }
   updateBar();
@@ -3094,13 +3203,20 @@ function unlockStage2(scrollTarget) {
   }
   if (scrollTarget) {
     setTimeout(() => {
-      $('the-reveal').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const target = $('the-reveal');
+      const title = $('rev-title');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (title) {
+        if (!title.hasAttribute('tabindex')) title.setAttribute('tabindex', '-1');
+        title.focus({ preventScroll: true });
+      }
     }, 60);
   }
   updateBar();
 }
 
 function showRefs() {
+  lastModalTrigger = document.activeElement;
   const c = COPY[fr ? 'fr' : 'en'];
   const modal = $('modal');
   modal.innerHTML = `
@@ -3120,7 +3236,11 @@ function showRefs() {
     `).join('')}
     <p class="colophon">${c.colophon}</p>
   `;
-  if (!modal.open) modal.showModal();
+  if (typeof modal.showModal === 'function') {
+    if (!modal.open) modal.showModal();
+  } else {
+    modal.setAttribute('open', '');
+  }
   modal.scrollTop = 0;
 }
 
@@ -3194,22 +3314,31 @@ function scheduleBar() {
   });
 }
 
+function announce(msg) {
+  const ls = $('live-status');
+  if (ls) ls.textContent = msg;
+}
+
+function copyFallback(text, done) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    done();
+  } catch {}
+  document.body.removeChild(ta);
+}
+
 function copyText(text, done) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(done).catch(() => {});
+    navigator.clipboard.writeText(text).then(done).catch(() => copyFallback(text, done));
   } else {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    try {
-      document.execCommand('copy');
-      done();
-    } catch {}
-    document.body.removeChild(ta);
+    copyFallback(text, done);
   }
 }
 
@@ -3267,6 +3396,7 @@ document.addEventListener('click', e => {
     copyText(url, () => {
       btn.textContent = c.copyDiagDone;
       btn.dataset.copied = 'true';
+      announce(c.copyDiagDone);
       if (diagCopyTimer) clearTimeout(diagCopyTimer);
       diagCopyTimer = setTimeout(() => {
         btn.textContent = c.copyDiag;
@@ -3280,6 +3410,7 @@ document.addEventListener('click', e => {
     const flashCopied = () => {
       btn.textContent = c.shareCaseDone;
       btn.dataset.copied = 'true';
+      announce(c.shareCaseDone);
       if (shareCopyTimer) clearTimeout(shareCopyTimer);
       shareCopyTimer = setTimeout(() => {
         btn.textContent = c.shareCase;
@@ -3303,6 +3434,7 @@ document.addEventListener('click', e => {
     copyText(text, () => {
       copyBtn.textContent = c.citeCopied;
       copyBtn.dataset.copied = 'true';
+      announce(c.citeCopied);
       if (citeCopyTimer) clearTimeout(citeCopyTimer);
       citeCopyTimer = setTimeout(() => {
         copyBtn.textContent = c.citeCopy;
@@ -3343,6 +3475,12 @@ document.querySelectorAll('details.clin-note, details.cite-box').forEach(d => {
 $('modal').addEventListener('click', e => {
   if (e.target === $('modal')) $('modal').close();
 });
+$('modal').addEventListener('close', () => {
+  if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
+    try { lastModalTrigger.focus(); } catch {}
+  }
+  lastModalTrigger = null;
+});
 
 window.addEventListener('scroll', scheduleBar, { passive: true });
 window.addEventListener('resize', scheduleBar, { passive: true });
@@ -3367,4 +3505,4 @@ if (window.location.hash === '#chest-explorer') {
 </script>
 </body>
 </html>
-<!-- sync-checksum:e5ea5781d74865d72a8763941107eac38ad875dde796c4f04f16bc6a06edd2de -->
+<!-- sync-checksum:c5aa27a9cf73c9ddc68a0dccc6bd9d97edad2068fad6e50e02679000e0d5eb3b -->

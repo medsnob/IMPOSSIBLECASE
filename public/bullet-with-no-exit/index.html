@@ -9,6 +9,8 @@
 <title>The Bullet With No Exit</title>
 <link rel="icon" type="image/png" href="/IC_Obsidian.png">
 <link rel="apple-touch-icon" href="/IC_Obsidian.png">
+<link rel="preload" href="/fonts/bodoni-moda-700.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/fonts/dm-sans-400.ttf" as="font" type="font/ttf" crossorigin>
 <meta name="description" content="A falling bullet struck a 39-year-old man in the back with no exit wound. The next day, a chest tube drained 400 mL of blood—and his chest X-ray showed no sign of the bullet.">
 <link rel="canonical" href="https://www.readimpossiblecase.com/bullet-with-no-exit/">
 <link rel="alternate" hreflang="en" href="https://www.readimpossiblecase.com/bullet-with-no-exit/">
@@ -130,8 +132,8 @@
   --tan:#f5f3ee;
   --ink:#eae7e0;
   --body:#c8c5bd;
-  --hint:#a9a69f;
-  --dim:#99968f;
+  --hint:#b0ada6;
+  --dim:#a8a7a2;
   --orange:#ff821f;
   --orange-soft:#ffa052;
   --cyan:#9ed5d9;
@@ -166,7 +168,35 @@ button,summary,a{cursor:pointer;color:inherit}
 button{background:none;border:0;font:inherit;color:inherit;padding:0;text-align:left}
 a{text-decoration-color:var(--rule-strong);text-underline-offset:4px}
 button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--orange);outline-offset:4px;border-radius:2px}
-h1:focus,h2:focus,[tabindex="-1"]:focus{outline:0}
+h1:focus,h2:focus,main:focus,[tabindex="-1"]:focus{outline:0}
+.skip-to-main{
+  position:fixed;
+  top:-120px;
+  left:12px;
+  z-index:100;
+  background:var(--tan);
+  color:var(--coal);
+  font:700 14px/1 var(--sans);
+  padding:12px 16px;
+  border-radius:3px;
+  text-decoration:none;
+}
+.skip-to-main:focus,.skip-to-main:focus-visible{
+  top:10px;
+  outline:2px solid var(--orange);
+  outline-offset:2px;
+}
+.sr-only{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
 button:hover,a:hover,summary:hover{color:var(--orange)}
 
 /* Reading hairline progress bar */
@@ -224,6 +254,9 @@ header.site-header{
   flex-shrink:0;
 }
 .nav-btn{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
   font:500 14px/1.2 var(--sans);
   color:var(--hint);
   padding:8px 0;
@@ -236,6 +269,8 @@ header.site-header{
   display:inline-flex;
   align-items:center;
   justify-content:center;
+  min-height:44px;
+  min-width:44px;
   font:700 13px/1 var(--sans);
   border:1px solid var(--rule-strong);
   color:var(--tan);
@@ -295,7 +330,7 @@ h1,h2,blockquote.end{
 }
 h1{font-size:clamp(54px,7vw,104px);line-height:.96;margin:20px 0 22px}
 h1>span{display:block;white-space:nowrap}
-h2{font-size:clamp(36px,3.9vw,60px);line-height:1.03;margin:14px 0 22px}
+h2,h1.scene-h{font-size:clamp(36px,3.9vw,60px);line-height:1.03;margin:14px 0 22px}
 
 .deck{
   font-size:clamp(18px,1.5vw,21px);
@@ -305,7 +340,7 @@ h2{font-size:clamp(36px,3.9vw,60px);line-height:1.03;margin:14px 0 22px}
   margin:0 0 30px;
   letter-spacing:-.01em;
 }
-.prose p{margin:0 0 14px;color:var(--body);font-size:18px;line-height:1.56;text-wrap:pretty}
+.prose p{margin:0 0 14px;color:var(--body);font-size:18px;line-height:1.58;max-width:62ch;text-wrap:pretty}
 .prose strong,p strong{font-weight:700;color:var(--tan)}
 .step-head-meta{
   display:flex;
@@ -339,7 +374,7 @@ h2{font-size:clamp(36px,3.9vw,60px);line-height:1.03;margin:14px 0 22px}
   gap:14px;
   flex-wrap:wrap;
 }
-.back{font:500 14px/1.3 var(--sans);color:var(--hint);padding:8px 0}
+.back{display:inline-flex;align-items:center;min-height:44px;font:500 14px/1.3 var(--sans);color:var(--hint);padding:8px 0}
 
 /* Right Column Schematic */
 figure{margin:0;align-self:center;grid-column:2;grid-row:1;min-width:0;width:100%}
@@ -408,7 +443,7 @@ figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:12px;min-
   border-top:1px solid var(--rule);
   padding-top:18px;
 }
-.question h3{
+.question h2,.question h3{
   font:700 18px/1.38 var(--sans);
   letter-spacing:-.015em;
   color:var(--tan);
@@ -416,6 +451,7 @@ figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:12px;min-
 }
 .option{
   width:100%;
+  min-height:44px;
   border:1px solid var(--rule-strong);
   background:var(--surface);
   margin:7px 0;
@@ -430,19 +466,22 @@ figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:12px;min-
 .option span{font:700 14px/1 var(--mono);color:var(--orange)}
 .option:hover{background:#201d19;border-color:var(--orange);color:var(--tan)}
 .thin{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
   font:500 14px/1.3 var(--sans);
   text-decoration:underline;
   text-underline-offset:4px;
   color:var(--hint);
   margin-top:10px;
-  padding:6px 0;
+  padding:8px 0;
 }
 .answer{
   border-left:2px solid var(--orange);
   padding-left:17px;
   margin:20px 0;
 }
-.answer p{margin:6px 0;color:var(--body);font-size:16.5px;line-height:1.5}
+.answer p{margin:6px 0;color:var(--body);font-size:16.5px;line-height:1.58;max-width:62ch}
 .optionpicked{font-weight:700;color:var(--tan);font-size:16.5px;line-height:1.48}
 .consensus{
   margin-top:12px;
@@ -463,14 +502,20 @@ figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:12px;min-
 .consensus-seg-a{background:#ff9139;height:100%}
 .consensus-seg-b{background:#5d5e66;height:100%}
 
-/* Collapsible clinical notes */
+/* Collapsible clinical notes (aligned with Issue 001) */
 .note{
-  margin-top:22px;
-  border-block:1px solid var(--rule);
-  padding:13px 0;
+  margin-top:24px;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-left:2px solid var(--rule-strong);
+  border-radius:3px;
+  transition:border-color .15s;
 }
+.note[open]{border-left-color:var(--orange)}
 .note summary{
   list-style:none;
+  min-height:44px;
+  padding:12px 16px;
   display:flex;
   align-items:baseline;
   gap:11px;
@@ -478,10 +523,10 @@ figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:12px;min-
   color:var(--ink);
 }
 .note summary::-webkit-details-marker{display:none}
-.note summary:before{content:'+';font:600 17px/1 var(--mono);color:var(--orange)}
+.note summary:before{content:'+';flex:none;width:12px;font:600 17px/1 var(--mono);color:var(--orange)}
 .note[open] summary:before{content:'−'}
-.note p{font:400 15px/1.58 var(--sans);color:var(--body);margin:12px 0 9px}
-.note button{display:block;line-height:1.6}
+.note p{font:400 15px/1.58 var(--sans);color:var(--body);max-width:62ch;margin:0 0 9px;padding:0 18px 0 38px}
+.note button{display:inline-flex;align-items:center;min-height:44px;margin:0 18px 8px 38px;padding:8px 0;line-height:1.4}
 
 /* Scene 5 Route Switch & Replay */
 .switch{
@@ -493,6 +538,7 @@ figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:12px;min-
 }
 .switch button{
   color:var(--hint);
+  min-height:44px;
   padding:12px 4px 9px;
   line-height:1.35;
   font:600 14px/1.3 var(--sans);
@@ -509,8 +555,9 @@ figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:12px;min-
   align-items:center;
   justify-content:center;
   gap:8px;
+  min-height:44px;
   margin:14px auto 0;
-  padding:9px 16px;
+  padding:10px 18px;
   border:1px solid var(--rule-strong);
   border-radius:3px;
   background:var(--surface);
@@ -540,6 +587,10 @@ figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:12px;min-
   max-width:58ch;
 }
 .share-action-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
   border:1px solid var(--rule-strong);
   border-radius:3px;
   padding:10px 18px;
@@ -568,12 +619,13 @@ figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:12px;min-
   align-items:center;
   justify-content:space-between;
   gap:12px;
+  min-height:44px;
   cursor:pointer;
   font:500 14px/1.25 var(--mono);
   letter-spacing:.08em;
   text-transform:uppercase;
   color:var(--hint);
-  padding:4px 0;
+  padding:8px 0;
 }
 .cite-summary::-webkit-details-marker{display:none}
 .cite-summary-right{
@@ -609,8 +661,12 @@ figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:12px;min-
   background:var(--surface);
 }
 .cite-fmt button,.cite-copy-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
   border-radius:2px;
-  padding:6px 12px;
+  padding:8px 14px;
   font:600 14px/1.2 var(--sans);
   color:var(--hint);
 }
@@ -693,6 +749,9 @@ footer.site-footer{
 .foot-disclaimer{font-size:14px;color:var(--hint)}
 .foot-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .foot-actions a,.foot-actions button{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
   font:500 14px/1.3 var(--sans);
   color:var(--hint);
   text-decoration:underline;
@@ -746,7 +805,13 @@ dialog .minor{margin:6px 0 0;font-size:13px;overflow-wrap:anywhere}
   margin-bottom:14px;
 }
 
-.pulse{animation:open .35s ease-out both}
+.pulse,.stage-enter{animation:open 220ms ease-out both}
+.route-draw{
+  stroke-dasharray:1;
+  stroke-dashoffset:1;
+  animation:routeDraw 640ms ease-out var(--draw-delay,0ms) forwards;
+}
+@keyframes routeDraw{to{stroke-dashoffset:0}}
 @keyframes open{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 @keyframes raRing{0%{opacity:.95;transform:scale(1)}100%{opacity:.25;transform:scale(1.65)}}
 
@@ -774,7 +839,7 @@ dialog .minor{margin:6px 0 0;font-size:13px;overflow-wrap:anywhere}
   .opening .art{height:clamp(180px,31svh,280px);max-width:420px;margin:0 auto}
   h1{font-size:clamp(38px,11.4vw,72px);margin:12px 0 14px}
   .deck{font-size:17px;margin:0 0 22px}
-  h2{font-size:clamp(34px,9vw,50px);margin:10px 0 16px}
+  h2,h1.scene-h{font-size:clamp(34px,9vw,50px);margin:10px 0 16px}
   .left:not(.opening .left){display:contents}
   .prose{order:0}
   .story figure{order:1;margin:10px 0 6px}
@@ -792,6 +857,7 @@ dialog .minor{margin:6px 0 0;font-size:13px;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*:before,*:after{animation:none!important;transition:none!important}
+  .route-draw{animation:none!important;stroke-dashoffset:0!important}
 }
 @media print{
   @page{size:auto;margin:16mm 14mm}
@@ -806,6 +872,7 @@ dialog .minor{margin:6px 0 0;font-size:13px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
+<a class="skip-to-main" id="skip-to-main" href="#main">Skip to main content</a>
 <div class="readbar" id="readbar" aria-hidden="true"></div>
 
 <header class="site-header">
@@ -826,7 +893,7 @@ dialog .minor{margin:6px 0 0;font-size:13px;overflow-wrap:anywhere}
 </header>
 
 <div class="case-shell">
-  <main class="stage opening" id="main">
+  <main class="stage opening" id="main" tabindex="-1">
     <div class="left">
       <div class="k">Issue 002 <i></i> The Impossible Case</div>
       <h1 tabindex="-1"><span>The bullet</span><span>with no exit.</span></h1>
@@ -837,7 +904,7 @@ dialog .minor{margin:6px 0 0;font-size:13px;overflow-wrap:anywhere}
       </div>
     </div>
     <figure>
-      <svg class="art" viewBox="24 44 312 214" role="img" aria-label="Anatomical schematic of the chest with no visible bullet." xmlns="http://www.w3.org/2000/svg">
+      <svg class="art" width="312" height="214" viewBox="24 44 312 214" role="img" aria-label="Anatomical schematic of the chest with no visible bullet." xmlns="http://www.w3.org/2000/svg">
         <g opacity="0.96"><defs>
 <linearGradient id="ink" x1="0" x2="1" y1="0.2" y2="0.7"><stop stop-color="#e6dbc2"/><stop offset=".52" stop-color="#bfb69f"/><stop offset="1" stop-color="#fff3d6"/></linearGradient>
 <pattern id="hatch" patternUnits="userSpaceOnUse" width="3" height="3"><path d="M0 2.5L2.5 0 M2.5 3L3 2.5" stroke="#e4d7ba" stroke-width=".65"/></pattern>
@@ -863,32 +930,32 @@ dialog .minor{margin:6px 0 0;font-size:13px;overflow-wrap:anywhere}
   </main>
 
   <noscript>
-    <style>main.stage,.readbar,.share-strip,.cite-box,.signoff,.site-footer .foot-actions button{display:none!important}.static-linear{width:min(720px,90%);margin:36px auto;line-height:1.6;color:#eae7e0}.static-linear h2,.static-linear h3{font-family:Bod,Georgia,serif;color:#f5f3ee;margin-top:26px}.static-linear details{border-top:1px solid #2c2d33;padding:12px 0}.static-linear blockquote{border-left:2px solid #ff821f;padding-left:16px;margin:16px 0;font-family:Bod,Georgia,serif;font-size:22px}</style>
+    <style>main.stage,.readbar,.share-strip,.cite-box,.signoff,.site-footer .foot-actions button{display:none!important}.static-linear{width:min(62ch,90%);margin:36px auto;line-height:1.58;color:#eae7e0}.static-linear h1,.static-linear h2{font-family:Bod,Georgia,serif;color:#f5f3ee;margin-top:26px}.static-linear h1{font-size:clamp(38px,6vw,64px);line-height:.98}.static-linear h2{font-size:clamp(24px,3.2vw,34px);line-height:1.15}.static-linear details{border-top:1px solid #2c2d33;padding:12px 0}.static-linear blockquote{border-left:2px solid #ff821f;padding-left:16px;margin:16px 0;font-family:Bod,Georgia,serif;font-size:22px}</style>
     <article class="static-linear" id="en" lang="en">
       <p class="eyebrow">Issue 002 · The Impossible Case</p>
-      <h2>The bullet with no exit.</h2>
+      <h1>The bullet with no exit.</h1>
       <p>One entry wound in his back. No exit. And on Tuesday’s chest X-ray, no sign of the bullet.</p>
-      <h3>01 / Tuesday, March 5, 2019 · Sulaimaniyah, Iraq — The patient arrives before his scans.</h3>
+      <h2>01 / Tuesday, March 5, 2019 · Sulaimaniyah, Iraq — The patient arrives before his scans.</h2>
       <p>Yesterday, someone fired into the air in celebration. On its way down, a bullet struck a 39-year-old man on the right side of his back.</p>
       <p>He arrives at the teaching hospital slightly short of breath. The four-centimeter wound isn’t bleeding. There’s no exit wound.</p>
       <p>Neither the original CT images nor the report came with him. The team takes a chest X-ray.</p>
       <p>There’s blood around his right lung. A chest tube drains 400 mL. <strong>No sign of the bullet anywhere on the film.</strong></p>
       <details><summary>See the next X-ray</summary><p>There it is. Still on the right. In his pelvis.</p></details>
       <details><summary>Clinical note · On arrival at the teaching hospital</summary><p>His blood pressure is 95/55 mmHg and his pulse is 110 beats per minute. Oxygen by mask raises his saturation from 91% to 96%. The wound lies in the sixth intercostal space, 7 cm to the right of the spine. He has a right hemothorax, a collection of blood between the lung and the chest wall. [1] · p. 2, Fig. 1a–b</p></details>
-      <h3>02 / Monday, March 4 · Reviewed after transfer — One day earlier.</h3>
+      <h2>02 / Monday, March 4 · Reviewed after transfer — One day earlier.</h2>
       <p>The team finally gets the first hospital’s CT images. A slice through the heart shows the bullet clearly.</p>
       <p>On Monday it was inside the right atrium, the chamber where the large veins empty into the heart. One large vein connects the pelvis to that chamber. It’s called the inferior vena cava.</p>
       <details><summary>Which way does blood normally flow in that vein?</summary><p>From the pelvis to the heart. To reach the pelvis by that route, the bullet would have traveled against the flow. In a vein this large, gravity can pull a projectile downward. What set it moving here is unknown.</p></details>
       <details><summary>Clinical note · How did he survive a wound to the heart?</summary><p>The first CT also shows a moderate right hemothorax and a small amount of fluid around the heart. The authors suspect the wound in the atrium sealed on its own after an initial bleed. They didn’t see it seal or measure the bullet’s speed. [1] · pp. 2–4, Fig. 1c–d</p></details>
-      <h3>03 / Three weeks after the injury — He feels fine.</h3>
+      <h2>03 / Three weeks after the injury — He feels fine.</h2>
       <p>An abdominal Doppler ultrasound failed to find the bullet. The bleeding subsided, and the chest tube came out after five days. At three weeks, CT angiography shows the bullet just outside the pelvic arteries. It’s most likely in the right internal iliac vein. No sign of a blocked vessel. No symptoms. The hospital lacks the equipment to retrieve the bullet through a catheter. Removing it here would mean open surgery.</p>
       <details><summary>Decision · Unscored discussion</summary><p>The team recommends surgery. He declines and goes home with the bullet.</p></details>
       <details><summary>Clinical note · What was known at the time</summary><p>A projectile traveling in the circulation is a ballistic embolus. Its first journey appears to have been retrograde, against the flow. Evidence on asymptomatic venous emboli comes mostly from case reports. Location, the risk of another migration, retrieval options, and the patient’s preferences all matter. [1] · pp. 1–4, Fig. 1e · [2] · Methods and discussion</p></details>
-      <h3>04 / Three months later · Readmission — Where is it today?</h3>
+      <h2>04 / Three months later · Readmission — Where is it today?</h2>
       <p>He’s short of breath again. This time it comes on suddenly, with chest pain and sweating. His symptoms get worse. His pulse is fast. His blood pressure is normal. The last image put the bullet on the right side of his pelvis. The team orders another chest CT.</p>
       <details><summary>Open the new chest CT</summary><p>The bullet is back in his chest. This time it’s in an artery supplying the lower lobe of his left lung. To get there from a pelvic vein, blood goes through the right ventricle into the pulmonary trunk, which splits into a branch for each lung.</p></details>
       <details><summary>Clinical note · A pulmonary bullet embolus</summary><p>The CT reveals a pulmonary bullet embolus. His symptoms alone could neither pinpoint the projectile nor rule out a blood clot. The authors infer a second migration, this time in the direction of venous blood flow. The exact moment it moved is unknown. [1] · pp. 3–4, Figs. 2a and 3 · [3]</p></details>
-      <h3>05 / Operating room · Left thoracotomy — The exit.</h3>
+      <h2>05 / Operating room · Left thoracotomy — The exit.</h2>
       <p>The bullet went in through the right side of his back. To get it out, the surgeons open the left side of his chest. In an emergency operation, they remove a .36-caliber bullet from a basal branch of the left pulmonary artery. Four days after surgery, he goes home. At his two-month follow-up, he’s stable.</p>
       <p>In the surgeons’ reconstruction, the bullet entered the same chamber of his heart twice.</p>
       <blockquote>The first time, it went through the wall.<br>The second time, it came in with the blood.</blockquote>
@@ -952,6 +1019,7 @@ Russell N, Vieira EJ, Freeman LR, Eastman AL, Khan U, Schluterman HM, Beakes C, 
 </footer>
 
 <dialog aria-labelledby="sourcesTitle" id="sources"></dialog>
+<div class="sr-only" id="live-status" aria-live="polite"></div>
 
 <script type="text/plain" id="body"><defs>
 <linearGradient id="ink" x1="0" x2="1" y1="0.2" y2="0.7"><stop stop-color="#e6dbc2"/><stop offset=".52" stop-color="#bfb69f"/><stop offset="1" stop-color="#fff3d6"/></linearGradient>
@@ -1347,6 +1415,7 @@ let frame = 0;
 let shareTimer = null;
 let citeTimer = null;
 let voteCache = null;
+let lastTrigger = null;
 const ISSUE_SLUG = 'bullet-with-no-exit';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const STATE_KEY = 'tic_002_state';
@@ -1433,7 +1502,10 @@ const label = (x, y, s, a = 'start', color = '') => '<text x="' + x + '" y="' + 
 const retro = 'M161 146 Q155 189 158 229 L158 292 Q156 306 144 315 L129 331 Q126 336 135 349';
 const ante = 'M135 349 Q134 338 139 333 L152 317 Q164 307 164 292 L164 229 Q161 189 161 146';
 const lung = 'M161 146 Q178 181 196 176 Q204 150 198 131 Q224 130 242 152 Q251 164 252 176';
-const vasc = (p, id = '') => line(p, '#111317', 5) + line(p, amber, 2.2, 'stroke-dasharray="2 5" id="' + id + '"');
+const vasc = (p, id, delayMs = 0) => {
+  const mId = 'mask-' + id;
+  return '<mask id="' + mId + '" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="440"><path d="' + p + '" pathLength="1" class="route-draw" style="--draw-delay:' + delayMs + 'ms" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></mask><g mask="url(#' + mId + ')">' + line(p, '#111317', 5) + line(p, amber, 2.2, 'stroke-dasharray="2 5" id="' + id + '"') + '</g>';
+};
 
 function illustration(idx) {
   const l = L().labels;
@@ -1479,7 +1551,7 @@ function illustration(idx) {
       if (step === 2) {
         art += line('M154 146H59L46 133', lk) + label(17, 115, l[5]) + line('M133 349H76L60 365', lk) + label(42, 381, l[1]) + dot(161, 146) + dot(135, 349);
         if (both) {
-          art += line('M181 295V184M175 193L181 184L187 193', blue, 2.5) + vasc(retro) + line('M152 258L157 268L162 258', amber, 2.2) + label(195, 231, l[2] + ' ↑', 'start', blue) + label(144, 262, l[3] + ' ↓', 'end', amber);
+          art += line('M181 295V184M175 193L181 184L187 193', blue, 2.5) + vasc(retro, 's2-retro', 0) + line('M152 258L157 268L162 258', amber, 2.2) + label(195, 231, l[2] + ' ↑', 'start', blue) + label(144, 262, l[3] + ' ↓', 'end', amber);
           desc = T('Blood returns toward the right atrium. The proposed route to the pelvis is in the opposite direction.', 'Le sang remonte vers l’oreillette droite. Le trajet proposé vers le bassin est de sens opposé.');
         } else {
           art += line('M170 241H206', lk) + label(213, 245, T('IVC', 'VCI'));
@@ -1497,7 +1569,7 @@ function illustration(idx) {
     if (full) {
       const isRoute = mode === 'route';
       if (isRoute) {
-        art += vasc(retro, 'leg1') + vasc(ante, 'leg2') + vasc(lung, 'leg3');
+        art += vasc(retro, 'leg1', 0) + vasc(ante, 'leg2', 160) + vasc(lung, 'leg3', 320);
         // Staggered chevrons matching offset retro (x=158) and ante (x=164) IVC lanes + lung branch
         art += line('M153.5 272L158 280L162.5 272M159.5 218L164 210L168.5 218M234 147L243 153L245 141', amber, 2.0);
       }
@@ -1512,7 +1584,8 @@ function illustration(idx) {
     }
   }
 
-  return '<svg class="art" viewBox="' + v + '" role="img" aria-label="' + desc.replace(/"/g, '&quot;') + '" xmlns="http://www.w3.org/2000/svg"><g opacity="' + (cover ? '0.96' : '0.47') + '">' + skin + '</g>' + art + '</svg>';
+  const dims = v.split(' ');
+  return '<svg class="art" width="' + dims[2] + '" height="' + dims[3] + '" viewBox="' + v + '" role="img" aria-label="' + desc.replace(/"/g, '&quot;') + '" xmlns="http://www.w3.org/2000/svg"><g opacity="' + (cover ? '0.96' : '0.47') + '">' + skin + '</g>' + art + '</svg>';
 }
 
 const btn = (action, txt, cl = 'btn') => '<button type="button" data-act="' + action + '" class="' + cl + '">' + txt + (cl === 'btn' ? '<span aria-hidden="true">→</span>' : '') + '</button>';
@@ -1559,9 +1632,9 @@ function quiz(s, a) {
   if (!s.q || (s.show && !opened)) return '';
   const n = picks[step];
   if (n !== undefined) {
-    return '<div tabindex="-1" id="feedback" class="answer pulse">' + (n < 0 ? '' : '<div class="optionpicked">' + s.feedback[n] + '</div>') + '<p>' + s.reply + '</p><div class="consensus" id="feedback-consensus" hidden aria-live="polite"></div>' + btn('reanswer', a.changeAns, 'thin') + '</div>';
+    return '<div tabindex="-1" id="feedback" class="answer pulse" aria-live="polite">' + (n < 0 ? '' : '<div class="optionpicked">' + s.feedback[n] + '</div>') + '<p>' + s.reply + '</p><div class="consensus" id="feedback-consensus" hidden aria-live="polite"></div>' + btn('reanswer', a.changeAns, 'thin') + '</div>';
   }
-  return '<div class="question" id="question" role="group" aria-labelledby="ask"><div class="eyebrow">' + (step === 3 ? a.debate : a.answer) + '</div><h3 id="ask">' + s.q + '</h3>' + s.options.map((x, i) => btn('pick' + i, '<span>' + (i ? 'B' : 'A') + '</span>' + x, 'option')).join('') + btn('skip', s.skip, 'thin') + '</div>';
+  return '<div class="question" id="question" role="group" aria-labelledby="ask"><div class="eyebrow">' + (step === 3 ? a.debate : a.answer) + '</div><h2 id="ask">' + s.q + '</h2>' + s.options.map((x, i) => btn('pick' + i, '<span>' + (i ? 'B' : 'A') + '</span>' + x, 'option')).join('') + btn('skip', s.skip, 'thin') + '</div>';
 }
 
 function qIdForStep(s) {
@@ -1592,14 +1665,18 @@ function renderConsensus() {
 }
 
 async function fetchVotes() {
+  const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const tid = ctl ? setTimeout(() => ctl.abort(), 6000) : null;
   try {
-    const res = await fetch('/api/votes?issue=' + ISSUE_SLUG);
+    const res = await fetch('/api/votes?issue=' + ISSUE_SLUG, ctl ? { signal: ctl.signal } : undefined);
     if (!res.ok) return;
     const payload = await res.json();
     if (!payload || payload.unavailable || !payload.questions) return;
     voteCache = payload.questions;
     renderConsensus();
-  } catch {}
+  } catch {} finally {
+    if (tid) clearTimeout(tid);
+  }
 }
 
 async function submitVote(qId, optKey) {
@@ -1611,11 +1688,14 @@ async function submitVote(qId, optKey) {
     if (!voteCache) fetchVotes();
     return;
   }
+  const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const tid = ctl ? setTimeout(() => ctl.abort(), 6000) : null;
   try {
     const res = await fetch('/api/votes', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ issue: ISSUE_SLUG, questionId: qId, option: optKey }),
+      signal: ctl ? ctl.signal : undefined,
     });
     if (!res.ok) return;
     const payload = await res.json();
@@ -1624,7 +1704,9 @@ async function submitVote(qId, optKey) {
     if (!voteCache) voteCache = {};
     voteCache[qId] = { total: payload.total, options: payload.options };
     renderConsensus();
-  } catch {}
+  } catch {} finally {
+    if (tid) clearTimeout(tid);
+  }
 }
 
 function renderCitation() {
@@ -1664,9 +1746,9 @@ function render() {
 
   const s = a.scenes[step - 1];
   const n = picks[step];
-  const pro = '<div class="prose"><div class="step-head-meta"><div class="k"><b>0' + step + '</b> / ' + s.k + '</div><span class="step-pill">0' + step + ' / 05</span></div><h2 tabindex="-1">' + s.h + '</h2>' + s.p.map(t => '<p>' + t + '</p>').join('') + (s.beat ? '<p><strong>' + s.beat + '</strong></p>' : '') + '</div>';
+  const pro = '<div class="prose"><div class="step-head-meta"><div class="k"><b>0' + step + '</b> / ' + s.k + '</div><span class="step-pill">0' + step + ' / 05</span></div><h1 class="scene-h" tabindex="-1">' + s.h + '</h1>' + s.p.map(t => '<p>' + t + '</p>').join('') + (s.beat ? '<p><strong>' + s.beat + '</strong></p>' : '') + '</div>';
   const waitingReveal = Boolean(s.show && !opened);
-  const res = s.result && opened ? '<div tabindex="-1" id="result" class="moment pulse">' + s.result[0] + (step === 1 ? '<span class="end">' + s.result[1] + '</span></div>' : '</div><p><strong>' + s.result[1] + '</strong></p>') : '';
+  const res = s.result && opened ? '<div tabindex="-1" id="result" class="moment pulse" aria-live="polite">' + s.result[0] + (step === 1 ? '<span class="end">' + s.result[1] + '</span></div>' : '</div><p><strong>' + s.result[1] + '</strong></p>') : '';
   const conclusion = step === 5 ? '<p>' + s.lead + '</p><blockquote class="end">' + s.finish[0] + '<span>' + s.finish[1] + '</span></blockquote>' : '';
   let note = '<details class="note" ' + (notes[step] ? 'open' : '') + '><summary>' + a.clinical + ' · ' + s.note + '</summary><p>' + s.body + '</p>' + btn('refs', s.ref + ' ↗', 'minor') + '</details>';
   if (step === 4 && !opened) note = '';
@@ -1674,7 +1756,7 @@ function render() {
   const back = btn('back', '← ' + a.back, 'back');
   const advance = waitingReveal ? btn('reveal', s.show) : step === 5 ? btn('restart', a.again) : s.q && n === undefined ? '' : btn('next', s.after);
   const acts = '<div class="actions">' + res + quiz(s, a) + conclusion + note + '<div class="bar">' + back + advance + '</div></div>';
-  m.innerHTML = '<div class="left">' + pro + acts + '</div>' + figure();
+  m.innerHTML = '<div class="left stage-enter">' + pro + acts + '</div>' + figure();
 
   const at = step;
   const noteEl = $('main .note');
@@ -1683,10 +1765,15 @@ function render() {
 }
 
 function openSources() {
+  lastTrigger = document.activeElement;
   const a = L();
   const dia = $('#sources');
   dia.innerHTML = '<header><h2 id="sourcesTitle">' + a.sources + '</h2>' + btn('close', a.close + ' ×', 'back') + '</header><div class="inside"><details class="note"><summary>' + a.spoiler + '</summary><ol>' + refs.map(r => '<li>' + r[0] + '<a href="' + r[3] + '" target="_blank" rel="noopener noreferrer">' + r[1] + ' ↗</a><div class="minor">' + r[2] + '</div></li>').join('') + '</ol></details><p style="margin-top:22px">' + a.credits + ' <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 ↗</a></p><p>' + a.disclaimer + '</p><p class="minor">' + T('For medical education only — not clinical advice.', 'À visée pédagogique uniquement — ne constitue pas un avis médical.') + '</p></div>';
-  dia.showModal();
+  if (typeof dia.showModal === 'function') {
+    if (!dia.open) dia.showModal();
+  } else {
+    dia.setAttribute('open', '');
+  }
   dia.scrollTop = 0;
 }
 
@@ -1759,22 +1846,31 @@ function focusPoint(el, scrollTo = 'nearest') {
   el.scrollIntoView({ block: scrollTo, behavior: 'instant' });
 }
 
+function announce(msg) {
+  const ls = $('#live-status');
+  if (ls) ls.textContent = msg;
+}
+
+function copyFallback(text, done) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    done();
+  } catch {}
+  document.body.removeChild(ta);
+}
+
 function copyText(text, done) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(done).catch(() => {});
+    navigator.clipboard.writeText(text).then(done).catch(() => copyFallback(text, done));
   } else {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    try {
-      document.execCommand('copy');
-      done();
-    } catch {}
-    document.body.removeChild(ta);
+    copyFallback(text, done);
   }
 }
 
@@ -1806,6 +1902,7 @@ document.addEventListener('click', e => {
     copyText($('#cite-text').textContent || '', () => {
       copyBtn.textContent = a.citeCopied;
       copyBtn.dataset.copied = 'true';
+      announce(a.citeCopied);
       if (citeTimer) clearTimeout(citeTimer);
       citeTimer = setTimeout(() => {
         copyBtn.textContent = a.citeCopy;
@@ -1821,6 +1918,7 @@ document.addEventListener('click', e => {
     const flash = () => {
       btnEl.textContent = a.shareDone;
       btnEl.dataset.copied = 'true';
+      announce(a.shareDone);
       if (shareTimer) clearTimeout(shareTimer);
       shareTimer = setTimeout(() => {
         btnEl.textContent = a.shareBtn;
@@ -1911,7 +2009,7 @@ document.addEventListener('click', e => {
     focusPoint($(target), target === '#feedback' ? 'center' : 'nearest');
   } else {
     window.scrollTo(0, 0);
-    const heading = $('#main h1, #main h2');
+    const heading = $('#main h1');
     if (heading) heading.focus({ preventScroll: true });
   }
 });
@@ -1934,12 +2032,18 @@ window.addEventListener('popstate', e => {
   }
   render();
   window.scrollTo(0, 0);
-  const heading = $('#main h1, #main h2');
+  const heading = $('#main h1');
   if (heading) heading.focus({ preventScroll: true });
 });
 
 $('#sources').addEventListener('click', e => {
   if (e.target === $('#sources')) $('#sources').close();
+});
+$('#sources').addEventListener('close', () => {
+  if (lastTrigger && typeof lastTrigger.focus === 'function') {
+    try { lastTrigger.focus(); } catch {}
+  }
+  lastTrigger = null;
 });
 
 reduce.addEventListener('change', () => render());
