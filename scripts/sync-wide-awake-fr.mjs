@@ -212,17 +212,35 @@ function main() {
     `<span class="eyebrow" id="alert-eyebrow">Next issue</span>
         <p id="alert-line">One email when Issue 002 drops. No weekly digests, no noise.</p>
       </div>
-      <form class="alert-form" id="alert-form" novalidate>
+      <form
+        class="alert-form"
+        id="alert-form"
+        action="https://buttondown.com/api/emails/embed-subscribe/impossiblecase"
+        method="post"
+        target="_blank"
+        novalidate
+      >
         <label class="sr-only" for="alert-email" id="alert-email-lbl">Email address</label>
-        <input class="hp-field" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="embed" value="1">
+        <input type="hidden" name="tag" value="en">
+        <input class="hp-field" type="text" data-hp="1" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input class="alert-input" id="alert-email" name="email" type="email" autocomplete="email" required placeholder="you@hospital.org">
         <button class="alert-btn" type="submit" id="alert-btn">Notify me</button>`,
     `<span class="eyebrow" id="alert-eyebrow">Prochain numéro</span>
         <p id="alert-line">Un seul e-mail à la sortie du Numéro 002. Zéro newsletter hebdomadaire.</p>
       </div>
-      <form class="alert-form" id="alert-form" novalidate>
+      <form
+        class="alert-form"
+        id="alert-form"
+        action="https://buttondown.com/api/emails/embed-subscribe/impossiblecase"
+        method="post"
+        target="_blank"
+        novalidate
+      >
         <label class="sr-only" for="alert-email" id="alert-email-lbl">Adresse e-mail</label>
-        <input class="hp-field" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="embed" value="1">
+        <input type="hidden" name="tag" value="fr">
+        <input class="hp-field" type="text" data-hp="1" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input class="alert-input" id="alert-email" name="email" type="email" autocomplete="email" required placeholder="vous@chu.fr">
         <button class="alert-btn" type="submit" id="alert-btn">Me prévenir</button>`,
     'release alert strip'

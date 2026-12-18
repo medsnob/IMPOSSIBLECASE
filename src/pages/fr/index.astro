@@ -796,9 +796,18 @@ const jsonLd = {
             <div class="alert-eyebrow" id="alert-eyebrow">Prochain numéro</div>
             <p>Un seul e-mail à la sortie du Numéro 002. Zéro newsletter hebdomadaire.</p>
           </div>
-          <form class="alert-form" id="alert-form" novalidate>
+          <form
+            class="alert-form"
+            id="alert-form"
+            action="https://buttondown.com/api/emails/embed-subscribe/impossiblecase"
+            method="post"
+            target="_blank"
+            novalidate
+          >
             <label class="sr-only" for="alert-email">Adresse e-mail</label>
-            <input class="hp-field" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <input type="hidden" name="embed" value="1" />
+            <input type="hidden" name="tag" value="fr" />
+            <input class="hp-field" type="text" data-hp="1" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <input
               class="alert-input"
               id="alert-email"
@@ -838,60 +847,38 @@ const jsonLd = {
 
     <script is:inline>
       (function () {
-        const SUBSCRIBE_ENDPOINT = '';
         const form = document.getElementById('alert-form');
         if (!form) return;
         const emailEl = document.getElementById('alert-email');
-        const btn = document.getElementById('alert-btn');
         const msg = document.getElementById('alert-msg');
 
-        form.addEventListener('submit', async function (e) {
-          e.preventDefault();
-          const hp = form.querySelector('input[name="website"]');
+        form.addEventListener('submit', function (e) {
+          const hp = form.querySelector('input[data-hp="1"]');
           if (hp && hp.value.trim()) {
+            e.preventDefault();
             msg.hidden = false;
             msg.dataset.state = 'ok';
-            msg.textContent = 'Inscrit. Vous recevrez un unique e-mail à la parution du Numéro 002.';
+            msg.textContent =
+              'Confirmez dans l’onglet qui vient de s’ouvrir puis dans votre boîte mail pour le Numéro 002.';
             form.reset();
             return;
           }
           const email = emailEl.value.trim();
           if (!emailEl.checkValidity() || !email) {
+            e.preventDefault();
             msg.hidden = false;
             msg.dataset.state = 'err';
             msg.textContent = 'Veuillez saisir une adresse e-mail valide.';
             emailEl.focus();
             return;
           }
-          if (!SUBSCRIBE_ENDPOINT) {
-            msg.hidden = false;
-            msg.dataset.state = 'ok';
-            msg.textContent = 'L’alerte e-mail sera activée dès la configuration du endpoint — suivez les sorties via /rss.xml.';
+          msg.hidden = false;
+          msg.dataset.state = 'ok';
+          msg.textContent =
+            'Confirmez dans l’onglet qui vient de s’ouvrir puis dans votre boîte mail pour le Numéro 002.';
+          setTimeout(function () {
             form.reset();
-            return;
-          }
-          btn.disabled = true;
-          btn.textContent = 'Envoi...';
-          msg.hidden = true;
-          try {
-            const res = await fetch(SUBSCRIBE_ENDPOINT, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-              body: JSON.stringify({ email: email, lang: 'fr', page: '/fr/' }),
-            });
-            if (!res.ok) throw new Error('Request failed');
-            msg.hidden = false;
-            msg.dataset.state = 'ok';
-            msg.textContent = 'Inscrit. Vous recevrez un unique e-mail à la parution du Numéro 002.';
-            form.reset();
-          } catch {
-            msg.hidden = false;
-            msg.dataset.state = 'err';
-            msg.textContent = 'Inscription impossible pour le moment — suivez les sorties via /rss.xml.';
-          } finally {
-            btn.disabled = false;
-            btn.textContent = 'Me prévenir';
-          }
+          }, 300);
         });
       })();
     </script>

@@ -796,9 +796,18 @@ const jsonLd = {
             <div class="alert-eyebrow" id="alert-eyebrow">Next issue</div>
             <p>One email when Issue 002 drops. No weekly digests, no noise.</p>
           </div>
-          <form class="alert-form" id="alert-form" novalidate>
+          <form
+            class="alert-form"
+            id="alert-form"
+            action="https://buttondown.com/api/emails/embed-subscribe/impossiblecase"
+            method="post"
+            target="_blank"
+            novalidate
+          >
             <label class="sr-only" for="alert-email">Email address</label>
-            <input class="hp-field" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <input type="hidden" name="embed" value="1" />
+            <input type="hidden" name="tag" value="en" />
+            <input class="hp-field" type="text" data-hp="1" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <input
               class="alert-input"
               id="alert-email"
@@ -838,60 +847,38 @@ const jsonLd = {
 
     <script is:inline>
       (function () {
-        const SUBSCRIBE_ENDPOINT = '';
         const form = document.getElementById('alert-form');
         if (!form) return;
         const emailEl = document.getElementById('alert-email');
-        const btn = document.getElementById('alert-btn');
         const msg = document.getElementById('alert-msg');
 
-        form.addEventListener('submit', async function (e) {
-          e.preventDefault();
-          const hp = form.querySelector('input[name="website"]');
+        form.addEventListener('submit', function (e) {
+          const hp = form.querySelector('input[data-hp="1"]');
           if (hp && hp.value.trim()) {
+            e.preventDefault();
             msg.hidden = false;
             msg.dataset.state = 'ok';
-            msg.textContent = 'Added. You will receive one email when Issue 002 publishes.';
+            msg.textContent =
+              'Check the confirmation tab and your inbox to finish subscribing for Issue 002.';
             form.reset();
             return;
           }
           const email = emailEl.value.trim();
           if (!emailEl.checkValidity() || !email) {
+            e.preventDefault();
             msg.hidden = false;
             msg.dataset.state = 'err';
             msg.textContent = 'Enter a valid email address.';
             emailEl.focus();
             return;
           }
-          if (!SUBSCRIBE_ENDPOINT) {
-            msg.hidden = false;
-            msg.dataset.state = 'ok';
-            msg.textContent = 'Release alerts go live once SUBSCRIBE_ENDPOINT is configured; follow updates via /rss.xml.';
+          msg.hidden = false;
+          msg.dataset.state = 'ok';
+          msg.textContent =
+            'Check the confirmation tab and your inbox to finish subscribing for Issue 002.';
+          setTimeout(function () {
             form.reset();
-            return;
-          }
-          btn.disabled = true;
-          btn.textContent = 'Sending...';
-          msg.hidden = true;
-          try {
-            const res = await fetch(SUBSCRIBE_ENDPOINT, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-              body: JSON.stringify({ email: email, lang: 'en', page: '/' }),
-            });
-            if (!res.ok) throw new Error('Request failed');
-            msg.hidden = false;
-            msg.dataset.state = 'ok';
-            msg.textContent = 'Added. You will receive one email when Issue 002 publishes.';
-            form.reset();
-          } catch {
-            msg.hidden = false;
-            msg.dataset.state = 'err';
-            msg.textContent = 'Subscription failed right now — you can follow releases via /rss.xml.';
-          } finally {
-            btn.disabled = false;
-            btn.textContent = 'Notify me';
-          }
+          }, 300);
         });
       })();
     </script>

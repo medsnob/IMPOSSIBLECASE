@@ -1825,9 +1825,18 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
         <span class="eyebrow" id="alert-eyebrow">Next issue</span>
         <p id="alert-line">One email when Issue 002 drops. No weekly digests, no noise.</p>
       </div>
-      <form class="alert-form" id="alert-form" novalidate>
+      <form
+        class="alert-form"
+        id="alert-form"
+        action="https://buttondown.com/api/emails/embed-subscribe/impossiblecase"
+        method="post"
+        target="_blank"
+        novalidate
+      >
         <label class="sr-only" for="alert-email" id="alert-email-lbl">Email address</label>
-        <input class="hp-field" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="embed" value="1">
+        <input type="hidden" name="tag" value="en">
+        <input class="hp-field" type="text" data-hp="1" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input class="alert-input" id="alert-email" name="email" type="email" autocomplete="email" required placeholder="you@hospital.org">
         <button class="alert-btn" type="submit" id="alert-btn">Notify me</button>
       </form>
@@ -1879,7 +1888,6 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
 <script>
 'use strict';
 
-const SUBSCRIBE_ENDPOINT = ''; // Buttondown or Formspree POST endpoint
 const $ = id => document.getElementById(id);
 let fr = false;
 let picked = null;       // null | 'artifact' | 'other' | 'skip'
@@ -2029,11 +2037,8 @@ const COPY = {
     alertEmailLbl: 'Email address',
     alertPlaceholder: 'you@hospital.org',
     alertBtn: 'Notify me',
-    alertSending: 'Sending...',
-    alertOk: 'Added. You will receive one email when Issue 002 publishes.',
+    alertOk: 'Check the confirmation tab and your inbox to finish subscribing for Issue 002.',
     alertInvalid: 'Enter a valid email address.',
-    alertErr: 'Subscription failed right now — you can follow releases via /rss.xml.',
-    alertUnconfigured: 'Release alerts go live once SUBSCRIBE_ENDPOINT is configured; follow updates via /rss.xml.',
     shareCase: 'Share this case',
     shareCaseDone: 'Link copied \u2713',
     shareText: 'The monitor read ventricular fibrillation. The patient was looking right back at them—two published cases on why.',
@@ -2201,11 +2206,8 @@ const COPY = {
     alertEmailLbl: 'Adresse e-mail',
     alertPlaceholder: 'vous@chu.fr',
     alertBtn: 'Me prévenir',
-    alertSending: 'Envoi...',
-    alertOk: 'Inscrit. Vous recevrez un unique e-mail à la parution du Numéro 002.',
+    alertOk: 'Confirmez dans l’onglet qui vient de s’ouvrir puis dans votre boîte mail pour le Numéro 002.',
     alertInvalid: 'Veuillez saisir une adresse e-mail valide.',
-    alertErr: 'Inscription impossible pour le moment — suivez les sorties via /rss.xml.',
-    alertUnconfigured: 'L’alerte e-mail sera activée dès la configuration du endpoint — suivez les sorties via /rss.xml.',
     shareCase: 'Partager ce cas',
     shareCaseDone: 'Lien copié \u2713',
     shareText: 'Le moniteur indiquait une fibrillation ventriculaire. Le patient les regardait droit dans les yeux — deux cas publiés expliquent pourquoi.',
@@ -2664,14 +2666,13 @@ $('modal').addEventListener('click', e => {
 
 const alertForm = $('alert-form');
 if (alertForm) {
-  alertForm.addEventListener('submit', async e => {
-    e.preventDefault();
+  alertForm.addEventListener('submit', e => {
     const c = COPY[fr ? 'fr' : 'en'];
     const msg = $('alert-msg');
-    const btn = $('alert-btn');
     const emailEl = $('alert-email');
-    const hp = alertForm.querySelector('input[name="website"]');
+    const hp = alertForm.querySelector('input[data-hp="1"]');
     if (hp && hp.value.trim()) {
+      e.preventDefault();
       msg.hidden = false;
       msg.dataset.state = 'ok';
       msg.textContent = c.alertOk;
@@ -2680,41 +2681,17 @@ if (alertForm) {
     }
     const email = emailEl.value.trim();
     if (!emailEl.checkValidity() || !email) {
+      e.preventDefault();
       msg.hidden = false;
       msg.dataset.state = 'err';
       msg.textContent = c.alertInvalid;
       emailEl.focus();
       return;
     }
-    if (!SUBSCRIBE_ENDPOINT) {
-      msg.hidden = false;
-      msg.dataset.state = 'ok';
-      msg.textContent = c.alertUnconfigured;
-      alertForm.reset();
-      return;
-    }
-    btn.disabled = true;
-    btn.textContent = c.alertSending;
-    msg.hidden = true;
-    try {
-      const res = await fetch(SUBSCRIBE_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ email, lang: fr ? 'fr' : 'en', issue: '001' })
-      });
-      if (!res.ok) throw new Error('Request failed');
-      msg.hidden = false;
-      msg.dataset.state = 'ok';
-      msg.textContent = c.alertOk;
-      alertForm.reset();
-    } catch {
-      msg.hidden = false;
-      msg.dataset.state = 'err';
-      msg.textContent = c.alertErr;
-    } finally {
-      btn.disabled = false;
-      btn.textContent = c.alertBtn;
-    }
+    msg.hidden = false;
+    msg.dataset.state = 'ok';
+    msg.textContent = c.alertOk;
+    setTimeout(() => alertForm.reset(), 300);
   });
 }
 
