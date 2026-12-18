@@ -178,11 +178,24 @@ function main() {
     html,
     `<div class="kicker" id="hero-kicker">Issue 001 <i></i> The Impossible Case</div>
       <h1 class="mega" id="hero-title">Wide <br>awake.</h1>
-      <p class="hero-dek" id="hero-dek">The monitor showed a tracing indistinguishable from ventricular fibrillation—uncontrolled muscle firing incompatible with perfusion. The patient was looking right back at them.</p>`,
+      <p class="hero-dek" id="hero-dek">The monitor showed a tracing indistinguishable from ventricular fibrillation. The patient was looking right back at them.</p>`,
     `<div class="kicker" id="hero-kicker">Numéro 001 <i></i> The Impossible Case</div>
       <h1 class="mega" id="hero-title">Les yeux <br>ouverts.</h1>
-      <p class="hero-dek" id="hero-dek">Le moniteur affichait un tracé indiscernable d’une fibrillation ventriculaire — une activation musculaire désorganisée, incompatible avec une perfusion. Le patient les regardait droit dans les yeux.</p>`,
+      <p class="hero-dek" id="hero-dek">Le moniteur affichait un tracé indiscernable d’une fibrillation ventriculaire. Le patient les regardait droit dans les yeux.</p>`,
     'hero static fallback'
+  );
+
+  html = replaceExact(
+    html,
+    `<div class="mode-switch" role="group" id="mode-group" aria-label="Reading mode">
+          <button type="button" data-act="mode" data-mode="story" aria-pressed="true" id="mode-story">Story</button>
+          <button type="button" data-act="mode" data-mode="clinical" aria-pressed="false" id="mode-clinical">Clinical</button>
+        </div>`,
+    `<div class="mode-switch" role="group" id="mode-group" aria-label="Mode de lecture">
+          <button type="button" data-act="mode" data-mode="story" aria-pressed="true" id="mode-story">Récit</button>
+          <button type="button" data-act="mode" data-mode="clinical" aria-pressed="false" id="mode-clinical">Clinique</button>
+        </div>`,
+    'hero reading mode switch'
   );
 
   html = replaceExact(
