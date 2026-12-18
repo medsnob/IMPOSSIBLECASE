@@ -11,7 +11,7 @@
 <meta name="description" content="Two conscious patients, two rhythms: shivering artifact versus a heterotopic heart transplant.">
 <link rel="canonical" href="https://www.readimpossiblecase.com/wide-awake/">
 <link rel="alternate" hreflang="en" href="https://www.readimpossiblecase.com/wide-awake/">
-<link rel="alternate" hreflang="fr" href="https://www.readimpossiblecase.com/wide-awake/">
+<link rel="alternate" hreflang="fr" href="https://www.readimpossiblecase.com/fr/wide-awake/">
 <link rel="alternate" hreflang="x-default" href="https://www.readimpossiblecase.com/wide-awake/">
 <link rel="alternate" type="application/rss+xml" title="The Impossible Case RSS" href="https://www.readimpossiblecase.com/rss.xml">
 <meta property="og:type" content="article">
@@ -37,41 +37,68 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "MedicalScholarlyArticle",
-  "@id": "https://www.readimpossiblecase.com/wide-awake/#article",
-  "headline": "Wide Awake",
-  "description": "Two conscious patients, two rhythms: shivering artifact versus a heterotopic heart transplant.",
-  "url": "https://www.readimpossiblecase.com/wide-awake/",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://www.readimpossiblecase.com/wide-awake/"
-  },
-  "isPartOf": {
-    "@type": "WebSite",
-    "@id": "https://www.readimpossiblecase.com/#website",
-    "name": "The Impossible Case",
-    "url": "https://www.readimpossiblecase.com/"
-  },
-  "image": "https://www.readimpossiblecase.com/images/og-wide-awake.jpg",
-  "inLanguage": ["en", "fr"],
-  "datePublished": "2026-12-17",
-  "dateModified": "2026-12-17",
-  "publisher": {
-    "@type": "Organization",
-    "name": "The Impossible Case",
-    "url": "https://www.readimpossiblecase.com/",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://www.readimpossiblecase.com/IC_Obsidian.png"
+  "@graph": [
+    {
+      "@type": "MedicalScholarlyArticle",
+      "@id": "https://www.readimpossiblecase.com/wide-awake/#article",
+      "headline": "Wide Awake",
+      "description": "Two conscious patients, two rhythms: shivering artifact versus a heterotopic heart transplant.",
+      "url": "https://www.readimpossiblecase.com/wide-awake/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.readimpossiblecase.com/wide-awake/"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://www.readimpossiblecase.com/#website",
+        "name": "The Impossible Case",
+        "url": "https://www.readimpossiblecase.com/"
+      },
+      "image": "https://www.readimpossiblecase.com/images/og-wide-awake.jpg",
+      "inLanguage": "en",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "author": {
+        "@type": "Organization",
+        "name": "The Impossible Case Editorial Team",
+        "url": "https://www.readimpossiblecase.com/editorial/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "The Impossible Case",
+        "url": "https://www.readimpossiblecase.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.readimpossiblecase.com/IC_Obsidian.png"
+        }
+      },
+      "about": [
+        "Shivering artifact mimicking ventricular fibrillation on ECG",
+        "Heterotopic heart transplant dual-rhythm electrocardiogram"
+      ],
+      "citation": [
+        "Abdelghani et al., Heart Views 2021, DOI: 10.4103/HEARTVIEWS.HEARTVIEWS_221_20",
+        "Zernikow et al., JACC Case Reports 2026, DOI: 10.1016/j.jaccas.2026.107732"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.readimpossiblecase.com/wide-awake/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.readimpossiblecase.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Wide Awake",
+          "item": "https://www.readimpossiblecase.com/wide-awake/"
+        }
+      ]
     }
-  },
-  "about": [
-    "Shivering artifact mimicking ventricular fibrillation on ECG",
-    "Heterotopic heart transplant dual-rhythm electrocardiogram"
-  ],
-  "citation": [
-    "Abdelghani et al., Heart Views 2021, DOI: 10.4103/HEARTVIEWS.HEARTVIEWS_221_20",
-    "Zernikow et al., JACC Case Reports 2026, DOI: 10.1016/j.jaccas.2026.107732"
   ]
 }
 </script>
@@ -327,6 +354,7 @@ header{
   margin:0 auto;
   min-height:68px;
   display:flex;
+  flex-wrap:nowrap;
   align-items:center;
   justify-content:space-between;
   gap:16px;
@@ -340,26 +368,34 @@ header{
   color:var(--tan);
   text-align:left;
   text-decoration:none;
+  white-space:nowrap;
+  flex-shrink:0;
 }
 .brand svg{width:24px;height:auto;flex:none}
-nav{display:flex;align-items:center;gap:20px}
+nav{display:flex;align-items:center;gap:20px;flex-wrap:nowrap;flex-shrink:0}
 .nav-link{
   font:500 14px/1.2 var(--sans);
   color:var(--hint);
   padding:8px 0;
+  white-space:nowrap;
+  flex-shrink:0;
   transition:color .15s;
 }
 .nav-link:hover{color:var(--orange)}
 #refs::before{content:'↗ ';color:var(--hint)}
 #lang{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
   border:1px solid var(--rule-strong);
   border-radius:3px;
   padding:7px 12px;
   font:700 14px/1 var(--mono);
   color:var(--tan);
+  text-decoration:none;
   transition:border-color .15s,color .15s;
 }
-#lang:hover{border-color:var(--orange);color:var(--orange)}
+#lang:hover,#lang:focus-visible{border-color:var(--orange);color:var(--orange)}
 #readbar{
   position:absolute;
   left:0;
@@ -988,6 +1024,75 @@ h2.reveal-title{
 }
 .safety strong{color:var(--tan)}
 
+/* Compact citation block */
+.cite-box{
+  width:min(1180px,90%);
+  margin:0 auto;
+  border-top:1px solid var(--rule);
+  padding:28px 0;
+}
+.cite-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px 18px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.cite-controls{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.cite-fmt{
+  display:inline-flex;
+  border:1px solid var(--rule-strong);
+  border-radius:3px;
+  padding:2px;
+  background:var(--surface);
+}
+.cite-fmt button{
+  padding:6px 12px;
+  border-radius:2px;
+  font:600 14px/1.2 var(--sans);
+  color:var(--hint);
+  transition:background .15s,color .15s;
+}
+.cite-fmt button:hover:not([aria-pressed="true"]){color:var(--tan)}
+.cite-fmt button[aria-pressed="true"]{
+  background:var(--tan);
+  color:#111214;
+}
+.cite-copy-btn{
+  border:1px solid var(--rule-strong);
+  border-radius:3px;
+  padding:7px 13px;
+  font:600 14px/1.2 var(--sans);
+  color:var(--tan);
+  background:var(--surface);
+  transition:border-color .15s,color .15s;
+}
+.cite-copy-btn:hover,.cite-copy-btn:focus-visible{
+  border-color:var(--orange);
+  color:var(--orange);
+}
+.cite-copy-btn[data-copied="true"]{
+  border-color:var(--orange);
+  color:var(--orange);
+}
+.cite-code{
+  margin:0;
+  padding:16px 18px;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:3px;
+  font:400 14px/1.55 var(--mono);
+  color:var(--body);
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
 /* Quiet editorial sign-off strip */
 .signoff{
   width:min(1180px,90%);
@@ -1123,7 +1228,9 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
 }
 @media(max-width:640px){
   html{font-size:17px}
-  .header-inner{min-height:60px}
+  .header-inner{min-height:56px;gap:12px}
+  .brand{font-size:15.5px;gap:8px}
+  .brand svg{width:20px}
   nav{gap:12px}
   .nav-link{font-size:14px}
   #refs::before{display:none}
@@ -1141,22 +1248,26 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
 }
 @media print{
   @page{size:auto;margin:16mm 14mm}
-  html,body{background:#fff !important;color:#000 !important;font-size:10.5pt;line-height:1.55}
-  header,nav,.prog,.gate-btns,.skip,.diagram-controls,.focus-pills,.foot-actions,.cta,dialog{display:none !important}
+  html,body{background:#fff !important;color:#111 !important;font-size:10.5pt;line-height:1.45}
+  header,nav,#readbar,.scroll-cue,.gate-btns,.skip-wrap,.src-btn,.diagram-controls,.focus-pills,.cite-controls,#cite-copy,.signoff-links,.foot-actions,dialog{display:none !important}
   #reveal[hidden]{display:block !important}
-  main,section,.wrap,.hero,.part,.gate,.reveal,.timeline,.card,.phys-card,.diagram-box,.signoff,.bedside,footer{
+  main,section,.hero,.chapter,.chapter-wide,.gate,.clue-box,.diagram-card,.phys-readouts,.ro-item,.hcard,.tstep,.signal-note,.vector-note,.debrief-note,.safety,.cite-box,.cite-code,.signoff,footer{
     background:#fff !important;
-    color:#000 !important;
+    color:#111 !important;
     border-color:#ccc !important;
     box-shadow:none !important;
     text-shadow:none !important;
   }
-  h1,h2,h3,.part-title,.hero-title,.bedside-title,.signoff-title{color:#000 !important}
-  .kicker,.part-eye,.gate-eye,.signoff-eye,.dot,.tstep-date,.phys-val,.cite-ref,a{color:#000 !important}
-  .dek,.lead,.body-p,.part-body,.gate-q,.gate-reaction,.clue-val,.phys-note,.tstep-desc,.bedside-body,.colophon,footer{color:#333 !important}
-  .gate,.part,.card,.phys-card,.tstep,.diagram-box,.bedside{break-inside:avoid;page-break-inside:avoid}
+  h1,h2,h3,.mega,.reveal-title,.clue-big,.cite-head h2{color:#000 !important}
+  .kicker,.eyebrow,.meta,.ctrl-label,.ro-lbl,.ro-val,.signal-note strong,.vector-note strong,.debrief-note strong,.safety strong,a{color:#000 !important}
+  .hero-dek,.lead,.gate-q,.gate-reaction,.clue-box p,.hcard p,.tstep p,.diagram-caption p,.single-lead-note,.vector-note,.debrief-note,.epigraph,.safety,.cite-code,.signoff,footer{color:#222 !important}
+  .chest-svg{background:#fff !important;border:1px solid #ccc !important}
+  .chest-svg text{fill:#111 !important;paint-order:normal !important;stroke:none !important}
+  .chest-svg .grp-donor path[stroke="#ff821f"]{stroke:#b84a00 !important}
+  .chest-svg .grp-native path[stroke="#d4d1c9"]{stroke:#333 !important}
+  .gate,.clue-box,.diagram-card,.hcard,.tstep,.signal-note,.vector-note,.debrief-note,.safety,.cite-box{break-inside:avoid;page-break-inside:avoid}
   a[href^="http"]::after{content:" (" attr(href) ")";font-size:8pt;color:#444}
-  .brand::after,.hero-art{display:none !important}
+  .hero-art{display:none !important}
 }
 </style>
 </head>
@@ -1193,7 +1304,7 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
 </svg><span>The Impossible Case</span></a>
     <nav aria-label="Primary">
       <button type="button" id="refs" class="nav-link" data-act="refs">Sources</button>
-      <button type="button" id="lang" data-act="lang" aria-label="Lire en français">FR</button>
+      <a id="lang" href="/fr/wide-awake/" hreflang="fr" aria-label="Lire en français">FR</a>
     </nav>
   </div>
   <div id="readbar" aria-hidden="true"></div>
@@ -1203,9 +1314,9 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
   <!-- HERO -->
   <section class="hero" aria-label="Opening">
     <div class="hero-copy">
-      <div class="kicker" id="hero-kicker"></div>
-      <h1 class="mega" id="hero-title"></h1>
-      <p class="hero-dek" id="hero-dek"></p>
+      <div class="kicker" id="hero-kicker">Issue 001 <i></i> The Impossible Case</div>
+      <h1 class="mega" id="hero-title">Wide <br>awake.</h1>
+      <p class="hero-dek" id="hero-dek">The monitor showed a tracing indistinguishable from ventricular fibrillation—uncontrolled muscle firing incompatible with perfusion. The patient was looking right back at them.</p>
       <div class="hero-meta">
         <button type="button" class="scroll-cue" data-act="start"><span id="hero-cta"></span><span aria-hidden="true">↓</span></button>
         <span class="meta" id="hero-readtime"></span>
@@ -1553,6 +1664,21 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
     </section>
   </div>
 
+  <section class="cite-box" id="cite" aria-labelledby="cite-heading">
+    <div class="cite-head">
+      <span class="eyebrow" id="cite-heading">Cite this issue</span>
+      <div class="cite-controls">
+        <div class="cite-fmt" role="group" id="cite-fmt-group" aria-label="Citation format">
+          <button type="button" data-act="cite-fmt" data-fmt="plain" aria-pressed="true" id="cite-fmt-plain">Plain text</button>
+          <button type="button" data-act="cite-fmt" data-fmt="ama" aria-pressed="false" id="cite-fmt-ama">AMA</button>
+          <button type="button" data-act="cite-fmt" data-fmt="bibtex" aria-pressed="false" id="cite-fmt-bibtex">BibTeX</button>
+        </div>
+        <button type="button" class="cite-copy-btn" data-act="cite-copy" id="cite-copy">Copy citation</button>
+      </div>
+    </div>
+    <pre class="cite-code"><code id="cite-text"></code></pre>
+  </section>
+
   <section class="signoff" aria-label="Editorial sign-off">
     <span id="signoff-copy"></span>
     <div class="signoff-links">
@@ -1586,6 +1712,8 @@ let isOpen = false;
 let leadView = 'twelve'; // 'single' | 'twelve'
 let physMode = 'combined'; // 'combined' | 'donor' | 'native'
 let focusMode = 'all';   // 'all' | 'v12' | 'v36'
+let citeFmt = 'plain';   // 'plain' | 'ama' | 'bibtex'
+let citeCopyTimer = null;
 
 const COPY = {
   en: {
@@ -1721,6 +1849,18 @@ const COPY = {
     signoffFr: 'Archive FR ↗',
     signoffErrata: 'Errata ↗',
     signoffRss: 'RSS feed ↗',
+    citeHeading: 'Cite this issue',
+    citeFmtPlain: 'Plain text',
+    citeFmtAma: 'AMA',
+    citeFmtBibtex: 'BibTeX',
+    citeCopy: 'Copy citation',
+    citeCopied: 'Copied',
+    citeText: {
+      plain: 'The Impossible Case Editorial Team. "Wide Awake." The Impossible Case, Issue 001 (2026-12-17). https://www.readimpossiblecase.com/wide-awake/',
+      ama: 'The Impossible Case Editorial Team. Wide Awake. The Impossible Case. Dec 17, 2026;(001). Available at: https://www.readimpossiblecase.com/wide-awake/',
+      bibtex: '@article{impossiblecase2026wideawake,\n  title = {Wide Awake},\n  author = {{The Impossible Case Editorial Team}},\n  journal = {The Impossible Case},\n  year = {2026},\n  number = {001},\n  url = {https://www.readimpossiblecase.com/wide-awake/},\n  note = {Primary cases: Abdelghani et al., Heart Views 2021 (DOI: 10.4103/HEARTVIEWS.HEARTVIEWS_221_20); Zernikow et al., JACC Case Reports 2026 (DOI: 10.1016/j.jaccas.2026.107732).}\n}'
+    },
+    footLeft: 'The Impossible Case · Issue 001 · @readimpossiblecase',
     footRestart: 'Read again ↑',
     footAll: 'All issues',
     footRefs: 'Sources',
@@ -1871,6 +2011,18 @@ const COPY = {
     signoffFr: 'Archives FR ↗',
     signoffErrata: 'Errata ↗',
     signoffRss: 'Flux RSS ↗',
+    citeHeading: 'Citer ce numéro',
+    citeFmtPlain: 'Texte brut',
+    citeFmtAma: 'AMA',
+    citeFmtBibtex: 'BibTeX',
+    citeCopy: 'Copier la citation',
+    citeCopied: 'Copié',
+    citeText: {
+      plain: 'Comité éditorial de The Impossible Case. «\u00A0Les yeux ouverts.\u00A0» The Impossible Case, Numéro 001 (2026-12-17). https://www.readimpossiblecase.com/fr/wide-awake/',
+      ama: 'Comité éditorial de The Impossible Case. Les yeux ouverts. The Impossible Case. 17 déc. 2026;(001). Disponible sur\u00A0: https://www.readimpossiblecase.com/fr/wide-awake/',
+      bibtex: '@article{impossiblecase2026lesyeuxouverts,\n  title = {Les yeux ouverts},\n  author = {{Comité éditorial de The Impossible Case}},\n  journal = {The Impossible Case},\n  year = {2026},\n  number = {001},\n  url = {https://www.readimpossiblecase.com/fr/wide-awake/},\n  note = {Cas cliniques sources\u00A0: Abdelghani et al., Heart Views 2021 (DOI\u00A0: 10.4103/HEARTVIEWS.HEARTVIEWS_221_20)\u00A0; Zernikow et al., JACC Case Reports 2026 (DOI\u00A0: 10.1016/j.jaccas.2026.107732).}\n}'
+    },
+    footLeft: 'The Impossible Case · Numéro 001 · @readimpossiblecase',
     footRestart: 'Relire depuis le début ↑',
     footAll: 'Tous les numéros',
     footRefs: 'Sources',
@@ -1986,13 +2138,28 @@ function renderCopy() {
   $('signoff-fr').textContent = c.signoffFr;
   $('signoff-errata').textContent = c.signoffErrata;
   $('signoff-rss').textContent = c.signoffRss;
+  $('cite-heading').textContent = c.citeHeading;
+  $('cite-fmt-plain').textContent = c.citeFmtPlain;
+  $('cite-fmt-ama').textContent = c.citeFmtAma;
+  $('cite-fmt-bibtex').textContent = c.citeFmtBibtex;
+  $('cite-copy').textContent = c.citeCopy;
+  $('foot-left').textContent = c.footLeft;
   $('foot-restart').textContent = c.footRestart;
   $('foot-all').textContent = c.footAll;
   $('foot-refs').textContent = c.footRefs;
 
+  renderCitation();
   renderReaction();
   renderFocus();
   if ($('modal').open) showRefs();
+}
+
+function renderCitation() {
+  const c = COPY[fr ? 'fr' : 'en'];
+  document.querySelectorAll('#cite-fmt-group button').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.fmt === citeFmt));
+  });
+  $('cite-text').textContent = c.citeText[citeFmt] || c.citeText.plain;
 }
 
 function renderReaction() {
@@ -2190,9 +2357,38 @@ document.addEventListener('click', e => {
       focusMode = b.dataset.focus;
       renderFocus();
     }
-  } else if (act === 'lang') {
-    fr = !fr;
-    renderCopy();
+  } else if (act === 'cite-fmt') {
+    citeFmt = b.dataset.fmt || 'plain';
+    renderCitation();
+  } else if (act === 'cite-copy') {
+    const c = COPY[fr ? 'fr' : 'en'];
+    const text = $('cite-text').textContent || '';
+    const copyBtn = $('cite-copy');
+    const markCopied = () => {
+      copyBtn.textContent = c.citeCopied;
+      copyBtn.dataset.copied = 'true';
+      if (citeCopyTimer) clearTimeout(citeCopyTimer);
+      citeCopyTimer = setTimeout(() => {
+        copyBtn.textContent = c.citeCopy;
+        delete copyBtn.dataset.copied;
+      }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(markCopied).catch(() => {});
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        markCopied();
+      } catch {}
+      document.body.removeChild(ta);
+    }
   } else if (act === 'refs') {
     showRefs();
   } else if (act === 'close') {

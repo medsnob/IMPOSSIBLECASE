@@ -43,6 +43,7 @@ export interface IssueManifest {
   number: string;
   slug: string;
   url: string;
+  frUrl?: string;
   status: IssueStatus;
   publishedAt: string;
   updatedAt: string;
@@ -59,6 +60,7 @@ export const ISSUES: IssueManifest[] = [
     number: '001',
     slug: 'wide-awake',
     url: '/wide-awake/',
+    frUrl: '/fr/wide-awake/',
     status: 'published',
     publishedAt: '2026-12-17',
     updatedAt: '2026-12-17',

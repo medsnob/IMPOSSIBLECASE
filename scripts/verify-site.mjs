@@ -262,6 +262,21 @@ function verifyAllHtmlMetadataAndLandmarks(htmlFiles) {
         throw new Error(`${relSource} is missing semantic landmark ${landmark}>.`);
       }
     }
+
+    const expectedLang =
+      relSource === 'dist/fr/index.html' || relSource === 'dist/fr/wide-awake/index.html'
+        ? 'fr'
+        : 'en';
+    const htmlLangMatch = html.match(/<html\b[^>]*\blang=["']([^"']+)["']/i);
+    if (!htmlLangMatch || htmlLangMatch[1].toLowerCase() !== expectedLang) {
+      throw new Error(
+        `${relSource} <html lang> mismatch: expected "${expectedLang}", found "${htmlLangMatch?.[1]}".`
+      );
+    }
+
+    if (!/<link\b[^>]*rel=["']alternate["'][^>]*type=["']application\/rss\+xml["']/i.test(html)) {
+      throw new Error(`${relSource} is missing RSS autodiscovery <link rel="alternate" type="application/rss+xml">.`);
+    }
   }
 
   return htmlFiles.length;
@@ -274,6 +289,7 @@ function verifyCanonicalAndAssets() {
     { file: 'dist/errata/index.html', canonical: `${SITE_ORIGIN}/errata/` },
     { file: 'dist/editorial/index.html', canonical: `${SITE_ORIGIN}/editorial/` },
     { file: 'dist/wide-awake/index.html', canonical: `${SITE_ORIGIN}/wide-awake/` },
+    { file: 'dist/fr/wide-awake/index.html', canonical: `${SITE_ORIGIN}/fr/wide-awake/` },
   ];
 
   const assetRefPattern = /\/(?:images\/[A-Za-z0-9._-]+|fonts\/[A-Za-z0-9._-]+|IC_Obsidian\.png)/g;
@@ -319,20 +335,19 @@ function verifyCanonicalAndAssets() {
     }
   }
 
-  // Verify scholarly citation_* meta tags on Issue 001
-  const wideAwakeHtml = fs.readFileSync(
-    path.join(distDir, 'wide-awake', 'index.html'),
-    'utf8'
-  );
-  for (const citationMeta of [
-    'citation_title',
-    'citation_publication_date',
-    'citation_language',
-    'citation_public_url',
-    'citation_journal_title',
-  ]) {
-    if (!wideAwakeHtml.includes(`name="${citationMeta}"`)) {
-      throw new Error(`dist/wide-awake/index.html is missing <meta name="${citationMeta}">.`);
+  // Verify scholarly citation_* meta tags on EN and FR Issue 001
+  for (const issueFile of ['dist/wide-awake/index.html', 'dist/fr/wide-awake/index.html']) {
+    const wideAwakeHtml = fs.readFileSync(path.join(rootDir, issueFile), 'utf8');
+    for (const citationMeta of [
+      'citation_title',
+      'citation_publication_date',
+      'citation_language',
+      'citation_public_url',
+      'citation_journal_title',
+    ]) {
+      if (!wideAwakeHtml.includes(`name="${citationMeta}"`)) {
+        throw new Error(`${issueFile} is missing <meta name="${citationMeta}">.`);
+      }
     }
   }
 
@@ -450,25 +465,36 @@ function verifyHreflangLinks(htmlFiles) {
     );
   }
 
-  // Enforce reciprocal hreflang symmetry between / and /fr/
-  const enIndexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
-  const frIndexHtml = fs.readFileSync(path.join(distDir, 'fr', 'index.html'), 'utf8');
-  const expectedHomepageHreflangs = [
-    ['en', `${SITE_ORIGIN}/`],
-    ['fr', `${SITE_ORIGIN}/fr/`],
-    ['x-default', `${SITE_ORIGIN}/`],
+  // Enforce reciprocal hreflang symmetry for / <-> /fr/ and /wide-awake/ <-> /fr/wide-awake/
+  const reciprocalPairs = [
+    {
+      files: ['dist/index.html', 'dist/fr/index.html'],
+      expected: [
+        ['en', `${SITE_ORIGIN}/`],
+        ['fr', `${SITE_ORIGIN}/fr/`],
+        ['x-default', `${SITE_ORIGIN}/`],
+      ],
+    },
+    {
+      files: ['dist/wide-awake/index.html', 'dist/fr/wide-awake/index.html'],
+      expected: [
+        ['en', `${SITE_ORIGIN}/wide-awake/`],
+        ['fr', `${SITE_ORIGIN}/fr/wide-awake/`],
+        ['x-default', `${SITE_ORIGIN}/wide-awake/`],
+      ],
+    },
   ];
 
-  for (const [label, html] of [
-    ['dist/index.html', enIndexHtml],
-    ['dist/fr/index.html', frIndexHtml],
-  ]) {
-    const map = extractHreflangMap(html);
-    for (const [lang, expectedHref] of expectedHomepageHreflangs) {
-      if (map.get(lang) !== expectedHref) {
-        throw new Error(
-          `Reciprocal hreflang check failed on ${label} for "${lang}": expected "${expectedHref}", found "${map.get(lang)}".`
-        );
+  for (const pair of reciprocalPairs) {
+    for (const relFile of pair.files) {
+      const html = fs.readFileSync(path.join(rootDir, relFile), 'utf8');
+      const map = extractHreflangMap(html);
+      for (const [lang, expectedHref] of pair.expected) {
+        if (map.get(lang) !== expectedHref) {
+          throw new Error(
+            `Reciprocal hreflang check failed on ${relFile} for "${lang}": expected "${expectedHref}", found "${map.get(lang)}".`
+          );
+        }
       }
     }
   }
@@ -648,13 +674,15 @@ function verifyFrenchNbsp(publishedIssues) {
     }
   }
 
-  const frHtml = fs.readFileSync(path.join(distDir, 'fr', 'index.html'), 'utf8')
-    .replace(/<head[\s\S]*?<\/head>/i, ' ')
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ');
-  checkedBlocks += 1;
-  for (const hit of findPlainFrenchPunctuation(frHtml)) {
-    violations.push(`dist/fr/index.html: "${hit}"`);
+  for (const frRel of ['dist/fr/index.html', 'dist/fr/wide-awake/index.html']) {
+    const frHtml = fs.readFileSync(path.join(rootDir, frRel), 'utf8')
+      .replace(/<head[\s\S]*?<\/head>/i, ' ')
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ');
+    checkedBlocks += 1;
+    for (const hit of findPlainFrenchPunctuation(frHtml)) {
+      violations.push(`${frRel}: "${hit}"`);
+    }
   }
 
   const waHtml = fs.readFileSync(path.join(distDir, 'wide-awake', 'index.html'), 'utf8');
@@ -686,6 +714,7 @@ function verifySocialMetadata() {
     'dist/errata/index.html',
     'dist/editorial/index.html',
     'dist/wide-awake/index.html',
+    'dist/fr/wide-awake/index.html',
   ];
   const requiredProps = ['og:title', 'og:description', 'og:image', 'og:url', 'og:locale'];
   const requiredNames = ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image'];
@@ -784,6 +813,14 @@ async function main() {
         `dist/sitemap-0.xml is missing published issue ${issue.number} URL: ${expectedUrl}`
       );
     }
+    if (issue.frUrl) {
+      const expectedFrUrl = `${SITE_ORIGIN}${issue.frUrl}`;
+      if (!sitemapXml.includes(`<loc>${expectedFrUrl}</loc>`)) {
+        throw new Error(
+          `dist/sitemap-0.xml is missing published issue ${issue.number} FR URL: ${expectedFrUrl}`
+        );
+      }
+    }
     if (!rssXml.includes(`<link>${expectedUrl}</link>`)) {
       throw new Error(
         `dist/rss.xml is missing published issue ${issue.number} link: ${expectedUrl}`
@@ -826,10 +863,22 @@ async function main() {
   verifyNoStrayConsoleLogs(htmlFiles);
 
   const jsonLdPattern = /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
+  const breadcrumbRequired = new Set([
+    'dist/wide-awake/index.html',
+    'dist/fr/wide-awake/index.html',
+    'dist/errata/index.html',
+    'dist/editorial/index.html',
+  ]);
+  const articleRequired = new Set([
+    'dist/wide-awake/index.html',
+    'dist/fr/wide-awake/index.html',
+  ]);
   let jsonLdCount = 0;
 
   for (const htmlFile of htmlFiles) {
     const html = fs.readFileSync(htmlFile, 'utf8');
+    const relSource = path.relative(rootDir, htmlFile).replaceAll(path.sep, '/');
+    const nodes = [];
     let match;
     jsonLdPattern.lastIndex = 0;
     while ((match = jsonLdPattern.exec(html)) !== null) {
@@ -839,13 +888,31 @@ async function main() {
         parsed = JSON.parse(match[1]);
       } catch (err) {
         throw new Error(
-          `Invalid JSON-LD in ${path.relative(rootDir, htmlFile)}: ${err.message}`
+          `Invalid JSON-LD in ${relSource}: ${err.message}`
         );
       }
       if (parsed['@context'] !== 'https://schema.org') {
         throw new Error(
-          `Unexpected JSON-LD @context in ${path.relative(rootDir, htmlFile)}: ${parsed['@context']}`
+          `Unexpected JSON-LD @context in ${relSource}: ${parsed['@context']}`
         );
+      }
+      if (Array.isArray(parsed['@graph'])) {
+        nodes.push(...parsed['@graph']);
+      } else {
+        nodes.push(parsed);
+      }
+    }
+
+    if (breadcrumbRequired.has(relSource)) {
+      const hasBreadcrumb = nodes.some((n) => n && n['@type'] === 'BreadcrumbList');
+      if (!hasBreadcrumb) {
+        throw new Error(`${relSource} JSON-LD is missing a BreadcrumbList schema.`);
+      }
+    }
+    if (articleRequired.has(relSource)) {
+      const articleNode = nodes.find((n) => n && n['@type'] === 'MedicalScholarlyArticle');
+      if (!articleNode || !articleNode.author) {
+        throw new Error(`${relSource} MedicalScholarlyArticle JSON-LD is missing author.`);
       }
     }
   }

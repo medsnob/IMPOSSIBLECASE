@@ -3,7 +3,7 @@ import Analytics from '@vercel/analytics/astro';
 
 const siteUrl = 'https://www.readimpossiblecase.com';
 const canonicalUrl = `${siteUrl}/fr/`;
-const ogImageUrl = `${siteUrl}/images/og-wide-awake.jpg`;
+const ogImageUrl = `${siteUrl}/images/og-wide-awake-fr.jpg`;
 const pageTitle = 'The Impossible Case';
 const pageDescription =
   'Cas médicaux évalués par les pairs, explorés par la littérature primaire et la physiologie interactive.';
@@ -33,7 +33,7 @@ const jsonLd = {
           {
             '@type': 'ListItem',
             position: 1,
-            url: `${siteUrl}/wide-awake/`,
+            url: `${siteUrl}/fr/wide-awake/`,
             name: 'Numéro 001\u00A0: Les yeux ouverts',
           },
         ],
@@ -197,6 +197,7 @@ const jsonLd = {
         margin: 0 auto;
         min-height: 68px;
         display: flex;
+        flex-wrap: nowrap;
         align-items: center;
         justify-content: space-between;
         gap: 16px;
@@ -210,6 +211,8 @@ const jsonLd = {
         letter-spacing: -0.02em;
         color: var(--tan);
         text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
       }
 
       .brand svg {
@@ -222,7 +225,8 @@ const jsonLd = {
         display: flex;
         align-items: center;
         gap: 20px;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
+        flex-shrink: 0;
       }
 
       .nav-link {
@@ -230,6 +234,8 @@ const jsonLd = {
         color: var(--hint);
         text-decoration: none;
         padding: 8px 0;
+        white-space: nowrap;
+        flex-shrink: 0;
         transition: color 0.15s;
       }
 
@@ -263,6 +269,12 @@ const jsonLd = {
         width: 34px;
         height: 1px;
         background: var(--rule-strong);
+        flex-shrink: 0;
+      }
+
+      .kicker-lang {
+        white-space: nowrap;
+        flex-shrink: 0;
       }
 
       h1.title {
@@ -484,15 +496,33 @@ const jsonLd = {
         }
       }
 
+      @media (max-width: 767px) {
+        .nav-social {
+          display: none;
+        }
+      }
+
       @media (max-width: 640px) {
         html {
           font-size: 17px;
         }
         .header-inner {
-          min-height: 60px;
+          min-height: 56px;
+          gap: 12px;
+        }
+        .brand {
+          font-size: 15.5px;
+          gap: 8px;
+        }
+        .brand svg {
+          width: 20px;
         }
         nav {
-          gap: 12px;
+          gap: 14px;
+        }
+        .kicker i,
+        .kicker-lang {
+          display: none;
         }
       }
 
@@ -542,7 +572,7 @@ const jsonLd = {
           <a class="nav-link" href="#issues">Numéros</a>
           <a class="nav-link" href="/" hreflang="en" aria-label="English version">EN</a>
           <a
-            class="nav-link"
+            class="nav-link nav-social"
             href="https://www.instagram.com/readimpossiblecase/"
             target="_blank"
             rel="noopener noreferrer"
@@ -557,7 +587,7 @@ const jsonLd = {
     <main>
       <section class="masthead" aria-label="Publication">
         <div class="kicker">
-          Publication médicale indépendante <i></i> FR / EN
+          Publication médicale indépendante <i></i> <span class="kicker-lang">FR / EN</span>
         </div>
         <h1 class="title">
           The Impossible Case.
@@ -570,7 +600,7 @@ const jsonLd = {
       <section class="issues-wrap" id="issues" aria-label="Numéros">
         <div class="section-label">Publié</div>
 
-        <a class="issue-card" href="/wide-awake/">
+        <a class="issue-card" href="/fr/wide-awake/">
           <div>
             <div class="issue-eyebrow">Numéro 001 · 3 min · FR / EN</div>
             <h2 class="issue-title">
@@ -589,7 +619,7 @@ const jsonLd = {
               src="/images/wide-awake-eye.webp"
               width="1122"
               height="815"
-              alt="Gros plan d'un œil humain grand ouvert sur fond sombre illustrant le numéro 001 : Les yeux ouverts"
+              alt={"Gros plan d’un œil humain grand ouvert sur fond sombre illustrant le numéro 001\u00A0: Les yeux ouverts"}
             />
           </div>
         </a>

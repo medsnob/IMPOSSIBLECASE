@@ -13,18 +13,40 @@ const errataDescription =
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  '@id': `${canonicalUrl}#webpage`,
-  name: errataTitle,
-  description: errataDescription,
-  url: canonicalUrl,
-  inLanguage: 'en',
-  isPartOf: {
-    '@type': 'WebSite',
-    '@id': `${siteUrl}/#website`,
-    name: 'The Impossible Case',
-    url: `${siteUrl}/`,
-  },
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      name: errataTitle,
+      description: errataDescription,
+      url: canonicalUrl,
+      inLanguage: 'en',
+      isPartOf: {
+        '@type': 'WebSite',
+        '@id': `${siteUrl}/#website`,
+        name: 'The Impossible Case',
+        url: `${siteUrl}/`,
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: `${siteUrl}/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Errata',
+          item: canonicalUrl,
+        },
+      ],
+    },
+  ],
 };
 ---
 
@@ -178,6 +200,7 @@ const jsonLd = {
         margin: 0 auto;
         min-height: 68px;
         display: flex;
+        flex-wrap: nowrap;
         align-items: center;
         justify-content: space-between;
         gap: 16px;
@@ -191,6 +214,8 @@ const jsonLd = {
         letter-spacing: -0.02em;
         color: var(--tan);
         text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
       }
 
       .brand svg {
@@ -203,7 +228,8 @@ const jsonLd = {
         display: flex;
         align-items: center;
         gap: 20px;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
+        flex-shrink: 0;
       }
 
       .nav-link {
@@ -211,6 +237,8 @@ const jsonLd = {
         color: var(--hint);
         text-decoration: none;
         padding: 8px 0;
+        white-space: nowrap;
+        flex-shrink: 0;
         transition: color 0.15s;
       }
 
@@ -557,15 +585,29 @@ const jsonLd = {
         flex-wrap: wrap;
       }
 
+      @media (max-width: 767px) {
+        .nav-social {
+          display: none;
+        }
+      }
+
       @media (max-width: 640px) {
         html {
           font-size: 17px;
         }
         .header-inner {
-          min-height: 60px;
+          min-height: 56px;
+          gap: 12px;
+        }
+        .brand {
+          font-size: 15.5px;
+          gap: 8px;
+        }
+        .brand svg {
+          width: 20px;
         }
         nav {
-          gap: 12px;
+          gap: 14px;
         }
       }
 
@@ -675,7 +717,7 @@ const jsonLd = {
           <a class="nav-link" href="/#issues">Issues</a>
           <a class="nav-link" href="/fr/" hreflang="fr" aria-label="Version française">FR</a>
           <a
-            class="nav-link"
+            class="nav-link nav-social"
             href="https://www.instagram.com/readimpossiblecase/"
             target="_blank"
             rel="noopener noreferrer"

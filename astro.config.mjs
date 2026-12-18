@@ -14,7 +14,7 @@ export default defineConfig({
       filter: (page) => !page.includes('placeholder'),
       customPages: [
         'https://www.readimpossiblecase.com/wide-awake/',
-        'https://www.readimpossiblecase.com/rss.xml',
+        'https://www.readimpossiblecase.com/fr/wide-awake/',
       ],
       i18n: {
         defaultLocale: 'en',
