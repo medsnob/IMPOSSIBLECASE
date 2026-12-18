@@ -7,6 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="dark">
 <title>La balle sans sortie</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" href="/IC_Obsidian.png">
 <link rel="apple-touch-icon" href="/IC_Obsidian.png">
 <link rel="preload" href="/fonts/bodoni-moda-700.ttf" as="font" type="font/ttf" crossorigin>
@@ -139,6 +140,10 @@
   --cyan:#9ed5d9;
   --rule:#2c2d33;
   --rule-strong:#474850;
+  --rule-quiet:#222328;
+  --surface-quiet:#141519;
+  --gutter:clamp(20px,5vw,56px);
+  --container:min(1160px,calc(100% - 2 * var(--gutter)));
   --serif:Bod,Georgia,serif;
   --sans:DM,-apple-system,BlinkMacSystemFont,Arial,sans-serif;
   --mono:'SFMono-Regular',ui-monospace,Consolas,'Liberation Mono',monospace;
@@ -148,7 +153,7 @@
 html{
   background:var(--coal);
   color:var(--ink);
-  font:500 18px/1.46 var(--sans);
+  font:400 18px/1.58 var(--sans);
   font-variant-numeric:tabular-nums;
   scroll-behavior:smooth;
   -webkit-text-size-adjust:100%;
@@ -225,7 +230,7 @@ header.site-header{
   border-bottom:1px solid var(--rule);
 }
 .header-inner{
-  width:min(1180px,90%);
+  width:var(--container);
   margin:0 auto;
   min-height:68px;
   display:flex;
@@ -286,7 +291,7 @@ header.site-header{
 /* Interactive Case Stage */
 .case-shell{flex:1;display:flex;flex-direction:column}
 main.stage{
-  width:min(1180px,90%);
+  width:var(--container);
   margin:0 auto;
   min-height:calc(100svh - 190px);
   display:grid;
@@ -339,8 +344,11 @@ h2,h1.scene-h{font-size:clamp(36px,3.9vw,60px);line-height:1.03;margin:14px 0 22
   color:var(--body);
   margin:0 0 30px;
   letter-spacing:-.01em;
+  text-wrap:pretty;
+  orphans:2;
+  widows:2;
 }
-.prose p{margin:0 0 14px;color:var(--body);font-size:18px;line-height:1.58;max-width:62ch;text-wrap:pretty}
+.prose p{margin:0 0 14px;color:var(--body);font-size:18px;font-weight:400;line-height:1.58;max-width:62ch;text-wrap:pretty;orphans:2;widows:2}
 .prose strong,p strong{font-weight:700;color:var(--tan)}
 .step-head-meta{
   display:flex;
@@ -393,6 +401,7 @@ figure{margin:0;align-self:center;grid-column:2;grid-row:1;min-width:0;width:100
   width:100%;
   height:clamp(320px,53vh,490px);
   display:block;
+  margin:12px 0 14px;
   overflow:hidden;
   mask-image:linear-gradient(transparent 0%,black 7%,black 93%,transparent 100%);
   -webkit-mask-image:linear-gradient(transparent 0%,black 7%,black 93%,transparent 100%);
@@ -400,10 +409,12 @@ figure{margin:0;align-self:center;grid-column:2;grid-row:1;min-width:0;width:100
 .opening .art{
   height:auto;
   max-height:66svh;
+  margin:0;
+  padding:clamp(6px,1.2vw,14px);
   mask-image:linear-gradient(transparent 0%,black 10%,black 88%,transparent 100%);
   -webkit-mask-image:linear-gradient(transparent 0%,black 10%,black 88%,transparent 100%);
 }
-figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:12px;min-height:42px}
+figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:14px;min-height:42px;text-wrap:pretty;orphans:2;widows:2}
 .figlabel{
   font:500 11.5px var(--mono);
   fill:var(--tan);
@@ -415,7 +426,7 @@ figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:12px;min-
 .key{
   display:flex;
   align-items:center;
-  justify-content:center;
+  justify-content:flex-start;
   gap:14px;
   flex-wrap:wrap;
   margin-top:10px;
@@ -435,6 +446,7 @@ figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:12px;min-
   line-height:1.2;
   margin:22px 0 18px;
   color:var(--tan);
+  text-wrap:balance;
 }
 .end span{display:block;margin-top:8px;color:var(--orange-soft)}
 .moment .end{display:block;font-size:1.1em;color:var(--orange-soft);margin:6px 0 0}
@@ -448,6 +460,7 @@ figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:12px;min-
   letter-spacing:-.015em;
   color:var(--tan);
   margin:8px 0 14px;
+  text-wrap:balance;
 }
 .option{
   width:100%;
@@ -481,7 +494,7 @@ figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:12px;min-
   padding-left:17px;
   margin:20px 0;
 }
-.answer p{margin:6px 0;color:var(--body);font-size:16.5px;line-height:1.58;max-width:62ch}
+.answer p{margin:6px 0;color:var(--body);font-size:16.5px;font-weight:400;line-height:1.58;max-width:62ch;text-wrap:pretty;orphans:2;widows:2}
 .optionpicked{font-weight:700;color:var(--tan);font-size:16.5px;line-height:1.48}
 .consensus{
   margin-top:12px;
@@ -504,9 +517,9 @@ figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:12px;min-
 
 /* Collapsible clinical notes (aligned with Issue 001) */
 .note{
-  margin-top:24px;
-  background:var(--surface);
-  border:1px solid var(--rule);
+  margin-top:26px;
+  background:var(--surface-quiet);
+  border:1px solid var(--rule-quiet);
   border-left:2px solid var(--rule-strong);
   border-radius:3px;
   transition:border-color .15s;
@@ -519,22 +532,23 @@ figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:12px;min-
   display:flex;
   align-items:baseline;
   gap:11px;
-  font:500 14.5px/1.35 var(--sans);
-  color:var(--ink);
+  font:500 14px/1.35 var(--sans);
+  color:var(--hint);
 }
+.note[open] summary{color:var(--tan)}
 .note summary::-webkit-details-marker{display:none}
 .note summary:before{content:'+';flex:none;width:12px;font:600 17px/1 var(--mono);color:var(--orange)}
 .note[open] summary:before{content:'−'}
-.note p{font:400 15px/1.58 var(--sans);color:var(--body);max-width:62ch;margin:0 0 9px;padding:0 18px 0 38px}
+.note p{font:400 14.5px/1.58 var(--sans);color:var(--body);max-width:62ch;margin:0 0 9px;padding:0 18px 0 38px;text-wrap:pretty;orphans:2;widows:2}
 .note button{display:inline-flex;align-items:center;min-height:44px;margin:0 18px 8px 38px;padding:8px 0;line-height:1.4}
 
 /* Scene 5 Route Switch & Replay */
 .switch{
   display:flex;
   align-items:center;
-  justify-content:center;
+  justify-content:flex-start;
   gap:22px;
-  border-bottom:1px solid var(--rule);
+  border-bottom:1px solid var(--rule-quiet);
 }
 .switch button{
   color:var(--hint);
@@ -545,7 +559,7 @@ figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:12px;min-
   border-bottom:2px solid transparent;
 }
 .switch button[aria-pressed="true"]{color:var(--tan);border-color:var(--orange)}
-.route .art{height:clamp(300px,47vh,450px)}
+.route .art{height:clamp(300px,47vh,450px);margin:14px 0}
 .route figcaption{font-size:14px;color:var(--body);margin:14px 0 0}
 .route ol{padding-left:20px;margin:10px 0 0}
 .route li{margin-bottom:7px;line-height:1.48}
@@ -556,7 +570,7 @@ figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:12px;min-
   justify-content:center;
   gap:8px;
   min-height:44px;
-  margin:14px auto 0;
+  margin:14px 0 0;
   padding:10px 18px;
   border:1px solid var(--rule-strong);
   border-radius:3px;
@@ -566,13 +580,13 @@ figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:12px;min-
   transition:border-color .15s,color .15s;
 }
 .run:hover{border-color:var(--orange);color:var(--orange-soft)}
-.route-controls{display:flex;justify-content:center}
+.route-controls{display:flex;justify-content:flex-start}
 
 /* End-of-issue share strip */
 .share-strip{
-  width:min(1180px,90%);
-  margin:0 auto;
-  border-top:1px solid var(--rule);
+  width:var(--container);
+  margin:clamp(40px,6vh,68px) auto 0;
+  border-top:1px solid var(--rule-quiet);
   padding:22px 0;
   display:flex;
   align-items:center;
@@ -582,7 +596,7 @@ figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:12px;min-
 }
 .share-copy p{
   margin:6px 0 0;
-  font:500 15px/1.42 var(--sans);
+  font:400 14.5px/1.48 var(--sans);
   color:var(--body);
   max-width:58ch;
 }
@@ -591,12 +605,12 @@ figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:12px;min-
   align-items:center;
   justify-content:center;
   min-height:44px;
-  border:1px solid var(--rule-strong);
+  border:1px solid var(--rule);
   border-radius:3px;
   padding:10px 18px;
   font:600 14px/1 var(--sans);
   color:var(--tan);
-  background:var(--surface);
+  background:var(--surface-quiet);
   white-space:nowrap;
   transition:border-color .15s,color .15s;
 }
@@ -608,9 +622,9 @@ figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:12px;min-
 
 /* Primary-case citation accordion */
 .cite-box{
-  width:min(1180px,90%);
+  width:var(--container);
   margin:0 auto;
-  border-top:1px solid var(--rule);
+  border-top:1px solid var(--rule-quiet);
   padding:20px 0;
 }
 .cite-summary{
@@ -686,33 +700,34 @@ figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:12px;min-
   padding:16px 18px;
   max-width:100%;
   overflow-x:auto;
-  background:var(--surface);
-  border:1px solid var(--rule);
+  background:var(--surface-quiet);
+  border:1px solid var(--rule-quiet);
   border-radius:3px;
-  font:400 14px/1.55 var(--mono);
+  font:400 13px/1.55 var(--mono);
   color:var(--body);
   white-space:pre-wrap;
   overflow-wrap:anywhere;
 }
 .cite-note{
   margin:12px 0 0;
-  font:500 14px/1.45 var(--sans);
+  font:400 13.5px/1.45 var(--sans);
   color:var(--hint);
 }
 
 /* Author byline & bottom signoff */
 .signoff{
-  width:min(1180px,90%);
+  width:var(--container);
   margin:0 auto;
-  border-top:1px solid var(--rule);
+  border-top:1px solid var(--rule-quiet);
   padding:20px 0;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:10px 20px;
   flex-wrap:wrap;
-  font-size:14px;
-  line-height:1.45;
+  font-size:13.5px;
+  font-weight:400;
+  line-height:1.48;
   color:var(--hint);
 }
 .signoff-links{
@@ -720,7 +735,7 @@ figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:12px;min-
   align-items:center;
   gap:18px;
   flex-wrap:wrap;
-  font:500 14px/1.3 var(--sans);
+  font:400 13.5px/1.3 var(--sans);
 }
 .signoff-links a{
   color:var(--hint);
@@ -732,27 +747,28 @@ figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:12px;min-
 
 /* Footer */
 footer.site-footer{
-  width:min(1180px,90%);
+  width:var(--container);
   margin:0 auto;
-  border-top:1px solid var(--rule);
-  padding:22px 0 32px;
+  border-top:1px solid var(--rule-quiet);
+  padding:22px 0 34px;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:16px;
   flex-wrap:wrap;
-  font-size:14px;
-  line-height:1.45;
+  font-size:13.5px;
+  font-weight:400;
+  line-height:1.48;
   color:var(--dim);
 }
 .foot-meta{display:flex;flex-direction:column;gap:4px}
-.foot-disclaimer{font-size:14px;color:var(--hint)}
+.foot-disclaimer{font-size:13.5px;color:var(--hint)}
 .foot-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .foot-actions a,.foot-actions button{
   display:inline-flex;
   align-items:center;
   min-height:44px;
-  font:500 14px/1.3 var(--sans);
+  font:400 13.5px/1.3 var(--sans);
   color:var(--hint);
   text-decoration:underline;
   text-decoration-color:var(--rule-strong);
@@ -878,10 +894,10 @@ dialog .minor{margin:6px 0 0;font-size:13px;overflow-wrap:anywhere}
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/fr/" id="brand-link">
-      <svg xmlns="http://www.w3.org/2000/svg" width="40" height="49" viewBox="139 89 424 526" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="30" viewBox="158 112 388 480" shape-rendering="geometricPrecision" aria-hidden="true">
         <path fill="#F5F2E9" d="M172 124 H330 V132 C297 134 289 145 289 176 V303 H263 V330 H236 V375 H263 V393 H172 V384 C205 383 212 372 212 340 V176 C212 145 205 134 172 132 Z"/>
         <path fill="#F5F2E9" d="M308 308 C333 286 368 271 412 271 C464 271 487 294 502 294 C510 294 513 284 516 273 H526 L527 373 H517 C501 317 471 284 426 284 C372 284 339 334 339 427 C339 516 371 567 426 567 C472 567 507 529 521 470 H531 L532 578 H522 C519 562 515 551 506 551 C491 551 467 580 415 580 C326 580 260 522 260 426 C260 417 261 409 262.25 402 H308 V375 H335 V330 H308 Z"/>
-        <path fill="#E47818" d="M272 312 H299 V339 H326 V366 H299 V393 H272 V366 H245 V339 H272 Z"/>
+        <path fill="#FF9139" d="M274 315 H297 V341 H323 V364 H297 V390 H274 V364 H248 V341 H274 Z"/>
       </svg>
       <span>The Impossible Case</span>
     </a>
@@ -2052,4 +2068,4 @@ render();
 </script>
 </body>
 </html>
-<!-- sync-checksum:95b9cea40111a1840079ccc179266ada91cd0cc9b46305fdaf83439344155b8c -->
+<!-- sync-checksum:15e5f0ee52d262dfff4c0b7cd75e27d3077838481520797b1c135274e4708517 -->

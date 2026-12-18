@@ -81,6 +81,7 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="color-scheme" content="dark" />
     <title>{pageTitle}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" href="/IC_Obsidian.png" />
     <link rel="apple-touch-icon" href="/IC_Obsidian.png" />
     <link rel="preload" href="/fonts/bodoni-moda-700.ttf" as="font" type="font/ttf" crossorigin />
@@ -152,6 +153,10 @@ const jsonLd = {
         --orange-soft: #ffa052;
         --rule: #2c2d33;
         --rule-strong: #474850;
+        --rule-quiet: #222328;
+        --surface-quiet: #141519;
+        --gutter: clamp(20px, 5vw, 56px);
+        --container: min(1160px, calc(100% - 2 * var(--gutter)));
         --serif: Bod, Georgia, serif;
         --sans: DM, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
         --mono: 'SFMono-Regular', ui-monospace, Consolas, 'Liberation Mono', monospace;
@@ -250,7 +255,7 @@ const jsonLd = {
       }
 
       .header-inner {
-        width: min(1180px, 90%);
+        width: var(--container);
         margin: 0 auto;
         min-height: 68px;
         display: flex;
@@ -309,7 +314,7 @@ const jsonLd = {
 
       /* Masthead */
       .masthead {
-        width: min(1180px, 90%);
+        width: var(--container);
         margin: 0 auto;
         padding: clamp(54px, 9vh, 96px) 0 clamp(44px, 7vh, 72px);
         border-bottom: 1px solid var(--rule);
@@ -350,7 +355,7 @@ const jsonLd = {
 
       /* Governance Sections */
       .policy-wrap {
-        width: min(1180px, 90%);
+        width: var(--container);
         margin: 0 auto;
         padding: clamp(44px, 7vh, 72px) 0 clamp(64px, 9vh, 96px);
         display: grid;
@@ -487,17 +492,18 @@ const jsonLd = {
 
       /* Footer */
       footer {
-        width: min(1180px, 90%);
+        width: var(--container);
         margin: 0 auto;
-        border-top: 1px solid var(--rule);
+        border-top: 1px solid var(--rule-quiet);
         padding: 24px 0 34px;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 16px;
         flex-wrap: wrap;
-        font-size: 14px;
-        line-height: 1.45;
+        font-size: 13.5px;
+        font-weight: 400;
+        line-height: 1.48;
         color: var(--dim);
       }
 
@@ -633,9 +639,10 @@ const jsonLd = {
         <a class="brand" href="/fr/">
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            width="40"
-            height="49"
-            viewBox="139 89 424 526"
+            width="24"
+            height="30"
+            viewBox="158 112 388 480"
+            shape-rendering="geometricPrecision"
             aria-hidden="true"
           >
             <path
@@ -647,8 +654,8 @@ const jsonLd = {
               d="M308 308 C333 286 368 271 412 271 C464 271 487 294 502 294 C510 294 513 284 516 273 H526 L527 373 H517 C501 317 471 284 426 284 C372 284 339 334 339 427 C339 516 371 567 426 567 C472 567 507 529 521 470 H531 L532 578 H522 C519 562 515 551 506 551 C491 551 467 580 415 580 C326 580 260 522 260 426 C260 417 261 409 262.25 402 H308 V375 H335 V330 H308 Z"
             />
             <path
-              fill="#E47818"
-              d="M272 312 H299 V339 H326 V366 H299 V393 H272 V366 H245 V339 H272 Z"
+              fill="#FF9139"
+              d="M274 315 H297 V341 H323 V364 H297 V390 H274 V364 H248 V341 H274 Z"
             />
           </svg>
           <span>The Impossible Case</span>

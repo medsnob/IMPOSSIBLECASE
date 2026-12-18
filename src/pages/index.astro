@@ -59,6 +59,7 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="color-scheme" content="dark" />
     <title>{pageTitle}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" href="/IC_Obsidian.png" />
     <link rel="apple-touch-icon" href="/IC_Obsidian.png" />
     <link rel="preload" href="/fonts/bodoni-moda-700.ttf" as="font" type="font/ttf" crossorigin />
@@ -130,6 +131,10 @@ const jsonLd = {
         --orange-soft: #ffa052;
         --rule: #2c2d33;
         --rule-strong: #474850;
+        --rule-quiet: #222328;
+        --surface-quiet: #141519;
+        --gutter: clamp(20px, 5vw, 56px);
+        --container: min(1160px, calc(100% - 2 * var(--gutter)));
         --serif: Bod, Georgia, serif;
         --sans: DM, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
         --mono: 'SFMono-Regular', ui-monospace, Consolas, 'Liberation Mono', monospace;
@@ -142,7 +147,7 @@ const jsonLd = {
       html {
         background: var(--coal);
         color: var(--ink);
-        font: 500 18px/1.42 var(--sans);
+        font: 400 18px/1.5 var(--sans);
         font-variant-numeric: tabular-nums;
         text-align: left;
         scroll-behavior: smooth;
@@ -156,7 +161,7 @@ const jsonLd = {
         flex-direction: column;
         background: var(--coal);
         color: var(--ink);
-        font-weight: 500;
+        font-weight: 400;
         overflow-x: hidden;
       }
 
@@ -228,7 +233,7 @@ const jsonLd = {
       }
 
       .header-inner {
-        width: min(1180px, 90%);
+        width: var(--container);
         margin: 0 auto;
         min-height: 68px;
         display: flex;
@@ -287,42 +292,44 @@ const jsonLd = {
 
       /* Editorial Intro Strip */
       .pub-intro {
-        width: min(1180px, 90%);
+        width: var(--container);
         margin: 0 auto;
-        padding: clamp(18px, 3vh, 28px) 0 16px;
-        border-bottom: 1px solid var(--rule);
+        padding: clamp(16px, 2.6vh, 24px) 0 14px;
+        border-bottom: 1px solid var(--rule-quiet);
       }
 
       .pub-sub {
-        font-size: clamp(15px, 1.15vw, 17px);
-        line-height: 1.42;
-        font-weight: 500;
+        font-size: clamp(14.5px, 1.05vw, 16px);
+        line-height: 1.48;
+        font-weight: 400;
         color: var(--hint);
         max-width: 64ch;
         text-align: left;
+        orphans: 2;
+        widows: 2;
       }
 
       /* Issues Index */
       .issues-wrap {
-        width: min(1180px, 90%);
+        width: var(--container);
         margin: 0 auto;
-        padding: clamp(22px, 3.6vh, 36px) 0 clamp(32px, 4.5vh, 48px);
+        padding: clamp(24px, 3.8vh, 40px) 0 clamp(32px, 4.5vh, 48px);
         scroll-margin-top: 84px;
         display: flex;
         flex-direction: column;
-        gap: clamp(20px, 3vh, 28px);
+        gap: clamp(22px, 3.2vh, 32px);
       }
 
       .issue-card {
         display: grid;
         grid-template-columns: 1.05fr 0.95fr;
         align-items: center;
-        gap: clamp(20px, 3.6vw, 48px);
+        gap: clamp(24px, 4.2vw, 56px);
         background: var(--surface);
-        border: 1px solid var(--rule-strong);
-        border-top: 2px solid var(--tan);
+        border: 1px solid var(--rule);
+        border-top: 1px solid var(--rule-strong);
         border-radius: 4px;
-        padding: clamp(24px, 3.4vw, 42px);
+        padding: clamp(24px, 3.6vw, 44px);
         text-decoration: none;
         transition: border-color 240ms ease-out, background-color 240ms ease-out;
       }
@@ -330,33 +337,36 @@ const jsonLd = {
       .issue-card:hover,
       .issue-card:focus-within {
         border-color: #525258;
-        border-top-color: var(--tan);
+        border-top-color: #525258;
         background: #1c1d22;
       }
 
       .issue-eyebrow {
-        font: 500 14px/1.4 var(--mono);
-        letter-spacing: 0.03em;
+        font: 500 13px/1.4 var(--mono);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
         color: var(--hint);
       }
 
       .issue-title {
         font-family: var(--serif);
-        font-size: clamp(38px, 5vw, 68px);
-        line-height: 0.98;
-        letter-spacing: -0.05em;
+        font-size: clamp(38px, 5vw, 66px);
+        line-height: 1.02;
+        letter-spacing: -0.04em;
         color: var(--tan);
-        margin: 10px 0 14px -0.02em;
+        margin: 12px 0 16px -0.02em;
       }
 
       .issue-dek {
         font-size: clamp(16.5px, 1.3vw, 19px);
-        line-height: 1.42;
-        font-weight: 500;
+        line-height: 1.5;
+        font-weight: 400;
         color: var(--body);
         max-width: 46ch;
         text-align: left;
         text-wrap: pretty;
+        orphans: 2;
+        widows: 2;
       }
 
       .issue-cta {
@@ -419,6 +429,7 @@ const jsonLd = {
 
       .issue-art--svg {
         aspect-ratio: 312 / 214;
+        padding: clamp(8px, 1.5vw, 18px);
       }
 
       .issue-art--svg img {
@@ -482,8 +493,8 @@ const jsonLd = {
 
       /* Release Alert Strip */
       .alert-wrap {
-        width: min(1180px, 90%);
-        margin: 0 auto 48px;
+        width: var(--container);
+        margin: 12px auto 56px;
       }
 
       .alert-card {
@@ -491,22 +502,26 @@ const jsonLd = {
         grid-template-columns: 1fr auto;
         align-items: center;
         gap: 18px 32px;
-        background: var(--surface);
-        border: 1px solid var(--rule);
+        background: var(--surface-quiet);
+        border: 1px solid var(--rule-quiet);
         border-radius: 4px;
         padding: 20px 24px;
       }
 
       .alert-eyebrow {
-        font: 500 14px/1.3 var(--mono);
+        font: 500 12.5px/1.3 var(--mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
         color: var(--hint);
       }
 
       .alert-copy p {
         margin-top: 6px;
-        font: 500 15px/1.45 var(--sans);
-        color: var(--ink);
+        font: 400 15px/1.5 var(--sans);
+        color: var(--body);
         max-width: 52ch;
+        orphans: 2;
+        widows: 2;
       }
 
       .alert-form {
@@ -531,7 +546,7 @@ const jsonLd = {
         height: 44px;
         padding: 0 12px;
         background: var(--coal);
-        border: 1px solid var(--rule-strong);
+        border: 1px solid var(--rule);
         border-radius: 3px;
         font: 400 14px/1 var(--mono);
         color: var(--tan);
@@ -552,7 +567,7 @@ const jsonLd = {
         height: 44px;
         padding: 0 16px;
         background: var(--coal);
-        border: 1px solid var(--rule-strong);
+        border: 1px solid var(--rule);
         border-radius: 3px;
         font: 600 14px/1 var(--sans);
         color: var(--tan);
@@ -601,17 +616,18 @@ const jsonLd = {
 
       /* Footer */
       footer {
-        width: min(1180px, 90%);
+        width: var(--container);
         margin: 0 auto;
-        border-top: 1px solid var(--rule);
-        padding: 24px 0 34px;
+        border-top: 1px solid var(--rule-quiet);
+        padding: 24px 0 36px;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 16px;
         flex-wrap: wrap;
-        font-size: 14px;
-        line-height: 1.45;
+        font-size: 13.5px;
+        font-weight: 400;
+        line-height: 1.48;
         color: var(--dim);
       }
 
@@ -622,7 +638,7 @@ const jsonLd = {
       }
 
       .foot-disclaimer {
-        font-size: 14px;
+        font-size: 13.5px;
         color: var(--hint);
       }
 
@@ -630,7 +646,7 @@ const jsonLd = {
         display: inline-flex;
         align-items: center;
         min-height: 44px;
-        font: 500 14px/1.3 var(--sans);
+        font: 400 13.5px/1.3 var(--sans);
         color: var(--hint);
         text-decoration: underline;
         text-decoration-color: var(--rule-strong);
@@ -746,9 +762,10 @@ const jsonLd = {
         <a class="brand" href="/">
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            width="40"
-            height="49"
-            viewBox="139 89 424 526"
+            width="24"
+            height="30"
+            viewBox="158 112 388 480"
+            shape-rendering="geometricPrecision"
             aria-hidden="true"
           >
             <path
@@ -760,8 +777,8 @@ const jsonLd = {
               d="M308 308 C333 286 368 271 412 271 C464 271 487 294 502 294 C510 294 513 284 516 273 H526 L527 373 H517 C501 317 471 284 426 284 C372 284 339 334 339 427 C339 516 371 567 426 567 C472 567 507 529 521 470 H531 L532 578 H522 C519 562 515 551 506 551 C491 551 467 580 415 580 C326 580 260 522 260 426 C260 417 261 409 262.25 402 H308 V375 H335 V330 H308 Z"
             />
             <path
-              fill="#E47818"
-              d="M272 312 H299 V339 H326 V366 H299 V393 H272 V366 H245 V339 H272 Z"
+              fill="#FF9139"
+              d="M274 315 H297 V341 H323 V364 H297 V390 H274 V364 H248 V341 H274 Z"
             />
           </svg>
           <span>The Impossible Case</span>
