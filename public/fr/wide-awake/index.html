@@ -479,30 +479,6 @@ h1.mega{
 .scroll-cue:hover{background:var(--orange-soft)}
 .scroll-cue span{font-size:17px;line-height:1}
 .hero-meta .meta{color:var(--dim)}
-.mode-switch{
-  display:inline-flex;
-  border:1px solid var(--rule-strong);
-  border-radius:3px;
-  padding:2px;
-  background:var(--surface);
-}
-.mode-switch button{
-  padding:6px 12px;
-  border-radius:2px;
-  font:600 14px/1.2 var(--sans);
-  color:var(--hint);
-  white-space:nowrap;
-  transition:background .15s,color .15s;
-}
-.mode-switch button:hover:not([aria-pressed="true"]){color:var(--tan)}
-.mode-switch button[aria-pressed="true"]{
-  background:var(--tan);
-  color:#111214;
-}
-.mode-switch button:focus-visible{
-  outline:2px solid var(--orange);
-  outline-offset:2px;
-}
 
 .hero-art{
   position:relative;
@@ -1286,7 +1262,7 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
 @media print{
   @page{size:auto;margin:16mm 14mm}
   html,body{background:#fff !important;color:#111 !important;font-size:10.5pt;line-height:1.45}
-  header,nav,#readbar,.scroll-cue,.mode-switch,.gate-btns,.skip-wrap,.src-btn,.diagram-controls,.focus-pills,.cite-controls,#cite-copy,.signoff-links,.foot-actions,dialog{display:none !important}
+  header,nav,#readbar,.scroll-cue,.gate-btns,.skip-wrap,.src-btn,.diagram-controls,.focus-pills,.cite-controls,#cite-copy,.signoff-links,.foot-actions,dialog{display:none !important}
   #reveal[hidden]{display:block !important}
   main,section,.hero,.chapter,.chapter-wide,.gate,.clue-box,.diagram-card,.phys-readouts,.ro-item,.hcard,.tstep,details.clin-note,.safety,.cite-box,.cite-code,.signoff,footer{
     background:#fff !important;
@@ -1357,10 +1333,6 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
       <div class="hero-meta">
         <button type="button" class="scroll-cue" data-act="start"><span id="hero-cta"></span><span aria-hidden="true">↓</span></button>
         <span class="meta" id="hero-readtime"></span>
-        <div class="mode-switch" role="group" id="mode-group" aria-label="Mode de lecture">
-          <button type="button" data-act="mode" data-mode="story" aria-pressed="true" id="mode-story">Récit</button>
-          <button type="button" data-act="mode" data-mode="clinical" aria-pressed="false" id="mode-clinical">Clinique</button>
-        </div>
       </div>
     </div>
     <div class="hero-art">
@@ -1760,7 +1732,6 @@ let isOpen = false;
 let leadView = 'twelve'; // 'single' | 'twelve'
 let physMode = 'combined'; // 'combined' | 'donor' | 'native'
 let focusMode = 'all';   // 'all' | 'v12' | 'v36'
-let readMode = 'story';  // 'story' | 'clinical'
 let citeFmt = 'plain';   // 'plain' | 'ama' | 'bibtex'
 let citeCopyTimer = null;
 
@@ -1777,9 +1748,6 @@ const COPY = {
     heroCta: 'Read the story',
     eyeAlt: 'Close-up of a wide-open human eye in dark editorial lighting illustrating Issue 001: Wide Awake',
     heroReadtime: '3 min read',
-    modeAria: 'Reading mode',
-    modeStory: 'Story',
-    modeClinical: 'Clinical',
     p1Eye: '01 / Cath lab',
     p1Title: 'Two shocks. Still awake.',
     p1Body: [
@@ -1936,9 +1904,6 @@ const COPY = {
     heroCta: 'Lire l’histoire',
     eyeAlt: 'Gros plan d’un œil humain grand ouvert sur fond sombre illustrant le numéro 001\u00A0: Les yeux ouverts',
     heroReadtime: '3 min de lecture',
-    modeAria: 'Mode de lecture',
-    modeStory: 'Récit',
-    modeClinical: 'Clinique',
     p1Eye: '01 / Salle de cathétérisme',
     p1Title: 'Deux chocs. Toujours conscient.',
     p1Body: [
@@ -2099,9 +2064,6 @@ function renderCopy() {
   $('hero-dek').textContent = c.heroDek;
   $('hero-cta').textContent = c.heroCta;
   $('hero-readtime').textContent = c.heroReadtime;
-  $('mode-group').setAttribute('aria-label', c.modeAria);
-  $('mode-story').textContent = c.modeStory;
-  $('mode-clinical').textContent = c.modeClinical;
   const heroEyeImg = $('hero-eye-img');
   if (heroEyeImg) heroEyeImg.setAttribute('alt', c.eyeAlt);
   $('p1-eye').textContent = c.p1Eye;
@@ -2316,17 +2278,6 @@ function renderFocus() {
   }
 }
 
-function setReadMode(mode) {
-  readMode = mode === 'clinical' ? 'clinical' : 'story';
-  const isClinical = readMode === 'clinical';
-  $('mode-story').setAttribute('aria-pressed', String(!isClinical));
-  $('mode-clinical').setAttribute('aria-pressed', String(isClinical));
-  document.querySelectorAll('details.clin-note').forEach(d => {
-    d.open = isClinical;
-  });
-  updateBar();
-}
-
 function openReveal(choice) {
   const wasOpen = isOpen;
   picked = choice;
@@ -2400,8 +2351,6 @@ document.addEventListener('click', e => {
   } else if (act === 'phys') {
     physMode = b.dataset.phys;
     renderFocus();
-  } else if (act === 'mode') {
-    setReadMode(b.dataset.mode);
   } else if (act === 'focus') {
     if (leadView !== 'single') {
       focusMode = b.dataset.focus;
@@ -2450,7 +2399,9 @@ document.addEventListener('click', e => {
     leadView = 'twelve';
     physMode = 'combined';
     focusMode = 'all';
-    setReadMode('story');
+    document.querySelectorAll('details.clin-note').forEach(d => {
+      d.open = false;
+    });
     $('reveal').hidden = true;
     $('reveal').classList.remove('just-opened');
     renderReaction();

@@ -187,19 +187,6 @@ function main() {
 
   html = replaceExact(
     html,
-    `<div class="mode-switch" role="group" id="mode-group" aria-label="Reading mode">
-          <button type="button" data-act="mode" data-mode="story" aria-pressed="true" id="mode-story">Story</button>
-          <button type="button" data-act="mode" data-mode="clinical" aria-pressed="false" id="mode-clinical">Clinical</button>
-        </div>`,
-    `<div class="mode-switch" role="group" id="mode-group" aria-label="Mode de lecture">
-          <button type="button" data-act="mode" data-mode="story" aria-pressed="true" id="mode-story">Récit</button>
-          <button type="button" data-act="mode" data-mode="clinical" aria-pressed="false" id="mode-clinical">Clinique</button>
-        </div>`,
-    'hero reading mode switch'
-  );
-
-  html = replaceExact(
-    html,
     '<img id="hero-eye-img" src="/images/wide-awake-eye.webp" width="1122" height="815" alt="Close-up of a wide-open human eye in dark editorial lighting illustrating Issue 001: Wide Awake">',
     '<img id="hero-eye-img" src="/images/wide-awake-eye.webp" width="1122" height="815" alt="Gros plan d’un œil humain grand ouvert sur fond sombre illustrant le numéro 001\u00A0: Les yeux ouverts">',
     'hero image alt'
