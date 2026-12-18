@@ -1,5 +1,6 @@
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://browser.sentry-cdn.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://*.ingest.sentry.io https:; form-action 'self' https:; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://browser.sentry-cdn.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://*.ingest.sentry.io https:; form-action 'self' https://buttondown.com https:; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
@@ -13,3 +14,33 @@
 
 /images/*
   Cache-Control: public, max-age=31536000, immutable
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/fr/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/wide-awake/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/fr/wide-awake/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/bullet-with-no-exit/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/fr/la-balle-sans-sortie/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/errata/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/fr/errata/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/editorial/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/fr/editorial/
+  Cache-Control: public, max-age=0, must-revalidate

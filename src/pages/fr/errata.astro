@@ -556,6 +556,152 @@ const badgeLabels = {
         color: var(--orange-soft);
       }
 
+      /* Submission Drawer */
+      .submit-wrap {
+        width: min(1180px, 90%);
+        margin: 0 auto 48px;
+      }
+
+      .submit-box {
+        border: 1px solid var(--rule);
+        background: var(--surface);
+        padding: 18px 22px;
+      }
+
+      .submit-box summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        font: 600 15px/1.4 var(--sans);
+        color: var(--tan);
+      }
+
+      .submit-box summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .submit-box summary::after {
+        content: '+';
+        font: 500 18px/1 var(--mono);
+        color: var(--orange);
+        flex-shrink: 0;
+      }
+
+      .submit-box[open] summary::after {
+        content: '−';
+      }
+
+      .submit-form {
+        margin-top: 18px;
+        padding-top: 18px;
+        border-top: 1px solid var(--rule);
+        display: grid;
+        gap: 14px;
+      }
+
+      .submit-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .submit-field {
+        display: grid;
+        gap: 6px;
+      }
+
+      .submit-field label {
+        font: 500 13px/1.3 var(--mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--hint);
+      }
+
+      .submit-field select,
+      .submit-field input,
+      .submit-field textarea {
+        width: 100%;
+        box-sizing: border-box;
+        border: 1px solid var(--rule-strong);
+        background: var(--coal);
+        color: var(--tan);
+        font: 400 15px/1.45 var(--sans);
+        padding: 10px 12px;
+        border-radius: 0;
+      }
+
+      .submit-field textarea {
+        min-height: 112px;
+        resize: vertical;
+      }
+
+      .submit-field select:focus-visible,
+      .submit-field input:focus-visible,
+      .submit-field textarea:focus-visible,
+      .submit-btn:focus-visible,
+      .submit-box summary:focus-visible {
+        outline: 2px solid var(--orange);
+        outline-offset: 2px;
+      }
+
+      .hp-field {
+        position: absolute;
+        left: -9999px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+
+      .submit-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .submit-btn {
+        border: 1px solid var(--orange);
+        background: transparent;
+        color: var(--tan);
+        font: 600 14px/1.2 var(--sans);
+        padding: 10px 18px;
+        cursor: pointer;
+        transition: background 0.15s, color 0.15s;
+      }
+
+      .submit-btn:hover:not(:disabled) {
+        background: var(--orange);
+        color: var(--coal);
+      }
+
+      .submit-btn:disabled {
+        opacity: 0.55;
+        cursor: wait;
+      }
+
+      .submit-status {
+        margin: 0;
+        font: 500 14px/1.45 var(--mono);
+        color: var(--hint);
+      }
+
+      .submit-status.is-ok {
+        color: var(--orange);
+      }
+
+      .submit-status.is-err {
+        color: #f87171;
+      }
+
+      @media (max-width: 640px) {
+        .submit-row {
+          grid-template-columns: 1fr;
+        }
+      }
+
       /* Footer */
       footer {
         width: min(1180px, 90%);
@@ -648,6 +794,7 @@ const badgeLabels = {
         }
         header,
         nav,
+        .submit-wrap,
         .foot-links {
           display: none !important;
         }
@@ -873,6 +1020,54 @@ const badgeLabels = {
           ))}
         </div>
       </section>
+
+      <section class="submit-wrap" aria-label="Signaler une erreur ou proposer un cas">
+        <details class="submit-box" id="report-form">
+          <summary>Signaler une erreur / Proposer un cas</summary>
+          <form class="submit-form" id="errata-submit-form" novalidate>
+            <div class="hp-field" aria-hidden="true">
+              <label for="sub-website">Site web</label>
+              <input id="sub-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <div class="submit-row">
+              <div class="submit-field">
+                <label for="sub-kind">Type d’envoi</label>
+                <select id="sub-kind" name="kind" required>
+                  <option value="erratum">Signaler une erreur</option>
+                  <option value="case_tip">Proposer un cas publié</option>
+                </select>
+              </div>
+              <div class="submit-field">
+                <label for="sub-issue">Numéro concerné (optionnel)</label>
+                <select id="sub-issue" name="issueSlug">
+                  <option value="">Général / Ensemble du site</option>
+                  <option value="wide-awake">001 · Les yeux ouverts</option>
+                  <option value="bullet-with-no-exit">002 · La balle sans sortie</option>
+                </select>
+              </div>
+            </div>
+            <div class="submit-field">
+              <label for="sub-message">Détails, correction ou référence DOI / PMID (10 à 2 000 caractères)</label>
+              <textarea
+                id="sub-message"
+                name="message"
+                minlength="10"
+                maxlength="2000"
+                required
+                placeholder="Citez le passage ou la référence, ou indiquez le DOI / PMID du cas publié..."
+              ></textarea>
+            </div>
+            <div class="submit-field">
+              <label for="sub-contact">E-mail ou identifiant de contact (optionnel)</label>
+              <input id="sub-contact" name="contact" type="text" maxlength="160" placeholder="vous@chu.fr ou @identifiant" />
+            </div>
+            <div class="submit-actions">
+              <button class="submit-btn" id="sub-btn" type="submit">Envoyer la note</button>
+              <p class="submit-status" id="sub-status" aria-live="polite"></p>
+            </div>
+          </form>
+        </details>
+      </section>
     </main>
 
     <footer>
@@ -893,5 +1088,58 @@ const badgeLabels = {
         </a>
       </div>
     </footer>
+
+    <script is:inline>
+      (function () {
+        var form = document.getElementById('errata-submit-form');
+        if (!form) return;
+        var btn = document.getElementById('sub-btn');
+        var statusEl = document.getElementById('sub-status');
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var kind = form.elements.namedItem('kind').value;
+          var issueSlug = form.elements.namedItem('issueSlug').value.trim();
+          var message = form.elements.namedItem('message').value.trim();
+          var contact = form.elements.namedItem('contact').value.trim();
+          var website = form.elements.namedItem('website').value;
+          statusEl.className = 'submit-status';
+          if (message.length < 10) {
+            statusEl.classList.add('is-err');
+            statusEl.textContent = 'Veuillez saisir au moins 10 caractères.';
+            return;
+          }
+          btn.disabled = true;
+          statusEl.textContent = 'Envoi en cours...';
+          try {
+            var res = await fetch('/api/submissions', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                kind: kind,
+                issueSlug: issueSlug || undefined,
+                message: message,
+                contact: contact || undefined,
+                website: website || ''
+              })
+            });
+            var payload = {};
+            try { payload = await res.json(); } catch (_) {}
+            if (res.ok && payload.ok) {
+              statusEl.classList.add('is-ok');
+              statusEl.textContent = 'Note enregistrée pour relecture éditoriale.';
+              form.reset();
+            } else {
+              statusEl.classList.add('is-err');
+              statusEl.textContent = payload.error || 'Envoi impossible pour le moment. Réessayez bientôt.';
+            }
+          } catch (_) {
+            statusEl.classList.add('is-err');
+            statusEl.textContent = 'Erreur réseau. Vérifiez votre connexion et réessayez.';
+          } finally {
+            btn.disabled = false;
+          }
+        });
+      })();
+    </script>
   </body>
 </html>

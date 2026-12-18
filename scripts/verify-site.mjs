@@ -128,6 +128,28 @@ function verifyVercelConfig() {
   return parsed.headers.length;
 }
 
+function verifyCloudflareHeaders() {
+  const headersPath = path.join(distDir, '_headers');
+  if (!fs.existsSync(headersPath)) {
+    throw new Error('dist/_headers is missing (expected copy of public/_headers).');
+  }
+  const content = fs.readFileSync(headersPath, 'utf8');
+  for (const required of [
+    'Strict-Transport-Security:',
+    'X-Content-Type-Options: nosniff',
+    'X-Frame-Options: DENY',
+    'Referrer-Policy: strict-origin-when-cross-origin',
+    'Permissions-Policy: camera=(), microphone=(), geolocation=()',
+    'Content-Security-Policy:',
+    'Cache-Control: public, max-age=31536000, immutable',
+    'Cache-Control: public, max-age=0, must-revalidate',
+  ]) {
+    if (!content.includes(required)) {
+      throw new Error(`dist/_headers is missing required directive "${required}".`);
+    }
+  }
+}
+
 function verifyBilingualAndProvenanceParity(publishedIssues) {
   for (const issue of publishedIssues) {
     const prefix = `Issue ${issue.number} (${issue.slug})`;
@@ -762,6 +784,12 @@ function verifyIssue002NoEarlySpoilers() {
     'pulmonary embolism',
     'embolie pulmonaire',
     'piggyback',
+    'pelvis',
+    'bassin',
+    'lung',
+    'poumon',
+    'iliac',
+    'iliaque',
   ];
 
   const checkRegion = (label, text) => {
@@ -857,6 +885,7 @@ async function main() {
   }
 
   const vercelRuleCount = verifyVercelConfig();
+  verifyCloudflareHeaders();
 
   const { getPublishedIssues } = await loadIssuesManifest();
   const publishedIssues = getPublishedIssues();

@@ -444,6 +444,24 @@ figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:12px;min-
 }
 .answer p{margin:6px 0;color:var(--body);font-size:16.5px;line-height:1.5}
 .optionpicked{font-weight:700;color:var(--tan);font-size:16.5px;line-height:1.48}
+.consensus{
+  margin-top:12px;
+  padding-top:10px;
+  border-top:1px solid var(--rule);
+  font:500 13px/1.45 var(--mono);
+  color:#b9b8b4;
+}
+.consensus[hidden]{display:none}
+.consensus-bar{
+  display:flex;
+  gap:2px;
+  height:2px;
+  margin-top:7px;
+  background:var(--rule);
+  overflow:hidden;
+}
+.consensus-seg-a{background:#ff9139;height:100%}
+.consensus-seg-b{background:#5d5e66;height:100%}
 
 /* Collapsible clinical notes */
 .note{
@@ -610,6 +628,8 @@ figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:12px;min-
 .cite-code{
   margin:0;
   padding:16px 18px;
+  max-width:100%;
+  overflow-x:auto;
   background:var(--surface);
   border:1px solid var(--rule);
   border-radius:3px;
@@ -687,10 +707,12 @@ dialog{
   background:var(--surface);
   color:var(--tan);
   width:min(94vw,680px);
+  max-width:calc(100vw - 24px);
   border:1px solid var(--rule-strong);
   border-radius:4px;
   padding:0;
   max-height:90svh;
+  overflow-x:hidden;
 }
 dialog::backdrop{background:rgba(0,0,0,0.74)}
 dialog header{
@@ -707,11 +729,12 @@ dialog header{
 dialog h2{font-size:34px;margin:0}
 .inside{padding:20px 24px 26px}
 dialog ol{padding-left:22px;margin:14px 0 0}
-dialog li{font:400 15px/1.5 var(--sans);color:var(--body);padding:11px 0 12px 5px;border-top:1px solid var(--rule)}
+dialog li{font:400 15px/1.5 var(--sans);color:var(--body);padding:11px 0 12px 5px;border-top:1px solid var(--rule);overflow-wrap:anywhere}
 dialog li::marker{color:var(--orange);font:500 13px var(--mono)}
-dialog a{color:var(--orange-soft);text-underline-offset:3px}
+dialog a{color:var(--orange-soft);text-underline-offset:3px;overflow-wrap:anywhere}
+dialog p{overflow-wrap:anywhere}
 dialog li a{display:block;margin:4px 0}
-dialog .minor{margin:6px 0 0;font-size:13px}
+dialog .minor{margin:6px 0 0;font-size:13px;overflow-wrap:anywhere}
 .spoiler-banner{
   padding:12px 14px;
   background:var(--coal);
@@ -749,7 +772,7 @@ dialog .minor{margin:6px 0 0;font-size:13px}
   .opening .left{width:100%}
   .opening figure{width:100%;margin:0 0 12px;order:-1}
   .opening .art{height:clamp(180px,31svh,280px);max-width:420px;margin:0 auto}
-  h1{font-size:clamp(44px,13vw,74px);margin:12px 0 14px}
+  h1{font-size:clamp(38px,11.4vw,72px);margin:12px 0 14px}
   .deck{font-size:17px;margin:0 0 22px}
   h2{font-size:clamp(34px,9vw,50px);margin:10px 0 16px}
   .left:not(.opening .left){display:contents}
@@ -761,6 +784,10 @@ dialog .minor{margin:6px 0 0;font-size:13px}
   .option,.back,.thin{min-height:44px}
   .inside,dialog header{padding:16px}
   dialog h2{font-size:30px}
+}
+@media(max-width:420px){
+  h1>span{white-space:normal}
+  .cite-summary{flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -1319,9 +1346,49 @@ let citeFmt = 'plain';
 let frame = 0;
 let shareTimer = null;
 let citeTimer = null;
+let voteCache = null;
+const ISSUE_SLUG = 'bullet-with-no-exit';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const STATE_KEY = 'tic_002_state';
+let historyDepth = 0;
 
+function hashFor(s, op) {
+  if (!s) return '';
+  if (s === 1) return op ? '#step-1b' : '#step-1';
+  if (s === 4) return op ? '#step-4b' : '#step-4';
+  return '#step-' + s;
+}
+
+function parseHash(h) {
+  switch (h) {
+    case '#step-1': return { step: 1, opened: false };
+    case '#step-1b': return { step: 1, opened: true };
+    case '#step-2': return { step: 2, opened: false };
+    case '#step-3': return { step: 3, opened: false };
+    case '#step-4': return { step: 4, opened: false };
+    case '#step-4b': return { step: 4, opened: true };
+    case '#step-5': return { step: 5, opened: false };
+    default: return { step: 0, opened: false };
+  }
+}
+
+function urlFor(s, op) {
+  return window.location.pathname + hashFor(s, op);
+}
+
+function snapshot(depth) {
+  return {
+    depth,
+    step,
+    opened,
+    picks: { ...picks },
+    mode,
+    notes: { ...notes },
+    hasPlayed,
+  };
+}
+
+let restoredFromSession = false;
 try {
   const saved = sessionStorage.getItem(STATE_KEY);
   if (saved) {
@@ -1334,8 +1401,19 @@ try {
       mode = s.mode === 'images' ? 'images' : 'route';
       notes = s.notes && typeof s.notes === 'object' ? s.notes : {};
       hasPlayed = Boolean(s.hasPlayed);
+      restoredFromSession = true;
     }
   }
+} catch {}
+
+if (!restoredFromSession && window.location.hash) {
+  const parsed = parseHash(window.location.hash);
+  step = parsed.step;
+  opened = parsed.opened;
+}
+
+try {
+  history.replaceState(snapshot(0), '', urlFor(step, opened));
 } catch {}
 
 const L = () => DATA[lang];
@@ -1351,9 +1429,9 @@ function dot(x, y, id = '', ring = false) {
 
 const label = (x, y, s, a = 'start', color = '') => '<text x="' + x + '" y="' + y + '" text-anchor="' + a + '" class="figlabel" ' + (color ? 'style="fill:' + color + '"' : '') + '>' + s + '</text>';
 
-// Horizontally separated IVC lanes (~7px apart: x=157 downward retrograde vs x=164 upward antegrade)
-const retro = 'M161 146 Q154 189 157 229 L157 292 Q156 306 144 315 L129 331 Q126 336 135 349';
-const ante = 'M135 349 Q134 338 139 333 L153 317 Q165 307 165 292 L165 229 Q162 189 161 146';
+// Horizontally separated IVC lanes (6px apart: x=158 downward retrograde vs x=164 upward antegrade)
+const retro = 'M161 146 Q155 189 158 229 L158 292 Q156 306 144 315 L129 331 Q126 336 135 349';
+const ante = 'M135 349 Q134 338 139 333 L152 317 Q164 307 164 292 L164 229 Q161 189 161 146';
 const lung = 'M161 146 Q178 181 196 176 Q204 150 198 131 Q224 130 242 152 Q251 164 252 176';
 const vasc = (p, id = '') => line(p, '#111317', 5) + line(p, amber, 2.2, 'stroke-dasharray="2 5" id="' + id + '"');
 
@@ -1420,8 +1498,8 @@ function illustration(idx) {
       const isRoute = mode === 'route';
       if (isRoute) {
         art += vasc(retro, 'leg1') + vasc(ante, 'leg2') + vasc(lung, 'leg3');
-        // Staggered chevrons matching offset retro (x=157) and ante (x=165) IVC lanes + lung branch
-        art += line('M152 272L157 281L162 272M160 218L165 209L170 218M234 147L243 153L245 141', amber, 2.0);
+        // Staggered chevrons matching offset retro (x=158) and ante (x=164) IVC lanes + lung branch
+        art += line('M153.5 272L158 280L162.5 272M159.5 218L164 210L168.5 218M234 147L243 153L245 141', amber, 2.0);
       }
       art += line('M146 146H53L40 133', lk) + label(17, 119, isRoute ? T('01 · Twice', '01 · Deux fois') : '01') + dot(161, 146);
       art += line('M135 349L86 373H51', lk) + label(30, 378, '02') + dot(135, 349, '', true);
@@ -1481,9 +1559,72 @@ function quiz(s, a) {
   if (!s.q || (s.show && !opened)) return '';
   const n = picks[step];
   if (n !== undefined) {
-    return '<div tabindex="-1" id="feedback" class="answer pulse">' + (n < 0 ? '' : '<div class="optionpicked">' + s.feedback[n] + '</div>') + '<p>' + s.reply + '</p>' + btn('reanswer', a.changeAns, 'thin') + '</div>';
+    return '<div tabindex="-1" id="feedback" class="answer pulse">' + (n < 0 ? '' : '<div class="optionpicked">' + s.feedback[n] + '</div>') + '<p>' + s.reply + '</p><div class="consensus" id="feedback-consensus" hidden aria-live="polite"></div>' + btn('reanswer', a.changeAns, 'thin') + '</div>';
   }
   return '<div class="question" id="question" role="group" aria-labelledby="ask"><div class="eyebrow">' + (step === 3 ? a.debate : a.answer) + '</div><h3 id="ask">' + s.q + '</h3>' + s.options.map((x, i) => btn('pick' + i, '<span>' + (i ? 'B' : 'A') + '</span>' + x, 'option')).join('') + btn('skip', s.skip, 'thin') + '</div>';
+}
+
+function qIdForStep(s) {
+  if (s === 2) return 'q2';
+  if (s === 3) return 'q3';
+  if (s === 4) return 'q4';
+  return null;
+}
+
+function renderConsensus() {
+  const el = $('#feedback-consensus');
+  if (!el) return;
+  const qId = qIdForStep(step);
+  const qData = qId && voteCache ? voteCache[qId] : null;
+  if (!qData || typeof qData.total !== 'number' || qData.total < 5) {
+    el.hidden = true;
+    el.innerHTML = '';
+    return;
+  }
+  const countA = Number(qData.options?.A || 0);
+  const pctA = Math.round((countA / qData.total) * 100);
+  const pctB = 100 - pctA;
+  const text = lang === 'fr'
+    ? 'Répartition des lecteurs · ' + pctA + ' % ont choisi A · ' + pctB + ' % ont choisi B (n = ' + qData.total + ')'
+    : 'Reader split · ' + pctA + '% chose A · ' + pctB + '% chose B (n = ' + qData.total + ')';
+  el.innerHTML = '<span>' + text + '</span><div class="consensus-bar" aria-hidden="true"><span class="consensus-seg-a" style="width:' + pctA + '%"></span><span class="consensus-seg-b" style="width:' + pctB + '%"></span></div>';
+  el.hidden = false;
+}
+
+async function fetchVotes() {
+  try {
+    const res = await fetch('/api/votes?issue=' + ISSUE_SLUG);
+    if (!res.ok) return;
+    const payload = await res.json();
+    if (!payload || payload.unavailable || !payload.questions) return;
+    voteCache = payload.questions;
+    renderConsensus();
+  } catch {}
+}
+
+async function submitVote(qId, optKey) {
+  if (!qId || !optKey) return;
+  const storeKey = 'tic_vote_' + ISSUE_SLUG + '_' + qId;
+  let alreadyVoted = false;
+  try { alreadyVoted = Boolean(localStorage.getItem(storeKey)); } catch {}
+  if (alreadyVoted) {
+    if (!voteCache) fetchVotes();
+    return;
+  }
+  try {
+    const res = await fetch('/api/votes', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ issue: ISSUE_SLUG, questionId: qId, option: optKey }),
+    });
+    if (!res.ok) return;
+    const payload = await res.json();
+    if (!payload || payload.unavailable) return;
+    try { localStorage.setItem(storeKey, optKey); } catch {}
+    if (!voteCache) voteCache = {};
+    voteCache[qId] = { total: payload.total, options: payload.options };
+    renderConsensus();
+  } catch {}
 }
 
 function renderCitation() {
@@ -1507,6 +1648,12 @@ function render() {
 
   const citeSpoiler = $('#cite-spoiler');
   if (citeSpoiler) citeSpoiler.hidden = step === 5;
+
+  const langEl = $('#lang');
+  if (langEl) {
+    const otherBase = lang === 'fr' ? '/bullet-with-no-exit/' : '/fr/la-balle-sans-sortie/';
+    langEl.setAttribute('href', otherBase + hashFor(step, opened));
+  }
 
   m.className = 'stage ' + (step ? 'story' : 'opening');
 
@@ -1532,12 +1679,13 @@ function render() {
   const at = step;
   const noteEl = $('main .note');
   if (noteEl) noteEl.ontoggle = e => { notes[at] = e.target.open; };
+  if (n !== undefined) renderConsensus();
 }
 
 function openSources() {
   const a = L();
   const dia = $('#sources');
-  dia.innerHTML = '<header><h2 id="sourcesTitle">' + a.sources + '</h2>' + btn('close', a.close + ' ×', 'back') + '</header><div class="inside"><p class="spoiler-banner">' + a.spoiler + '</p><ol>' + refs.map(r => '<li>' + r[0] + '<a href="' + r[3] + '" target="_blank" rel="noopener noreferrer">' + r[1] + ' ↗</a><div class="minor">' + r[2] + '</div></li>').join('') + '</ol><p style="margin-top:22px">' + a.credits + ' <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 ↗</a></p><p>' + a.disclaimer + '</p><p class="minor">' + T('For medical education only — not clinical advice.', 'À visée pédagogique uniquement — ne constitue pas un avis médical.') + '</p></div>';
+  dia.innerHTML = '<header><h2 id="sourcesTitle">' + a.sources + '</h2>' + btn('close', a.close + ' ×', 'back') + '</header><div class="inside"><details class="note"><summary>' + a.spoiler + '</summary><ol>' + refs.map(r => '<li>' + r[0] + '<a href="' + r[3] + '" target="_blank" rel="noopener noreferrer">' + r[1] + ' ↗</a><div class="minor">' + r[2] + '</div></li>').join('') + '</ol></details><p style="margin-top:22px">' + a.credits + ' <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 ↗</a></p><p>' + a.disclaimer + '</p><p class="minor">' + T('For medical education only — not clinical advice.', 'À visée pédagogique uniquement — ne constitue pas un avis médical.') + '</p></div>';
   dia.showModal();
   dia.scrollTop = 0;
 }
@@ -1549,6 +1697,7 @@ function play() {
     hasPlayed = true;
     const playBtn = $('[data-act="play"]');
     if (playBtn) playBtn.textContent = '↻ ' + L().replayBtn;
+    try { history.replaceState(snapshot(historyDepth), '', urlFor(step, opened)); } catch {}
   }
   const g = $('#traveller');
   const raHold = $('#ra-hold');
@@ -1688,6 +1837,7 @@ document.addEventListener('click', e => {
     return;
   }
 
+  let shouldPush = false;
   if (c === 'restart') {
     step = 0;
     opened = false;
@@ -1695,34 +1845,58 @@ document.addEventListener('click', e => {
     notes = {};
     mode = 'route';
     hasPlayed = false;
+    shouldPush = true;
     try { sessionStorage.removeItem(STATE_KEY); } catch {}
     document.querySelectorAll('#cite').forEach(d => { d.open = false; });
   } else if (c === 'next') {
     step = Math.min(5, step + 1);
     opened = false;
+    shouldPush = true;
   } else if (c === 'back') {
     if (picks[step] !== undefined) {
       delete picks[step];
       target = '#question';
+      try { history.replaceState(snapshot(historyDepth), '', urlFor(step, opened)); } catch {}
+    } else if (historyDepth > 0) {
+      history.back();
+      return;
     } else if (opened) {
       opened = false;
       target = '#plate';
+      try { history.replaceState(snapshot(0), '', urlFor(step, opened)); } catch {}
     } else {
       step = Math.max(0, step - 1);
       opened = step === 1 || step === 4;
+      try { history.replaceState(snapshot(0), '', urlFor(step, opened)); } catch {}
     }
   } else if (c === 'reanswer') {
     delete picks[step];
     target = '#question';
+    try { history.replaceState(snapshot(historyDepth), '', urlFor(step, opened)); } catch {}
   } else if (c === 'reveal') {
     opened = true;
     target = '#result';
+    shouldPush = true;
   } else if (c.startsWith('pick') || c === 'skip') {
-    picks[step] = c === 'skip' ? -1 : Number(c.slice(-1));
+    const choiceIdx = c === 'skip' ? -1 : Number(c.slice(-1));
+    picks[step] = choiceIdx;
     target = '#feedback';
+    try { history.replaceState(snapshot(historyDepth), '', urlFor(step, opened)); } catch {}
+    const qId = qIdForStep(step);
+    if (choiceIdx >= 0) {
+      submitVote(qId, choiceIdx === 0 ? 'A' : 'B');
+    } else if (qId) {
+      fetchVotes();
+    }
   } else if (c === 'images' || c === 'route') {
     mode = c;
     target = '[data-act="' + c + '"]';
+    try { history.replaceState(snapshot(historyDepth), '', urlFor(step, opened)); } catch {}
+  }
+
+  if (shouldPush) {
+    historyDepth += 1;
+    try { history.pushState(snapshot(historyDepth), '', urlFor(step, opened)); } catch {}
   }
 
   render();
@@ -1740,6 +1914,28 @@ document.addEventListener('click', e => {
     const heading = $('#main h1, #main h2');
     if (heading) heading.focus({ preventScroll: true });
   }
+});
+
+window.addEventListener('popstate', e => {
+  const st = e.state;
+  if (st && typeof st.step === 'number') {
+    historyDepth = typeof st.depth === 'number' ? st.depth : 0;
+    step = Math.max(0, Math.min(5, st.step));
+    opened = Boolean(st.opened);
+    picks = st.picks && typeof st.picks === 'object' ? { ...st.picks } : {};
+    mode = st.mode === 'images' ? 'images' : 'route';
+    notes = st.notes && typeof st.notes === 'object' ? { ...st.notes } : {};
+    hasPlayed = Boolean(st.hasPlayed);
+  } else {
+    const parsed = parseHash(window.location.hash);
+    historyDepth = 0;
+    step = parsed.step;
+    opened = parsed.opened;
+  }
+  render();
+  window.scrollTo(0, 0);
+  const heading = $('#main h1, #main h2');
+  if (heading) heading.focus({ preventScroll: true });
 });
 
 $('#sources').addEventListener('click', e => {

@@ -744,6 +744,25 @@ details.clin-note[open] .clin-note-body{
 .gate.secondary .choice span{color:var(--hint)}
 .gate.secondary .choice[aria-pressed="true"] span{color:var(--orange)}
 .gate.secondary .gate-reaction strong{color:var(--orange)}
+.consensus{
+  margin-top:12px;
+  padding-top:10px;
+  border-top:1px solid var(--rule);
+  font:500 13px/1.45 var(--mono);
+  color:#b9b8b4;
+}
+.consensus[hidden]{display:none}
+.consensus-bar{
+  display:flex;
+  gap:2px;
+  height:2px;
+  margin-top:7px;
+  background:var(--rule);
+  overflow:hidden;
+}
+.consensus-seg-a{background:#ff9139;height:100%}
+.consensus-seg-b{background:#5d5e66;height:100%}
+.consensus-seg-c{background:#34363d;height:100%}
 .skip-wrap{
   margin-top:16px;
   display:flex;
@@ -768,6 +787,25 @@ details.clin-note[open] .clin-note-body{
   color:var(--tan)!important;
 }
 .gate-reaction strong{color:var(--orange)}
+.consensus{
+  margin-top:12px;
+  padding-top:10px;
+  border-top:1px solid var(--rule);
+  font:500 13px/1.45 var(--mono);
+  color:#b9b8b4;
+}
+.consensus[hidden]{display:none}
+.consensus-bar{
+  display:flex;
+  gap:2px;
+  height:2px;
+  margin-top:7px;
+  background:var(--rule);
+  overflow:hidden;
+}
+.consensus-seg-a{background:#ff9139;height:100%}
+.consensus-seg-b{background:#5d5e66;height:100%}
+.consensus-seg-c{background:#34363d;height:100%}
 
 /* Reveal wrapper animation & dramatic transition */
 #reveal-ecg,#reveal-hearts{scroll-margin-top:84px}
@@ -1423,6 +1461,8 @@ details.clin-note[open] .clin-note-body{
 .cite-code{
   margin:0;
   padding:16px 18px;
+  max-width:100%;
+  overflow-x:auto;
   background:var(--surface);
   border:1px solid var(--rule);
   border-radius:3px;
@@ -1509,9 +1549,12 @@ dialog{
   border:1px solid var(--rule-strong);
   border-radius:4px;
   width:min(640px,92%);
+  max-width:calc(100vw - 24px);
   padding:clamp(22px,4vw,38px);
   max-height:86svh;
+  overflow-x:hidden;
 }
+dialog a,dialog p{overflow-wrap:anywhere}
 dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(4px)}
 .modal-top{
   display:flex;
@@ -1734,6 +1777,7 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
         <button class="skip-link" data-act="skip" id="skip-btn">Skip question ↓</button>
       </div>
       <p class="gate-reaction" id="gate-reaction" hidden aria-live="polite"></p>
+      <div class="consensus" id="gate1-consensus" hidden aria-live="polite"></div>
       <div class="continue-wrap" id="continue1-wrap" hidden>
         <button type="button" class="continue-btn" data-act="continue1" id="continue1-btn">Continue to the 12-lead ECG ↓</button>
       </div>
@@ -1811,6 +1855,7 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
             <button class="skip-link" data-act="skip2" id="skip2-btn">Skip question ↓</button>
           </div>
           <p class="gate-reaction" id="gate2-reaction" hidden aria-live="polite"></p>
+          <div class="consensus" id="gate2-consensus" hidden aria-live="polite"></div>
           <div class="continue-wrap" id="continue2-wrap" hidden>
             <button type="button" class="continue-btn" data-act="continue2" id="continue2-btn">Continue ↓</button>
           </div>
@@ -2219,6 +2264,8 @@ let citeCopyTimer = null;
 let diagCopyTimer = null;
 let shareCopyTimer = null;
 let barRaf = 0;
+const ISSUE_SLUG = 'wide-awake';
+let voteCache = null;
 
 const COPY = {
   en: {
@@ -2842,9 +2889,12 @@ function renderReaction() {
   if (!picked) {
     el.hidden = true;
     el.innerHTML = '';
+    const c1 = $('gate1-consensus');
+    if (c1) { c1.hidden = true; c1.innerHTML = ''; }
   } else {
     el.hidden = false;
     el.innerHTML = picked === 'artifact' ? c.reactArtifact : picked === 'other' ? c.reactOther : c.reactSkip;
+    renderConsensus('q1', 'gate1-consensus');
   }
 
   const el2 = $('gate2-reaction');
@@ -2865,6 +2915,8 @@ function renderReaction() {
   if (!picked2) {
     el2.hidden = true;
     el2.innerHTML = '';
+    const c2 = $('gate2-consensus');
+    if (c2) { c2.hidden = true; c2.innerHTML = ''; }
   } else {
     el2.hidden = false;
     el2.innerHTML =
@@ -2872,9 +2924,78 @@ function renderReaction() {
       picked2 === 'fades' ? c.react2Fades :
       picked2 === 'equal' ? c.react2Equal :
       c.react2Skip;
+    renderConsensus('q2', 'gate2-consensus');
   }
 
   $('foot-restart').hidden = !(picked !== null || isOpen1);
+}
+
+function renderConsensus(qId, elId) {
+  const el = $(elId);
+  if (!el) return;
+  const qData = voteCache ? voteCache[qId] : null;
+  if (!qData || typeof qData.total !== 'number' || qData.total < 5) {
+    el.hidden = true;
+    el.innerHTML = '';
+    return;
+  }
+  const cA = Number(qData.options?.A || 0);
+  const cB = Number(qData.options?.B || 0);
+  if (qId === 'q1') {
+    const pctA = Math.round((cA / qData.total) * 100);
+    const pctB = 100 - pctA;
+    const text = fr
+      ? 'Répartition des lecteurs · ' + pctA + ' % artéfact · ' + pctB + ' % ECG 12 dériv. (n = ' + qData.total + ')'
+      : 'Reader split · ' + pctA + '% chose artifact · ' + pctB + '% chose 12-lead (n = ' + qData.total + ')';
+    el.innerHTML = '<span>' + text + '</span><div class="consensus-bar" aria-hidden="true"><span class="consensus-seg-a" style="width:' + pctA + '%"></span><span class="consensus-seg-b" style="width:' + pctB + '%"></span></div>';
+    el.hidden = false;
+    return;
+  }
+  const pctA = Math.round((cA / qData.total) * 100);
+  const pctB = Math.min(100 - pctA, Math.round((cB / qData.total) * 100));
+  const pctC = Math.max(0, 100 - pctA - pctB);
+  const text = fr
+    ? 'Répartition des lecteurs · A ' + pctA + ' % · B ' + pctB + ' % · C ' + pctC + ' % (n = ' + qData.total + ')'
+    : 'Reader split · A ' + pctA + '% · B ' + pctB + '% · C ' + pctC + '% (n = ' + qData.total + ')';
+  el.innerHTML = '<span>' + text + '</span><div class="consensus-bar" aria-hidden="true"><span class="consensus-seg-a" style="width:' + pctA + '%"></span><span class="consensus-seg-b" style="width:' + pctB + '%"></span><span class="consensus-seg-c" style="width:' + pctC + '%"></span></div>';
+  el.hidden = false;
+}
+
+async function fetchVotes() {
+  try {
+    const res = await fetch('/api/votes?issue=' + ISSUE_SLUG);
+    if (!res.ok) return;
+    const payload = await res.json();
+    if (!payload || payload.unavailable || !payload.questions) return;
+    voteCache = payload.questions;
+    if (picked) renderConsensus('q1', 'gate1-consensus');
+    if (picked2) renderConsensus('q2', 'gate2-consensus');
+  } catch {}
+}
+
+async function submitVote(qId, optKey) {
+  if (!qId || !optKey) return;
+  const storeKey = 'tic_vote_' + ISSUE_SLUG + '_' + qId;
+  let alreadyVoted = false;
+  try { alreadyVoted = Boolean(localStorage.getItem(storeKey)); } catch {}
+  if (alreadyVoted) {
+    if (!voteCache) fetchVotes();
+    return;
+  }
+  try {
+    const res = await fetch('/api/votes', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ issue: ISSUE_SLUG, questionId: qId, option: optKey }),
+    });
+    if (!res.ok) return;
+    const payload = await res.json();
+    if (!payload || payload.unavailable) return;
+    try { localStorage.setItem(storeKey, optKey); } catch {}
+    if (!voteCache) voteCache = {};
+    voteCache[qId] = { total: payload.total, options: payload.options };
+    renderConsensus(qId, qId === 'q1' ? 'gate1-consensus' : 'gate2-consensus');
+  } catch {}
 }
 
 function renderFocus() {
@@ -3104,6 +3225,7 @@ document.addEventListener('click', e => {
     if (picked === null) {
       picked = b.dataset.choice;
       renderReaction();
+      submitVote('q1', picked === 'artifact' ? 'A' : 'B');
     }
   } else if (act === 'continue1') {
     unlockStage1(true);
@@ -3111,6 +3233,7 @@ document.addEventListener('click', e => {
     if (picked2 === null) {
       picked2 = b.dataset.choice;
       renderReaction();
+      submitVote('q2', picked2 === 'stops' ? 'A' : picked2 === 'fades' ? 'B' : 'C');
     }
   } else if (act === 'continue2') {
     unlockStage2(true);
@@ -3118,11 +3241,13 @@ document.addEventListener('click', e => {
     if (picked === null) {
       picked = 'skip';
       unlockStage1(true);
+      fetchVotes();
     }
   } else if (act === 'skip2') {
     if (picked2 === null) {
       picked2 = 'skip';
       unlockStage2(true);
+      fetchVotes();
     }
   } else if (act === 'lead') {
     leadView = b.dataset.lead;
@@ -3231,6 +3356,7 @@ if (window.location.hash === '#chest-explorer') {
   $('reveal-ecg').setAttribute('data-unlocked', 'true');
   $('reveal-hearts').setAttribute('data-unlocked', 'true');
   renderReaction();
+  fetchVotes();
   requestAnimationFrame(() => {
     $('chest-explorer').scrollIntoView({ behavior: 'auto', block: 'start' });
     updateBar();

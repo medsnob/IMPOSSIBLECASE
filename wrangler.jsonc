@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "the-impossible-case",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-12-18",
+  // Create the D1 database with `npx wrangler d1 create impossible-case-db`,
+  // then replace `database_id` below (or bind `DB` in Cloudflare Pages Settings -> Bindings).
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "impossible-case-db",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID"
+    }
+  ]
+}
