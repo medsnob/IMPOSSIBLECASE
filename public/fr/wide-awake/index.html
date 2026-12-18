@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" class="no-js">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.replace('no-js','js');</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="dark">
@@ -29,6 +30,7 @@
 <meta name="twitter:description" content="Deux moniteurs évoquaient une fibrillation ventriculaire. Les deux patients étaient éveillés. Cas interactif adapté de revues médicales.">
 <meta name="twitter:image" content="https://www.readimpossiblecase.com/images/og-wide-awake-fr.jpg">
 <meta name="citation_title" content="Les yeux ouverts">
+<meta name="citation_author" content="Mohamed Hamadi">
 <meta name="citation_publication_date" content="2026/12/17">
 <meta name="citation_language" content="fr">
 <meta name="citation_public_url" content="https://www.readimpossiblecase.com/fr/wide-awake/">
@@ -57,15 +59,16 @@
       "image": "https://www.readimpossiblecase.com/images/og-wide-awake-fr.jpg",
       "inLanguage": "fr",
       "datePublished": "2026-12-17",
-      "dateModified": "2026-12-17",
+      "dateModified": "2026-12-18",
+      "version": "1.1.0",
       "author": {
         "@type": "Person",
         "name": "Mohamed Hamadi",
         "affiliation": {
           "@type": "EducationalOrganization",
-          "name": "Faculté de Médecine, de Pharmacie et de Dentaire de Fès (FMPDF)"
+          "name": "Faculté de Médecine, de Pharmacie et de Médecine Dentaire de Fès (FMPDF)"
         },
-        "url": "https://www.readimpossiblecase.com/editorial/"
+        "url": "https://www.readimpossiblecase.com/fr/editorial/"
       },
       "publisher": {
         "@type": "Organization",
@@ -90,7 +93,8 @@
       ],
       "citation": [
         "Abdelghani et al., Heart Views 2021, DOI: 10.4103/HEARTVIEWS.HEARTVIEWS_221_20",
-        "Zernikow et al., JACC Case Reports 2026, DOI: 10.1016/j.jaccas.2026.107732"
+        "Zernikow et al., JACC Case Reports 2026, DOI: 10.1016/j.jaccas.2026.107732",
+        "Kligfield et al., J Am Coll Cardiol 2007, DOI: 10.1016/j.jacc.2007.01.024"
       ]
     },
     {
@@ -350,6 +354,9 @@ p,h1,h2,h3,figure,blockquote{margin:0}
 h1,h2{font-family:var(--serif);color:var(--tan);font-weight:700;text-wrap:balance}
 h3{font-family:var(--sans);color:var(--tan);font-weight:700}
 [hidden]{display:none!important}
+.js #reveal-ecg:not([data-unlocked="true"]),
+.js #reveal-hearts:not([data-unlocked="true"]){display:none!important}
+.no-js #readbar,.no-js .scroll-cue,.no-js .gate,.no-js .diagram-controls,.no-js .diag-copy-btn,.no-js .share-strip,.no-js .cite-controls,.no-js .src-btn,.no-js .foot-actions{display:none!important}
 
 /* Sticky minimal editorial header */
 header{
@@ -521,14 +528,14 @@ h1.mega{
 .chapter{
   padding:clamp(56px,8.5vh,96px) 0;
   border-top:1px solid var(--rule);
-  scroll-margin-top:76px;
+  scroll-margin-top:84px;
 }
 .chapter-wide{
   width:min(940px,90%);
   margin:0 auto;
   padding:clamp(56px,8.5vh,96px) 0;
   border-top:1px solid var(--rule);
-  scroll-margin-top:76px;
+  scroll-margin-top:84px;
 }
 .narrow{
   max-width:65ch;
@@ -762,14 +769,57 @@ details.clin-note[open] .clin-note-body{
 }
 .gate-reaction strong{color:var(--orange)}
 
-/* Reveal wrapper animation */
-#reveal-ecg,#reveal-hearts{scroll-margin-top:68px}
+/* Reveal wrapper animation & dramatic transition */
+#reveal-ecg,#reveal-hearts{scroll-margin-top:84px}
 #reveal-ecg.just-opened,#reveal-hearts.just-opened{
   animation:fadeUp .55s cubic-bezier(.22,1,.36,1) both;
 }
 @keyframes fadeUp{
   from{opacity:0;transform:translateY(18px)}
   to{opacity:1;transform:none}
+}
+.continue-wrap{
+  margin-top:18px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+}
+.continue-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  background:var(--orange);
+  color:#150d06;
+  font-weight:700;
+  font-size:15px;
+  padding:11px 20px;
+  border-radius:3px;
+  transition:background .15s,transform .15s;
+}
+.continue-btn:hover,.continue-btn:focus-visible{background:var(--orange-soft)}
+.revelation-stage{
+  padding:clamp(28px,7vh,76px) 0 clamp(20px,4vh,40px);
+}
+.transition-beat{
+  font:500 clamp(17px,1.7vw,21px)/1.35 var(--mono);
+  letter-spacing:.02em;
+  color:var(--hint);
+  margin:0 0 22px;
+}
+.reveal-title.dramatic{
+  font-size:clamp(46px,7.2vw,96px);
+  line-height:.95;
+  letter-spacing:-.055em;
+  margin:0 0 32px -.03em;
+}
+.modal-warn{
+  margin:14px 0 6px;
+  padding:12px 14px;
+  border-left:2px solid var(--orange);
+  background:rgba(255,130,31,.08);
+  font-size:14.5px;
+  line-height:1.42;
+  color:var(--tan);
 }
 
 /* Pre-reveal conceptual 12-lead rhythm schematic */
@@ -976,7 +1026,7 @@ details.clin-note[open] .clin-note-body{
   display:flex;
   justify-content:flex-end;
 }
-.diagram-foot .meta{color:var(--dim);font-size:14px;white-space:nowrap}
+.diagram-foot .meta{color:var(--dim);font-size:14px;text-align:right;overflow-wrap:anywhere}
 
 /* Subtle pulse animations */
 @keyframes pulseFast{
@@ -1381,6 +1431,11 @@ details.clin-note[open] .clin-note-body{
   white-space:pre-wrap;
   overflow-wrap:anywhere;
 }
+.cite-note{
+  margin:12px 0 0;
+  font:500 14px/1.45 var(--sans);
+  color:var(--hint);
+}
 
 /* Quiet editorial sign-off strip */
 .signoff{
@@ -1554,6 +1609,7 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
   @page{size:auto;margin:16mm 14mm}
   html,body{background:#fff !important;color:#111 !important;font-size:10.5pt;line-height:1.45}
   header,nav,#readbar,.scroll-cue,.diag-copy-btn,.gate-btns,.skip-wrap,.src-btn,.diagram-controls,.focus-pills,.share-strip,.alert-strip,.cite-controls,#cite-copy,#share-case,.signoff-links,.foot-actions,dialog{display:none !important}
+  #reveal-ecg,#reveal-hearts{display:block !important}
   #reveal-ecg[hidden],#reveal-hearts[hidden]{display:block !important}
   main,section,.hero,.chapter,.chapter-wide,.gate,.clue-box,.diagram-card,.phys-readouts,.ro-item,.hcard,.tstep,details.clin-note,.safety,.cite-box,.cite-code,.signoff,footer{
     background:#fff !important;
@@ -1620,10 +1676,10 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
     <div class="hero-copy">
       <div class="kicker" id="hero-kicker">Numéro 001 <i></i> The Impossible Case</div>
       <h1 class="mega" id="hero-title">Les yeux <br>ouverts.</h1>
-      <p class="hero-dek" id="hero-dek">Le moniteur affichait un tracé indiscernable d’une fibrillation ventriculaire. Le patient les regardait droit dans les yeux.</p>
+      <p class="hero-dek" id="hero-dek">Le moniteur évoquait une fibrillation ventriculaire. Le patient les regardait droit dans les yeux.</p>
       <div class="hero-meta">
-        <button type="button" class="scroll-cue" data-act="start"><span id="hero-cta"></span><span aria-hidden="true">↓</span></button>
-        <span class="meta" id="hero-readtime"></span>
+        <button type="button" class="scroll-cue" data-act="start"><span id="hero-cta">Lire l’histoire</span><span aria-hidden="true">↓</span></button>
+        <span class="meta" id="hero-readtime">3 min de lecture</span>
       </div>
     </div>
     <div class="hero-art">
@@ -1633,167 +1689,189 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
 
   <!-- BEAT 1: PATIENT ONE -->
   <section class="article chapter" id="patient-one">
-    <div class="eyebrow" id="p1-eye"></div>
-    <h2 id="p1-title"></h2>
-    <div id="p1-body"></div>
-    <blockquote class="pull" id="p1-pull"></blockquote>
-    <button class="src-btn" data-act="refs" id="p1-src"></button>
+    <div class="eyebrow" id="p1-eye">01 / Salle de cathétérisme</div>
+    <h2 id="p1-title">Deux chocs. Toujours conscient.</h2>
+    <div id="p1-body">
+      <p class="lead">Un homme arrive pour le traitement urgent d’un infarctus aigu. Il grelotte violemment. Le moniteur affiche un tracé chaotique évoquant une fibrillation ventriculaire (FV).</p>
+      <p>L’équipe délivre un choc. Le tracé ne cède pas. Elle en délivre un second. À la réévaluation, l’homme est conscient et répond.</p>
+      <p>Le personnel ajuste les électrodes et le réchauffe avec des couvertures. Le tracé alarmant disparaît aussitôt. Comme les deux gestes ont eu lieu ensemble, l’article ne peut pas isoler lequel a suffi — mais les frissons musculaires avaient envoyé des parasites électriques droit dans les électrodes. Un grand classique d’artéfact.</p>
+    </div>
+    <blockquote class="pull" id="p1-pull">Un muscle qui tremble peut imiter une fibrillation ventriculaire sur un moniteur.</blockquote>
+    <button class="src-btn" data-act="refs" id="p1-src">Source [1] · Heart Views, 2021 ↗</button>
     <details class="clin-note" id="note-1">
-      <summary id="note-1-sum"></summary>
-      <div class="clin-note-body" id="note-1-body"></div>
+      <summary id="note-1-sum">Note clinique · Pourquoi le moniteur n’a pas filtré les frissons</summary>
+      <div class="clin-note-body" id="note-1-body"><p>Les recommandations de standardisation exigent une coupure haute d’au moins 150 Hz sur l’ECG diagnostique adulte afin de préserver les déflexions rapides et l’amplitude des QRS. Le tremblement musculaire (artéfact électromyographique) chevauche cette bande utile : abaisser fortement le filtre (par exemple à 40 Hz) atténue le bruit mais déforme le QRS réel [5]. La vraie fibrillation ventriculaire correspond à une activité électrique désorganisée sans débit cardiaque efficace.</p></div>
     </details>
   </section>
 
-  <!-- BEAT 2: PATIENT TWO + ONE-CLICK TRAP -->
+  <!-- BEAT 2: PATIENT TWO + PAUSE 1 -->
   <section class="article chapter" id="patient-two">
-    <div class="eyebrow" id="p2-eye"></div>
-    <h2 id="p2-title"></h2>
-    <div id="p2-body"></div>
-    <button class="src-btn" data-act="refs" id="p2-src"></button>
+    <div class="eyebrow" id="p2-eye">02 / Un second homme</div>
+    <h2 id="p2-title">La même contradiction.</h2>
+    <div id="p2-body">
+      <p class="lead">Un autre homme s’effondre à domicile et perd connaissance pendant plusieurs minutes. Il revient à lui spontanément, puis reste faible et confus environ deux heures avant d’appeler les secours.</p>
+      <p>Lorsque le médecin urgentiste pose une unique dérivation d’ECG, le patient est conscient, orienté et parle. Pourtant, le moniteur affiche de nouveau une apparente fibrillation ventriculaire.</p>
+    </div>
+    <button class="src-btn" data-act="refs" id="p2-src">Source [2] · JACC Case Reports, 2026 ↗ (ouvrir avant la fin révèle la suite)</button>
 
     <div class="gate" id="gate">
       <div class="gate-head">
-        <div class="eyebrow" id="gate-eye"></div>
-        <span class="lock-badge" id="gate-lock" hidden></span>
+        <div class="eyebrow" id="gate-eye">À vous</div>
+        <span class="lock-badge" id="gate-lock" hidden>Verrouillé</span>
       </div>
-      <p class="gate-q" id="gate-q"></p>
+      <p class="gate-q" id="gate-q">Le moniteur affiche une FV alors qu’il vous parle. Que faites-vous ?</p>
       <div class="gate-btns" role="group" id="gate-group">
         <button class="choice" data-act="pick" data-choice="artifact" aria-pressed="false">
-          <span class="choice-label" id="btn-art-label" style="font-family:var(--sans);font-size:17px;font-weight:700;color:var(--tan)"></span>
-          <span aria-hidden="true">↓</span>
+          <span class="choice-label" id="btn-art-label" style="font-family:var(--sans);font-size:17px;font-weight:700;color:var(--tan)">Traiter encore comme un artéfact</span>
+          <span aria-hidden="true">→</span>
         </button>
         <button class="choice" data-act="pick" data-choice="other" aria-pressed="false">
-          <span class="choice-label" id="btn-oth-label" style="font-family:var(--sans);font-size:17px;font-weight:700;color:var(--tan)"></span>
-          <span aria-hidden="true">↓</span>
+          <span class="choice-label" id="btn-oth-label" style="font-family:var(--sans);font-size:17px;font-weight:700;color:var(--tan)">Vérifier par un ECG 12 dérivations</span>
+          <span aria-hidden="true">→</span>
         </button>
       </div>
       <div class="skip-wrap" id="skip-wrap">
-        <button class="skip-link" data-act="skip" id="skip-btn"></button>
+        <button class="skip-link" data-act="skip" id="skip-btn">Passer la question ↓</button>
       </div>
       <p class="gate-reaction" id="gate-reaction" hidden aria-live="polite"></p>
+      <div class="continue-wrap" id="continue1-wrap" hidden>
+        <button type="button" class="continue-btn" data-act="continue1" id="continue1-btn">Continuer vers l’ECG 12 dérivations ↓</button>
+      </div>
     </div>
   </section>
 
-  <!-- STAGE 1 REVEAL: PURE ELECTRICAL 12-LEAD (NO ANATOMY SPOILERS YET) -->
-  <div id="reveal-ecg" hidden>
+  <!-- STAGE 1 REVEAL: TEMPORALLY SEPARATED BLIND WAVEFORM OBSERVATION (NO SPOILERS) -->
+  <div id="reveal-ecg" data-unlocked="false">
     <section class="chapter-wide" id="the-ecg">
       <div class="narrow">
-        <div class="eyebrow" id="rev-clue-eye"></div>
-        <div id="rev-clue-lead"></div>
+        <div class="eyebrow" id="rev-clue-eye">À l’arrivée / ECG à 12 dérivations</div>
+        <div id="rev-clue-lead"><p class="lead">À l’hôpital, une seule dérivation ne suffisait plus. Un ECG complet à 12 dérivations a capté deux motifs électriques distincts enregistrés simultanément.</p></div>
 
         <figure class="ecg-schematic" id="rhythm-schematic">
           <div class="ecg-schematic-head">
-            <span class="eyebrow" id="schem-eye"></span>
-            <span class="ecg-schematic-note" id="schem-note"></span>
+            <span class="eyebrow" id="schem-eye">Enregistrements séparés</span>
+            <span class="ecg-schematic-note" id="schem-note">Schéma conceptuel · Pas un tracé patient · Moments d’enregistrement distincts</span>
           </div>
-          <svg class="ecg-schematic-svg" viewBox="0 0 680 242" role="img" aria-labelledby="schem-title schem-desc">
-            <title id="schem-title">Conceptual ECG schematic comparing home single-lead recording with 12-lead V1–V2 and V3–V6</title>
-            <desc id="schem-desc">Three conceptual horizontal strips: a summed chaotic single-lead trace at home mimicking ventricular fibrillation, rapid polymorphic ventricular tachycardia at 220/min in leads V1–V2, and regular sinus rhythm in leads V3–V6 with a faint superimposed electrical echo.</desc>
-            <rect x="0" y="0" width="680" height="242" rx="3" fill="#111214"/>
-            <g stroke="#1b1c22" stroke-width="1">
-              <line x1="0" y1="80" x2="680" y2="80"/>
-              <line x1="0" y1="160" x2="680" y2="160"/>
-              <line x1="210" y1="10" x2="210" y2="232" stroke-dasharray="2 4"/>
-            </g>
+          <svg class="ecg-schematic-svg" viewBox="0 0 680 284" role="img" aria-labelledby="schem-title schem-desc">
+            <title id="schem-title">Schéma conceptuel séparant le tracé monocanal à domicile des dérivations V1 et V5 enregistrées plus tard à l’arrivée</title>
+            <desc id="schem-desc">En haut, le tracé monocanal antérieur enregistré à domicile. Après une ligne de séparation temporelle, le panneau du bas montre deux dérivations enregistrées au même instant à l’hôpital : V1 sur l’hémithorax droit présente une onde rapide dominante, tandis que V5 à gauche montre ce signal rapide s’atténuer et un rythme régulier devenir plus net.</desc>
+            <rect x="0" y="0" width="680" height="284" rx="3" fill="#111214"/>
 
-            <!-- Strip 1: Single-lead at home -->
-            <text x="16" y="34" fill="#d4d1c9" font-family="SFMono-Regular,Consolas,monospace" font-size="12" font-weight="600" id="schem-l1">Single-lead (at home)</text>
-            <text x="16" y="54" fill="#a09d95" font-family="SFMono-Regular,Consolas,monospace" font-size="11" id="schem-s1">One summed trace · VF-like</text>
-            <path d="M224 44 L232 22 L240 62 L247 30 L254 56 L261 20 L269 60 L277 28 L285 52 L292 26 L300 63 L308 24 L316 55 L324 31 L332 58 L340 21 L348 61 L356 29 L364 53 L372 25 L380 62 L388 22 L396 57 L404 33 L412 56 L420 20 L428 60 L436 27 L444 54 L452 24 L460 63 L468 29 L476 55 L484 22 L492 59 L500 28 L508 56 L516 21 L524 61 L532 26 L540 54 L548 23 L556 60 L564 30 L572 57 L580 24 L588 61 L596 27 L604 54 L612 22 L620 59 L628 28 L636 55 L644 25 L652 58 L660 32" fill="none" stroke="#ff9d4d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Panel A: Earlier at home (single lead) -->
+            <text x="16" y="24" fill="#a9a69f" font-family="SFMono-Regular,Consolas,monospace" font-size="11" letter-spacing=".8" id="schem-t1">PANNEAU A · PLUS TÔT À DOMICILE</text>
+            <text x="16" y="48" fill="#d4d1c9" font-family="SFMono-Regular,Consolas,monospace" font-size="12" font-weight="600" id="schem-l1">Tracé d’alarme (1 voie)</text>
+            <text x="16" y="66" fill="#99968f" font-family="SFMono-Regular,Consolas,monospace" font-size="11" id="schem-s1">Une dérivation de surface</text>
+            <line x1="210" y1="30" x2="210" y2="82" stroke="#1b1c22" stroke-width="1" stroke-dasharray="2 4"/>
+            <path d="M224 54 L232 32 L240 72 L247 40 L254 66 L261 30 L269 70 L277 38 L285 62 L292 36 L300 73 L308 34 L316 65 L324 41 L332 68 L340 31 L348 71 L356 39 L364 63 L372 35 L380 72 L388 32 L396 67 L404 43 L412 66 L420 30 L428 70 L436 37 L444 64 L452 34 L460 73 L468 39 L476 65 L484 32 L492 69 L500 38 L508 66 L516 31 L524 71 L532 36 L540 64 L548 33 L556 70 L564 40 L572 67 L580 34 L588 71 L596 37 L604 64 L612 32 L620 69 L628 38 L636 65 L644 35 L652 68 L660 42" fill="none" stroke="#ff9d4d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
 
-            <!-- Strip 2: V1–V2 -->
-            <text x="16" y="114" fill="#ff821f" font-family="SFMono-Regular,Consolas,monospace" font-size="12" font-weight="700" id="schem-l2">12-lead · V1–V2</text>
-            <text x="16" y="134" fill="#a09d95" font-family="SFMono-Regular,Consolas,monospace" font-size="11" id="schem-s2">Polymorphic VT · 220/min</text>
-            <path d="M224 124 L231 99 L238 145 L245 103 L252 142 L259 101 L266 146 L273 105 L280 140 L287 98 L294 146 L301 106 L308 142 L315 100 L322 145 L329 104 L336 141 L343 99 L350 146 L357 105 L364 143 L371 101 L378 145 L385 103 L392 141 L399 98 L406 146 L413 106 L420 143 L427 100 L434 145 L441 104 L448 141 L455 99 L462 146 L469 105 L476 142 L483 101 L490 145 L497 103 L504 141 L511 98 L518 146 L525 106 L532 142 L539 100 L546 145 L553 104 L560 141 L567 99 L574 146 L581 105 L588 142 L595 101 L602 145 L609 103 L616 141 L623 99 L630 145 L637 105 L644 142 L651 101 L658 144" fill="none" stroke="#ff821f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Temporal separator between earlier home trace and later arrival 12-lead -->
+            <line x1="16" y1="98" x2="664" y2="98" stroke="#2c2d33" stroke-width="1" stroke-dasharray="4 4"/>
+            <rect x="226" y="88" width="228" height="20" fill="#111214"/>
+            <text x="340" y="102" fill="#99968f" font-family="SFMono-Regular,Consolas,monospace" font-size="10.5" letter-spacing=".9" text-anchor="middle" id="schem-gap">PLUS TARD · AUTRE ENREGISTREMENT</text>
 
-            <!-- Strip 3: V3–V6 -->
-            <text x="16" y="194" fill="#f5f3ee" font-family="SFMono-Regular,Consolas,monospace" font-size="12" font-weight="700" id="schem-l3">12-lead · V3–V6</text>
-            <text x="16" y="214" fill="#a09d95" font-family="SFMono-Regular,Consolas,monospace" font-size="11" id="schem-s3">Sinus rhythm + faint echo</text>
-            <path d="M224 204 L240 202 L252 206 L266 203 L282 205 L298 202 L314 206 L330 203 L346 205 L362 202 L378 206 L394 203 L410 205 L426 202 L442 206 L458 203 L474 205 L490 202 L506 206 L522 203 L538 205 L554 202 L570 206 L586 203 L602 205 L618 202 L634 206 L650 203 L660 204" fill="none" stroke="#ff821f" stroke-width="1.2" opacity=".45"/>
-            <path d="M224 204 L244 204 Q250 198 256 204 L268 204 L272 208 L277 174 L282 212 L286 204 L298 204 Q308 193 320 204 L344 204 Q350 198 356 204 L368 204 L372 208 L377 174 L382 212 L386 204 L398 204 Q408 193 420 204 L444 204 Q450 198 456 204 L468 204 L472 208 L477 174 L482 212 L486 204 L498 204 Q508 193 520 204 L544 204 Q550 198 556 204 L568 204 L572 208 L577 174 L582 212 L586 204 L598 204 Q608 193 620 204 L660 204" fill="none" stroke="#f5f3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Panel B: Later on arrival (12-lead recorded at the same instant, blind lead labels only) -->
+            <text x="16" y="128" fill="#a9a69f" font-family="SFMono-Regular,Consolas,monospace" font-size="11" letter-spacing=".8" id="schem-t2">PANNEAU B · ECG 12 DÉRIVATIONS (MÊME INSTANT)</text>
+            <line x1="210" y1="138" x2="210" y2="266" stroke="#1b1c22" stroke-width="1" stroke-dasharray="2 4"/>
+            <line x1="0" y1="202" x2="680" y2="202" stroke="#1b1c22" stroke-width="1"/>
+
+            <!-- Lead V1 (fast signal prominent, zero interpretation text) -->
+            <text x="16" y="162" fill="#ff821f" font-family="SFMono-Regular,Consolas,monospace" font-size="12" font-weight="700" id="schem-l2">Dérivation V1</text>
+            <text x="16" y="180" fill="#99968f" font-family="SFMono-Regular,Consolas,monospace" font-size="11" id="schem-s2">Précordiale droite</text>
+            <path d="M224 168 L231 143 L238 189 L245 147 L252 186 L259 145 L266 190 L273 149 L280 184 L287 142 L294 190 L301 150 L308 186 L315 144 L322 189 L329 148 L336 185 L343 143 L350 190 L357 149 L364 187 L371 145 L378 189 L385 147 L392 185 L399 142 L406 190 L413 150 L420 187 L427 144 L434 189 L441 148 L448 185 L455 143 L462 190 L469 149 L476 186 L483 145 L490 189 L497 147 L504 185 L511 142 L518 190 L525 150 L532 186 L539 144 L546 189 L553 148 L560 185 L567 143 L574 190 L581 149 L588 186 L595 145 L602 189 L609 147 L616 185 L623 143 L630 189 L637 149 L644 186 L651 145 L658 188" fill="none" stroke="#ff821f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Lead V5 (fast signal fades, regular deflections clearer, zero interpretation text) -->
+            <text x="16" y="232" fill="#f5f3ee" font-family="SFMono-Regular,Consolas,monospace" font-size="12" font-weight="700" id="schem-l3">Dérivation V5</text>
+            <text x="16" y="250" fill="#99968f" font-family="SFMono-Regular,Consolas,monospace" font-size="11" id="schem-s3">Précordiale gauche</text>
+            <path d="M224 240 L238 238 L252 242 L266 239 L282 241 L298 238 L314 242 L330 239 L346 241 L362 238 L378 242 L394 239 L410 241 L426 238 L442 242 L458 239 L474 241 L490 238 L506 242 L522 239 L538 241 L554 238 L570 242 L586 239 L602 241 L618 238 L634 242 L650 239 L660 240" fill="none" stroke="#ff821f" stroke-width="1.2" opacity=".4"/>
+            <path d="M224 240 L244 240 Q250 234 256 240 L268 240 L272 244 L277 210 L282 248 L286 240 L298 240 Q308 229 320 240 L344 240 Q350 234 356 240 L368 240 L372 244 L377 210 L382 248 L386 240 L398 240 Q408 229 420 240 L444 240 Q450 234 456 240 L468 240 L472 244 L477 210 L482 248 L486 240 L498 240 Q508 229 520 240 L544 240 Q550 234 556 240 L568 240 L572 244 L577 210 L582 248 L586 240 L598 240 Q608 229 620 240 L660 240" fill="none" stroke="#f5f3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </figure>
 
-        <div class="clue-strip">
-          <div class="clue-box donor">
-            <div class="eyebrow">V1 – V2</div>
-            <div class="clue-big" id="clue-12-big"></div>
-            <p id="clue-12-txt"></p>
-          </div>
-          <div class="clue-box native">
-            <div class="eyebrow teal">V3 – V6</div>
-            <div class="clue-big" id="clue-36-big"></div>
-            <p id="clue-36-txt"></p>
-          </div>
-        </div>
-
         <div class="gate secondary" id="gate-2">
           <div class="gate-head">
-            <div class="eyebrow" id="gate2-eye"></div>
-            <span class="lock-badge" id="gate2-lock" hidden></span>
+            <div class="eyebrow" id="gate2-eye">Observation du tracé</div>
+            <span class="lock-badge" id="gate2-lock" hidden>Verrouillé</span>
           </div>
-          <p class="gate-q" id="gate2-q"></p>
+          <p class="gate-q" id="gate2-q">Qu’est-ce qui change entre V1 et V5 ?</p>
           <div class="gate-btns cols-3" role="group" id="gate2-group">
-            <button class="choice" data-act="pick2" data-choice="single-split" aria-pressed="false">
-              <span class="choice-label" id="btn2-split-label" style="font-family:var(--sans);font-size:17px;font-weight:700;color:var(--tan)"></span>
+            <button class="choice" data-act="pick2" data-choice="stops" aria-pressed="false">
+              <span class="choice-label" id="btn2-stops-label" style="font-family:var(--sans);font-size:17px;font-weight:700;color:var(--tan)">A. Le signal rapide s’arrête avant le début du rythme régulier.</span>
               <span aria-hidden="true">→</span>
             </button>
-            <button class="choice" data-act="pick2" data-choice="two-hearts" aria-pressed="false">
-              <span class="choice-label" id="btn2-two-label" style="font-family:var(--sans);font-size:17px;font-weight:700;color:var(--tan)"></span>
+            <button class="choice" data-act="pick2" data-choice="fades" aria-pressed="false">
+              <span class="choice-label" id="btn2-fades-label" style="font-family:var(--sans);font-size:17px;font-weight:700;color:var(--tan)">B. Le signal rapide s’atténue et un rythme régulier devient plus net.</span>
               <span aria-hidden="true">→</span>
             </button>
-            <button class="choice" data-act="pick2" data-choice="lead-artifact" aria-pressed="false">
-              <span class="choice-label" id="btn2-art-label" style="font-family:var(--sans);font-size:17px;font-weight:700;color:var(--tan)"></span>
+            <button class="choice" data-act="pick2" data-choice="equal" aria-pressed="false">
+              <span class="choice-label" id="btn2-equal-label" style="font-family:var(--sans);font-size:17px;font-weight:700;color:var(--tan)">C. Le signal rapide reste aussi marqué dans les deux dérivations.</span>
               <span aria-hidden="true">→</span>
             </button>
           </div>
           <div class="skip-wrap" id="skip2-wrap">
-            <button class="skip-link" data-act="skip2" id="skip2-btn"></button>
+            <button class="skip-link" data-act="skip2" id="skip2-btn">Passer la question ↓</button>
           </div>
           <p class="gate-reaction" id="gate2-reaction" hidden aria-live="polite"></p>
+          <div class="continue-wrap" id="continue2-wrap" hidden>
+            <button type="button" class="continue-btn" data-act="continue2" id="continue2-btn">Continuer ↓</button>
+          </div>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- STAGE 2 REVEAL: TWO HEARTS ANATOMY + 20-DAY TIMELINE -->
-  <div id="reveal-hearts" hidden>
-    <!-- BEAT 3: THE REVEAL + TWO-HEART ANATOMICAL DIAGRAM -->
+  <!-- STAGE 2 REVEAL: DELIBERATE PAUSE + TWO HEARTS ANATOMY + 20-DAY FOLLOW-UP -->
+  <div id="reveal-hearts" data-unlocked="false">
     <section class="chapter-wide" id="the-reveal">
-      <div class="narrow">
-        <div class="eyebrow" id="rev-eye"></div>
-        <h2 class="reveal-title" id="rev-title"></h2>
-        <div id="rev-body"></div>
+      <div class="narrow revelation-stage">
+        <p class="transition-beat" id="rev-eye">Six ans plus tôt.</p>
+        <h2 class="reveal-title dramatic" id="rev-title">Il avait deux cœurs.</h2>
+        <div id="rev-body">
+          <p class="lead">Six ans avant cette nuit, les chirurgiens avaient placé un cœur de donneur dans la partie droite de son thorax, à côté de son propre cœur défaillant : une greffe hétérotopique.</p>
+          <p>Malgré une dysfonction sévère de son ventricule gauche natif au suivi, les deux organes restaient couplés en parallèle. Chaque électrode captait les deux cœurs selon la distance — et son cœur natif conservait assez de débit pour le garder éveillé lorsque le greffon s’emballait.</p>
+        </div>
+
+        <div class="clue-strip">
+          <div class="clue-box donor">
+            <div class="eyebrow">V1 – V2</div>
+            <div class="clue-big" id="clue-12-big">220 batt./min</div>
+            <p id="clue-12-txt">Tachycardie ventriculaire (TV) polymorphe du greffon droit, dominant en V1–V2.</p>
+          </div>
+          <div class="clue-box native">
+            <div class="eyebrow teal">V3 – V6</div>
+            <div class="clue-big" id="clue-36-big">Rythme sinusal régulier</div>
+            <p id="clue-36-txt">Rythme natif organisé à gauche du sternum — avec un faible écho électrique du greffon toujours perceptible.</p>
+          </div>
+        </div>
       </div>
 
       <figure class="diagram-card" id="chest-explorer">
         <div class="diagram-head">
-          <span class="eyebrow" id="diag-eye"></span>
+          <span class="eyebrow" id="diag-eye">Schéma thoracique / Dérivations &amp; physiologie</span>
           <button type="button" class="diag-copy-btn" data-act="copy-diag" id="copy-diag">Copier le lien du schéma</button>
         </div>
 
         <div class="diagram-controls">
           <div class="ctrl-group">
-            <span class="ctrl-label" id="ctrl-lead-lbl"></span>
+            <span class="ctrl-label" id="ctrl-lead-lbl">Vue des dérivations</span>
             <div class="focus-pills" role="group" id="lead-group">
-              <button data-act="lead" data-lead="single" aria-pressed="false" id="l-single"></button>
-              <button data-act="lead" data-lead="twelve" aria-pressed="true" id="l-twelve"></button>
+              <button data-act="lead" data-lead="single" aria-pressed="false" id="l-single">1 dérivation</button>
+              <button data-act="lead" data-lead="twelve" aria-pressed="true" id="l-twelve">12 dérivations / Thorax</button>
             </div>
           </div>
 
           <div class="ctrl-group">
-            <span class="ctrl-label" id="ctrl-phys-lbl"></span>
+            <span class="ctrl-label" id="ctrl-phys-lbl">Physiologie des deux cœurs</span>
             <div class="focus-pills" role="group" id="phys-group">
-              <button data-act="phys" data-phys="combined" aria-pressed="true" id="p-comb"></button>
-              <button data-act="phys" data-phys="donor" aria-pressed="false" id="p-donor"></button>
-              <button data-act="phys" data-phys="native" aria-pressed="false" id="p-native"></button>
+              <button data-act="phys" data-phys="combined" aria-pressed="true" id="p-comb">Tableau combiné</button>
+              <button data-act="phys" data-phys="donor" aria-pressed="false" id="p-donor">Greffon</button>
+              <button data-act="phys" data-phys="native" aria-pressed="false" id="p-native">Cœur natif</button>
             </div>
           </div>
 
           <div class="ctrl-group">
-            <span class="ctrl-label" id="ctrl-focus-lbl"></span>
+            <span class="ctrl-label" id="ctrl-focus-lbl">Ciblage précordial</span>
             <div class="focus-pills" role="group" id="focus-group">
-              <button data-act="focus" data-focus="all" aria-pressed="true" id="f-all"></button>
+              <button data-act="focus" data-focus="all" aria-pressed="true" id="f-all">Les deux</button>
               <button data-act="focus" data-focus="v12" aria-pressed="false" id="f-12">V1 – V2</button>
               <button data-act="focus" data-focus="v36" aria-pressed="false" id="f-36">V3 – V6</button>
             </div>
@@ -1821,10 +1899,8 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
 
           <!-- Torso & thoracic frame -->
           <g fill="none" stroke="#2c2d33" stroke-width="1.4">
-            <!-- Neck / shoulders / outer ribcage -->
             <path d="M294 52 C292 66, 268 74, 214 82 C164 89, 134 114, 124 162 C112 220, 120 296, 146 346"/>
             <path d="M386 52 C388 66, 412 74, 466 82 C516 89, 546 114, 556 162 C568 220, 560 296, 534 346"/>
-            <!-- Clavicles -->
             <path d="M327 78 C286 68, 228 69, 162 96" stroke="#3c3d45"/>
             <path d="M353 78 C394 68, 452 69, 518 96" stroke="#3c3d45"/>
           </g>
@@ -1859,10 +1935,8 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
           <g fill="none" stroke-linecap="round">
             <path d="M402 162 C402 128, 378 106, 352 108 C326 110, 314 132, 312 162" stroke="#7d7b75" stroke-width="10" opacity=".24"/>
             <path d="M402 162 C402 128, 378 106, 352 108 C326 110, 314 132, 312 162" stroke="#a9a69f" stroke-width="1.6" opacity=".62"/>
-            <!-- Parallel anastomosis from graft into native aorta -->
             <path d="M276 160 C276 136, 294 126, 326 126" stroke="#ff821f" stroke-width="7" opacity=".22"/>
             <path d="M276 160 C276 136, 294 126, 326 126" stroke="#ff821f" stroke-width="1.5" stroke-dasharray="4 3" opacity=".82"/>
-            <!-- Venous trunk descending -->
             <path d="M294 152 L294 186" stroke="#5c5d63" stroke-width="6" opacity=".32"/>
             <path d="M380 144 L380 178" stroke="#5c5d63" stroke-width="6" opacity=".32"/>
           </g>
@@ -1875,48 +1949,38 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
 
           <!-- DONOR HEART (Patient's right = Viewer's left) -->
           <g class="grp-donor">
-            <!-- Animated fast pulse ring -->
             <path class="pulse-donor" d="M264 158 C238 156, 210 174, 204 206 C198 238, 208 270, 232 280 C256 290, 286 278, 302 250 C314 228, 312 194, 298 174 C289 162, 277 159, 264 158 Z" fill="none" stroke="#ff821f" stroke-width="1.6"/>
-            <!-- Electrical field arcs reaching strongly to V1 & V2 -->
             <path d="M294 192 Q305 186 312 186" fill="none" stroke="#ff821f" stroke-width="1.8" stroke-dasharray="3 3"/>
             <path d="M298 176 Q332 162 362 180" fill="none" stroke="#ff821f" stroke-width="1.5" stroke-dasharray="3 4" opacity=".82"/>
-            <!-- Sculpted donor heart silhouette -->
             <path d="M264 158 C238 156, 210 174, 204 206 C198 238, 208 270, 232 280 C256 290, 286 278, 302 250 C314 228, 312 194, 298 174 C289 162, 277 159, 264 158 Z" fill="url(#donorGlow)" stroke="#ff821f" stroke-width="2.4"/>
-            <!-- Subtle anatomical crease -->
             <path d="M244 172 C240 202, 246 238, 236 274" fill="none" stroke="#ff821f" stroke-width="1.1" opacity=".38"/>
             <path d="M214 214 Q256 202 300 220" fill="none" stroke="#ff821f" stroke-width="1" opacity=".28"/>
-            <!-- Heart label -->
             <text x="242" y="216" fill="#f5f3ee" font-family="DM,-apple-system,BlinkMacSystemFont,sans-serif" font-weight="700" font-size="16" text-anchor="middle" class="heart-label-halo" id="lbl-donor-t1">Donor</text>
-            <text x="242" y="236" fill="#ffa052" font-family="SFMono-Regular,Consolas,monospace" font-size="12" letter-spacing=".6" text-anchor="middle" class="heart-label-halo" id="lbl-donor-t2">VT 220/MIN</text>
+            <text x="242" y="236" fill="#ffa052" font-family="SFMono-Regular,Consolas,monospace" font-size="12" letter-spacing=".6" text-anchor="middle" class="heart-label-halo" id="lbl-donor-t2">VT 220/min</text>
           </g>
 
           <!-- NATIVE HEART (Patient's left = Viewer's right) -->
           <g class="grp-native">
-            <!-- Animated calm pulse ring -->
             <path class="pulse-native" d="M402 158 C428 152, 460 166, 474 200 C488 234, 492 272, 470 286 C446 300, 408 286, 386 258 C370 238, 366 204, 376 180 C382 167, 391 160, 402 158 Z" fill="none" stroke="#d4d1c9" stroke-width="1.4"/>
-            <!-- Calm electrical capture arcs to V3-V6 -->
             <path d="M452 246 Q466 254 475 256" fill="none" stroke="#d4d1c9" stroke-width="1.4" opacity=".68"/>
             <path d="M472 240 Q494 242 511 244" fill="none" stroke="#d4d1c9" stroke-width="1.4" opacity=".62"/>
-            <!-- Sculpted native heart silhouette -->
             <path d="M402 158 C428 152, 460 166, 474 200 C488 234, 492 272, 470 286 C446 300, 408 286, 386 258 C370 238, 366 204, 376 180 C382 167, 391 160, 402 158 Z" fill="url(#nativeGlow)" stroke="#d4d1c9" stroke-width="1.6"/>
-            <!-- Subtle anatomical crease -->
             <path d="M430 168 C438 202, 444 240, 460 280" fill="none" stroke="#d4d1c9" stroke-width="1.1" opacity=".36"/>
             <path d="M380 218 Q428 204 476 226" fill="none" stroke="#d4d1c9" stroke-width="1" opacity=".26"/>
-            <!-- Heart label -->
             <text x="434" y="216" fill="#f5f3ee" font-family="DM,-apple-system,BlinkMacSystemFont,sans-serif" font-weight="700" font-size="16" text-anchor="middle" class="heart-label-halo" id="lbl-native-t1">Native</text>
-            <text x="434" y="236" fill="#d4d1c9" font-family="SFMono-Regular,Consolas,monospace" font-size="12" letter-spacing=".6" text-anchor="middle" class="heart-label-halo" id="lbl-native-t2">SINUS</text>
+            <text x="434" y="236" fill="#d4d1c9" font-family="SFMono-Regular,Consolas,monospace" font-size="12" letter-spacing=".6" text-anchor="middle" class="heart-label-halo" id="lbl-native-t2">Sinus</text>
           </g>
 
-          <!-- Bracket: V1-V2 (Donor dominant, grid-aligned to x=314..366) -->
+          <!-- Bracket: V1-V2 -->
           <g class="bracket bracket-right">
             <path d="M314 154 L314 146 L366 146 L366 154" fill="none" stroke="#ff821f" stroke-width="1.4"/>
-            <text x="340" y="137" fill="#ffa052" font-family="SFMono-Regular,Consolas,monospace" font-size="12" letter-spacing=".8" text-anchor="middle" id="brk-12">V1–V2 · GRAFT</text>
+            <text x="340" y="137" fill="#ffa052" font-family="SFMono-Regular,Consolas,monospace" font-size="12" letter-spacing=".8" text-anchor="middle" id="brk-12">V1–V2 · Graft</text>
           </g>
 
-          <!-- Bracket: V3-V6 (Native anchored, grid-aligned to x=396..516) -->
+          <!-- Bracket: V3-V6 -->
           <g class="bracket bracket-left">
             <path d="M396 304 L396 314 L516 314 L516 304" fill="none" stroke="#d4d1c9" stroke-width="1.4"/>
-            <text x="456" y="333" fill="#d4d1c9" font-family="SFMono-Regular,Consolas,monospace" font-size="12" letter-spacing=".8" text-anchor="middle" id="brk-36">V3–V6 · NATIVE + ECHO</text>
+            <text x="456" y="333" fill="#d4d1c9" font-family="SFMono-Regular,Consolas,monospace" font-size="12" letter-spacing=".8" text-anchor="middle" id="brk-36">V3–V6 · Native + echo</text>
           </g>
 
           <!-- Precordial leads V1–V2 -->
@@ -1949,55 +2013,55 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
             <text x="537" y="250" fill="#f5f3ee" font-family="SFMono-Regular,Consolas,monospace" font-size="12.5" font-weight="700" text-anchor="start" class="heart-label-halo">V6</text>
           </g>
 
-          <!-- Single-lead dipole projection overlay (symmetric around thoracic center x=340, y=208) -->
+          <!-- Single-lead dipole projection overlay -->
           <g class="grp-single-lead">
             <line x1="162" y1="148" x2="518" y2="268" stroke="#ff821f" stroke-width="2" stroke-dasharray="6 5" opacity=".9"/>
             <circle cx="162" cy="148" r="5" fill="#18191d" stroke="#ff821f" stroke-width="2"/>
             <circle cx="518" cy="268" r="5" fill="#18191d" stroke="#ff821f" stroke-width="2"/>
-            <text x="340" y="96" fill="#ffa052" font-family="SFMono-Regular,Consolas,monospace" font-size="12" letter-spacing=".8" text-anchor="middle" class="heart-label-halo" id="lbl-single-lead">SINGLE-LEAD VECTOR · SUMMED SIGNAL</text>
+            <text x="340" y="96" fill="#ffa052" font-family="SFMono-Regular,Consolas,monospace" font-size="12" letter-spacing=".8" text-anchor="middle" class="heart-label-halo" id="lbl-single-lead">Single-lead vector · Summed signal</text>
           </g>
 
           <!-- Bottom anatomical cue -->
-          <text x="340" y="374" fill="#99968f" font-family="SFMono-Regular,Consolas,monospace" font-size="11.5" letter-spacing=".9" text-anchor="middle" id="lbl-scale">CONCEPTUAL CHEST LAYOUT · NOT TO SCALE</text>
+          <text x="340" y="374" fill="#99968f" font-family="SFMono-Regular,Consolas,monospace" font-size="11.5" letter-spacing=".9" text-anchor="middle" id="lbl-scale">Conceptual chest layout · Not to scale</text>
         </svg>
 
         <div class="phys-readouts" aria-live="polite">
           <div class="ro-item">
-            <div class="ro-lbl" id="ro-trace-lbl"></div>
-            <div class="ro-val" id="ro-trace-val"></div>
+            <div class="ro-lbl" id="ro-trace-lbl">Tracé de surface</div>
+            <div class="ro-val" id="ro-trace-val">V1–V2 : TV 220/min · V3–V6 : Sinusal</div>
           </div>
           <div class="ro-item">
-            <div class="ro-lbl" id="ro-perf-lbl"></div>
-            <div class="ro-val" id="ro-perf-val"></div>
+            <div class="ro-lbl" id="ro-perf-lbl">Perfusion cérébrale</div>
+            <div class="ro-val is-native" id="ro-perf-val">Assurée par le cœur natif</div>
           </div>
           <div class="ro-item">
-            <div class="ro-lbl" id="ro-yield-lbl"></div>
-            <div class="ro-val" id="ro-yield-val"></div>
+            <div class="ro-lbl" id="ro-yield-lbl">Apport diagnostique</div>
+            <div class="ro-val is-native" id="ro-yield-val">Localise foyer droit vs gauche</div>
           </div>
         </div>
 
         <div class="diagram-foot">
-          <span class="meta" id="diag-tag"></span>
+          <span class="meta" id="diag-tag">Reconstruction pédagogique · Visual Summary &amp; In-hospital Management [2]</span>
         </div>
       </figure>
 
       <div class="heart-cards">
         <div class="hcard donor" id="card-donor">
-          <div class="eyebrow" id="hc-d-eye"></div>
-          <h3 id="hc-d-title"></h3>
-          <p id="hc-d-txt"></p>
+          <div class="eyebrow" id="hc-d-eye">Greffon · Hémithorax droit</div>
+          <h3 id="hc-d-title">TV polymorphe, 220/min</h3>
+          <p id="hc-d-txt">Implanté à côté de son propre cœur six ans plus tôt. Signal électrique dominant en V1–V2, plus faible vers la gauche.</p>
         </div>
         <div class="hcard native" id="card-native">
-          <div class="eyebrow teal" id="hc-n-eye"></div>
-          <h3 id="hc-n-title"></h3>
-          <p id="hc-n-txt"></p>
+          <div class="eyebrow teal" id="hc-n-eye">Cœur natif · Hémithorax gauche</div>
+          <h3 id="hc-n-title">Rythme sinusal</h3>
+          <p id="hc-n-txt">Malgré une dysfonction sévère du ventricule gauche natif au suivi, le débit en parallèle suffisait à maintenir l’éveil et la parole.</p>
         </div>
       </div>
 
       <div class="narrow">
         <details class="clin-note" id="note-2">
-          <summary id="note-2-sum"></summary>
-          <div class="clin-note-body" id="note-2-body"></div>
+          <summary id="note-2-sum">Note clinique · Pourquoi une seule dérivation a manqué deux cœurs</summary>
+          <div class="clin-note-body" id="note-2-body"><p>Une dérivation unique somme tous les dipôles cardiaques sur une seule voie, laissant la TV polymorphe ample du greffon (220/min) masquer le rythme natif. Les 12 dérivations rétablissent la séparation spatiale : V1–V2 regardent le greffon à droite, tandis que V3–V6 captent le rythme sinusal natif à gauche avec un écho atténué du greffon.</p></div>
         </details>
       </div>
     </section>
@@ -2005,25 +2069,34 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
     <!-- BEAT 4: TWENTY DAYS LATER & CLOSER -->
     <section class="chapter-wide" id="later">
       <div class="narrow">
-        <div class="eyebrow" id="l-eye"></div>
-        <h2 id="l-title"></h2>
-        <div id="l-body"></div>
-        <button class="src-btn" data-act="refs" id="l-src"></button>
+        <div class="eyebrow" id="l-eye">04 / Suivi</div>
+        <h2 id="l-title">Vingt jours plus tard, une FV documentée.</h2>
+        <div id="l-body">
+          <p>L’ECG d’admission avait déjà confirmé une véritable arythmie ventriculaire soutenue : une TV polymorphe à 220/min du greffon, réduite par cardioversion. Le tracé monocanal à domicile n’avait fait qu’évoquer une FV — probablement la même TV selon les auteurs, sans pouvoir le prouver sur une seule voie.</p>
+          <p>Vingt jours après sa sortie, une TV soutenue du greffon a réellement dégénéré en <strong>fibrillation ventriculaire documentée</strong>. Là encore, le patient est resté conscient au début grâce au débit résiduel de son VG natif, pourtant sévèrement dysfonctionnel.</p>
+          <p>Après implantation d’un défibrillateur et traitement par amiodarone, les deux cœurs sont restés en rythme sinusal à la sortie.</p>
+        </div>
+        <button class="src-btn" data-act="refs" id="l-src">Source [2] · JACC Case Reports, 2026 ↗</button>
       </div>
 
-      <div class="timeline" id="timeline"></div>
+      <div class="timeline" id="timeline">
+        <div class="tstep"><div class="eyebrow">À domicile · 1 dérivation</div><h3>FV évoquée</h3><p>Conscient après une syncope à domicile et ~2 h de faiblesse. Une voie ne pouvait séparer les deux foyers.</p></div>
+        <div class="tstep"><div class="eyebrow">À l’arrivée · 12 dérivations</div><h3>TV polymorphe &amp; sinusal</h3><p>Vraie TV polymorphe du greffon (220/min) choquée avec succès ; cœur natif en sinusal.</p></div>
+        <div class="tstep key"><div class="eyebrow">J20 · Nouvel épisode</div><h3>FV documentée</h3><p>Une TV soutenue du greffon a dégénéré en vraie FV. Le VG natif, bien que très altéré, a maintenu l’éveil au début.</p></div>
+        <div class="tstep"><div class="eyebrow">Sortie</div><h3>Les deux en sinusal</h3><p>Après pose d’un défibrillateur et amiodarone, les deux cœurs étaient en sinusal à la sortie.</p></div>
+      </div>
 
       <div class="narrow">
         <details class="clin-note" id="note-3">
-          <summary id="note-3-sum"></summary>
-          <div class="clin-note-body" id="note-3-body"></div>
+          <summary id="note-3-sum">Note clinique · Pourquoi « éveillé » ne garantit jamais un artéfact</summary>
+          <div class="clin-note-body" id="note-3-body"><p>N’ancrez jamais sur « éveillé = artéfact ». Outre les frissons et la greffe hétérotopique, un patient peut rester brièvement conscient au début d’une arythmie ventriculaire, après une défibrillation immédiate ou lors d’une rare conscience induite par une RCP efficace.</p></div>
         </details>
         <div class="emotional-beat" id="emotional-beat">
-          <p id="emo-1"></p>
-          <p id="emo-2"></p>
+          <p id="emo-1">Six ans plus tôt, son propre cœur défaillait.</p>
+          <p id="emo-2">Cette nuit-là, c’est lui qui le gardait éveillé.</p>
         </div>
-        <p class="epigraph" id="epigraph"></p>
-        <p class="safety" id="safety"></p>
+        <p class="epigraph" id="epigraph">Parfois un tracé évoquant une FV n’est qu’un artéfact musculaire dans la bande diagnostique. Parfois deux cœurs jouent deux partitions à la fois.</p>
+        <p class="safety" id="safety"><strong>Priorité au chevet :</strong> évaluez le patient sans délai. Chez un adulte inconscient sans respiration normale ni pouls certain en 10 secondes, débutez immédiatement la RCP et défibrillez rapidement une vraie FV sans attendre de rechercher un artéfact. <span style="opacity:.85">[3, 4]</span></p>
       </div>
     </section>
   </div>
@@ -2037,26 +2110,28 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
     <button type="button" class="share-action-btn" data-act="share-case" id="share-case">Partager ce cas</button>
   </section>
 
-  <!-- 2. RELEASE ALERT (PURE NATIVE BUTTONDOWN FORM) -->
+  <!-- 2. RELEASE ALERT (PURE NATIVE BUTTONDOWN OR INSTAGRAM FALLBACK) -->
   <section class="alert-strip" id="release-alert" aria-labelledby="alert-eyebrow">
     <div class="alert-inner">
       <div class="alert-copy">
         <span class="eyebrow" id="alert-eyebrow">Prochain numéro</span>
         <p id="alert-line">Un seul e-mail à la sortie du Numéro 002. Zéro newsletter hebdomadaire.</p>
       </div>
-      <form
-        class="alert-form"
-        id="alert-form"
-        action="https://buttondown.com/api/emails/embed-subscribe/impossiblecase"
-        method="post"
-        target="_blank"
-      >
-        <label class="sr-only" for="alert-email" id="alert-email-lbl">Adresse e-mail</label>
-        <input type="hidden" name="embed" value="1">
-        <input type="hidden" name="tag" value="fr">
-        <input class="alert-input" id="alert-email" name="email" type="email" autocomplete="email" required placeholder="vous@chu.fr">
-        <button class="alert-btn" type="submit" id="alert-btn">Me prévenir</button>
-      </form>
+      <div id="alert-control-wrap">
+        <form
+          class="alert-form"
+          id="alert-form"
+          action="https://buttondown.com/api/emails/embed-subscribe/impossiblecase"
+          method="post"
+          target="_blank"
+        >
+          <label class="sr-only" for="alert-email" id="alert-email-lbl">Adresse e-mail</label>
+          <input type="hidden" name="embed" value="1">
+          <input type="hidden" name="tag" value="fr">
+          <input class="alert-input" id="alert-email" name="email" type="email" autocomplete="email" required placeholder="vous@chu.fr">
+          <button class="alert-btn" type="submit" id="alert-btn">Me prévenir</button>
+        </form>
+      </div>
     </div>
   </section>
 
@@ -2064,7 +2139,7 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
   <section class="research-box" id="original-research" aria-labelledby="res-eyebrow">
     <div class="research-head">
       <span class="eyebrow" id="res-eyebrow">Consulter les études sources</span>
-      <button type="button" class="src-btn" style="margin-top:0" data-act="refs" id="res-all-btn">Voir les 4 références cliniques ↗</button>
+      <button type="button" class="src-btn" style="margin-top:0" data-act="refs" id="res-all-btn">Voir les 5 références cliniques ↗</button>
     </div>
     <div class="research-grid">
       <article class="research-card">
@@ -2074,7 +2149,7 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
       </article>
       <article class="research-card">
         <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13198136/" target="_blank" rel="noopener noreferrer" id="res-2-link">Zernikow et al. · JACC Case Reports, 2026 ↗</a>
-        <p id="res-2-desc">Figure 1 (tracé monocanal à domicile), Visual Summary et p. 2–4 (anatomie thoracique, dysfonction sévère du VG natif, FV à J20).</p>
+        <p id="res-2-desc">Figure 1 (tracé monocanal à domicile), Visual Summary &amp; In-hospital Management (p. 2–4 : anatomie, dysfonction sévère du VG natif, FV à J20).</p>
         <p class="research-doi">DOI: 10.1016/j.jaccas.2026.107732</p>
       </article>
     </div>
@@ -2082,7 +2157,7 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
 
   <!-- 4. COLLAPSED CITATION DRAWER -->
   <details class="cite-box" id="cite">
-    <summary class="cite-summary" id="cite-heading">Citer ce numéro</summary>
+    <summary class="cite-summary" id="cite-heading">Citer les cas originaux</summary>
     <div class="cite-head">
       <div class="cite-controls">
         <div class="cite-fmt" role="group" id="cite-fmt-group" aria-label="Format de citation">
@@ -2090,19 +2165,22 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
           <button type="button" data-act="cite-fmt" data-fmt="ama" aria-pressed="false" id="cite-fmt-ama">AMA</button>
           <button type="button" data-act="cite-fmt" data-fmt="bibtex" aria-pressed="false" id="cite-fmt-bibtex">BibTeX</button>
         </div>
-        <button type="button" class="cite-copy-btn" data-act="cite-copy" id="cite-copy">Copier la citation</button>
+        <button type="button" class="cite-copy-btn" data-act="cite-copy" id="cite-copy">Copier les citations</button>
       </div>
     </div>
-    <pre class="cite-code"><code id="cite-text"></code></pre>
+    <pre class="cite-code"><code id="cite-text">Abdelghani MS, Salem AM, Chapra A, Alkindi F. "Electrocardiogram Artifact in Catheterization Laboratory Setting Mimicking Ventricular Fibrillation: Stay Vigilant." Heart Views, 22(2), 134–136 (2021). DOI: 10.4103/HEARTVIEWS.HEARTVIEWS_221_20
+
+Zernikow J, Hintz I, Spethmann S, Gröschel J, Dagres N, Schoenrath F, Hindricks G, Knosalla C, Koehler F, Haverkamp W. "Ventricular Fibrillation Without Hemodynamic Deterioration: An Electrocardiographic Paradox Explained by Heterotopic Heart Transplantation." JACC: Case Reports, 31(20), 107732 (2026). DOI: 10.1016/j.jaccas.2026.107732</code></pre>
+    <p class="cite-note" id="cite-note">Pour tout usage académique ou clinique, veuillez citer les cas cliniques originaux ci-dessus.</p>
   </details>
 
   <!-- 5. AUTHOR BYLINE & EDITORIAL LINKS -->
   <section class="signoff" aria-label="Auteur et colophon éditorial">
-    <span id="signoff-copy">Écrit et documenté par Mohamed Hamadi — Étudiant en médecine, Faculté de Médecine, de Pharmacie et de Dentaire de Fès (FMPDF), Maroc.</span>
+    <span id="signoff-copy">Édition interactive par Mohamed Hamadi — Étudiant en médecine, Faculté de Médecine, de Pharmacie et de Médecine Dentaire de Fès (FMPDF), Maroc. Adapté de cas cliniques publiés dans des revues à comité de lecture.</span>
     <div class="signoff-links">
       <a href="/fr/" id="signoff-index">Tous les numéros ↗</a>
-      <a href="/editorial/" id="signoff-editorial">Charte éditoriale ↗</a>
-      <a href="/errata/" id="signoff-errata">Errata ↗</a>
+      <a href="/fr/editorial/" id="signoff-editorial">Charte éditoriale ↗</a>
+      <a href="/fr/errata/" id="signoff-errata">Errata ↗</a>
       <a href="/rss.xml" id="signoff-rss">Flux RSS ↗</a>
     </div>
   </section>
@@ -2114,9 +2192,9 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
     <span class="foot-disclaimer" id="foot-disclaimer">À visée pédagogique uniquement — ne constitue pas un avis médical.</span>
   </div>
   <div class="foot-actions">
-    <a href="/fr/" id="foot-all"></a>
-    <button data-act="restart" id="foot-restart" hidden></button>
-    <button data-act="refs" id="foot-refs"></button>
+    <a href="/fr/" id="foot-all">Tous les numéros</a>
+    <button data-act="restart" id="foot-restart" hidden>Relire depuis le début ↑</button>
+    <button data-act="refs" id="foot-refs">Sources</button>
   </div>
 </footer>
 
@@ -2126,9 +2204,11 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
 'use strict';
 
 const $ = id => document.getElementById(id);
+const BUTTONDOWN_USERNAME = 'impossiblecase';
+const PLACEHOLDER_USERNAMES = new Set(['', 'placeholder', 'your-username', 'yourusername', 'username', 'example', 'changeme', 'test', 'todo', 'none']);
 let fr = true;
 let picked = null;       // null | 'artifact' | 'other' | 'skip'
-let picked2 = null;      // null | 'single-split' | 'two-hearts' | 'lead-artifact' | 'skip'
+let picked2 = null;      // null | 'stops' | 'fades' | 'equal' | 'skip'
 let isOpen1 = false;
 let isOpen2 = false;
 let leadView = 'twelve'; // 'single' | 'twelve'
@@ -2149,70 +2229,75 @@ const COPY = {
     navRefs: 'Sources',
     heroKicker: 'Issue 001 <i></i> The Impossible Case',
     heroTitle: 'Wide <br>awake.',
-    heroDek: 'The monitor showed a tracing indistinguishable from ventricular fibrillation. The patient was looking right back at them.',
+    heroDek: 'The monitor suggested ventricular fibrillation. The patient was looking right back at them.',
     heroCta: 'Read the story',
     eyeAlt: 'Close-up of a wide-open human eye in dark editorial lighting illustrating Issue 001: Wide Awake',
     heroReadtime: '3 min read',
     p1Eye: '01 / Cath lab',
     p1Title: 'Two shocks. Still awake.',
     p1Body: [
-      '<p class="lead">A man arrives for emergency treatment of an acute heart attack. He is shivering hard. The monitor flashes a chaotic, high-frequency trace resembling ventricular fibrillation (VF).</p>',
-      '<p>The team delivers a shock. The pattern does not flinch. They deliver a second. When they reassess him, he is awake and responding.</p>',
-      '<p>Staff adjusted the leads and pulled blankets over him. The alarming trace vanished. Because both happened together, the report cannot isolate which change did it—but skeletal muscle tremor had been firing electrical noise straight into the electrodes. Classic shivering artifact.</p>'
+      '<p class="lead">A man arrives for emergency treatment of an acute heart attack. He is shivering hard. The monitor flashes a rapid, chaotic trace resembling ventricular fibrillation (VF).</p>',
+      '<p>The team delivers a shock. The pattern does not change. They deliver a second. When they reassess him, he is awake and responding.</p>',
+      '<p>Staff adjusted the leads and pulled blankets over him. The alarming trace vanished. Because both happened together, the report cannot isolate which change did it—but skeletal muscle tremor had been feeding electrical noise into the electrodes. Classic shivering artifact.</p>'
     ].join(''),
     p1Pull: 'Shaking muscles can mimic ventricular fibrillation on a monitor.',
     p1Src: 'Source [1] · Heart Views, 2021 ↗',
     note1Sum: 'Clinical note · Why the monitor couldn’t filter the shivering',
-    note1Body: '<p>Skeletal muscle tremor fires at 5–15 Hz, sitting directly inside the heart’s own electrical band (P wave 5–30 Hz; QRS 10–50 Hz). Aggressive filtering would distort real cardiac depolarization, so monitors let tremor pass through. Unlike a rapid heartbeat, true VF is disorganized electrical firing with no effective cardiac output.</p>',
+    note1Body: '<p>Adult diagnostic electrocardiographs require a high-frequency filter cutoff of at least 150 Hz to preserve rapid QRS deflections and true R-wave amplitudes. Skeletal muscle tremor (EMG noise) overlaps that diagnostic passband, so dropping the cutoff aggressively (e.g., to 40 Hz) suppresses tremor only by blunting real QRS morphology [5]. True VF is disorganized electrical firing with no effective cardiac output.</p>',
     p2Eye: '02 / A second man',
     p2Title: 'Same contradiction.',
     p2Body: [
-      '<p class="lead">A different man collapses at home and loses consciousness for several minutes. He comes around on his own, then spends roughly two hours feeling weak and confused before finally calling for help.</p>',
+      '<p class="lead">A different man collapses at home and loses consciousness for several minutes. He comes around on his own, then spends roughly two hours feeling weak and confused before calling for help.</p>',
       '<p>When the emergency physician attaches a single ECG lead, the man is alert, oriented, and talking. Yet the single-channel monitor again displays apparent ventricular fibrillation.</p>'
     ].join(''),
-    p2Src: 'Source [2] · JACC Case Reports, 2026 ↗',
+    p2Src: 'Source [2] · JACC Case Reports, 2026 ↗ (opening early may reveal outcome)',
     gateEye: 'Your call',
     gateLock: 'Locked',
     gateQ: 'The monitor reads VF while he talks. What do you do?',
     btnArtifact: 'Treat as artifact again',
     btnOther: 'Verify with a 12-lead ECG',
-    skipBtn: 'Skip straight to the 12-lead ECG ↓',
-    reactArtifact: '<strong>Locked: Treat as artifact again.</strong> Careful—that’s anchoring. He lost consciousness for several minutes before anyone attached a lead. A misleading tracing could explain the alarm, but it leaves the collapse completely unexplained. You need a 12-lead ECG.',
-    reactOther: '<strong>Locked: Verify with a 12-lead ECG.</strong> Strong instinct. He lost consciousness before any electrode touched his chest—artifact might explain a chaotic screen, never an unwitnessed collapse and two hours of weakness. Twelve leads separate what one channel blurs together.',
-    reactSkip: 'Here is what turned up when the hospital recorded a full 12-lead ECG.',
+    skipBtn: 'Skip question ↓',
+    continue1Btn: 'Continue to the 12-lead ECG ↓',
+    reactArtifact: '<strong>Locked: Treat as artifact again.</strong> Careful—that’s anchoring. He collapsed and lost consciousness for several minutes before any electrode was placed. Artifact might explain a noisy tracing, not his prior collapse and weakness. You need a 12-lead ECG.',
+    reactOther: '<strong>Locked: Verify with a 12-lead ECG.</strong> Strong instinct. He lost consciousness before any electrode touched his chest—artifact could explain a chaotic trace, not a collapse at home and two hours of weakness. Twelve leads separate what a single channel blurs together.',
+    reactSkip: 'Question skipped — advancing to the hospital 12-lead ECG.',
     revClueEye: 'On arrival / 12-lead ECG',
-    revClueLead: '<p class="lead">At the hospital, the single lead wasn’t enough. A full 12-lead ECG captured something no shivering artifact could explain: two separate electrical rhythms running at the exact same instant.</p>',
-    schemEye: 'Rhythm comparison',
-    schemNote: 'Conceptual rhythm schematic · Not a clinical tracing',
-    schemTitle: 'Conceptual ECG schematic comparing home single-lead recording with 12-lead V1–V2 and V3–V6',
-    schemDesc: 'Three conceptual horizontal strips: a summed chaotic single-lead trace at home mimicking ventricular fibrillation, rapid polymorphic ventricular tachycardia at 220/min in leads V1–V2, and regular sinus rhythm in leads V3–V6 with a faint superimposed electrical echo.',
-    schemL1: 'Single-lead (at home)',
-    schemS1: 'One summed trace · VF-like',
-    schemL2: '12-lead · V1–V2',
-    schemS2: 'Polymorphic VT · 220/min',
-    schemL3: '12-lead · V3–V6',
-    schemS3: 'Sinus rhythm + faint echo',
-    clue12Big: '220 beats/min',
-    clue12Txt: 'Polymorphic ventricular tachycardia (VT) dominating the right-sided chest leads (V1–V2).',
-    clue36Big: 'Regular sinus rhythm',
-    clue36Txt: 'Steady, organized baseline rhythm—with a weaker electrical cross-talk echo from the faster signal still visible.',
-    gate2Eye: 'Pause',
+    revClueLead: '<p class="lead">At the hospital, a single channel was no longer enough. A 12-lead ECG recorded across the chest showed two distinct patterns running simultaneously.</p>',
+    schemEye: 'Recorded separately',
+    schemNote: 'Conceptual schematic · Not a patient recording · Different recording times',
+    schemTitle: 'Conceptual schematic separating the earlier home single-lead recording from the later hospital arrival Lead V1 and Lead V5 patterns',
+    schemDesc: 'Top panel shows the earlier home single-lead chaotic trace. After a dashed temporal separator, the bottom panel shows two leads recorded simultaneously later on hospital arrival: Lead V1 on the right anterior chest shows a dominant fast irregular waveform, while Lead V5 on the left lateral chest shows that fast waveform fading and a regular periodic rhythm becoming clearer.',
+    schemT1: 'PANEL A · EARLIER AT HOME',
+    schemL1: 'Single-lead alarm trace',
+    schemS1: 'One surface channel',
+    schemGap: 'LATER · SEPARATE RECORDING',
+    schemT2: 'PANEL B · HOSPITAL 12-LEAD (RECORDED TOGETHER)',
+    schemL2: 'Lead V1',
+    schemS2: 'Right chest position',
+    schemL3: 'Lead V5',
+    schemS3: 'Left lateral position',
+    gate2Eye: 'Waveform observation',
     gate2Lock: 'Locked',
-    gate2Q: 'V1–V2 show polymorphic VT at 220/min while V3–V6 show regular sinus rhythm at the exact same instant. How is that possible?',
-    btn2Split: 'One part of the heart is in VT while another stays in sinus',
-    btn2Two: 'Two independent hearts are beating at once',
-    btn2Art: 'Regional lead fault or muscle tremor in V1–V2',
-    skip2Btn: 'Reveal the anatomy ↓',
-    react2Split: '<strong>Locked: One heart split in two rhythms.</strong> Not in a single human heart. One organ cannot simultaneously sustain independent polymorphic VT and organized sinus rhythm across its ventricles. Two independent rhythms require two independent hearts.',
-    react2Two: '<strong>Locked: Two independent hearts.</strong> Exactly right. Two anatomically separate hearts beating in parallel explain both opposing ECG vectors at once—and why cerebral perfusion held while one ventricle raced at 220/min.',
-    react2Art: '<strong>Locked: Regional artifact.</strong> Tremor or a loose sticker cannot generate a clean 220/min polymorphic tachycardia restricted to V1–V2 while sparing V3–V6. The dual electrical vector points to a second myocardium.',
-    react2Skip: 'Here is the anatomical explanation behind the two simultaneous rhythms.',
-    revEye: '03 / Six years earlier',
+    gate2Q: 'What changes from V1 to V5?',
+    btn2Stops: 'A. The fast signal stops before the regular rhythm begins.',
+    btn2Fades: 'B. The fast signal fades and a regular rhythm becomes clearer.',
+    btn2Equal: 'C. The fast signal is equally prominent in both leads.',
+    skip2Btn: 'Skip question ↓',
+    continue2Btn: 'Continue ↓',
+    react2Stops: '<strong>Locked: Option A.</strong> Look closely at the baseline across V5: both rhythms overlap in time rather than firing sequentially. Across the chest, the fast activity prominent in right-sided V1 drops sharply toward V5, letting an underlying regular rhythm stand out. Even two distinct regional patterns do not automatically prove two hearts—regional lead artifact remains on the differential until anatomy explains it.',
+    react2Fades: '<strong>Locked: Option B — Correct.</strong> Exactly what the 12-lead revealed spatially across the precordium: the rapid signal dominates right-sided V1, then attenuates toward left lateral V5 where a steady regular rhythm emerges. Notice that spatial separation alone does not automatically prove two hearts—localized artifact stays on the differential until clinical history resolves it.',
+    react2Equal: '<strong>Locked: Option C.</strong> Look horizontally from V1 down to V5: the fast deflections dominate right-sided V1, then shrink substantially by V5 as a regular rhythm becomes clear. Still, seeing two distinct spatial patterns on surface leads does not automatically prove two hearts—artifact or focal interference must always be weighed against clinical context.',
+    react2Skip: 'Question skipped — continuing to the anatomical explanation.',
+    revEye: 'Six years earlier.',
     revTitle: 'He had two hearts.',
     revBody: [
-      '<p class="lead">Six years before that night, surgeons had placed a donor heart on the right side of his chest alongside his own failing heart—a heterotopic (“piggyback”) transplant.</p>',
-      '<p>Even with severe dysfunction of his native left ventricle on follow-up, both organs remained coupled in parallel. Each surface electrode recorded both hearts simultaneously in proportion to proximity—while his native heart kept enough forward flow to keep him awake when the donor graft failed.</p>'
+      '<p class="lead">Six years before that night, surgeons had placed a donor heart in the right side of his chest alongside his own failing heart—a heterotopic (“piggyback”) transplant.</p>',
+      '<p>Even with severe dysfunction of his native left ventricle documented on follow-up, both organs remained coupled in parallel. Each surface electrode recorded both hearts in proportion to proximity—while his native heart maintained enough circulation to keep him awake when the donor graft raced out of rhythm.</p>'
     ].join(''),
+    clue12Big: '220 beats/min',
+    clue12Txt: 'Polymorphic ventricular tachycardia (VT) from the right-chest donor heart, dominating V1–V2.',
+    clue36Big: 'Regular sinus rhythm',
+    clue36Txt: 'Steady native cardiac rhythm left of the sternum—with a weaker electrical cross-talk echo from the graft still visible.',
     diagEye: 'Chest diagram / Lead & physiology explorer',
     ctrlLeadLbl: 'Lead view',
     lSingle: 'Single-lead',
@@ -2250,7 +2335,7 @@ const COPY = {
     roPerfNative: 'Severely impaired LV still sustains alertness',
     roYieldSingle: 'Cannot separate two sources',
     roYieldTwelve: 'Localizes right vs. left rhythms',
-    diagTag: 'Conceptual schematic · Visual Summary [2]',
+    diagTag: 'Educational reconstruction · Visual Summary & In-hospital Management [2]',
     hcDEye: 'Donor heart · Right chest',
     hcDTitle: 'Polymorphic VT, 220/min',
     hcDTxt: 'Placed alongside his own heart six years earlier. Dominant electrical signal in V1–V2, attenuating leftward.',
@@ -2258,26 +2343,26 @@ const COPY = {
     hcNTitle: 'Sinus rhythm',
     hcNTxt: 'Despite severe native left ventricular dysfunction on follow-up, parallel output kept him awake and talking even as the graft lost rhythm.',
     note2Sum: 'Clinical note · Why one lead missed two hearts',
-    note2Body: '<p>A single lead sums all cardiac dipoles into one channel, letting the high-amplitude donor polymorphic VT (220/min) drown out the native rhythm. Twelve leads restore spatial separation: V1–V2 sit closest to the right-chest donor graft, while V3–V6 pick up the left-chest native sinus rhythm with a smaller cross-talk echo.</p>',
-    lEye: '04 / Twenty days later',
-    lTitle: 'When the alarm turned real.',
+    note2Body: '<p>A single surface channel combines cardiac signals into one trace, letting the prominent right-chest donor polymorphic VT (220/min) obscure the left-chest rhythm. Twelve leads restore spatial separation: V1–V2 sit over the right-chest donor graft, while V3–V6 face the left-chest native sinus rhythm with a fainter cross-talk echo.</p>',
+    lEye: '04 / Follow-up',
+    lTitle: 'Twenty days later, documented VF.',
     lBody: [
-      '<p>One careful distinction matters here. The single-lead tracing at home only <em>suggested</em> VF—the authors thought it was likely the same polymorphic VT seen on arrival, though one lead couldn’t prove it. In hospital, a shock restored sinus rhythm in the donor heart.</p>',
-      '<p>Twenty days later, ambiguity vanished. Sustained VT in the donor graft degenerated into <strong>documented ventricular fibrillation</strong>. Even then, he remained conscious at first because his severely dysfunctional native left ventricle still carried enough circulation.</p>',
-      '<p>After an implanted defibrillator and amiodarone, both hearts settled back into sinus rhythm, and he left the hospital stable.</p>'
+      '<p>The hospital arrival ECG had already confirmed a real sustained ventricular arrhythmia: polymorphic VT at 220/min in the donor heart, terminated by cardioversion. The home single-lead recording had only suggested VF—which the authors noted was likely that same VT, though one channel could not establish it.</p>',
+      '<p>Twenty days after discharge, sustained VT in the donor graft degenerated into <strong>documented ventricular fibrillation</strong>. Even then, he remained conscious at first because his severely dysfunctional native left ventricle still maintained cerebral perfusion.</p>',
+      '<p>After an implanted defibrillator and amiodarone, both hearts remained in sinus rhythm at discharge.</p>'
     ].join(''),
     lSrc: 'Source [2] · JACC Case Reports, 2026 ↗',
     timeline: [
-      { k: false, eye: 'At home · 1 lead', h: 'Suggested VF', p: 'Alert and oriented after collapse and ~2 hours of weakness. One channel could not isolate the two sources.' },
-      { k: false, eye: 'On arrival · 12 leads', h: 'Two rhythms at once', p: 'Donor graft in polymorphic VT (220/min); native heart in sinus rhythm sustaining perfusion.' },
-      { k: true, eye: 'Day 20 · New event', h: 'Documented VF', p: 'Sustained VT in the graft degenerated into true VF. Native LV—though severely impaired—initially kept him conscious.' },
+      { k: false, eye: 'At home · 1 lead', h: 'Suggested VF', p: 'Alert after collapsing at home and ~2 hours of weakness. One channel could not separate the two rhythms.' },
+      { k: false, eye: 'On arrival · 12 leads', h: 'Polymorphic VT & sinus', p: 'Donor graft in real polymorphic VT (220/min), converted by shock; native heart in sinus rhythm.' },
+      { k: true, eye: 'Day 20 · New event', h: 'Documented VF', p: 'Sustained graft VT degenerated into true VF. His severely impaired native LV initially kept him conscious.' },
       { k: false, eye: 'Discharge', h: 'Both in sinus rhythm', p: 'After an implanted defibrillator and amiodarone, both hearts stayed in sinus rhythm at discharge.' }
     ],
     note3Sum: 'Clinical note · Why “awake” never guarantees artifact',
-    note3Body: '<p>Never anchor on “awake = artifact.” Beyond shivering noise and heterotopic parallel perfusion, clinicians also see conscious patients after immediate defibrillation in witnessed VF and during rare CPR-induced consciousness with high-quality compressions.</p>',
+    note3Body: '<p>Never anchor on “awake = artifact.” Beyond shivering artifact and heterotopic parallel circulation, patients may remain conscious briefly at the onset of ventricular arrhythmias, after prompt defibrillation in witnessed VF, or rarely during CPR-induced consciousness.</p>',
     emo1: 'Six years earlier, his own heart was failing.',
     emo2: 'Now it was keeping him awake.',
-    epigraph: 'Sometimes an apparent VF trace is 5–15 Hz muscle tremor. Sometimes two hearts are playing two rhythms at once.',
+    epigraph: 'Sometimes an apparent VF trace is shivering artifact inside the diagnostic passband. Sometimes two hearts are playing two rhythms at once.',
     safety: '<strong>Bedside priority:</strong> Assess the patient immediately. If an adult is unresponsive and not breathing normally—with no definite pulse within 10 seconds—start CPR and defibrillate true VF promptly without pausing to hunt for artifact. <span style="opacity:.85">[3, 4]</span>',
     shareEyebrow: 'Share this case',
     shareLine: 'Pass the paradox to a colleague—without giving away the second half.',
@@ -2286,31 +2371,36 @@ const COPY = {
     shareText: 'Two monitors suggested ventricular fibrillation. Both patients were awake. Would you make the same call twice?',
     alertEyebrow: 'Next issue',
     alertLine: 'One email when Issue 002 drops. No weekly digests, no noise.',
+    alertFallbackLine: 'New issues are announced first on Instagram. No spam, no noise.',
+    alertFallbackBtn: 'Follow @readimpossiblecase ↗',
     alertEmailLbl: 'Email address',
     alertPlaceholder: 'you@hospital.org',
     alertBtn: 'Notify me',
     resEyebrow: 'Explore the original research',
-    resAllBtn: 'All 4 clinical references ↗',
+    resAllBtn: 'All 5 clinical references ↗',
     res1Link: 'Abdelghani et al. · Heart Views, 2021 ↗',
     res1Desc: 'Case 1 (pp. 134–135): Shivering artifact mimicking ventricular fibrillation during primary PCI preparation.',
     res2Link: 'Zernikow et al. · JACC Case Reports, 2026 ↗',
-    res2Desc: 'Figure 1 (home single-lead tracing), Visual Summary & pp. 2–4 (heterotopic transplant chest layout, severe native LV dysfunction, day-20 VF).',
-    citeHeading: 'Cite this issue',
+    res2Desc: 'Figure 1 (home single-lead tracing), Visual Summary & In-hospital Management (pp. 2–4: heterotopic transplant layout, severe native LV dysfunction, day-20 VF).',
+    citeHeading: 'Cite the original cases',
     citeFmtPlain: 'Plain text',
     citeFmtAma: 'AMA',
     citeFmtBibtex: 'BibTeX',
-    citeCopy: 'Copy citation',
+    citeCopy: 'Copy citations',
     citeCopied: 'Copied',
+    citeNote: 'For academic or clinical work, cite the original peer-reviewed case reports above.',
     citeText: {
-      plain: 'Hamadi M. "Wide Awake." The Impossible Case, Issue 001 (2026-12-17). https://www.readimpossiblecase.com/wide-awake/',
-      ama: 'Hamadi M. Wide Awake. The Impossible Case. Dec 17, 2026;(001). Available at: https://www.readimpossiblecase.com/wide-awake/',
-      bibtex: '@article{hamadi2026wideawake,\n  title = {Wide Awake},\n  author = {Hamadi, Mohamed},\n  journal = {The Impossible Case},\n  year = {2026},\n  number = {001},\n  url = {https://www.readimpossiblecase.com/wide-awake/},\n  note = {Primary cases: Abdelghani et al., Heart Views 2021 (DOI: 10.4103/HEARTVIEWS.HEARTVIEWS_221_20); Zernikow et al., JACC Case Reports 2026 (DOI: 10.1016/j.jaccas.2026.107732).}\n}'
+      plain: 'Abdelghani MS, Salem AM, Chapra A, Alkindi F. "Electrocardiogram Artifact in Catheterization Laboratory Setting Mimicking Ventricular Fibrillation: Stay Vigilant." Heart Views, 22(2), 134–136 (2021). DOI: 10.4103/HEARTVIEWS.HEARTVIEWS_221_20\n\nZernikow J, Hintz I, Spethmann S, Gröschel J, Dagres N, Schoenrath F, Hindricks G, Knosalla C, Koehler F, Haverkamp W. "Ventricular Fibrillation Without Hemodynamic Deterioration: An Electrocardiographic Paradox Explained by Heterotopic Heart Transplantation." JACC: Case Reports, 31(20), 107732 (2026). DOI: 10.1016/j.jaccas.2026.107732',
+      ama: 'Abdelghani MS, Salem AM, Chapra A, Alkindi F. Electrocardiogram Artifact in Catheterization Laboratory Setting Mimicking Ventricular Fibrillation: Stay Vigilant. Heart Views. 2021;22(2):134-136. doi:10.4103/HEARTVIEWS.HEARTVIEWS_221_20\n\nZernikow J, Hintz I, Spethmann S, et al. Ventricular Fibrillation Without Hemodynamic Deterioration: An Electrocardiographic Paradox Explained by Heterotopic Heart Transplantation. JACC Case Rep. 2026;31(20):107732. doi:10.1016/j.jaccas.2026.107732',
+      bibtex: '@article{abdelghani2021artifact,\n  author = {Abdelghani, Mohamed Salah and Salem, Ahmad M. and Chapra, Ammar and Alkindi, Fahd},\n  title = {Electrocardiogram Artifact in Catheterization Laboratory Setting Mimicking Ventricular Fibrillation: Stay Vigilant},\n  journal = {Heart Views},\n  year = {2021},\n  volume = {22},\n  number = {2},\n  pages = {134--136},\n  doi = {10.4103/HEARTVIEWS.HEARTVIEWS_221_20},\n  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC8445133/}\n}\n\n@article{zernikow2026heterotopic,\n  author = {Zernikow, Jasmin and Hintz, Isabella and Spethmann, Sebastian and Gr{\\"o}schel, Jan and Dagres, Nikolaos and Schoenrath, Felix and Hindricks, Gerhard and Knosalla, Christoph and Koehler, Friedrich and Haverkamp, Wilhelm},\n  title = {Ventricular Fibrillation Without Hemodynamic Deterioration: An Electrocardiographic Paradox Explained by Heterotopic Heart Transplantation},\n  journal = {JACC: Case Reports},\n  year = {2026},\n  volume = {31},\n  number = {20},\n  pages = {107732},\n  doi = {10.1016/j.jaccas.2026.107732},\n  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC13198136/}\n}'
     },
-    signoffCopy: 'Written and researched by Mohamed Hamadi — Medical student, Faculty of Medicine, Pharmacy and Dentistry of Fès (FMPDF), Morocco.',
+    signoffCopy: 'Interactive edition by Mohamed Hamadi — Medical student, Faculty of Medicine, Pharmacy and Dentistry of Fès (FMPDF), Morocco. Adapted from published peer-reviewed case reports.',
     signoffIndex: 'All issues ↗',
     signoffIndexHref: '/',
     signoffEditorial: 'Editorial standards ↗',
+    signoffEditorialHref: '/editorial/',
     signoffErrata: 'Errata ↗',
+    signoffErrataHref: '/errata/',
     signoffRss: 'RSS feed ↗',
     copyDiag: 'Copy diagram link',
     copyDiagDone: 'Copied \u2713',
@@ -2325,13 +2415,15 @@ const COPY = {
     modalEye: 'Issue 001 / Evidence',
     modalClose: 'Close ×',
     modalTitle: 'Behind the story',
-    modalIntro: 'Two independent peer-reviewed case reports, paired with current adult resuscitation guidelines. The chest diagram is an original schematic illustration based on the published Visual Summary and text.',
-    colophon: 'Written and researched by Mohamed Hamadi (FMPDF, Morocco) · @readimpossiblecase · Built independently from published literature for medical education—never to guide emergency care.',
+    modalWarn: 'Spoiler notice: You have not finished the case yet. Reading the primary case reports below will reveal the clinical outcome.',
+    modalIntro: 'Two independent peer-reviewed case reports, AHA/ACCF/HRS ECG technology recommendations, and current adult resuscitation guidelines. The chest diagram is an original educational reconstruction grounded in the published Visual Summary and In-hospital Management text.',
+    colophon: 'Author: Mohamed Hamadi (FMPDF, Morocco) · Publisher: The Impossible Case (@readimpossiblecase) · For medical education—never to guide emergency care.',
     refs: [
       ['Abdelghani et al. · Heart Views, 2021', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8445133/', 'Case 1, pp. 134–135. Shivering artifact, two shocks, patient response, and resolution after lead adjustment and warming blankets.', '10.4103/HEARTVIEWS.HEARTVIEWS_221_20'],
-      ['Zernikow et al. · JACC Case Reports, 2026', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13198136/', 'Figure 1 (home single-lead ECG), Visual Summary & pp. 2–4 (chest layout, severe native LV dysfunction on follow-up, documented VF 20 days later, and discharge).', '10.1016/j.jaccas.2026.107732'],
+      ['Zernikow et al. · JACC Case Reports, 2026', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13198136/', 'Figure 1 (home single-lead ECG), Visual Summary & In-hospital Management (pp. 2–4: chest layout, severe native LV dysfunction on follow-up, documented VF 20 days later, and discharge).', '10.1016/j.jaccas.2026.107732'],
       ['American Heart Association · BLS, 2025', 'https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support', 'Part 7. Recognition of adult cardiac arrest by health care professionals and starting CPR if no definite pulse is felt within 10 seconds.', ''],
-      ['American Heart Association · ALS, 2025', 'https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support', 'Part 9. Prompt defibrillation for VF and immediate unsynchronized shock for sustained polymorphic VT.', '']
+      ['American Heart Association · ALS, 2025', 'https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support', 'Part 9. Prompt defibrillation for VF and immediate unsynchronized shock for sustained polymorphic VT.', ''],
+      ['Kligfield et al. · J Am Coll Cardiol, 2007', 'https://pubmed.ncbi.nlm.nih.gov/17349896/', 'AHA/ACCF/HRS Standardization Part I, pp. 1109–1127 (PMID: 17349896). Requires >=150 Hz high-frequency cutoff in adult diagnostic ECGs; aggressive 40 Hz filtering attenuates muscle tremor only by distorting QRS morphology.', '10.1016/j.jacc.2007.01.024']
     ]
   },
   fr: {
@@ -2342,7 +2434,7 @@ const COPY = {
     navRefs: 'Sources',
     heroKicker: 'Numéro 001 <i></i> The Impossible Case',
     heroTitle: 'Les yeux <br>ouverts.',
-    heroDek: 'Le moniteur affichait un tracé indiscernable d’une fibrillation ventriculaire. Le patient les regardait droit dans les yeux.',
+    heroDek: 'Le moniteur évoquait une fibrillation ventriculaire. Le patient les regardait droit dans les yeux.',
     heroCta: 'Lire l’histoire',
     eyeAlt: 'Gros plan d’un œil humain grand ouvert sur fond sombre illustrant le numéro 001\u00A0: Les yeux ouverts',
     heroReadtime: '3 min de lecture',
@@ -2356,56 +2448,61 @@ const COPY = {
     p1Pull: 'Un muscle qui tremble peut imiter une fibrillation ventriculaire sur un moniteur.',
     p1Src: 'Source [1] · Heart Views, 2021 ↗',
     note1Sum: 'Note clinique · Pourquoi le moniteur n’a pas filtré les frissons',
-    note1Body: '<p>Le tremblement musculaire décharge à 5–15 Hz, directement dans la bande électrique cardiaque (onde P 5–30 Hz\u00A0; QRS 10–50 Hz). Un filtrage agressif déformerait la dépolarisation réelle\u00A0; le moniteur laisse donc passer le signal. Contrairement à une simple tachycardie, la vraie FV est une activité électrique désorganisée sans débit cardiaque efficace.</p>',
+    note1Body: '<p>Les recommandations de standardisation exigent une coupure haute d’au moins 150 Hz sur l’ECG diagnostique adulte afin de préserver les déflexions rapides et l’amplitude des QRS. Le tremblement musculaire (artéfact électromyographique) chevauche cette bande utile\u00A0: abaisser fortement le filtre (par exemple à 40 Hz) atténue le bruit mais déforme le QRS réel [5]. La vraie fibrillation ventriculaire correspond à une activité électrique désorganisée sans débit cardiaque efficace.</p>',
     p2Eye: '02 / Un second homme',
     p2Title: 'La même contradiction.',
     p2Body: [
       '<p class="lead">Un autre homme s’effondre à domicile et perd connaissance pendant plusieurs minutes. Il revient à lui spontanément, puis reste faible et confus environ deux heures avant d’appeler les secours.</p>',
       '<p>Lorsque le médecin urgentiste pose une unique dérivation d’ECG, le patient est conscient, orienté et parle. Pourtant, le moniteur affiche de nouveau une apparente fibrillation ventriculaire.</p>'
     ].join(''),
-    p2Src: 'Source [2] · JACC Case Reports, 2026 ↗',
+    p2Src: 'Source [2] · JACC Case Reports, 2026 ↗ (ouvrir avant la fin révèle la suite)',
     gateEye: 'À vous',
     gateLock: 'Verrouillé',
     gateQ: 'Le moniteur affiche une FV alors qu’il vous parle. Que faites-vous\u00A0?',
     btnArtifact: 'Traiter encore comme un artéfact',
     btnOther: 'Vérifier par un ECG 12 dérivations',
-    skipBtn: 'Passer directement à l’ECG 12 dérivations ↓',
-    reactArtifact: '<strong>Verrouillé\u00A0: Traiter comme un artéfact.</strong> Attention au biais d’ancrage. Il a perdu connaissance plusieurs minutes avant la pose des électrodes. Un parasite explique l’alarme, jamais la syncope ni deux heures de faiblesse. Un ECG 12 dérivations s’impose.',
-    reactOther: '<strong>Verrouillé\u00A0: ECG 12 dérivations.</strong> Bon réflexe. La perte de connaissance a précédé les électrodes\u00A0: un artéfact explique un écran chaotique, jamais une syncope suivie de deux heures de faiblesse. Douze dérivations séparent ce qu’une voie confond.',
-    reactSkip: 'Voici ce qu’a montré l’ECG complet à 12 dérivations à l’hôpital.',
+    skipBtn: 'Passer la question ↓',
+    continue1Btn: 'Continuer vers l’ECG 12 dérivations ↓',
+    reactArtifact: '<strong>Verrouillé\u00A0: Traiter comme un artéfact.</strong> Attention au biais d’ancrage. Il a perdu connaissance plusieurs minutes à domicile avant la pose de la moindre électrode. Un artéfact explique un écran parasité, pas cette perte de connaissance ni deux heures de faiblesse. Un ECG 12 dérivations s’impose.',
+    reactOther: '<strong>Verrouillé\u00A0: ECG 12 dérivations.</strong> Bon réflexe. La perte de connaissance a précédé les électrodes\u00A0: un artéfact explique un écran chaotique, jamais un malaise à domicile suivi de deux heures de faiblesse. Douze dérivations séparent ce qu’une voie confond.',
+    reactSkip: 'Question passée — accès direct à l’ECG 12 dérivations hospitalier.',
     revClueEye: 'À l’arrivée / ECG à 12 dérivations',
-    revClueLead: '<p class="lead">À l’hôpital, une seule dérivation ne suffisait plus. L’ECG complet à 12 dérivations a capté ce qu’aucun frisson ne pouvait expliquer\u00A0: deux rythmes électriques distincts actifs au même instant.</p>',
-    schemEye: 'Comparaison rythmique',
-    schemNote: 'Schéma rythmique conceptuel · Tracé non clinique',
-    schemTitle: 'Schéma ECG conceptuel comparant l’enregistrement monocanal à domicile aux dérivations V1–V2 et V3–V6',
-    schemDesc: 'Trois bandes conceptuelles\u00A0: un tracé monocanal sommé évoquant une fibrillation ventriculaire à domicile, une tachycardie ventriculaire polymorphe rapide à 220/min en V1–V2 et un rythme sinusal régulier en V3–V6 avec un faible écho superposé.',
-    schemL1: '1 dérivation (domicile)',
-    schemS1: 'Signal sommé · Aspect de FV',
-    schemL2: '12 dérivations · V1–V2',
-    schemS2: 'TV polymorphe · 220/min',
-    schemL3: '12 dérivations · V3–V6',
-    schemS3: 'Sinusal + faible écho',
-    clue12Big: '220 batt./min',
-    clue12Txt: 'Tachycardie ventriculaire (TV) polymorphe dominant les dérivations précordiales droites (V1–V2).',
-    clue36Big: 'Rythme sinusal régulier',
-    clue36Txt: 'Rythme de base organisé — avec un faible écho électrique du signal rapide toujours perceptible.',
-    gate2Eye: 'Question',
+    revClueLead: '<p class="lead">À l’hôpital, une seule dérivation ne suffisait plus. Un ECG complet à 12 dérivations a capté deux motifs électriques distincts enregistrés simultanément.</p>',
+    schemEye: 'Enregistrements séparés',
+    schemNote: 'Schéma conceptuel · Pas un tracé patient · Moments d’enregistrement distincts',
+    schemTitle: 'Schéma conceptuel séparant le tracé monocanal à domicile des dérivations V1 et V5 enregistrées plus tard à l’arrivée',
+    schemDesc: 'En haut, le tracé monocanal antérieur enregistré à domicile. Après une ligne de séparation temporelle, le panneau du bas montre deux dérivations enregistrées au même instant à l’hôpital\u00A0: V1 sur l’hémithorax droit présente une onde rapide dominante, tandis que V5 à gauche montre ce signal rapide s’atténuer et un rythme régulier devenir plus net.',
+    schemT1: 'PANNEAU A · PLUS TÔT À DOMICILE',
+    schemL1: 'Tracé d’alarme (1 voie)',
+    schemS1: 'Une dérivation de surface',
+    schemGap: 'PLUS TARD · AUTRE ENREGISTREMENT',
+    schemT2: 'PANNEAU B · ECG 12 DÉRIVATIONS (MÊME INSTANT)',
+    schemL2: 'Dérivation V1',
+    schemS2: 'Précordiale droite',
+    schemL3: 'Dérivation V5',
+    schemS3: 'Précordiale gauche',
+    gate2Eye: 'Observation du tracé',
     gate2Lock: 'Verrouillé',
-    gate2Q: 'V1–V2 montrent une TV polymorphe à 220/min tandis que V3–V6 montrent un rythme sinusal régulier au même instant. Comment est-ce possible\u00A0?',
-    btn2Split: 'Une partie du cœur est en TV pendant que l’autre reste en sinusal',
-    btn2Two: 'Deux cœurs indépendants battent en même temps',
-    btn2Art: 'Artéfact régional d’électrodes ou tremblement en V1–V2',
-    skip2Btn: 'Découvrir l’anatomie ↓',
-    react2Split: '<strong>Verrouillé\u00A0: Un seul cœur divisé en deux rythmes.</strong> Pas dans un seul cœur humain. Un même organe ne peut maintenir simultanément une TV polymorphe indépendante et un rythme sinusal organisé. Deux rythmes indépendants exigent deux cœurs indépendants.',
-    react2Two: '<strong>Verrouillé\u00A0: Deux cœurs indépendants.</strong> Exactement. Deux cœurs anatomiquement distincts battant en parallèle expliquent ces deux vecteurs opposés au même instant — et le maintien de la conscience pendant la TV.',
-    react2Art: '<strong>Verrouillé\u00A0: Artéfact régional.</strong> Un tremblement musculaire ne produit pas une TV polymorphe organisée à 220/min limitée à V1–V2 tout en épargnant V3–V6. Ce double vecteur signe un second myocarde.',
-    react2Skip: 'Voici l’explication anatomique de ces deux rythmes simultanés.',
-    revEye: '03 / Six ans plus tôt',
+    gate2Q: 'Qu’est-ce qui change entre V1 et V5\u00A0?',
+    btn2Stops: 'A. Le signal rapide s’arrête avant le début du rythme régulier.',
+    btn2Fades: 'B. Le signal rapide s’atténue et un rythme régulier devient plus net.',
+    btn2Equal: 'C. Le signal rapide reste aussi marqué dans les deux dérivations.',
+    skip2Btn: 'Passer la question ↓',
+    continue2Btn: 'Continuer ↓',
+    react2Stops: '<strong>Verrouillé\u00A0: Choix A.</strong> Regardez la ligne de base en V5\u00A0: les deux activités se superposent au même instant plutôt que de se succéder. En passant du côté droit (V1) au côté gauche (V5), le signal rapide faiblit et laisse apparaître un rythme régulier sous-jacent. Deux tracés régionaux distincts ne prouvent pas automatiquement deux cœurs — un artéfact localisé reste possible tant que l’anatomie n’est pas connue.',
+    react2Fades: '<strong>Verrouillé\u00A0: Choix B — Exact.</strong> C’est ce que l’ECG 12 dérivations a montré dans l’espace\u00A0: l’onde rapide domine V1 à droite puis s’atténue en V5 à gauche, où un rythme régulier se détache nettement. Cette séparation spatiale ne prouve toutefois pas à elle seule la présence de deux cœurs\u00A0: un artéfact focal reste au diagnostic différentiel avant le contexte clinique.',
+    react2Equal: '<strong>Verrouillé\u00A0: Choix C.</strong> Comparez V1 et V5 sur le schéma\u00A0: l’amplitude du signal rapide domine nettement V1 puis diminue franchement en V5 tandis qu’un rythme régulier émerge. Néanmoins, observer deux motifs spatiaux différents ne suffit pas à prouver deux cœurs — un parasitage régional doit toujours être écarté par l’histoire clinique.',
+    react2Skip: 'Question passée — suite vers l’explication anatomique.',
+    revEye: 'Six ans plus tôt.',
     revTitle: 'Il avait deux cœurs.',
     revBody: [
       '<p class="lead">Six ans avant cette nuit, les chirurgiens avaient placé un cœur de donneur dans la partie droite de son thorax, à côté de son propre cœur défaillant\u00A0: une greffe hétérotopique.</p>',
-      '<p>Malgré une dysfonction sévère de son ventricule gauche natif au suivi, les deux organes restaient couplés en parallèle. Chaque électrode captait les deux cœurs simultanément selon la distance — et son cœur natif conservait assez de débit pour le garder éveillé lorsque le greffon lâchait.</p>'
+      '<p>Malgré une dysfonction sévère de son ventricule gauche natif au suivi, les deux organes restaient couplés en parallèle. Chaque électrode captait les deux cœurs selon la distance — et son cœur natif conservait assez de débit pour le garder éveillé lorsque le greffon s’emballait.</p>'
     ].join(''),
+    clue12Big: '220 batt./min',
+    clue12Txt: 'Tachycardie ventriculaire (TV) polymorphe du greffon droit, dominant en V1–V2.',
+    clue36Big: 'Rythme sinusal régulier',
+    clue36Txt: 'Rythme natif organisé à gauche du sternum — avec un faible écho électrique du greffon toujours perceptible.',
     diagEye: 'Schéma thoracique / Dérivations & physiologie',
     ctrlLeadLbl: 'Vue des dérivations',
     lSingle: '1 dérivation',
@@ -2443,7 +2540,7 @@ const COPY = {
     roPerfNative: 'Le VG natif très altéré maintient l’éveil',
     roYieldSingle: 'Ne peut séparer deux foyers',
     roYieldTwelve: 'Localise foyer droit vs gauche',
-    diagTag: 'Schéma conceptuel · Résumé visuel [2]',
+    diagTag: 'Reconstruction pédagogique · Visual Summary & In-hospital Management [2]',
     hcDEye: 'Greffon · Hémithorax droit',
     hcDTitle: 'TV polymorphe, 220/min',
     hcDTxt: 'Implanté à côté de son propre cœur six ans plus tôt. Signal électrique dominant en V1–V2, plus faible vers la gauche.',
@@ -2452,25 +2549,25 @@ const COPY = {
     hcNTxt: 'Malgré une dysfonction sévère du ventricule gauche natif au suivi, le débit en parallèle suffisait à maintenir l’éveil et la parole.',
     note2Sum: 'Note clinique · Pourquoi une seule dérivation a manqué deux cœurs',
     note2Body: '<p>Une dérivation unique somme tous les dipôles cardiaques sur une seule voie, laissant la TV polymorphe ample du greffon (220/min) masquer le rythme natif. Les 12 dérivations rétablissent la séparation spatiale\u00A0: V1–V2 regardent le greffon à droite, tandis que V3–V6 captent le rythme sinusal natif à gauche avec un écho atténué du greffon.</p>',
-    lEye: '04 / Vingt jours plus tard',
-    lTitle: 'Quand l’alarme est devenue réelle.',
+    lEye: '04 / Suivi',
+    lTitle: 'Vingt jours plus tard, une FV documentée.',
     lBody: [
-      '<p>Une nuance essentielle s’impose. Le tracé à une dérivation réalisé à domicile ne faisait qu’<em>évoquer</em> une FV\u00A0: les auteurs estimaient qu’il s’agissait probablement de la TV polymorphe vue à l’hôpital, sans pouvoir le prouver. À l’arrivée, un choc a rétabli le rythme sinusal du greffon.</p>',
-      '<p>Vingt jours plus tard, plus aucune ambiguïté\u00A0: une TV soutenue du greffon a réellement dégénéré en <strong>fibrillation ventriculaire documentée</strong>. Là encore, le patient est resté conscient au début grâce au débit résiduel de son VG natif, pourtant sévèrement dysfonctionnel.</p>',
-      '<p>Après implantation d’un défibrillateur et traitement par amiodarone, les deux cœurs ont retrouvé un rythme sinusal et il est sorti dans un état stable.</p>'
+      '<p>L’ECG d’admission avait déjà confirmé une véritable arythmie ventriculaire soutenue\u00A0: une TV polymorphe à 220/min du greffon, réduite par cardioversion. Le tracé monocanal à domicile n’avait fait qu’évoquer une FV — probablement la même TV selon les auteurs, sans pouvoir le prouver sur une seule voie.</p>',
+      '<p>Vingt jours après sa sortie, une TV soutenue du greffon a réellement dégénéré en <strong>fibrillation ventriculaire documentée</strong>. Là encore, le patient est resté conscient au début grâce au débit résiduel de son VG natif, pourtant sévèrement dysfonctionnel.</p>',
+      '<p>Après implantation d’un défibrillateur et traitement par amiodarone, les deux cœurs sont restés en rythme sinusal à la sortie.</p>'
     ].join(''),
     lSrc: 'Source [2] · JACC Case Reports, 2026 ↗',
     timeline: [
-      { k: false, eye: 'À domicile · 1 dérivation', h: 'FV évoquée', p: 'Conscient et orienté après une syncope et ~2 h de faiblesse. Une seule voie ne pouvait isoler les deux foyers.' },
-      { k: false, eye: 'À l’arrivée · 12 dérivations', h: 'Deux rythmes simultanés', p: 'TV polymorphe du greffon (220/min) et rythme sinusal natif maintenant la perfusion.' },
+      { k: false, eye: 'À domicile · 1 dérivation', h: 'FV évoquée', p: 'Conscient après une syncope à domicile et ~2 h de faiblesse. Une voie ne pouvait séparer les deux foyers.' },
+      { k: false, eye: 'À l’arrivée · 12 dérivations', h: 'TV polymorphe & sinusal', p: 'Vraie TV polymorphe du greffon (220/min) choquée avec succès\u00A0; cœur natif en sinusal.' },
       { k: true, eye: 'J20 · Nouvel épisode', h: 'FV documentée', p: 'Une TV soutenue du greffon a dégénéré en vraie FV. Le VG natif, bien que très altéré, a maintenu l’éveil au début.' },
       { k: false, eye: 'Sortie', h: 'Les deux en sinusal', p: 'Après pose d’un défibrillateur et amiodarone, les deux cœurs étaient en sinusal à la sortie.' }
     ],
     note3Sum: 'Note clinique · Pourquoi «\u00A0éveillé\u00A0» ne garantit jamais un artéfact',
-    note3Body: '<p>N’ancrez jamais sur «\u00A0éveillé = artéfact\u00A0». Outre les frissons et la greffe hétérotopique, un patient peut rester conscient lors d’une FV témoignée choquée sans délai ou d’une rare conscience induite par une RCP efficace.</p>',
+    note3Body: '<p>N’ancrez jamais sur «\u00A0éveillé = artéfact\u00A0». Outre les frissons et la greffe hétérotopique, un patient peut rester brièvement conscient au début d’une arythmie ventriculaire, après une défibrillation immédiate ou lors d’une rare conscience induite par une RCP efficace.</p>',
     emo1: 'Six ans plus tôt, son propre cœur défaillait.',
     emo2: 'Cette nuit-là, c’est lui qui le gardait éveillé.',
-    epigraph: 'Parfois un tracé évoquant une FV n’est qu’un tremblement à 5–15 Hz. Parfois deux cœurs jouent deux partitions à la fois.',
+    epigraph: 'Parfois un tracé évoquant une FV n’est qu’un artéfact musculaire dans la bande diagnostique. Parfois deux cœurs jouent deux partitions à la fois.',
     safety: '<strong>Priorité au chevet\u00A0:</strong> évaluez le patient sans délai. Chez un adulte inconscient sans respiration normale ni pouls certain en 10 secondes, débutez immédiatement la RCP et défibrillez rapidement une vraie FV sans attendre de rechercher un artéfact. <span style="opacity:.85">[3, 4]</span>',
     shareEyebrow: 'Partager ce cas',
     shareLine: 'Transmettez le paradoxe à un confrère — sans dévoiler la seconde moitié.',
@@ -2479,31 +2576,36 @@ const COPY = {
     shareText: 'Deux moniteurs évoquaient une fibrillation ventriculaire. Les deux patients étaient éveillés. Feriez-vous deux fois le même choix\u00A0?',
     alertEyebrow: 'Prochain numéro',
     alertLine: 'Un seul e-mail à la sortie du Numéro 002. Zéro newsletter hebdomadaire.',
+    alertFallbackLine: 'Les nouveaux numéros sont annoncés en priorité sur Instagram.',
+    alertFallbackBtn: 'Suivre @readimpossiblecase ↗',
     alertEmailLbl: 'Adresse e-mail',
     alertPlaceholder: 'vous@chu.fr',
     alertBtn: 'Me prévenir',
     resEyebrow: 'Consulter les études sources',
-    resAllBtn: 'Voir les 4 références cliniques ↗',
+    resAllBtn: 'Voir les 5 références cliniques ↗',
     res1Link: 'Abdelghani et al. · Heart Views, 2021 ↗',
     res1Desc: 'Cas 1 (p. 134–135)\u00A0: Artéfact de frissons imitant une fibrillation ventriculaire avant angioplastie primaire.',
     res2Link: 'Zernikow et al. · JACC Case Reports, 2026 ↗',
-    res2Desc: 'Figure 1 (tracé monocanal à domicile), Visual Summary et p. 2–4 (anatomie thoracique, dysfonction sévère du VG natif, FV à J20).',
-    citeHeading: 'Citer ce numéro',
+    res2Desc: 'Figure 1 (tracé monocanal à domicile), Visual Summary & In-hospital Management (p. 2–4\u00A0: anatomie, dysfonction sévère du VG natif, FV à J20).',
+    citeHeading: 'Citer les cas originaux',
     citeFmtPlain: 'Texte brut',
     citeFmtAma: 'AMA',
     citeFmtBibtex: 'BibTeX',
-    citeCopy: 'Copier la citation',
+    citeCopy: 'Copier les citations',
     citeCopied: 'Copié',
+    citeNote: 'Pour tout usage académique ou clinique, veuillez citer les cas cliniques originaux ci-dessus.',
     citeText: {
-      plain: 'Hamadi M. «\u00A0Les yeux ouverts.\u00A0» The Impossible Case, Numéro 001 (2026-12-17). https://www.readimpossiblecase.com/fr/wide-awake/',
-      ama: 'Hamadi M. Les yeux ouverts. The Impossible Case. 17 déc. 2026;(001). Disponible sur\u00A0: https://www.readimpossiblecase.com/fr/wide-awake/',
-      bibtex: '@article{hamadi2026lesyeuxouverts,\n  title = {Les yeux ouverts},\n  author = {Hamadi, Mohamed},\n  journal = {The Impossible Case},\n  year = {2026},\n  number = {001},\n  url = {https://www.readimpossiblecase.com/fr/wide-awake/},\n  note = {Cas cliniques sources\u00A0: Abdelghani et al., Heart Views 2021 (DOI\u00A0: 10.4103/HEARTVIEWS.HEARTVIEWS_221_20)\u00A0; Zernikow et al., JACC Case Reports 2026 (DOI\u00A0: 10.1016/j.jaccas.2026.107732).}\n}'
+      plain: 'Abdelghani MS, Salem AM, Chapra A, Alkindi F. "Electrocardiogram Artifact in Catheterization Laboratory Setting Mimicking Ventricular Fibrillation: Stay Vigilant." Heart Views, 22(2), 134–136 (2021). DOI: 10.4103/HEARTVIEWS.HEARTVIEWS_221_20\n\nZernikow J, Hintz I, Spethmann S, Gröschel J, Dagres N, Schoenrath F, Hindricks G, Knosalla C, Koehler F, Haverkamp W. "Ventricular Fibrillation Without Hemodynamic Deterioration: An Electrocardiographic Paradox Explained by Heterotopic Heart Transplantation." JACC: Case Reports, 31(20), 107732 (2026). DOI: 10.1016/j.jaccas.2026.107732',
+      ama: 'Abdelghani MS, Salem AM, Chapra A, Alkindi F. Electrocardiogram Artifact in Catheterization Laboratory Setting Mimicking Ventricular Fibrillation: Stay Vigilant. Heart Views. 2021;22(2):134-136. doi:10.4103/HEARTVIEWS.HEARTVIEWS_221_20\n\nZernikow J, Hintz I, Spethmann S, et al. Ventricular Fibrillation Without Hemodynamic Deterioration: An Electrocardiographic Paradox Explained by Heterotopic Heart Transplantation. JACC Case Rep. 2026;31(20):107732. doi:10.1016/j.jaccas.2026.107732',
+      bibtex: '@article{abdelghani2021artifact,\n  author = {Abdelghani, Mohamed Salah and Salem, Ahmad M. and Chapra, Ammar and Alkindi, Fahd},\n  title = {Electrocardiogram Artifact in Catheterization Laboratory Setting Mimicking Ventricular Fibrillation: Stay Vigilant},\n  journal = {Heart Views},\n  year = {2021},\n  volume = {22},\n  number = {2},\n  pages = {134--136},\n  doi = {10.4103/HEARTVIEWS.HEARTVIEWS_221_20},\n  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC8445133/}\n}\n\n@article{zernikow2026heterotopic,\n  author = {Zernikow, Jasmin and Hintz, Isabella and Spethmann, Sebastian and Gr{\\"o}schel, Jan and Dagres, Nikolaos and Schoenrath, Felix and Hindricks, Gerhard and Knosalla, Christoph and Koehler, Friedrich and Haverkamp, Wilhelm},\n  title = {Ventricular Fibrillation Without Hemodynamic Deterioration: An Electrocardiographic Paradox Explained by Heterotopic Heart Transplantation},\n  journal = {JACC: Case Reports},\n  year = {2026},\n  volume = {31},\n  number = {20},\n  pages = {107732},\n  doi = {10.1016/j.jaccas.2026.107732},\n  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC13198136/}\n}'
     },
-    signoffCopy: 'Écrit et documenté par Mohamed Hamadi — Étudiant en médecine, Faculté de Médecine, de Pharmacie et de Dentaire de Fès (FMPDF), Maroc.',
+    signoffCopy: 'Édition interactive par Mohamed Hamadi — Étudiant en médecine, Faculté de Médecine, de Pharmacie et de Médecine Dentaire de Fès (FMPDF), Maroc. Adapté de cas cliniques publiés dans des revues à comité de lecture.',
     signoffIndex: 'Tous les numéros ↗',
     signoffIndexHref: '/fr/',
     signoffEditorial: 'Charte éditoriale ↗',
+    signoffEditorialHref: '/fr/editorial/',
     signoffErrata: 'Errata ↗',
+    signoffErrataHref: '/fr/errata/',
     signoffRss: 'Flux RSS ↗',
     copyDiag: 'Copier le lien du schéma',
     copyDiagDone: 'Copié \u2713',
@@ -2518,13 +2620,15 @@ const COPY = {
     modalEye: 'Numéro 001 / Références',
     modalClose: 'Fermer ×',
     modalTitle: 'Sources du récit',
-    modalIntro: 'Deux observations cliniques publiées et indépendantes, accompagnées des recommandations actuelles de réanimation de l’adulte. Le schéma thoracique est une illustration conceptuelle tirée du Visual Summary et du texte de l’article.',
-    colophon: 'Écrit et documenté par Mohamed Hamadi (FMPDF, Maroc) · @readimpossiblecase · Projet éditorial indépendant fondé sur la littérature publiée pour la formation médicale — jamais pour guider une urgence réelle.',
+    modalWarn: 'Avertissement\u00A0: vous n’avez pas encore terminé ce cas. Consulter les publications sources ci-dessous révèle l’issue clinique.',
+    modalIntro: 'Deux observations cliniques publiées, les recommandations de standardisation ECG et les recommandations actuelles de réanimation de l’adulte. Le schéma thoracique est une reconstruction pédagogique originale d’après le Visual Summary et la section In-hospital Management.',
+    colophon: 'Auteur\u00A0: Mohamed Hamadi (FMPDF, Maroc) · Éditeur\u00A0: The Impossible Case (@readimpossiblecase) · Pour la formation médicale — jamais pour guider une urgence réelle.',
     refs: [
       ['Abdelghani et al. · Heart Views, 2021', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8445133/', 'Cas 1, p. 134–135. Frissons, deux chocs, réponse du patient et disparition du tracé après ajustement des électrodes et réchauffement.', '10.4103/HEARTVIEWS.HEARTVIEWS_221_20'],
-      ['Zernikow et al. · JACC Case Reports, 2026', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13198136/', 'Figure 1 (tracé monocanal à domicile), Visual Summary et p. 2–4 (anatomie thoracique, dysfonction sévère du VG natif au suivi, FV documentée 20 jours plus tard et sortie).', '10.1016/j.jaccas.2026.107732'],
+      ['Zernikow et al. · JACC Case Reports, 2026', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13198136/', 'Figure 1 (tracé monocanal à domicile), Visual Summary & In-hospital Management (p. 2–4\u00A0: anatomie, dysfonction sévère du VG natif au suivi, FV documentée à J20 et sortie).', '10.1016/j.jaccas.2026.107732'],
       ['American Heart Association · BLS, 2025', 'https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support', 'Partie 7. Reconnaissance de l’arrêt cardiaque de l’adulte par les professionnels et RCP immédiate sans pouls certain en 10 secondes.', ''],
-      ['American Heart Association · ALS, 2025', 'https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support', 'Partie 9. Défibrillation rapide de la FV et choc non synchronisé immédiat devant une TV polymorphe soutenue.', '']
+      ['American Heart Association · ALS, 2025', 'https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support', 'Partie 9. Défibrillation rapide de la FV et choc non synchronisé immédiat devant une TV polymorphe soutenue.', ''],
+      ['Kligfield et al. · J Am Coll Cardiol, 2007', 'https://pubmed.ncbi.nlm.nih.gov/17349896/', 'Recommandation AHA/ACCF/HRS Partie I, p. 1109–1127 (PMID\u00A0: 17349896). Coupure haute >=150 Hz requise en ECG diagnostique adulte\u00A0; un filtre à 40 Hz atténue le tremblement mais déforme le QRS.', '10.1016/j.jacc.2007.01.024']
     ]
   }
 };
@@ -2562,21 +2666,26 @@ function renderCopy() {
   $('btn-art-label').textContent = c.btnArtifact;
   $('btn-oth-label').textContent = c.btnOther;
   $('skip-btn').textContent = c.skipBtn;
+  $('continue1-btn').textContent = c.continue1Btn;
   $('gate2-eye').textContent = c.gate2Eye;
   $('gate2-lock').textContent = c.gate2Lock;
   $('gate2-q').textContent = c.gate2Q;
-  $('btn2-split-label').textContent = c.btn2Split;
-  $('btn2-two-label').textContent = c.btn2Two;
-  $('btn2-art-label').textContent = c.btn2Art;
+  $('btn2-stops-label').textContent = c.btn2Stops;
+  $('btn2-fades-label').textContent = c.btn2Fades;
+  $('btn2-equal-label').textContent = c.btn2Equal;
   $('skip2-btn').textContent = c.skip2Btn;
+  $('continue2-btn').textContent = c.continue2Btn;
   $('rev-clue-eye').textContent = c.revClueEye;
   $('rev-clue-lead').innerHTML = c.revClueLead;
   $('schem-eye').textContent = c.schemEye;
   $('schem-note').textContent = c.schemNote;
   $('schem-title').textContent = c.schemTitle;
   $('schem-desc').textContent = c.schemDesc;
+  $('schem-t1').textContent = c.schemT1;
   $('schem-l1').textContent = c.schemL1;
   $('schem-s1').textContent = c.schemS1;
+  $('schem-gap').textContent = c.schemGap;
+  $('schem-t2').textContent = c.schemT2;
   $('schem-l2').textContent = c.schemL2;
   $('schem-s2').textContent = c.schemS2;
   $('schem-l3').textContent = c.schemL3;
@@ -2640,10 +2749,7 @@ function renderCopy() {
   $('share-line').textContent = c.shareLine;
   $('share-case').textContent = c.shareCase;
   $('alert-eyebrow').textContent = c.alertEyebrow;
-  $('alert-line').textContent = c.alertLine;
-  $('alert-email-lbl').textContent = c.alertEmailLbl;
-  $('alert-email').setAttribute('placeholder', c.alertPlaceholder);
-  $('alert-btn').textContent = c.alertBtn;
+  renderAlertControl(c);
   $('res-eyebrow').textContent = c.resEyebrow;
   $('res-all-btn').textContent = c.resAllBtn;
   $('res-1-link').textContent = c.res1Link;
@@ -2655,11 +2761,14 @@ function renderCopy() {
   $('cite-fmt-ama').textContent = c.citeFmtAma;
   $('cite-fmt-bibtex').textContent = c.citeFmtBibtex;
   $('cite-copy').textContent = c.citeCopy;
+  $('cite-note').textContent = c.citeNote;
   $('signoff-copy').textContent = c.signoffCopy;
   $('signoff-index').textContent = c.signoffIndex;
   $('signoff-index').setAttribute('href', c.signoffIndexHref);
   $('signoff-editorial').textContent = c.signoffEditorial;
+  $('signoff-editorial').setAttribute('href', c.signoffEditorialHref);
   $('signoff-errata').textContent = c.signoffErrata;
+  $('signoff-errata').setAttribute('href', c.signoffErrataHref);
   $('signoff-rss').textContent = c.signoffRss;
   $('copy-diag').textContent = c.copyDiag;
   $('foot-left').textContent = c.footLeft;
@@ -2673,6 +2782,39 @@ function renderCopy() {
   renderReaction();
   renderFocus();
   if ($('modal').open) showRefs();
+}
+
+function getButtondownAction(username) {
+  const norm = String(username || '').trim().toLowerCase();
+  if (!norm || PLACEHOLDER_USERNAMES.has(norm) || !/^[a-z0-9][a-z0-9_-]*$/i.test(norm)) {
+    return null;
+  }
+  return 'https://buttondown.com/api/emails/embed-subscribe/' + encodeURIComponent(norm);
+}
+
+function renderAlertControl(c) {
+  const wrap = $('alert-control-wrap');
+  const line = $('alert-line');
+  const action = getButtondownAction(BUTTONDOWN_USERNAME);
+  if (!wrap || !line) return;
+  if (action) {
+    line.textContent = c.alertLine;
+    const form = $('alert-form');
+    if (form) {
+      form.setAttribute('action', action);
+      const tag = form.querySelector('input[name="tag"]');
+      if (tag) tag.value = fr ? 'fr' : 'en';
+    }
+    const lbl = $('alert-email-lbl');
+    if (lbl) lbl.textContent = c.alertEmailLbl;
+    const input = $('alert-email');
+    if (input) input.setAttribute('placeholder', c.alertPlaceholder);
+    const btn = $('alert-btn');
+    if (btn) btn.textContent = c.alertBtn;
+  } else {
+    line.textContent = c.alertFallbackLine;
+    wrap.innerHTML = `<a class="alert-btn" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none" href="https://www.instagram.com/readimpossiblecase/" target="_blank" rel="noopener noreferrer">${c.alertFallbackBtn}</a>`;
+  }
 }
 
 function renderCitation() {
@@ -2695,6 +2837,7 @@ function renderReaction() {
   othBtn.disabled = locked1;
   $('skip-wrap').hidden = locked1;
   $('gate-lock').hidden = !(picked === 'artifact' || picked === 'other');
+  $('continue1-wrap').hidden = !(picked && !isOpen1);
 
   if (!picked) {
     el.hidden = true;
@@ -2705,18 +2848,19 @@ function renderReaction() {
   }
 
   const el2 = $('gate2-reaction');
-  const splitBtn = document.querySelector('[data-choice="single-split"]');
-  const twoBtn = document.querySelector('[data-choice="two-hearts"]');
-  const art2Btn = document.querySelector('[data-choice="lead-artifact"]');
+  const stopsBtn = document.querySelector('[data-choice="stops"]');
+  const fadesBtn = document.querySelector('[data-choice="fades"]');
+  const equalBtn = document.querySelector('[data-choice="equal"]');
   const locked2 = picked2 !== null;
-  splitBtn.setAttribute('aria-pressed', String(picked2 === 'single-split'));
-  twoBtn.setAttribute('aria-pressed', String(picked2 === 'two-hearts'));
-  art2Btn.setAttribute('aria-pressed', String(picked2 === 'lead-artifact'));
-  splitBtn.disabled = locked2;
-  twoBtn.disabled = locked2;
-  art2Btn.disabled = locked2;
+  stopsBtn.setAttribute('aria-pressed', String(picked2 === 'stops'));
+  fadesBtn.setAttribute('aria-pressed', String(picked2 === 'fades'));
+  equalBtn.setAttribute('aria-pressed', String(picked2 === 'equal'));
+  stopsBtn.disabled = locked2;
+  fadesBtn.disabled = locked2;
+  equalBtn.disabled = locked2;
   $('skip2-wrap').hidden = locked2;
-  $('gate2-lock').hidden = !(picked2 === 'single-split' || picked2 === 'two-hearts' || picked2 === 'lead-artifact');
+  $('gate2-lock').hidden = !(picked2 === 'stops' || picked2 === 'fades' || picked2 === 'equal');
+  $('continue2-wrap').hidden = !(picked2 && !isOpen2);
 
   if (!picked2) {
     el2.hidden = true;
@@ -2724,13 +2868,13 @@ function renderReaction() {
   } else {
     el2.hidden = false;
     el2.innerHTML =
-      picked2 === 'single-split' ? c.react2Split :
-      picked2 === 'two-hearts' ? c.react2Two :
-      picked2 === 'lead-artifact' ? c.react2Art :
+      picked2 === 'stops' ? c.react2Stops :
+      picked2 === 'fades' ? c.react2Fades :
+      picked2 === 'equal' ? c.react2Equal :
       c.react2Skip;
   }
 
-  $('foot-restart').hidden = !isOpen1;
+  $('foot-restart').hidden = !(picked !== null || isOpen1);
 }
 
 function renderFocus() {
@@ -2797,13 +2941,12 @@ function renderFocus() {
   }
 }
 
-function openReveal1(choice, scrollTarget) {
+function unlockStage1(scrollTarget) {
   const wasOpen = isOpen1;
-  picked = choice;
   isOpen1 = true;
   renderReaction();
   const rev = $('reveal-ecg');
-  rev.hidden = false;
+  rev.setAttribute('data-unlocked', 'true');
   if (!wasOpen) {
     rev.classList.remove('just-opened');
     void rev.offsetWidth;
@@ -2817,13 +2960,12 @@ function openReveal1(choice, scrollTarget) {
   updateBar();
 }
 
-function openReveal2(choice, scrollTarget) {
+function unlockStage2(scrollTarget) {
   const wasOpen = isOpen2;
-  picked2 = choice;
   isOpen2 = true;
   renderReaction();
   const rev = $('reveal-hearts');
-  rev.hidden = false;
+  rev.setAttribute('data-unlocked', 'true');
   if (!wasOpen) {
     rev.classList.remove('just-opened');
     void rev.offsetWidth;
@@ -2846,6 +2988,7 @@ function showRefs() {
       <button class="modal-close" data-act="close">${c.modalClose}</button>
     </div>
     <h2 id="modalTitle">${c.modalTitle}</h2>
+    ${!isOpen2 ? `<p class="modal-warn">${c.modalWarn}</p>` : ''}
     <p>${c.modalIntro}</p>
     ${c.refs.map(([name, url, desc, doi], i) => `
       <div class="ref">
@@ -2958,13 +3101,29 @@ document.addEventListener('click', e => {
   } else if (act === 'start') {
     $('patient-one').scrollIntoView({ behavior: 'smooth', block: 'start' });
   } else if (act === 'pick') {
-    if (picked === null) openReveal1(b.dataset.choice, false);
+    if (picked === null) {
+      picked = b.dataset.choice;
+      renderReaction();
+    }
+  } else if (act === 'continue1') {
+    unlockStage1(true);
   } else if (act === 'pick2') {
-    if (picked2 === null) openReveal2(b.dataset.choice, false);
+    if (picked2 === null) {
+      picked2 = b.dataset.choice;
+      renderReaction();
+    }
+  } else if (act === 'continue2') {
+    unlockStage2(true);
   } else if (act === 'skip') {
-    if (picked === null) openReveal1('skip', true);
+    if (picked === null) {
+      picked = 'skip';
+      unlockStage1(true);
+    }
   } else if (act === 'skip2') {
-    if (picked2 === null) openReveal2('skip', true);
+    if (picked2 === null) {
+      picked2 = 'skip';
+      unlockStage2(true);
+    }
   } else if (act === 'lead') {
     leadView = b.dataset.lead;
     renderFocus();
@@ -3041,8 +3200,8 @@ document.addEventListener('click', e => {
     document.querySelectorAll('details.clin-note, details.cite-box').forEach(d => {
       d.open = false;
     });
-    $('reveal-ecg').hidden = true;
-    $('reveal-hearts').hidden = true;
+    $('reveal-ecg').setAttribute('data-unlocked', 'false');
+    $('reveal-hearts').setAttribute('data-unlocked', 'false');
     $('reveal-ecg').classList.remove('just-opened');
     $('reveal-hearts').classList.remove('just-opened');
     renderReaction();
@@ -3069,8 +3228,8 @@ if (window.location.hash === '#chest-explorer') {
   isOpen2 = true;
   picked = 'skip';
   picked2 = 'skip';
-  $('reveal-ecg').hidden = false;
-  $('reveal-hearts').hidden = false;
+  $('reveal-ecg').setAttribute('data-unlocked', 'true');
+  $('reveal-hearts').setAttribute('data-unlocked', 'true');
   renderReaction();
   requestAnimationFrame(() => {
     $('chest-explorer').scrollIntoView({ behavior: 'auto', block: 'start' });
@@ -3082,3 +3241,4 @@ if (window.location.hash === '#chest-explorer') {
 </script>
 </body>
 </html>
+<!-- sync-checksum:56a8a2b8adecc09285b11f2609c6ee2642fc4637ea9ef75165136bccb0514e39 -->

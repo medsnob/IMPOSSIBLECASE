@@ -1,29 +1,22 @@
 ---
 import Analytics from '@vercel/analytics/astro';
-import { getPublishedIssues } from '@/data/issues';
+import { formatPrimaryCaseCitations, getPublishedIssues } from '@/data/issues';
+import { AUTHOR, CONTACT_EMAIL, INSTAGRAM_URL, PUBLISHER, SITE_ORIGIN } from '@/data/site';
 
 const publishedIssues = getPublishedIssues();
 const latestIssue = publishedIssues[0];
 
-const siteUrl = 'https://www.readimpossiblecase.com';
+const siteUrl = SITE_ORIGIN;
 const canonicalUrl = `${siteUrl}/editorial/`;
+const frCanonicalUrl = `${siteUrl}/fr/editorial/`;
 const ogImageUrl = `${siteUrl}/images/og-wide-awake.jpg`;
 const pageTitle = 'Editorial & Authorship — The Impossible Case';
 const pageDescription =
   'Interactive medical stories adapted from peer-reviewed case reports — editorial method, primary-source verification, authorship, and corrections.';
 
-const latestSourcesCitation = latestIssue
-  ? latestIssue.en.primarySources
-      .map(
-        (s) =>
-          `${s.journal} (${s.year})${s.doi ? `, DOI: ${s.doi}` : ''}`
-      )
-      .join('; ')
-  : '';
-
 const copyableCitation = latestIssue
-  ? `Hamadi M. "${latestIssue.en.title}." The Impossible Case, Issue ${latestIssue.number} (${latestIssue.publishedAt}). Adapted from: ${latestSourcesCitation}. ${siteUrl}${latestIssue.url}`
-  : `The Impossible Case. ${siteUrl}/`;
+  ? formatPrimaryCaseCitations(latestIssue).plain
+  : `${PUBLISHER.name}. ${siteUrl}/`;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -35,10 +28,27 @@ const jsonLd = {
       description: pageDescription,
       url: canonicalUrl,
       inLanguage: 'en',
+      author: {
+        '@type': 'Person',
+        name: AUTHOR.name,
+        affiliation: {
+          '@type': 'EducationalOrganization',
+          name: AUTHOR.affiliationShortEn,
+        },
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: PUBLISHER.name,
+        url: PUBLISHER.url,
+        logo: {
+          '@type': 'ImageObject',
+          url: PUBLISHER.logo,
+        },
+      },
       isPartOf: {
         '@type': 'WebSite',
         '@id': `${siteUrl}/#website`,
-        name: 'The Impossible Case',
+        name: PUBLISHER.name,
         url: `${siteUrl}/`,
       },
     },
@@ -75,6 +85,9 @@ const jsonLd = {
     <link rel="apple-touch-icon" href="/IC_Obsidian.png" />
     <meta name="description" content={pageDescription} />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={canonicalUrl} />
+    <link rel="alternate" hreflang="fr" href={frCanonicalUrl} />
+    <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
     <link
       rel="alternate"
       type="application/rss+xml"
@@ -606,10 +619,10 @@ const jsonLd = {
 
         <nav aria-label="Primary">
           <a class="nav-link" href="/#issues">Issues</a>
-          <a class="nav-link" href="/fr/" hreflang="fr" aria-label="Version française">FR</a>
+          <a class="nav-link" href="/fr/editorial/" hreflang="fr" aria-label="Version française">FR</a>
           <a
             class="nav-link nav-social"
-            href="https://www.instagram.com/readimpossiblecase/"
+            href={INSTAGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="The Impossible Case on Instagram"
@@ -666,7 +679,10 @@ const jsonLd = {
               <a class="policy-link" href="/errata/#provenance">Sources &amp; Provenance Ledger</a>.
             </p>
             <p>
-              <strong>Author:</strong> Written and researched by <strong>Mohamed Hamadi</strong> — Medical student, Faculty of Medicine, Pharmacy and Dentistry of Fès (FMPDF), Morocco. Independent physician reviewers will be credited by name only when they participate in reviewing a given issue.
+              <strong>Author:</strong> Written and researched by <strong>{AUTHOR.name}</strong> — {AUTHOR.affiliationEn}.
+            </p>
+            <p>
+              <strong>Publisher:</strong> Published independently by <strong>{PUBLISHER.name}</strong>. External clinicians are listed by name only when they formally review an issue.
             </p>
           </div>
           <ul class="policy-list">
@@ -677,6 +693,10 @@ const jsonLd = {
             <li class="policy-item">
               <span class="policy-tag">Original Diagrams</span>
               Interactive conceptual rhythm and chest schematics constructed to visualize spatial relationships described in the primary literature.
+            </li>
+            <li class="policy-item">
+              <span class="policy-tag">AI-Assisted Tooling</span>
+              Software engineering and translation drafting assistance may involve AI tools; every clinical claim, citation, timeline, and final editorial judgment is verified and approved directly by the human author.
             </li>
             <li class="policy-item">
               <span class="policy-tag">Educational Scope</span>
@@ -691,8 +711,8 @@ const jsonLd = {
           <div class="policy-copy">
             <p>
               If you spot a clinical ambiguity, timeline discrepancy, or broken citation, write to{' '}
-              <a class="policy-link" href="mailto:hello@readimpossiblecase.com">
-                hello@readimpossiblecase.com
+              <a class="policy-link" href={`mailto:${CONTACT_EMAIL}`}>
+                {CONTACT_EMAIL}
               </a>
               . Substantive updates are logged openly on the{' '}
               <a class="policy-link" href="/errata/">Public Errata Log</a>{' '}
@@ -703,17 +723,18 @@ const jsonLd = {
 
           <div class="cite-box">
             <div class="cite-head">
-              <span class="cite-label">Suggested Issue Citation</span>
+              <span class="cite-label">Cite the Original Cases</span>
               <button
                 type="button"
                 class="cite-copy"
                 id="copy-citation-btn"
                 aria-live="polite"
               >
-                Copy citation
+                Copy citations
               </button>
             </div>
             <pre class="cite-code" id="citation-text">{copyableCitation}</pre>
+            <p class="cite-label">For academic or clinical work, cite the original peer-reviewed case reports above.</p>
           </div>
         </article>
       </section>
@@ -733,7 +754,7 @@ const jsonLd = {
               await navigator.clipboard.writeText(text);
               btn.textContent = 'Copied ✓';
               window.setTimeout(() => {
-                btn.textContent = 'Copy citation';
+                btn.textContent = 'Copy citations';
               }, 2000);
               return;
             } catch {
@@ -747,7 +768,7 @@ const jsonLd = {
           selection?.addRange(range);
           btn.textContent = 'Selected';
           window.setTimeout(() => {
-            btn.textContent = 'Copy citation';
+            btn.textContent = 'Copy citations';
           }, 2000);
         });
       })();

@@ -263,10 +263,8 @@ function verifyAllHtmlMetadataAndLandmarks(htmlFiles) {
       }
     }
 
-    const expectedLang =
-      relSource === 'dist/fr/index.html' || relSource === 'dist/fr/wide-awake/index.html'
-        ? 'fr'
-        : 'en';
+    const normalizedRel = relSource.replaceAll(path.sep, '/');
+    const expectedLang = normalizedRel.startsWith('dist/fr/') ? 'fr' : 'en';
     const htmlLangMatch = html.match(/<html\b[^>]*\blang=["']([^"']+)["']/i);
     if (!htmlLangMatch || htmlLangMatch[1].toLowerCase() !== expectedLang) {
       throw new Error(
@@ -287,9 +285,13 @@ function verifyCanonicalAndAssets() {
     { file: 'dist/index.html', canonical: `${SITE_ORIGIN}/` },
     { file: 'dist/fr/index.html', canonical: `${SITE_ORIGIN}/fr/` },
     { file: 'dist/errata/index.html', canonical: `${SITE_ORIGIN}/errata/` },
+    { file: 'dist/fr/errata/index.html', canonical: `${SITE_ORIGIN}/fr/errata/` },
     { file: 'dist/editorial/index.html', canonical: `${SITE_ORIGIN}/editorial/` },
+    { file: 'dist/fr/editorial/index.html', canonical: `${SITE_ORIGIN}/fr/editorial/` },
     { file: 'dist/wide-awake/index.html', canonical: `${SITE_ORIGIN}/wide-awake/` },
     { file: 'dist/fr/wide-awake/index.html', canonical: `${SITE_ORIGIN}/fr/wide-awake/` },
+    { file: 'dist/bullet-with-no-exit/index.html', canonical: `${SITE_ORIGIN}/bullet-with-no-exit/` },
+    { file: 'dist/fr/la-balle-sans-sortie/index.html', canonical: `${SITE_ORIGIN}/fr/la-balle-sans-sortie/` },
   ];
 
   const assetRefPattern = /\/(?:images\/[A-Za-z0-9._-]+|fonts\/[A-Za-z0-9._-]+|IC_Obsidian\.png)/g;
@@ -335,11 +337,17 @@ function verifyCanonicalAndAssets() {
     }
   }
 
-  // Verify scholarly citation_* meta tags on EN and FR Issue 001
-  for (const issueFile of ['dist/wide-awake/index.html', 'dist/fr/wide-awake/index.html']) {
+  // Verify scholarly citation_* meta tags on EN and FR Issue 001 & Issue 002
+  for (const issueFile of [
+    'dist/wide-awake/index.html',
+    'dist/fr/wide-awake/index.html',
+    'dist/bullet-with-no-exit/index.html',
+    'dist/fr/la-balle-sans-sortie/index.html',
+  ]) {
     const wideAwakeHtml = fs.readFileSync(path.join(rootDir, issueFile), 'utf8');
     for (const citationMeta of [
       'citation_title',
+      'citation_author',
       'citation_publication_date',
       'citation_language',
       'citation_public_url',
@@ -481,6 +489,30 @@ function verifyHreflangLinks(htmlFiles) {
         ['en', `${SITE_ORIGIN}/wide-awake/`],
         ['fr', `${SITE_ORIGIN}/fr/wide-awake/`],
         ['x-default', `${SITE_ORIGIN}/wide-awake/`],
+      ],
+    },
+    {
+      files: ['dist/bullet-with-no-exit/index.html', 'dist/fr/la-balle-sans-sortie/index.html'],
+      expected: [
+        ['en', `${SITE_ORIGIN}/bullet-with-no-exit/`],
+        ['fr', `${SITE_ORIGIN}/fr/la-balle-sans-sortie/`],
+        ['x-default', `${SITE_ORIGIN}/bullet-with-no-exit/`],
+      ],
+    },
+    {
+      files: ['dist/editorial/index.html', 'dist/fr/editorial/index.html'],
+      expected: [
+        ['en', `${SITE_ORIGIN}/editorial/`],
+        ['fr', `${SITE_ORIGIN}/fr/editorial/`],
+        ['x-default', `${SITE_ORIGIN}/editorial/`],
+      ],
+    },
+    {
+      files: ['dist/errata/index.html', 'dist/fr/errata/index.html'],
+      expected: [
+        ['en', `${SITE_ORIGIN}/errata/`],
+        ['fr', `${SITE_ORIGIN}/fr/errata/`],
+        ['x-default', `${SITE_ORIGIN}/errata/`],
       ],
     },
   ];
@@ -674,7 +706,13 @@ function verifyFrenchNbsp(publishedIssues) {
     }
   }
 
-  for (const frRel of ['dist/fr/index.html', 'dist/fr/wide-awake/index.html']) {
+  for (const frRel of [
+    'dist/fr/index.html',
+    'dist/fr/wide-awake/index.html',
+    'dist/fr/la-balle-sans-sortie/index.html',
+    'dist/fr/editorial/index.html',
+    'dist/fr/errata/index.html',
+  ]) {
     const frHtml = fs.readFileSync(path.join(rootDir, frRel), 'utf8')
       .replace(/<head[\s\S]*?<\/head>/i, ' ')
       .replace(/<script[\s\S]*?<\/script>/gi, ' ')
@@ -685,16 +723,21 @@ function verifyFrenchNbsp(publishedIssues) {
     }
   }
 
-  const waHtml = fs.readFileSync(path.join(distDir, 'wide-awake', 'index.html'), 'utf8');
-  const frCopyMatch = waHtml.match(/\n\s*fr:\s*\{([\s\S]*?)\n\s*\}\s*\n\};/);
-  if (!frCopyMatch) {
-    throw new Error('Could not locate COPY.fr block inside dist/wide-awake/index.html.');
-  }
-  checkedBlocks += 1;
-  const frLiterals = [...frCopyMatch[1].matchAll(/'((?:\\.|[^'])*)'/g)].map((m) => m[1]);
-  for (const lit of frLiterals) {
-    for (const hit of findPlainFrenchPunctuation(lit)) {
-      violations.push(`dist/wide-awake/index.html (COPY.fr): "${hit}"`);
+  for (const [label, relPath] of [
+    ['dist/wide-awake/index.html (COPY.fr)', 'wide-awake/index.html'],
+    ['dist/bullet-with-no-exit/index.html (DATA.fr)', 'bullet-with-no-exit/index.html'],
+  ]) {
+    const issueHtml = fs.readFileSync(path.join(distDir, relPath), 'utf8');
+    const frCopyMatch = issueHtml.match(/\n\s*fr:\s*\{([\s\S]*?)\n\s*\}\s*\n\};/);
+    if (!frCopyMatch) {
+      throw new Error(`Could not locate fr: block inside dist/${relPath}.`);
+    }
+    checkedBlocks += 1;
+    const frLiterals = [...frCopyMatch[1].matchAll(/'((?:\\.|[^'])*)'/g)].map((m) => m[1]);
+    for (const lit of frLiterals) {
+      for (const hit of findPlainFrenchPunctuation(lit)) {
+        violations.push(`${label}: "${hit}"`);
+      }
     }
   }
 
@@ -707,14 +750,64 @@ function verifyFrenchNbsp(publishedIssues) {
   return checkedBlocks;
 }
 
+function verifyIssue002NoEarlySpoilers() {
+  const spoilerTerms = [
+    'right atrium',
+    'oreillette droite',
+    'inside his heart',
+    'dans son cœur',
+    'traversed the heart',
+    'monday',
+    'lundi',
+    'pulmonary embolism',
+    'embolie pulmonaire',
+    'piggyback',
+  ];
+
+  const checkRegion = (label, text) => {
+    const lower = text.toLowerCase();
+    for (const term of spoilerTerms) {
+      if (lower.includes(term)) {
+        throw new Error(`Issue 002 early spoiler "${term}" leaked in ${label}.`);
+      }
+    }
+  };
+
+  for (const rel of [
+    'dist/bullet-with-no-exit/index.html',
+    'dist/fr/la-balle-sans-sortie/index.html',
+  ]) {
+    const html = fs.readFileSync(path.join(rootDir, rel), 'utf8');
+    const headMatch = html.match(/<head>([\s\S]*?)<\/head>/i);
+    if (headMatch) checkRegion(`${rel} <head>`, headMatch[1]);
+    const mainMatch = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+    if (mainMatch) checkRegion(`${rel} cover <main>`, mainMatch[1]);
+  }
+
+  for (const homeRel of ['dist/index.html', 'dist/fr/index.html']) {
+    const html = fs.readFileSync(path.join(rootDir, homeRel), 'utf8');
+    const cardMatch = html.match(
+      /<a\s+class=["']issue-card["'][^>]*href=["']\/(?:fr\/la-balle-sans-sortie|bullet-with-no-exit)\/["'][\s\S]*?<\/a>/i
+    );
+    if (!cardMatch) {
+      throw new Error(`${homeRel} is missing the Issue 002 homepage card.`);
+    }
+    checkRegion(`${homeRel} Issue 002 card`, cardMatch[0]);
+  }
+}
+
 function verifySocialMetadata() {
   const socialPages = [
     'dist/index.html',
     'dist/fr/index.html',
     'dist/errata/index.html',
+    'dist/fr/errata/index.html',
     'dist/editorial/index.html',
+    'dist/fr/editorial/index.html',
     'dist/wide-awake/index.html',
     'dist/fr/wide-awake/index.html',
+    'dist/bullet-with-no-exit/index.html',
+    'dist/fr/la-balle-sans-sortie/index.html',
   ];
   const requiredProps = ['og:title', 'og:description', 'og:image', 'og:url', 'og:locale'];
   const requiredNames = ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image'];
@@ -860,18 +953,25 @@ async function main() {
   const anchorCount = verifyFragmentAnchors(htmlFiles);
   const socialPageCount = verifySocialMetadata();
   const frNbspBlocks = verifyFrenchNbsp(publishedIssues);
+  verifyIssue002NoEarlySpoilers();
   verifyNoStrayConsoleLogs(htmlFiles);
 
   const jsonLdPattern = /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
   const breadcrumbRequired = new Set([
     'dist/wide-awake/index.html',
     'dist/fr/wide-awake/index.html',
+    'dist/bullet-with-no-exit/index.html',
+    'dist/fr/la-balle-sans-sortie/index.html',
     'dist/errata/index.html',
+    'dist/fr/errata/index.html',
     'dist/editorial/index.html',
+    'dist/fr/editorial/index.html',
   ]);
   const articleRequired = new Set([
     'dist/wide-awake/index.html',
     'dist/fr/wide-awake/index.html',
+    'dist/bullet-with-no-exit/index.html',
+    'dist/fr/la-balle-sans-sortie/index.html',
   ]);
   let jsonLdCount = 0;
 

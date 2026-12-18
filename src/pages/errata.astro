@@ -6,6 +6,7 @@ const publishedIssues = getPublishedIssues();
 
 const siteUrl = 'https://www.readimpossiblecase.com';
 const canonicalUrl = `${siteUrl}/errata/`;
+const frCanonicalUrl = `${siteUrl}/fr/errata/`;
 const ogImageUrl = `${siteUrl}/images/og-wide-awake.jpg`;
 const errataTitle = 'Errata — The Impossible Case';
 const errataDescription =
@@ -61,6 +62,9 @@ const jsonLd = {
     <link rel="apple-touch-icon" href="/IC_Obsidian.png" />
     <meta name="description" content={errataDescription} />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={canonicalUrl} />
+    <link rel="alternate" hreflang="fr" href={frCanonicalUrl} />
+    <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
     <link
       rel="alternate"
       type="application/rss+xml"
@@ -715,7 +719,7 @@ const jsonLd = {
 
         <nav aria-label="Primary">
           <a class="nav-link" href="/#issues">Issues</a>
-          <a class="nav-link" href="/fr/" hreflang="fr" aria-label="Version française">FR</a>
+          <a class="nav-link" href="/fr/errata/" hreflang="fr" aria-label="Version française">FR</a>
           <a
             class="nav-link nav-social"
             href="https://www.instagram.com/readimpossiblecase/"

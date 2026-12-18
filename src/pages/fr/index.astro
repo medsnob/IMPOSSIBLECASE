@@ -1,5 +1,8 @@
 ---
 import Analytics from '@vercel/analytics/astro';
+import { getButtondownAction, INSTAGRAM_URL } from '@/data/site';
+
+const buttondownAction = getButtondownAction();
 
 const siteUrl = 'https://www.readimpossiblecase.com';
 const canonicalUrl = `${siteUrl}/fr/`;
@@ -33,6 +36,12 @@ const jsonLd = {
           {
             '@type': 'ListItem',
             position: 1,
+            url: `${siteUrl}/fr/la-balle-sans-sortie/`,
+            name: 'Numéro 002\u00A0: La balle sans sortie',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
             url: `${siteUrl}/fr/wide-awake/`,
             name: 'Numéro 001\u00A0: Les yeux ouverts',
           },
@@ -270,6 +279,9 @@ const jsonLd = {
         margin: 0 auto;
         padding: clamp(22px, 3.6vh, 36px) 0 clamp(32px, 4.5vh, 48px);
         scroll-margin-top: 84px;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(20px, 3vh, 28px);
       }
 
       .issue-card {
@@ -355,6 +367,15 @@ const jsonLd = {
         height: 100%;
         object-fit: cover;
         filter: contrast(1.04);
+      }
+
+      .issue-art--svg {
+        aspect-ratio: 312 / 214;
+      }
+
+      .issue-art--svg img {
+        object-fit: contain;
+        filter: none;
       }
 
       /* Forthcoming list */
@@ -708,12 +729,33 @@ const jsonLd = {
       </div>
 
       <section class="issues-wrap" id="issues" aria-label="Numéros">
-        <a class="issue-card" href="/fr/wide-awake/">
+        <a class="issue-card" href="/fr/la-balle-sans-sortie/">
+          <div>
+            <div class="issue-eyebrow">Numéro 002</div>
+            <h1 class="issue-title">
+              La balle sans sortie.
+            </h1>
+            <p class="issue-dek">
+              Une balle l’a touché dans le dos sans ressortir. Le drain évacue 400 mL de sang, mais la radio du thorax est vide. Où la chercheriez-vous&nbsp;?
+            </p>
+            <span class="issue-cta">Lire l’histoire → · 3 min</span>
+          </div>
+          <div class="issue-art issue-art--svg">
+            <img
+              src="/images/bullet-with-no-exit-cover.svg"
+              width="936"
+              height="642"
+              alt="Schéma anatomique du thorax sans projectile visible."
+            />
+          </div>
+        </a>
+
+        <a class="issue-card" href="/fr/wide-awake/#patient-one">
           <div>
             <div class="issue-eyebrow">Numéro 001</div>
-            <h1 class="issue-title">
+            <h2 class="issue-title">
               Les yeux ouverts.
-            </h1>
+            </h2>
             <p class="issue-dek">
               Deux moniteurs évoquaient une fibrillation ventriculaire. Les deux patients étaient éveillés. Feriez-vous deux fois le même choix&nbsp;?
             </p>
@@ -733,30 +775,46 @@ const jsonLd = {
       <section class="alert-wrap" id="release-alert" aria-labelledby="alert-eyebrow">
         <div class="alert-card">
           <div class="alert-copy">
-            <div class="alert-eyebrow" id="alert-eyebrow">Numéro 002</div>
-            <p>Un seul e-mail à la sortie du Numéro 002. Zéro newsletter hebdomadaire.</p>
+            <div class="alert-eyebrow" id="alert-eyebrow">Prochain numéro</div>
+            <p>
+              {buttondownAction
+                ? 'Un seul e-mail à la sortie du prochain numéro. Zéro newsletter hebdomadaire.'
+                : 'Les nouveaux numéros sont annoncés en priorité sur Instagram.'}
+            </p>
           </div>
-          <form
-            class="alert-form"
-            id="alert-form"
-            action="https://buttondown.com/api/emails/embed-subscribe/impossiblecase"
-            method="post"
-            target="_blank"
-          >
-            <label class="sr-only" for="alert-email">Adresse e-mail</label>
-            <input type="hidden" name="embed" value="1" />
-            <input type="hidden" name="tag" value="fr" />
-            <input
-              class="alert-input"
-              id="alert-email"
-              name="email"
-              type="email"
-              autocomplete="email"
-              required
-              placeholder="vous@chu.fr"
-            />
-            <button class="alert-btn" type="submit" id="alert-btn">Me prévenir</button>
-          </form>
+          {buttondownAction ? (
+            <form
+              class="alert-form"
+              id="alert-form"
+              action={buttondownAction}
+              method="post"
+              target="_blank"
+            >
+              <label class="sr-only" for="alert-email">Adresse e-mail</label>
+              <input type="hidden" name="embed" value="1" />
+              <input type="hidden" name="tag" value="fr" />
+              <input
+                class="alert-input"
+                id="alert-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+                placeholder="vous@chu.fr"
+              />
+              <button class="alert-btn" type="submit" id="alert-btn">Me prévenir</button>
+            </form>
+          ) : (
+            <a
+              class="alert-btn"
+              style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none"
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Suivre @readimpossiblecase ↗
+            </a>
+          )}
         </div>
       </section>
     </main>
@@ -768,7 +826,8 @@ const jsonLd = {
       </div>
       <div class="foot-links">
         <a class="foot-link" href="/fr/#issues">Numéros</a>
-        <a class="foot-link" href="/fr/wide-awake/">Numéro 001</a>
+        <a class="foot-link" href="/fr/editorial/">Éditorial</a>
+        <a class="foot-link" href="/fr/errata/">Errata</a>
         <a class="foot-link" href="/rss.xml">RSS</a>
         <a class="foot-link" href="/" hreflang="en">EN</a>
         <a

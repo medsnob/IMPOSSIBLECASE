@@ -1,5 +1,8 @@
 ---
 import Analytics from '@vercel/analytics/astro';
+import { getButtondownAction, INSTAGRAM_URL } from '@/data/site';
+
+const buttondownAction = getButtondownAction();
 
 const siteUrl = 'https://www.readimpossiblecase.com';
 const canonicalUrl = `${siteUrl}/`;
@@ -33,6 +36,12 @@ const jsonLd = {
           {
             '@type': 'ListItem',
             position: 1,
+            url: `${siteUrl}/bullet-with-no-exit/`,
+            name: 'Issue 002: The Bullet With No Exit',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
             url: `${siteUrl}/wide-awake/`,
             name: 'Issue 001: Wide Awake',
           },
@@ -270,6 +279,9 @@ const jsonLd = {
         margin: 0 auto;
         padding: clamp(22px, 3.6vh, 36px) 0 clamp(32px, 4.5vh, 48px);
         scroll-margin-top: 84px;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(20px, 3vh, 28px);
       }
 
       .issue-card {
@@ -355,6 +367,15 @@ const jsonLd = {
         height: 100%;
         object-fit: cover;
         filter: contrast(1.04);
+      }
+
+      .issue-art--svg {
+        aspect-ratio: 312 / 214;
+      }
+
+      .issue-art--svg img {
+        object-fit: contain;
+        filter: none;
       }
 
       /* Forthcoming list */
@@ -708,12 +729,33 @@ const jsonLd = {
       </div>
 
       <section class="issues-wrap" id="issues" aria-label="Issues">
-        <a class="issue-card" href="/wide-awake/">
+        <a class="issue-card" href="/bullet-with-no-exit/">
+          <div>
+            <div class="issue-eyebrow">Issue 002</div>
+            <h1 class="issue-title">
+              The bullet with no exit.
+            </h1>
+            <p class="issue-dek">
+              A bullet hit his back and never came out. A chest tube drains 400 mL of blood, yet the chest X-ray is empty. Where would you look next?
+            </p>
+            <span class="issue-cta">Read the story → · 3 min</span>
+          </div>
+          <div class="issue-art issue-art--svg">
+            <img
+              src="/images/bullet-with-no-exit-cover.svg"
+              width="936"
+              height="642"
+              alt="Anatomical schematic of the chest with no visible bullet."
+            />
+          </div>
+        </a>
+
+        <a class="issue-card" href="/wide-awake/#patient-one">
           <div>
             <div class="issue-eyebrow">Issue 001</div>
-            <h1 class="issue-title">
+            <h2 class="issue-title">
               Wide awake.
-            </h1>
+            </h2>
             <p class="issue-dek">
               Two monitors suggested ventricular fibrillation. Both patients were awake. Would you make the same call twice?
             </p>
@@ -733,30 +775,46 @@ const jsonLd = {
       <section class="alert-wrap" id="release-alert" aria-labelledby="alert-eyebrow">
         <div class="alert-card">
           <div class="alert-copy">
-            <div class="alert-eyebrow" id="alert-eyebrow">Issue 002</div>
-            <p>One email when Issue 002 drops. No weekly digests, no noise.</p>
+            <div class="alert-eyebrow" id="alert-eyebrow">Next issue</div>
+            <p>
+              {buttondownAction
+                ? 'One email when the next issue drops. No weekly digests, no noise.'
+                : 'New issues are announced first on Instagram. No spam, no noise.'}
+            </p>
           </div>
-          <form
-            class="alert-form"
-            id="alert-form"
-            action="https://buttondown.com/api/emails/embed-subscribe/impossiblecase"
-            method="post"
-            target="_blank"
-          >
-            <label class="sr-only" for="alert-email">Email address</label>
-            <input type="hidden" name="embed" value="1" />
-            <input type="hidden" name="tag" value="en" />
-            <input
-              class="alert-input"
-              id="alert-email"
-              name="email"
-              type="email"
-              autocomplete="email"
-              required
-              placeholder="you@hospital.org"
-            />
-            <button class="alert-btn" type="submit" id="alert-btn">Notify me</button>
-          </form>
+          {buttondownAction ? (
+            <form
+              class="alert-form"
+              id="alert-form"
+              action={buttondownAction}
+              method="post"
+              target="_blank"
+            >
+              <label class="sr-only" for="alert-email">Email address</label>
+              <input type="hidden" name="embed" value="1" />
+              <input type="hidden" name="tag" value="en" />
+              <input
+                class="alert-input"
+                id="alert-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+                placeholder="you@hospital.org"
+              />
+              <button class="alert-btn" type="submit" id="alert-btn">Notify me</button>
+            </form>
+          ) : (
+            <a
+              class="alert-btn"
+              style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none"
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Follow @readimpossiblecase ↗
+            </a>
+          )}
         </div>
       </section>
     </main>

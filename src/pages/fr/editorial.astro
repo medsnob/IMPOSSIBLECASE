@@ -1,0 +1,797 @@
+---
+import Analytics from '@vercel/analytics/astro';
+import { formatPrimaryCaseCitations, getPublishedIssues } from '@/data/issues';
+import { AUTHOR, CONTACT_EMAIL, INSTAGRAM_URL, PUBLISHER, SITE_ORIGIN } from '@/data/site';
+
+const publishedIssues = getPublishedIssues();
+const latestIssue = publishedIssues[0];
+
+const siteUrl = SITE_ORIGIN;
+const canonicalUrl = `${siteUrl}/fr/editorial/`;
+const enCanonicalUrl = `${siteUrl}/editorial/`;
+const ogImageUrl = `${siteUrl}/images/og-wide-awake-fr.jpg`;
+const pageTitle = 'Charte éditoriale & auteur — The Impossible Case';
+const pageDescription =
+  'Récits médicaux interactifs adaptés de cas publiés dans des revues à comité de lecture — méthode éditoriale, vérification sur sources primaires, auteur et corrections.';
+
+const copyableCitation = latestIssue
+  ? formatPrimaryCaseCitations(latestIssue).plain
+  : `${PUBLISHER.name}. ${siteUrl}/fr/`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      name: pageTitle,
+      description: pageDescription,
+      url: canonicalUrl,
+      inLanguage: 'fr',
+      author: {
+        '@type': 'Person',
+        name: AUTHOR.name,
+        affiliation: {
+          '@type': 'EducationalOrganization',
+          name: AUTHOR.affiliationShortFr,
+        },
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: PUBLISHER.name,
+        url: PUBLISHER.url,
+        logo: {
+          '@type': 'ImageObject',
+          url: PUBLISHER.logo,
+        },
+      },
+      isPartOf: {
+        '@type': 'WebSite',
+        '@id': `${siteUrl}/#website`,
+        name: PUBLISHER.name,
+        url: `${siteUrl}/`,
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Accueil',
+          item: `${siteUrl}/fr/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Charte éditoriale',
+          item: canonicalUrl,
+        },
+      ],
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>{pageTitle}</title>
+    <link rel="icon" type="image/png" href="/IC_Obsidian.png" />
+    <link rel="apple-touch-icon" href="/IC_Obsidian.png" />
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={enCanonicalUrl} />
+    <link rel="alternate" hreflang="fr" href={canonicalUrl} />
+    <link rel="alternate" hreflang="x-default" href={enCanonicalUrl} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="The Impossible Case RSS"
+      href={`${siteUrl}/rss.xml`}
+    />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="The Impossible Case" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <style>
+      @font-face {
+        font-family: Bod;
+        font-weight: 400;
+        font-display: swap;
+        src: url(/fonts/bodoni-moda-400.ttf) format('truetype');
+      }
+      @font-face {
+        font-family: Bod;
+        font-weight: 700;
+        font-display: swap;
+        src: url(/fonts/bodoni-moda-700.ttf) format('truetype');
+      }
+      @font-face {
+        font-family: DM;
+        font-weight: 400;
+        font-display: swap;
+        src: url(/fonts/dm-sans-400.ttf) format('truetype');
+      }
+      @font-face {
+        font-family: DM;
+        font-weight: 700;
+        font-display: swap;
+        src: url(/fonts/dm-sans-700.ttf) format('truetype');
+      }
+
+      :root {
+        --coal: #111214;
+        --surface: #18191d;
+        --tan: #f5f3ee;
+        --ink: #eae7e0;
+        --body: #c8c5bd;
+        --hint: #a9a69f;
+        --dim: #99968f;
+        --orange: #ff821f;
+        --orange-soft: #ffa052;
+        --rule: #2c2d33;
+        --rule-strong: #474850;
+        --serif: Bod, Georgia, serif;
+        --sans: DM, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+        --mono: 'SFMono-Regular', ui-monospace, Consolas, 'Liberation Mono', monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        background: var(--coal);
+        color: var(--ink);
+        font: 500 18px/1.42 var(--sans);
+        font-variant-numeric: tabular-nums;
+        text-align: left;
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        background: var(--coal);
+        color: var(--ink);
+        font-weight: 500;
+        overflow-x: hidden;
+      }
+
+      ::selection {
+        background: var(--orange);
+        color: #120b05;
+      }
+
+      a {
+        color: inherit;
+        text-decoration-color: var(--rule-strong);
+        text-underline-offset: 4px;
+      }
+
+      a:focus-visible {
+        outline: 2px solid var(--orange);
+        outline-offset: 4px;
+        border-radius: 2px;
+      }
+
+      p,
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+      }
+
+      h1,
+      h2 {
+        font-family: var(--serif);
+        color: var(--tan);
+        font-weight: 700;
+        text-wrap: balance;
+      }
+
+      /* Header */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(17, 18, 20, 0.9);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .header-inner {
+        width: min(1180px, 90%);
+        margin: 0 auto;
+        min-height: 68px;
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font: 700 clamp(17px, 1.5vw, 20px)/1.1 var(--sans);
+        letter-spacing: -0.02em;
+        color: var(--tan);
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .brand svg {
+        width: 24px;
+        height: auto;
+        flex: none;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: nowrap;
+        flex-shrink: 0;
+      }
+
+      .nav-link {
+        font: 500 14px/1.2 var(--sans);
+        color: var(--hint);
+        text-decoration: none;
+        padding: 8px 0;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 0.15s;
+      }
+
+      .nav-link:hover {
+        color: var(--orange);
+      }
+
+      main {
+        flex: 1;
+      }
+
+      /* Masthead */
+      .masthead {
+        width: min(1180px, 90%);
+        margin: 0 auto;
+        padding: clamp(54px, 9vh, 96px) 0 clamp(44px, 7vh, 72px);
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .kicker {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font: 500 14px/1.4 var(--mono);
+        letter-spacing: 0.03em;
+        color: var(--hint);
+      }
+
+      .kicker i {
+        display: inline-block;
+        width: 34px;
+        height: 1px;
+        background: var(--rule-strong);
+      }
+
+      h1.title {
+        font-size: clamp(44px, 6vw, 84px);
+        line-height: 0.98;
+        letter-spacing: -0.05em;
+        margin: 18px 0 22px -0.03em;
+      }
+
+      .dek {
+        font-size: clamp(18px, 1.4vw, 21px);
+        line-height: 1.42;
+        font-weight: 500;
+        color: var(--body);
+        max-width: 62ch;
+        text-align: left;
+        text-wrap: pretty;
+      }
+
+      /* Governance Sections */
+      .policy-wrap {
+        width: min(1180px, 90%);
+        margin: 0 auto;
+        padding: clamp(44px, 7vh, 72px) 0 clamp(64px, 9vh, 96px);
+        display: grid;
+        gap: 24px;
+      }
+
+      .policy-card {
+        background: var(--surface);
+        border: 1px solid var(--rule-strong);
+        border-top: 2px solid var(--tan);
+        border-radius: 4px;
+        padding: clamp(24px, 3.2vw, 36px);
+        scroll-margin-top: 84px;
+      }
+
+      .policy-eyebrow {
+        font: 500 14px/1.4 var(--mono);
+        color: var(--hint);
+      }
+
+      .policy-title {
+        font-family: var(--sans);
+        font-weight: 700;
+        font-size: clamp(22px, 2.2vw, 28px);
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        color: var(--tan);
+        margin: 10px 0 16px;
+      }
+
+      .policy-copy {
+        display: grid;
+        gap: 14px;
+        max-width: 65ch;
+        font-size: 17px;
+        line-height: 1.42;
+        color: var(--body);
+      }
+
+      .policy-list {
+        list-style: none;
+        margin: 16px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 12px;
+        max-width: 65ch;
+      }
+
+      .policy-item {
+        background: var(--coal);
+        border: 1px solid var(--rule);
+        border-radius: 3px;
+        padding: 14px 16px;
+        font-size: 16px;
+        line-height: 1.42;
+        color: var(--body);
+      }
+
+      .policy-tag {
+        display: inline-block;
+        margin-right: 10px;
+        font: 700 14px/1.3 var(--mono);
+        color: var(--tan);
+      }
+
+      .policy-link {
+        color: var(--orange);
+        text-decoration: underline;
+        text-decoration-color: var(--rule-strong);
+        text-underline-offset: 4px;
+        transition: color 0.15s;
+      }
+
+      .policy-link:hover {
+        color: var(--orange-soft);
+      }
+
+      .cite-box {
+        margin-top: 18px;
+        max-width: 65ch;
+        background: var(--coal);
+        border: 1px solid var(--rule);
+        border-radius: 3px;
+        padding: 16px 18px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .cite-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .cite-label {
+        font: 500 14px/1.3 var(--mono);
+        color: var(--hint);
+      }
+
+      .cite-copy {
+        cursor: pointer;
+        background: var(--orange);
+        color: #120b05;
+        border: 1px solid var(--orange);
+        border-radius: 3px;
+        padding: 8px 14px;
+        font: 700 14px/1.1 var(--sans);
+        transition: background-color 0.15s, border-color 0.15s;
+      }
+
+      .cite-copy:hover {
+        background: var(--orange-soft);
+        border-color: var(--orange-soft);
+      }
+
+      .cite-copy:focus-visible {
+        outline: 2px solid var(--orange);
+        outline-offset: 3px;
+      }
+
+      .cite-code {
+        margin: 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font: 500 14px/1.45 var(--mono);
+        color: var(--tan);
+        user-select: all;
+      }
+
+      /* Footer */
+      footer {
+        width: min(1180px, 90%);
+        margin: 0 auto;
+        border-top: 1px solid var(--rule);
+        padding: 24px 0 34px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-size: 14px;
+        line-height: 1.45;
+        color: var(--dim);
+      }
+
+      .foot-link {
+        font: 500 14px/1.3 var(--sans);
+        color: var(--hint);
+        text-decoration: underline;
+        text-decoration-color: var(--rule-strong);
+        text-underline-offset: 4px;
+        transition: color 0.15s;
+      }
+
+      .foot-link:hover {
+        color: var(--orange);
+      }
+
+      .foot-link[aria-current='page'] {
+        color: var(--tan);
+        text-decoration-color: var(--tan);
+      }
+
+      .foot-links {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+
+      @media (max-width: 767px) {
+        .nav-social {
+          display: none;
+        }
+      }
+
+      @media (max-width: 640px) {
+        html {
+          font-size: 17px;
+        }
+        .header-inner {
+          min-height: 56px;
+          gap: 12px;
+        }
+        .brand {
+          font-size: 15.5px;
+          gap: 8px;
+        }
+        .brand svg {
+          width: 20px;
+        }
+        nav {
+          gap: 14px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .nav-link,
+        .foot-link,
+        .policy-link,
+        .cite-copy {
+          transition: none;
+        }
+      }
+
+      @media print {
+        @page {
+          size: auto;
+          margin: 16mm 14mm;
+        }
+        html,
+        body {
+          background: #fff !important;
+          color: #000 !important;
+          font-size: 10.5pt;
+        }
+        header,
+        nav,
+        .cite-copy,
+        .foot-links {
+          display: none !important;
+        }
+        .masthead,
+        .policy-card,
+        .policy-item,
+        .cite-box,
+        footer {
+          background: #fff !important;
+          color: #000 !important;
+          border-color: #ccc !important;
+        }
+        .kicker,
+        h1.title,
+        .policy-eyebrow,
+        .policy-title,
+        .policy-tag,
+        .cite-code,
+        .policy-link,
+        strong {
+          color: #000 !important;
+        }
+        .dek,
+        .policy-copy,
+        .policy-item,
+        .cite-label,
+        footer {
+          color: #333 !important;
+        }
+        .policy-card,
+        .policy-item,
+        .cite-box {
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+        a[href^='http']::after {
+          content: ' (' attr(href) ')';
+          font-size: 8pt;
+          color: #444;
+        }
+      }
+    </style>
+    <Analytics />
+  </head>
+
+  <body>
+    <header>
+      <div class="header-inner">
+        <a class="brand" href="/fr/">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="40"
+            height="49"
+            viewBox="139 89 424 526"
+            aria-hidden="true"
+          >
+            <path
+              fill="#F5F2E9"
+              d="M172 124 H330 V132 C297 134 289 145 289 176 V303 H263 V330 H236 V375 H263 V393 H172 V384 C205 383 212 372 212 340 V176 C212 145 205 134 172 132 Z"
+            />
+            <path
+              fill="#F5F2E9"
+              d="M308 308 C333 286 368 271 412 271 C464 271 487 294 502 294 C510 294 513 284 516 273 H526 L527 373 H517 C501 317 471 284 426 284 C372 284 339 334 339 427 C339 516 371 567 426 567 C472 567 507 529 521 470 H531 L532 578 H522 C519 562 515 551 506 551 C491 551 467 580 415 580 C326 580 260 522 260 426 C260 417 261 409 262.25 402 H308 V375 H335 V330 H308 Z"
+            />
+            <path
+              fill="#E47818"
+              d="M272 312 H299 V339 H326 V366 H299 V393 H272 V366 H245 V339 H272 Z"
+            />
+          </svg>
+          <span>The Impossible Case</span>
+        </a>
+
+        <nav aria-label="Navigation principale">
+          <a class="nav-link" href="/fr/#issues">Numéros</a>
+          <a class="nav-link" href="/editorial/" hreflang="en" aria-label="English version">EN</a>
+          <a
+            class="nav-link nav-social"
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="The Impossible Case sur Instagram"
+          >
+            @readimpossiblecase
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="masthead" aria-label="Charte éditoriale et auteur">
+        <div class="kicker">
+          Charte éditoriale <i></i> Auteur &amp; vérification
+        </div>
+        <h1 class="title">
+          Note éditoriale.
+        </h1>
+        <p class="dek">
+          Récits médicaux interactifs adaptés de cas publiés dans des revues à comité de lecture — vérifiés ligne par ligne sur les textes sources et ouverts aux corrections publiques.
+        </p>
+      </section>
+
+      <section class="policy-wrap" aria-label="Méthode éditoriale et responsabilité">
+        <article class="policy-card">
+          <div class="policy-eyebrow">01 · Sélection &amp; adaptation</div>
+          <h2 class="policy-title">Comment chaque cas est choisi dans la littérature</h2>
+          <div class="policy-copy">
+            <p>
+              <strong>The Impossible Case</strong> publie des récits médicaux interactifs adaptés de cas publiés dans des revues à comité de lecture. Chaque numéro part d’une observation clinique où la clinique, les tracés ou la physiologie semblent contredire l’attente immédiate.
+            </p>
+            <p>
+              La progression laisse au lecteur le temps de formuler son raisonnement avant de découvrir l’explication, à l’aide de schémas originaux fondés strictement sur les données publiées — sans jamais reproduire de photographie clinique ni d’élément identifiant.
+            </p>
+          </div>
+          <ul class="policy-list">
+            <li class="policy-item">
+              <span class="policy-tag">Dignité du patient</span>
+              Aucune photographie clinique ni image issue d’une revue n’est copiée. Les schémas rythmiques et anatomiques sont des illustrations pédagogiques originales.
+            </li>
+            <li class="policy-item">
+              <span class="policy-tag">Accès ouvert</span>
+              Chaque numéro, sa version bilingue (français et anglais), ses sources primaires et ses schémas sont accessibles librement, sans publicité ni abonnement payant.
+            </li>
+          </ul>
+        </article>
+
+        <article class="policy-card">
+          <div class="policy-eyebrow">02 · Vérification &amp; auteur</div>
+          <h2 class="policy-title">Responsabilité éditoriale et traçabilité</h2>
+          <div class="policy-copy">
+            <p>
+              Chaque chronologie, fréquence, dérivation d’ECG et nuance diagnostique est vérifiée directement sur l’article publié — pages, figures, résumés visuels et DOI compris — puis consignée dans notre{' '}
+              <a class="policy-link" href="/fr/errata/#provenance">registre des sources et de provenance</a>.
+            </p>
+            <p>
+              <strong>Auteur&nbsp;:</strong> Écrit et documenté par <strong>{AUTHOR.name}</strong> — {AUTHOR.affiliationFr}.
+            </p>
+            <p>
+              <strong>Éditeur&nbsp;:</strong> Publié indépendamment par <strong>{PUBLISHER.name}</strong>. Des cliniciens relecteurs ne sont mentionnés nominalement que lorsqu’ils participent effectivement à la relecture d’un numéro donné.
+            </p>
+          </div>
+          <ul class="policy-list">
+            <li class="policy-item">
+              <span class="policy-tag">Faits rapportés</span>
+              Chronologies cliniques, symptômes, tracés ECG, gestes thérapeutiques et évolution documentés directement dans les publications sources.
+            </li>
+            <li class="policy-item">
+              <span class="policy-tag">Schémas originaux</span>
+              Représentations conceptuelles interactives destinées à clarifier les relations spatiales décrites dans la littérature primaire, sans inventer de mesures absentes des articles.
+            </li>
+            <li class="policy-item">
+              <span class="policy-tag">Outils assistés par IA</span>
+              Des outils logiciels assistés par IA peuvent intervenir pour le développement technique, la mise en page et l’aide à la formulation bilingue&nbsp;; chaque affirmation clinique, référence, chronologie et décision éditoriale finale est vérifiée et validée directement par l’auteur humain.
+            </li>
+            <li class="policy-item">
+              <span class="policy-tag">Cadre pédagogique</span>
+              The Impossible Case est une publication indépendante de formation médicale et ne constitue pas une revue scientifique à comité de lecture. Rien sur ce site ne tient lieu d’avis médical ni ne guide la prise en charge d’une urgence.
+            </li>
+          </ul>
+        </article>
+
+        <article class="policy-card" id="provenance-summary">
+          <div class="policy-eyebrow">03 · Signaler une correction &amp; citer</div>
+          <h2 class="policy-title">Corrections publiques et référence académique</h2>
+          <div class="policy-copy">
+            <p>
+              Si vous relevez une ambiguïté clinique, une erreur de chronologie ou un lien brisé, écrivez à{' '}
+              <a class="policy-link" href={`mailto:${CONTACT_EMAIL}`}>
+                {CONTACT_EMAIL}
+              </a>
+              . Toute modification substantielle est publiée dans le{' '}
+              <a class="policy-link" href="/fr/errata/">journal public d’errata</a>{' '}
+              et diffusée via le{' '}
+              <a class="policy-link" href="/rss.xml">flux RSS</a>.
+            </p>
+          </div>
+
+          <div class="cite-box">
+            <div class="cite-head">
+              <span class="cite-label">Citer les cas originaux</span>
+              <button
+                type="button"
+                class="cite-copy"
+                id="copy-citation-btn"
+                aria-live="polite"
+              >
+                Copier les citations
+              </button>
+            </div>
+            <pre class="cite-code" id="citation-text">{copyableCitation}</pre>
+            <p class="cite-label">Pour tout usage académique ou clinique, veuillez citer les cas cliniques originaux ci-dessus.</p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script is:inline>
+      (() => {
+        const btn = document.getElementById('copy-citation-btn');
+        const textEl = document.getElementById('citation-text');
+        if (!btn || !textEl) return;
+
+        btn.addEventListener('click', async () => {
+          const text = textEl.textContent?.trim() || '';
+          if (!text) return;
+          if (navigator.clipboard?.writeText) {
+            try {
+              await navigator.clipboard.writeText(text);
+              btn.textContent = 'Copié ✓';
+              window.setTimeout(() => {
+                btn.textContent = 'Copier les citations';
+              }, 2000);
+              return;
+            } catch {
+              // Sélection de secours ci-dessous
+            }
+          }
+          const range = document.createRange();
+          range.selectNodeContents(textEl);
+          const selection = window.getSelection();
+          selection?.removeAllRanges();
+          selection?.addRange(range);
+          btn.textContent = 'Sélectionné';
+          window.setTimeout(() => {
+            btn.textContent = 'Copier les citations';
+          }, 2000);
+        });
+      })();
+    </script>
+
+    <footer>
+      <span>The Impossible Case · Récits médicaux interactifs adaptés de cas publiés · À visée pédagogique uniquement</span>
+      <div class="foot-links">
+        <a class="foot-link" href="/fr/#issues">Numéros</a>
+        <a class="foot-link" href="/fr/editorial/" aria-current="page">Éditorial</a>
+        <a class="foot-link" href="/fr/errata/">Errata</a>
+        <a class="foot-link" href="/rss.xml">RSS</a>
+        <a
+          class="foot-link"
+          href={INSTAGRAM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="The Impossible Case sur Instagram"
+        >
+          @readimpossiblecase ↗
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>

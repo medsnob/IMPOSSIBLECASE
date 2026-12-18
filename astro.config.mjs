@@ -15,6 +15,8 @@ export default defineConfig({
       customPages: [
         'https://www.readimpossiblecase.com/wide-awake/',
         'https://www.readimpossiblecase.com/fr/wide-awake/',
+        'https://www.readimpossiblecase.com/bullet-with-no-exit/',
+        'https://www.readimpossiblecase.com/fr/la-balle-sans-sortie/',
       ],
       i18n: {
         defaultLocale: 'en',

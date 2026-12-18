@@ -1,0 +1,249 @@
+---
+import type { IssueManifest } from '@/data/issues';
+import { formatPrimaryCaseCitations } from '@/data/issues';
+import { AUTHOR } from '@/data/site';
+
+interface Props {
+  issue: IssueManifest;
+  lang: 'en' | 'fr';
+}
+
+const { issue, lang } = Astro.props;
+const isFr = lang === 'fr';
+const citations = formatPrimaryCaseCitations(issue);
+
+const labels = isFr
+  ? {
+      summary: 'Citer les cas originaux',
+      fmtAria: 'Format de citation',
+      plain: 'Texte brut',
+      ama: 'AMA',
+      bibtex: 'BibTeX',
+      copy: 'Copier les citations',
+      copied: 'Copié',
+      note: 'Pour tout usage académique ou clinique, veuillez citer les cas cliniques originaux ci-dessus.',
+      byline: AUTHOR.bylineFr,
+      colophonAria: 'Auteur et colophon éditorial',
+      allIssues: 'Tous les numéros ↗',
+      allIssuesHref: '/fr/',
+      editorial: 'Charte éditoriale ↗',
+      editorialHref: '/fr/editorial/',
+      errata: 'Errata ↗',
+      errataHref: '/fr/errata/',
+      rss: 'Flux RSS ↗',
+    }
+  : {
+      summary: 'Cite the original cases',
+      fmtAria: 'Citation format',
+      plain: 'Plain text',
+      ama: 'AMA',
+      bibtex: 'BibTeX',
+      copy: 'Copy citations',
+      copied: 'Copied',
+      note: 'For academic or clinical work, cite the original peer-reviewed case reports above.',
+      byline: AUTHOR.bylineEn,
+      colophonAria: 'Author and editorial colophon',
+      allIssues: 'All issues ↗',
+      allIssuesHref: '/',
+      editorial: 'Editorial standards ↗',
+      editorialHref: '/editorial/',
+      errata: 'Errata ↗',
+      errataHref: '/errata/',
+      rss: 'RSS feed ↗',
+    };
+---
+
+<details class="tic-cite-box" id="cite">
+  <summary class="tic-cite-summary" id="cite-heading">{labels.summary}</summary>
+  <div class="tic-cite-head">
+    <div class="tic-cite-controls">
+      <div class="tic-cite-fmt" role="group" aria-label={labels.fmtAria}>
+        <button type="button" data-tic-fmt="plain" aria-pressed="true">{labels.plain}</button>
+        <button type="button" data-tic-fmt="ama" aria-pressed="false">{labels.ama}</button>
+        <button type="button" data-tic-fmt="bibtex" aria-pressed="false">{labels.bibtex}</button>
+      </div>
+      <button type="button" class="tic-cite-copy" id="tic-cite-copy" data-copy-label={labels.copy} data-copied-label={labels.copied}>
+        {labels.copy}
+      </button>
+    </div>
+  </div>
+  <pre class="tic-cite-code"><code id="tic-cite-text" data-plain={citations.plain} data-ama={citations.ama} data-bibtex={citations.bibtex}>{citations.plain}</code></pre>
+  <p class="tic-cite-note">{labels.note}</p>
+</details>
+
+<section class="tic-signoff" aria-label={labels.colophonAria}>
+  <span>{labels.byline}</span>
+  <div class="tic-signoff-links">
+    <a href={labels.allIssuesHref}>{labels.allIssues}</a>
+    <a href={labels.editorialHref}>{labels.editorial}</a>
+    <a href={labels.errataHref}>{labels.errata}</a>
+    <a href="/rss.xml">{labels.rss}</a>
+  </div>
+</section>
+
+<style>
+  .tic-cite-box {
+    width: min(1180px, 90%);
+    margin: 0 auto;
+    border-top: 1px solid #2c2d33;
+    padding: 20px 0;
+  }
+  .tic-cite-summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    font: 500 14px/1.25 'SFMono-Regular', ui-monospace, Consolas, monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #a9a69f;
+    padding: 4px 0;
+  }
+  .tic-cite-summary::-webkit-details-marker {
+    display: none;
+  }
+  .tic-cite-summary::after {
+    content: '+';
+    font: 600 16px/1 'SFMono-Regular', ui-monospace, Consolas, monospace;
+    color: #99968f;
+  }
+  .tic-cite-box[open] .tic-cite-summary {
+    color: #f5f3ee;
+    margin-bottom: 14px;
+  }
+  .tic-cite-box[open] .tic-cite-summary::after {
+    content: '−';
+    color: #ff821f;
+  }
+  .tic-cite-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 18px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .tic-cite-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tic-cite-fmt {
+    display: inline-flex;
+    border: 1px solid #474850;
+    border-radius: 3px;
+    padding: 2px;
+    background: #18191d;
+  }
+  .tic-cite-fmt button,
+  .tic-cite-copy {
+    border-radius: 2px;
+    padding: 6px 12px;
+    font: 600 14px/1.2 DM, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    color: #a9a69f;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+  .tic-cite-fmt button[aria-pressed='true'] {
+    background: #f5f3ee;
+    color: #111214;
+  }
+  .tic-cite-copy {
+    border: 1px solid #474850;
+    border-radius: 3px;
+    background: #18191d;
+    color: #f5f3ee;
+  }
+  .tic-cite-copy:hover,
+  .tic-cite-copy[data-copied='true'] {
+    border-color: #ff821f;
+    color: #ff821f;
+  }
+  .tic-cite-code {
+    margin: 0;
+    padding: 16px 18px;
+    background: #18191d;
+    border: 1px solid #2c2d33;
+    border-radius: 3px;
+    font: 400 14px/1.55 'SFMono-Regular', ui-monospace, Consolas, monospace;
+    color: #c8c5bd;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .tic-cite-note {
+    margin: 12px 0 0;
+    font: 500 14px/1.45 DM, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    color: #a9a69f;
+  }
+  .tic-signoff {
+    width: min(1180px, 90%);
+    margin: 0 auto;
+    border-top: 1px solid #2c2d33;
+    padding: 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 20px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #a9a69f;
+  }
+  .tic-signoff-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    font: 500 14px/1.3 DM, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  }
+  .tic-signoff-links a {
+    color: #a9a69f;
+    text-decoration: underline;
+    text-decoration-color: #474850;
+    text-underline-offset: 4px;
+  }
+  .tic-signoff-links a:hover {
+    color: #ff821f;
+    text-decoration-color: #ff821f;
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const code = document.getElementById('tic-cite-text');
+    const copyBtn = document.getElementById('tic-cite-copy');
+    const fmtBtns = document.querySelectorAll('[data-tic-fmt]');
+    if (!code || !copyBtn) return;
+
+    fmtBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const fmt = btn.getAttribute('data-tic-fmt') || 'plain';
+        fmtBtns.forEach((b) =>
+          b.setAttribute('aria-pressed', String(b === btn))
+        );
+        code.textContent = code.getAttribute('data-' + fmt) || '';
+      });
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      const text = code.textContent || '';
+      const orig = copyBtn.getAttribute('data-copy-label') || 'Copy citations';
+      const done = copyBtn.getAttribute('data-copied-label') || 'Copied';
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          copyBtn.textContent = done;
+          copyBtn.setAttribute('data-copied', 'true');
+          window.setTimeout(() => {
+            copyBtn.textContent = orig;
+            copyBtn.removeAttribute('data-copied');
+          }, 1800);
+        } catch {}
+      }
+    });
+  })();
+</script>
