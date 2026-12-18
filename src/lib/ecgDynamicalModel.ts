@@ -451,8 +451,10 @@ export function generateSingleLeadArtifactTrace(
 }
 
 /**
- * Panel B Lead V1: Fast irregular polymorphic/fibrillatory-like waveform (~210-250 /min)
- * with variable cycle intervals, torsion-like spindle amplitude modulation, and drifting morphology.
+ * Panel B Lead V1: Fast irregular polymorphic ventricular-tachycardia-like waveform (~195-255 /min)
+ * synthesized from discrete irregular ventricular complexes with beat-to-beat QRS-axis rotation
+ * (drifting positive, biphasic, and negative deflections), variable cycle intervals and widths,
+ * and slow spindle/torsion amplitude modulation.
  */
 export function generateFastPolymorphicTrace(
   samplingRateHz = 500,
@@ -463,36 +465,57 @@ export function generateFastPolymorphicTrace(
   const n = Math.round(samplingRateHz * durationSec);
   const dt = 1 / samplingRateHz;
 
-  // Smooth random-walk parameters for variable instantaneous cycle length (205-250 bpm -> 3.4-4.2 Hz)
-  let phase = 0.4;
-  let freqWalk = 3.72; // ~223 /min average
-  let shapePhase = 0.2;
+  // Build discrete polymorphic complexes with variable cycle lengths (235-315 ms -> ~190-255 /min)
+  interface PolyBeat {
+    tPeak: number;
+    width: number;
+    axisAngle: number;
+    amp: number;
+    skew: number;
+  }
+
+  const beats: PolyBeat[] = [];
+  let cursor = 0.08;
+  let axisAngle = 0.25;
+  while (cursor < durationSec + 0.35) {
+    const cycleSec = 0.235 + rand() * 0.075; // ~194 to 255 /min irregular intervals
+    const width = 0.052 + rand() * 0.022;    // beat-to-beat complex width variation
+    // Torsades / polymorphic axis twist across beats
+    axisAngle += 0.42 + (rand() - 0.35) * 0.38;
+    const spindle =
+      0.74 +
+      0.24 * Math.sin(2 * Math.PI * 0.43 * cursor + 0.3) +
+      0.12 * Math.cos(2 * Math.PI * 0.89 * cursor - 0.6);
+    const amp = spindle * (0.85 + rand() * 0.32);
+    const skew = 0.26 + rand() * 0.28;
+    beats.push({ tPeak: cursor, width, axisAngle, amp, skew });
+    cursor += cycleSec;
+  }
 
   const samplesMv = new Array<number>(n);
   for (let i = 0; i < n; i++) {
     const t = i * dt;
+    let val = 0.055 * Math.sin(2 * Math.PI * 0.26 * t + 1.1); // subtle respiratory wander
 
-    // Smoothly jitter instantaneous cycle frequency
-    freqWalk += (rand() - 0.5) * 0.14 - (freqWalk - 3.72) * 0.012;
-    const instFreq = Math.min(4.35, Math.max(3.25, freqWalk + 0.28 * Math.sin(2 * Math.PI * 0.65 * t)));
-    phase += 2 * Math.PI * instFreq * dt;
-    shapePhase += 2 * Math.PI * 0.52 * dt + (rand() - 0.5) * 0.025;
+    for (let b = 0; b < beats.length; b++) {
+      const beat = beats[b];
+      const u = (t - beat.tPeak) / beat.width;
+      if (Math.abs(u) > 3.6) continue;
 
-    // Spindle / polymorphic envelope modulation
-    const spindle =
-      0.72 +
-      0.26 * Math.sin(2 * Math.PI * 0.44 * t + 0.4) +
-      0.14 * Math.cos(2 * Math.PI * 0.93 * t - 0.7);
+      const env = Math.exp(-0.5 * u * u);
+      // Mix monophasic (cos) and biphasic (sin/derivative) lobes to rotate QRS axis smoothly beat-to-beat
+      const mono = Math.cos(beat.axisAngle) * env;
+      const biphasic = Math.sin(beat.axisAngle) * (-1.35 * u) * env;
+      // Add subtle notching/asymmetry on the terminal limb
+      const notch =
+        beat.skew *
+        Math.sin(beat.axisAngle + 0.9) *
+        Math.exp(-0.5 * ((u - 0.72) / 0.55) ** 2);
 
-    // Asymmetric polymorphic complex (fundamental + drifting 2nd/3rd harmonics)
-    const carrier =
-      0.78 * Math.sin(phase) +
-      0.34 * Math.sin(2 * phase + shapePhase) +
-      0.14 * Math.sin(3 * phase - 0.6 * shapePhase);
+      val += beat.amp * (mono + biphasic + 0.38 * notch);
+    }
 
-    const wander = 0.06 * Math.sin(2 * Math.PI * 0.28 * t + 1.1);
-    const mv = spindle * carrier + wander;
-    samplesMv[i] = Number.isFinite(mv) ? mv : 0;
+    samplesMv[i] = Number.isFinite(val) ? val : 0;
   }
 
   return {
@@ -500,7 +523,8 @@ export function generateFastPolymorphicTrace(
     durationSec,
     samplesMv,
     provenance: 'synthetic-dynamical-model',
-    modelCitation: 'Variable-interval polymorphic fast-rhythm oscillator (coupled with McSharry-Clifford sinus V5)',
+    modelCitation:
+      'Discrete-cycle polymorphic ventricular complex generator with beat-to-beat QRS-axis rotation (coupled with McSharry-Clifford sinus V5)',
   };
 }
 

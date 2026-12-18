@@ -390,7 +390,7 @@ h3{font-family:var(--sans);color:var(--tan);font-weight:700}
 [hidden]{display:none!important}
 .js #reveal-ecg:not([data-unlocked="true"]),
 .js #reveal-hearts:not([data-unlocked="true"]){display:none!important}
-.no-js #readbar,.no-js .scroll-cue,.no-js .gate,.no-js .diagram-controls,.no-js .diag-copy-btn,.no-js .share-strip,.no-js .cite-controls,.no-js .src-btn,.no-js .foot-actions{display:none!important}
+.no-js #readbar,.no-js .scroll-cue,.no-js .diff-ledger,.no-js .gate,.no-js .diagram-controls,.no-js .diag-copy-btn,.no-js .share-strip,.no-js .cite-controls,.no-js .src-btn,.no-js .foot-actions{display:none!important}
 
 /* Sticky minimal editorial header */
 header{
@@ -818,6 +818,123 @@ details.clin-note[open] .clin-note-body{
 .consensus-seg-a{background:#ff9139;height:100%}
 .consensus-seg-b{background:#5d5e66;height:100%}
 .consensus-seg-c{background:#34363d;height:100%}
+
+/* Commit-Before-Reveal Differential Ledger & Neutral Calibration Receipt */
+.diff-ledger{
+  margin-top:var(--space-4,32px);
+  padding:var(--space-3,24px);
+  background:var(--surface-quiet);
+  border:1px solid var(--rule);
+  border-radius:4px;
+}
+.ledger-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.ledger-reset{
+  min-height:44px;
+  padding:8px 12px;
+  font:500 13px/1.2 var(--mono);
+  color:var(--hint);
+  text-decoration:underline;
+  text-decoration-color:var(--rule-strong);
+  text-underline-offset:4px;
+}
+.ledger-reset:hover,.ledger-reset:focus-visible{color:var(--orange);text-decoration-color:var(--orange)}
+.ledger-row{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:12px 0;
+  border-top:1px solid var(--rule-quiet);
+}
+.ledger-row:first-of-type{padding-top:10px}
+.ledger-lbl{
+  font:500 12px/1.3 var(--mono);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--hint);
+}
+.ledger-pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.ledger-pill{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:9px 14px;
+  border:1px solid var(--rule-strong);
+  border-radius:3px;
+  background:var(--surface);
+  color:var(--body);
+  font:500 14px/1.3 var(--sans);
+  transition:border-color .15s,color .15s,background .15s;
+}
+.ledger-pill:hover:not(:disabled){border-color:var(--orange);color:var(--tan)}
+.ledger-pill[aria-pressed="true"]{
+  border-color:var(--orange);
+  background:rgba(255,145,57,.1);
+  color:var(--tan);
+}
+.ledger-pill:disabled{opacity:.68;cursor:default}
+.ledger-foot{
+  margin-top:8px;
+  font:400 13px/1.45 var(--mono);
+  color:var(--dim);
+}
+.calib-receipt{
+  margin:var(--space-3,24px) 0 0;
+  padding:18px 20px;
+  background:var(--surface-quiet);
+  border:1px solid var(--rule-strong);
+  border-radius:4px;
+}
+.calib-head{
+  font:500 12px/1.3 var(--mono);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--hint);
+  margin-bottom:12px;
+}
+.calib-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:10px 18px;
+}
+.calib-item{
+  border-top:1px solid var(--rule-quiet);
+  padding-top:8px;
+}
+.calib-k{
+  font:500 11.5px/1.3 var(--mono);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--dim);
+  margin-bottom:4px;
+}
+.calib-v{
+  font:500 14.5px/1.4 var(--sans);
+  color:var(--tan);
+}
+.calib-outcome{
+  margin-top:12px;
+  padding-top:10px;
+  border-top:1px solid var(--rule);
+  font:400 14px/1.5 var(--sans);
+  color:var(--body);
+}
+.calib-outcome strong{color:var(--tan);font-weight:600}
+.calib-crowd{
+  margin-top:8px;
+  font:500 13px/1.45 var(--mono);
+  color:var(--hint);
+}
 .skip-wrap{
   margin-top:16px;
   display:flex;
@@ -865,6 +982,123 @@ details.clin-note[open] .clin-note-body{
 .consensus-seg-a{background:#ff9139;height:100%}
 .consensus-seg-b{background:#5d5e66;height:100%}
 .consensus-seg-c{background:#34363d;height:100%}
+
+/* Commit-Before-Reveal Differential Ledger & Neutral Calibration Receipt */
+.diff-ledger{
+  margin-top:var(--space-4,32px);
+  padding:var(--space-3,24px);
+  background:var(--surface-quiet);
+  border:1px solid var(--rule);
+  border-radius:4px;
+}
+.ledger-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.ledger-reset{
+  min-height:44px;
+  padding:8px 12px;
+  font:500 13px/1.2 var(--mono);
+  color:var(--hint);
+  text-decoration:underline;
+  text-decoration-color:var(--rule-strong);
+  text-underline-offset:4px;
+}
+.ledger-reset:hover,.ledger-reset:focus-visible{color:var(--orange);text-decoration-color:var(--orange)}
+.ledger-row{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:12px 0;
+  border-top:1px solid var(--rule-quiet);
+}
+.ledger-row:first-of-type{padding-top:10px}
+.ledger-lbl{
+  font:500 12px/1.3 var(--mono);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--hint);
+}
+.ledger-pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.ledger-pill{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:9px 14px;
+  border:1px solid var(--rule-strong);
+  border-radius:3px;
+  background:var(--surface);
+  color:var(--body);
+  font:500 14px/1.3 var(--sans);
+  transition:border-color .15s,color .15s,background .15s;
+}
+.ledger-pill:hover:not(:disabled){border-color:var(--orange);color:var(--tan)}
+.ledger-pill[aria-pressed="true"]{
+  border-color:var(--orange);
+  background:rgba(255,145,57,.1);
+  color:var(--tan);
+}
+.ledger-pill:disabled{opacity:.68;cursor:default}
+.ledger-foot{
+  margin-top:8px;
+  font:400 13px/1.45 var(--mono);
+  color:var(--dim);
+}
+.calib-receipt{
+  margin:var(--space-3,24px) 0 0;
+  padding:18px 20px;
+  background:var(--surface-quiet);
+  border:1px solid var(--rule-strong);
+  border-radius:4px;
+}
+.calib-head{
+  font:500 12px/1.3 var(--mono);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--hint);
+  margin-bottom:12px;
+}
+.calib-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:10px 18px;
+}
+.calib-item{
+  border-top:1px solid var(--rule-quiet);
+  padding-top:8px;
+}
+.calib-k{
+  font:500 11.5px/1.3 var(--mono);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--dim);
+  margin-bottom:4px;
+}
+.calib-v{
+  font:500 14.5px/1.4 var(--sans);
+  color:var(--tan);
+}
+.calib-outcome{
+  margin-top:12px;
+  padding-top:10px;
+  border-top:1px solid var(--rule);
+  font:400 14px/1.5 var(--sans);
+  color:var(--body);
+}
+.calib-outcome strong{color:var(--tan);font-weight:600}
+.calib-crowd{
+  margin-top:8px;
+  font:500 13px/1.45 var(--mono);
+  color:var(--hint);
+}
 
 /* Reveal wrapper animation & dramatic transition */
 #reveal-ecg,#reveal-hearts{scroll-margin-top:84px}
@@ -946,6 +1180,18 @@ details.clin-note[open] .clin-note-body{
   width:100%;
   height:auto;
   margin-top:8px;
+}
+.ecg-vf-note{
+  margin:14px 0 0;
+  padding:12px 14px;
+  border-top:1px solid var(--rule);
+  font:400 14px/1.55 var(--sans);
+  color:var(--body);
+  text-wrap:pretty;
+}
+.ecg-vf-note strong{
+  color:var(--tan);
+  font-weight:600;
 }
 
 /* Pre-reveal 12-lead clue */
@@ -1851,6 +2097,38 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
     </div>
     <button class="src-btn" data-act="refs" id="p2-src">Source [2] · JACC Case Reports, 2026 ↗ (opening early may reveal outcome)</button>
 
+    <section class="diff-ledger" id="diff-ledger" aria-labelledby="ledger-eye">
+      <div class="ledger-head">
+        <span class="eyebrow" id="ledger-eye">Differential ledger · Pre-reveal commit</span>
+        <button type="button" class="ledger-reset" data-act="ledger-reset" id="ledger-reset" hidden>Reset</button>
+      </div>
+      <div class="ledger-row">
+        <span class="ledger-lbl" id="ledger-hyp-lbl">Primary hypothesis</span>
+        <div class="ledger-pills" role="group" aria-labelledby="ledger-hyp-lbl">
+          <button type="button" class="ledger-pill" data-act="ledger-hyp" data-val="A" aria-pressed="false" id="lh-a">Lead / shivering artifact</button>
+          <button type="button" class="ledger-pill" data-act="ledger-hyp" data-val="B" aria-pressed="false" id="lh-b">True ventricular arrhythmia</button>
+          <button type="button" class="ledger-pill" data-act="ledger-hyp" data-val="C" aria-pressed="false" id="lh-c">Two overlapping signals</button>
+        </div>
+      </div>
+      <div class="ledger-row">
+        <span class="ledger-lbl" id="ledger-threat-lbl">Must-rule-out threat</span>
+        <div class="ledger-pills" role="group" aria-labelledby="ledger-threat-lbl">
+          <button type="button" class="ledger-pill" data-act="ledger-threat" data-val="arrest" aria-pressed="false" id="lt-arrest">Unrecognized true VF / arrest</button>
+          <button type="button" class="ledger-pill" data-act="ledger-threat" data-val="shock" aria-pressed="false" id="lt-shock">Unnecessary shock while awake</button>
+          <button type="button" class="ledger-pill" data-act="ledger-threat" data-val="collapse" aria-pressed="false" id="lt-collapse">Impending hemodynamic collapse</button>
+        </div>
+      </div>
+      <div class="ledger-row">
+        <span class="ledger-lbl" id="ledger-conf-lbl">Confidence</span>
+        <div class="ledger-pills" role="group" aria-labelledby="ledger-conf-lbl">
+          <button type="button" class="ledger-pill" data-act="ledger-conf" data-val="low" aria-pressed="false" id="lc-low">Low</button>
+          <button type="button" class="ledger-pill" data-act="ledger-conf" data-val="med" aria-pressed="false" id="lc-med">Moderate</button>
+          <button type="button" class="ledger-pill" data-act="ledger-conf" data-val="high" aria-pressed="false" id="lc-high">High</button>
+        </div>
+      </div>
+      <p class="ledger-foot" id="ledger-foot">Saved locally in this browser · Editable until the reveal.</p>
+    </section>
+
     <div class="gate" id="gate">
       <div class="gate-head">
         <div class="eyebrow" id="gate-eye">Your call</div>
@@ -1895,16 +2173,18 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
             <desc id="schem-desc">Top panel shows the earlier home single-lead chaotic trace. After a dashed temporal separator, the bottom panel shows two leads recorded simultaneously later on hospital arrival: Lead V1 on the right anterior chest shows a dominant fast irregular waveform, while Lead V5 on the left lateral chest shows that fast waveform fading and a regular periodic rhythm becoming clearer.</desc>
             <rect x="0" y="0" width="680" height="284" rx="3" fill="#111214"/>
 
-            <!-- Panel A: Earlier at home (single lead) -->
-            <text x="16" y="24" fill="#b0ada6" font-family="SFMono-Regular,Consolas,monospace" font-size="11" letter-spacing=".8" id="schem-t1">PANEL A · EARLIER AT HOME</text>
-            <text x="16" y="48" fill="#d4d1c9" font-family="SFMono-Regular,Consolas,monospace" font-size="12" font-weight="600" id="schem-l1">Single-lead alarm trace</text>
-            <text x="16" y="66" fill="#a8a7a2" font-family="SFMono-Regular,Consolas,monospace" font-size="11" id="schem-s1">One surface channel</text>
+            <!-- Panel A: Case 2 earlier at home (single-lead alarm channel, slate hue) -->
+            <text x="16" y="23" fill="#b0ada6" font-family="SFMono-Regular,Consolas,monospace" font-size="10.5" letter-spacing=".8" id="schem-t1">CASE 2 · EARLIER AT HOME</text>
+            <rect x="16" y="33" width="70" height="16" rx="2" fill="rgba(127,166,201,.14)" stroke="#7fa6c9" stroke-width="0.9"/>
+            <text x="51" y="44.5" fill="#7fa6c9" font-family="SFMono-Regular,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing=".6" text-anchor="middle" id="schem-badge-a">ALARM CH</text>
+            <text x="16" y="64" fill="#d4d1c9" font-family="SFMono-Regular,Consolas,monospace" font-size="11.5" font-weight="600" id="schem-l1">Single-lead alarm trace</text>
+            <text x="16" y="79" fill="#a8a7a2" font-family="SFMono-Regular,Consolas,monospace" font-size="10.5" id="schem-s1">One surface channel</text>
             <line x1="210" y1="30" x2="210" y2="82" stroke="#1b1c22" stroke-width="1" stroke-dasharray="2 4"/>
             <!-- ecg:panel-a:start -->
             <line x1="333" y1="30" x2="333" y2="82" stroke="#191a20" stroke-width="1"/>
             <line x1="442" y1="30" x2="442" y2="82" stroke="#191a20" stroke-width="1"/>
             <line x1="551" y1="30" x2="551" y2="82" stroke="#191a20" stroke-width="1"/>
-            <path id="ecg-path-a" data-provenance="synthetic-dynamical-model" d="M224 54.9 L224.7 50.3 L225.5 59 L225.7 62.7 L226.4 50 L227.5 52.6 L228.4 61.5 L230.5 60 L231 50.2 L231.4 64 L232.1 47.9 L233.2 48.3 L233.8 59.8 L235.1 59.8 L235.8 50.2 L237.3 49.2 L238.2 57.5 L239.3 63 L240.1 41.1 L240.4 45.9 L240.8 66.4 L242.5 60.1 L243.2 49.9 L244.3 65.4 L244.7 52.4 L246.2 49 L247.3 68 L247.6 66 L248.2 44.8 L250 45.9 L250.8 63.5 L251.3 43.8 L252.6 66.3 L253.7 36.6 L254.5 63 L254.8 67.8 L255.4 43.1 L256.9 66.8 L258.2 33.5 L258.5 47.1 L258.9 69.4 L260.4 64.4 L260.9 40.3 L263 68.9 L263.7 38.8 L264.8 65.1 L265.4 40.7 L267 57.2 L267.4 46.8 L267.8 66.2 L268.9 46.2 L269.4 62.7 L270.9 47.5 L271.3 60 L272 45.4 L274.2 66.9 L274.6 44.7 L275.7 71.1 L276.3 48.9 L276.8 37.8 L277.7 64.8 L279 66.8 L279.6 49.3 L280.9 42.3 L281.6 69 L282 43.4 L283.1 63.1 L284.4 61.7 L285.5 51.2 L286.8 45.3 L287.3 70.3 L288.3 45.2 L289 69.9 L289.9 43.8 L291 60.3 L291.2 67.4 L291.6 40.3 L292.9 66.2 L294.2 39.4 L295.5 51.8 L296 56.4 L297.7 47.3 L298.2 62 L298.4 63.1 L298.8 49.2 L300.3 65.8 L301.2 45.6 L302.3 46.2 L303.6 61.5 L303.8 65.4 L304.5 47.1 L306.2 60.5 L306.9 45.9 L307.5 51 L308.2 62.1 L309.3 57.6 L309.7 48.2 L311.7 48.8 L312.1 62.5 L313.2 60.1 L314.3 45.9 L315 49.6 L316.5 58.2 L317.8 58.5 L318.2 46.8 L318.4 42.1 L319.7 61.7 L321.3 60.2 L321.7 42.7 L322.1 47.3 L323.5 66.3 L323.9 45.8 L324.8 61.6 L325.6 65.2 L326.7 53.1 L327.6 62.3 L329.1 49.1 L330.4 63.7 L330.9 44.5 L331.7 65 L332.6 41.6 L333.3 49.9 L333.7 61.3 L335.5 60.2 L335.9 46.6 L336.8 47.7 L337.6 59.3 L339.4 49.3 L340 63.5 L341.1 44.9 L341.6 59.7 L342.7 63.2 L343.3 42.6 L344.2 48 L344.8 61 L345.7 61 L346.6 44.4 L347.4 51.7 L349 58.6 L349.8 61.4 L350.9 40.3 L351.2 43.6 L352.5 63.3 L352.9 50.2 L354.4 60.3 L354.9 49.8 L356.2 59.6 L357.3 46 L357.9 68.7 L358.4 57 L359.2 47.1 L360.5 64.5 L361 46.5 L362.3 62.5 L363.4 47.2 L363.8 66.6 L365.1 50.2 L365.8 60.3 L366.2 49.5 L368.6 56.3 L369 49.2 L369.3 49.8 L370.8 63.3 L371.9 44.1 L372.5 65 L373.2 49 L373.6 60.7 L374.9 63.1 L376 46.7 L377.5 55 L378 66.4 L378.6 47.2 L379.9 59 L380.2 57.8 L381.5 46.3 L382.6 67.1 L383 48.6 L383.9 58.8 L384.1 45.5 L386.9 60.6 L387.4 51.7 L387.6 46.4 L389.1 63.2 L389.5 49.2 L390.6 60.1 L391.1 49.4 L391.5 61.1 L394.1 51.2 L394.6 64.1 L395.2 46.2 L395.7 65 L397.4 62.9 L397.8 49.7 L399.1 65.9 L399.6 49.6 L400.7 64.4 L401.3 44.3 L402.4 49.2 L402.8 63.8 L404.8 69.7 L405.5 44.5 L405.7 48.3 L407.2 63.2 L407.4 64.9 L409 48.2 L410 69.2 L410.7 48.1 L411.4 50 L412.4 61.9 L414 63.4 L414.4 45.3 L415.7 68.3 L416.4 48.6 L417 48.2 L418.1 65.7 L418.3 61.7 L418.6 43.8 L420.7 69.5 L421.4 47.7 L422 48.2 L423.1 62.7 L424 67.4 L424.7 45.8 L426.6 72.6 L427.3 30 L427.5 39.7 L427.9 66.3 L430.1 50 L430.8 61.5 L431.4 63.5 L431.9 46.8 L433.4 46 L433.8 65.2 L435.3 40.7 L436.2 72.1 L437.3 59.4 L438 49.1 L439.1 64.3 L439.9 37.8 L440.1 40.9 L441 75.5 L442.8 67.9 L443.2 41.3 L444.1 56.1 L444.5 68.4 L446.9 43.3 L447.3 61.5 L448.4 71.3 L449.1 35.1 L450.2 39.7 L450.8 75.4 L451.9 57.7 L452.6 69.5 L453.5 64.8 L453.9 45.2 L455.2 49.1 L455.6 68.1 L456.5 67.9 L457.2 49.1 L459.8 63.6 L460 48.7 L460.6 76.9 L461.3 42.1 L462.6 49.2 L463 70 L464.6 49.7 L465 59 L466.3 65.8 L467 49.1 L467.6 64.8 L468.7 51.4 L469.4 50 L469.8 64 L471.3 51.3 L471.8 63.9 L473.3 66 L474.4 42.9 L475 64.7 L475.5 48.9 L476.6 68.5 L477.4 52.2 L479.4 63.8 L480.1 55.3 L480.3 50.2 L481.4 60.1 L482.7 66.3 L483.5 52.7 L483.8 43.3 L484.4 64.3 L486.2 61.6 L486.8 56.5 L487.9 49.5 L488.6 63.3 L489.7 65.5 L491 48.1 L491.6 52.4 L492.1 60.5 L493.1 67.4 L493.8 50.4 L494.7 51.1 L495.1 66.4 L497.3 50.7 L497.7 67.9 L498.8 61.6 L499.5 47.8 L500.3 54.9 L501.2 64.7 L502.7 65.6 L503.2 47 L503.8 58.4 L504.9 63.8 L506 62.4 L507.3 46.7 L508 67.8 L508.6 48.6 L510.2 63.4 L510.8 47 L511.7 64.2 L512.1 50.3 L514.1 43.7 L514.5 65.4 L514.7 62.1 L515.4 53.5 L517.1 63.9 L518.2 49.7 L518.7 65.6 L519.3 55.3 L520.2 49.4 L521.7 70.8 L522.8 62.3 L523.7 48.5 L523.9 50.7 L525 62.2 L526.1 63.5 L527 50.8 L527.6 60.8 L527.8 53 L530.2 45.3 L530.9 67 L531.3 52.4 L532.4 63.4 L533.5 66.1 L534.6 47.4 L535 67.2 L536.3 51.1 L536.6 49.1 L537 64.1 L538.9 64.7 L539.4 49.9 L540.7 59.4 L541.3 51.5 L542.9 49.4 L543.3 66 L544 61.5 L545.5 47.7 L546.4 50.8 L546.8 66.5 L547.7 62.7 L548.1 48 L549.9 63.6 L550.3 47.6 L551.6 52.2 L552.7 63.1 L553.3 48.1 L554.2 66.5 L555.1 64 L556.4 50.5 L557.1 51.9 L557.5 61.3 L559.2 56.4 L559.7 64 L561.2 62.2 L561.6 48.5 L562.1 49.8 L562.5 60.8 L563.8 63.7 L564.5 48.3 L566.4 63.4 L567.1 47.9 L568.2 48.3 L568.6 68.2 L569.7 67.2 L570.4 43.6 L571.7 55.2 L572.1 63 L573.6 66 L574.3 44.4 L575.2 62.7 L575.8 51.9 L577.1 60.5 L578.2 42.1 L578.6 69.2 L580 48.9 L580.2 47.7 L580.8 70.4 L581.9 61.8 L583.7 49.6 L585 45.6 L585.4 66.2 L586.5 43.3 L586.9 67.6 L587.4 66.3 L588 43.5 L589.8 46.6 L590.2 66.5 L591.1 42.4 L592.2 68.4 L593.5 45.3 L593.9 66.5 L595.2 67.6 L595.7 49.9 L597.4 42.7 L598.1 70.9 L598.3 66.2 L600 43 L600.9 67.2 L601.5 39.5 L603.1 39.5 L603.5 71.4 L604.8 46.3 L605.5 74.9 L605.7 68 L607.2 46.6 L608.5 68.1 L609 49.9 L609.4 64.7 L610.5 55.7 L611.8 43 L612.2 60.4 L613.5 48.1 L614 72.1 L615.1 43 L616.2 68.9 L617.3 49.3 L617.7 67.1 L619.2 46.8 L619.6 68.9 L621.2 68.9 L621.6 50 L622 65.1 L622.7 41.8 L624.2 74.8 L624.7 47.9 L625.5 45.5 L627.3 67.4 L627.7 44.6 L628.4 69.3 L629.9 49.3 L630.3 56.5 L631.2 64.5 L632.7 51.6 L633.6 66.1 L634 45.5 L634.9 48.2 L635.4 67 L636.7 49.9 L638.2 65.3 L638.4 65.7 L639.5 50.8 L641 59.6 L641.5 53 L642.1 60 L643.4 48.4 L644.5 61.4 L645.4 52.4 L645.6 51.8 L647.1 60.2 L647.3 60.9 L647.8 51.7 L649.5 61.5 L650.6 53.1 L651.5 60.2 L652.4 54.5 L653.2 51.9 L654.5 60.4 L654.8 62.4 L655.2 51 L656.7 53.1 L657.8 58 L658.5 59.3 L659.1 53.7 L660 57.3" fill="none" stroke="#ff9d4d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path id="ecg-path-a" data-provenance="synthetic-dynamical-model" d="M224 54.9 L224.7 50.3 L225.5 59 L225.7 62.7 L226.4 50 L227.5 52.6 L228.4 61.5 L230.5 60 L231 50.2 L231.4 64 L232.1 47.9 L233.2 48.3 L233.8 59.8 L235.1 59.8 L235.8 50.2 L237.3 49.2 L238.2 57.5 L239.3 63 L240.1 41.1 L240.4 45.9 L240.8 66.4 L242.5 60.1 L243.2 49.9 L244.3 65.4 L244.7 52.4 L246.2 49 L247.3 68 L247.6 66 L248.2 44.8 L250 45.9 L250.8 63.5 L251.3 43.8 L252.6 66.3 L253.7 36.6 L254.5 63 L254.8 67.8 L255.4 43.1 L256.9 66.8 L258.2 33.5 L258.5 47.1 L258.9 69.4 L260.4 64.4 L260.9 40.3 L263 68.9 L263.7 38.8 L264.8 65.1 L265.4 40.7 L267 57.2 L267.4 46.8 L267.8 66.2 L268.9 46.2 L269.4 62.7 L270.9 47.5 L271.3 60 L272 45.4 L274.2 66.9 L274.6 44.7 L275.7 71.1 L276.3 48.9 L276.8 37.8 L277.7 64.8 L279 66.8 L279.6 49.3 L280.9 42.3 L281.6 69 L282 43.4 L283.1 63.1 L284.4 61.7 L285.5 51.2 L286.8 45.3 L287.3 70.3 L288.3 45.2 L289 69.9 L289.9 43.8 L291 60.3 L291.2 67.4 L291.6 40.3 L292.9 66.2 L294.2 39.4 L295.5 51.8 L296 56.4 L297.7 47.3 L298.2 62 L298.4 63.1 L298.8 49.2 L300.3 65.8 L301.2 45.6 L302.3 46.2 L303.6 61.5 L303.8 65.4 L304.5 47.1 L306.2 60.5 L306.9 45.9 L307.5 51 L308.2 62.1 L309.3 57.6 L309.7 48.2 L311.7 48.8 L312.1 62.5 L313.2 60.1 L314.3 45.9 L315 49.6 L316.5 58.2 L317.8 58.5 L318.2 46.8 L318.4 42.1 L319.7 61.7 L321.3 60.2 L321.7 42.7 L322.1 47.3 L323.5 66.3 L323.9 45.8 L324.8 61.6 L325.6 65.2 L326.7 53.1 L327.6 62.3 L329.1 49.1 L330.4 63.7 L330.9 44.5 L331.7 65 L332.6 41.6 L333.3 49.9 L333.7 61.3 L335.5 60.2 L335.9 46.6 L336.8 47.7 L337.6 59.3 L339.4 49.3 L340 63.5 L341.1 44.9 L341.6 59.7 L342.7 63.2 L343.3 42.6 L344.2 48 L344.8 61 L345.7 61 L346.6 44.4 L347.4 51.7 L349 58.6 L349.8 61.4 L350.9 40.3 L351.2 43.6 L352.5 63.3 L352.9 50.2 L354.4 60.3 L354.9 49.8 L356.2 59.6 L357.3 46 L357.9 68.7 L358.4 57 L359.2 47.1 L360.5 64.5 L361 46.5 L362.3 62.5 L363.4 47.2 L363.8 66.6 L365.1 50.2 L365.8 60.3 L366.2 49.5 L368.6 56.3 L369 49.2 L369.3 49.8 L370.8 63.3 L371.9 44.1 L372.5 65 L373.2 49 L373.6 60.7 L374.9 63.1 L376 46.7 L377.5 55 L378 66.4 L378.6 47.2 L379.9 59 L380.2 57.8 L381.5 46.3 L382.6 67.1 L383 48.6 L383.9 58.8 L384.1 45.5 L386.9 60.6 L387.4 51.7 L387.6 46.4 L389.1 63.2 L389.5 49.2 L390.6 60.1 L391.1 49.4 L391.5 61.1 L394.1 51.2 L394.6 64.1 L395.2 46.2 L395.7 65 L397.4 62.9 L397.8 49.7 L399.1 65.9 L399.6 49.6 L400.7 64.4 L401.3 44.3 L402.4 49.2 L402.8 63.8 L404.8 69.7 L405.5 44.5 L405.7 48.3 L407.2 63.2 L407.4 64.9 L409 48.2 L410 69.2 L410.7 48.1 L411.4 50 L412.4 61.9 L414 63.4 L414.4 45.3 L415.7 68.3 L416.4 48.6 L417 48.2 L418.1 65.7 L418.3 61.7 L418.6 43.8 L420.7 69.5 L421.4 47.7 L422 48.2 L423.1 62.7 L424 67.4 L424.7 45.8 L426.6 72.6 L427.3 30 L427.5 39.7 L427.9 66.3 L430.1 50 L430.8 61.5 L431.4 63.5 L431.9 46.8 L433.4 46 L433.8 65.2 L435.3 40.7 L436.2 72.1 L437.3 59.4 L438 49.1 L439.1 64.3 L439.9 37.8 L440.1 40.9 L441 75.5 L442.8 67.9 L443.2 41.3 L444.1 56.1 L444.5 68.4 L446.9 43.3 L447.3 61.5 L448.4 71.3 L449.1 35.1 L450.2 39.7 L450.8 75.4 L451.9 57.7 L452.6 69.5 L453.5 64.8 L453.9 45.2 L455.2 49.1 L455.6 68.1 L456.5 67.9 L457.2 49.1 L459.8 63.6 L460 48.7 L460.6 76.9 L461.3 42.1 L462.6 49.2 L463 70 L464.6 49.7 L465 59 L466.3 65.8 L467 49.1 L467.6 64.8 L468.7 51.4 L469.4 50 L469.8 64 L471.3 51.3 L471.8 63.9 L473.3 66 L474.4 42.9 L475 64.7 L475.5 48.9 L476.6 68.5 L477.4 52.2 L479.4 63.8 L480.1 55.3 L480.3 50.2 L481.4 60.1 L482.7 66.3 L483.5 52.7 L483.8 43.3 L484.4 64.3 L486.2 61.6 L486.8 56.5 L487.9 49.5 L488.6 63.3 L489.7 65.5 L491 48.1 L491.6 52.4 L492.1 60.5 L493.1 67.4 L493.8 50.4 L494.7 51.1 L495.1 66.4 L497.3 50.7 L497.7 67.9 L498.8 61.6 L499.5 47.8 L500.3 54.9 L501.2 64.7 L502.7 65.6 L503.2 47 L503.8 58.4 L504.9 63.8 L506 62.4 L507.3 46.7 L508 67.8 L508.6 48.6 L510.2 63.4 L510.8 47 L511.7 64.2 L512.1 50.3 L514.1 43.7 L514.5 65.4 L514.7 62.1 L515.4 53.5 L517.1 63.9 L518.2 49.7 L518.7 65.6 L519.3 55.3 L520.2 49.4 L521.7 70.8 L522.8 62.3 L523.7 48.5 L523.9 50.7 L525 62.2 L526.1 63.5 L527 50.8 L527.6 60.8 L527.8 53 L530.2 45.3 L530.9 67 L531.3 52.4 L532.4 63.4 L533.5 66.1 L534.6 47.4 L535 67.2 L536.3 51.1 L536.6 49.1 L537 64.1 L538.9 64.7 L539.4 49.9 L540.7 59.4 L541.3 51.5 L542.9 49.4 L543.3 66 L544 61.5 L545.5 47.7 L546.4 50.8 L546.8 66.5 L547.7 62.7 L548.1 48 L549.9 63.6 L550.3 47.6 L551.6 52.2 L552.7 63.1 L553.3 48.1 L554.2 66.5 L555.1 64 L556.4 50.5 L557.1 51.9 L557.5 61.3 L559.2 56.4 L559.7 64 L561.2 62.2 L561.6 48.5 L562.1 49.8 L562.5 60.8 L563.8 63.7 L564.5 48.3 L566.4 63.4 L567.1 47.9 L568.2 48.3 L568.6 68.2 L569.7 67.2 L570.4 43.6 L571.7 55.2 L572.1 63 L573.6 66 L574.3 44.4 L575.2 62.7 L575.8 51.9 L577.1 60.5 L578.2 42.1 L578.6 69.2 L580 48.9 L580.2 47.7 L580.8 70.4 L581.9 61.8 L583.7 49.6 L585 45.6 L585.4 66.2 L586.5 43.3 L586.9 67.6 L587.4 66.3 L588 43.5 L589.8 46.6 L590.2 66.5 L591.1 42.4 L592.2 68.4 L593.5 45.3 L593.9 66.5 L595.2 67.6 L595.7 49.9 L597.4 42.7 L598.1 70.9 L598.3 66.2 L600 43 L600.9 67.2 L601.5 39.5 L603.1 39.5 L603.5 71.4 L604.8 46.3 L605.5 74.9 L605.7 68 L607.2 46.6 L608.5 68.1 L609 49.9 L609.4 64.7 L610.5 55.7 L611.8 43 L612.2 60.4 L613.5 48.1 L614 72.1 L615.1 43 L616.2 68.9 L617.3 49.3 L617.7 67.1 L619.2 46.8 L619.6 68.9 L621.2 68.9 L621.6 50 L622 65.1 L622.7 41.8 L624.2 74.8 L624.7 47.9 L625.5 45.5 L627.3 67.4 L627.7 44.6 L628.4 69.3 L629.9 49.3 L630.3 56.5 L631.2 64.5 L632.7 51.6 L633.6 66.1 L634 45.5 L634.9 48.2 L635.4 67 L636.7 49.9 L638.2 65.3 L638.4 65.7 L639.5 50.8 L641 59.6 L641.5 53 L642.1 60 L643.4 48.4 L644.5 61.4 L645.4 52.4 L645.6 51.8 L647.1 60.2 L647.3 60.9 L647.8 51.7 L649.5 61.5 L650.6 53.1 L651.5 60.2 L652.4 54.5 L653.2 51.9 L654.5 60.4 L654.8 62.4 L655.2 51 L656.7 53.1 L657.8 58 L658.5 59.3 L659.1 53.7 L660 57.3" fill="none" stroke="#7fa6c9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             <!-- ecg:panel-a:end -->
 
             <!-- Temporal separator between earlier home trace and later arrival 12-lead -->
@@ -1912,28 +2192,33 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
             <rect x="226" y="88" width="228" height="20" fill="#111214"/>
             <text x="340" y="102" fill="#a8a7a2" font-family="SFMono-Regular,Consolas,monospace" font-size="10.5" letter-spacing=".9" text-anchor="middle" id="schem-gap">LATER · SEPARATE RECORDING</text>
 
-            <!-- Panel B: Later on arrival (12-lead recorded at the same instant, blind lead labels only) -->
-            <text x="16" y="128" fill="#b0ada6" font-family="SFMono-Regular,Consolas,monospace" font-size="11" letter-spacing=".8" id="schem-t2">PANEL B · HOSPITAL 12-LEAD (RECORDED TOGETHER)</text>
+            <!-- Panel B: Case 2 later on hospital arrival (12-lead recorded together, blind lead labels only) -->
+            <text x="16" y="128" fill="#b0ada6" font-family="SFMono-Regular,Consolas,monospace" font-size="10.5" letter-spacing=".8" id="schem-t2">CASE 2 · HOSPITAL 12-LEAD (RECORDED TOGETHER)</text>
             <line x1="210" y1="138" x2="210" y2="266" stroke="#1b1c22" stroke-width="1" stroke-dasharray="2 4"/>
             <line x1="0" y1="202" x2="680" y2="202" stroke="#1b1c22" stroke-width="1"/>
 
             <!-- Lead V1 (fast signal prominent, zero interpretation text) -->
-            <text x="16" y="162" fill="#ff821f" font-family="SFMono-Regular,Consolas,monospace" font-size="12" font-weight="700" id="schem-l2">Lead V1</text>
-            <text x="16" y="180" fill="#a8a7a2" font-family="SFMono-Regular,Consolas,monospace" font-size="11" id="schem-s2">Right chest position</text>
+            <rect x="16" y="143" width="26" height="16" rx="2" fill="rgba(255,145,57,.14)" stroke="#ff9139" stroke-width="0.9"/>
+            <text x="29" y="154.5" fill="#ff9139" font-family="SFMono-Regular,Consolas,monospace" font-size="9.5" font-weight="700" text-anchor="middle" id="schem-badge-v1">V1</text>
+            <text x="49" y="155" fill="#ff9139" font-family="SFMono-Regular,Consolas,monospace" font-size="12" font-weight="700" id="schem-l2">Lead V1</text>
+            <text x="16" y="173" fill="#a8a7a2" font-family="SFMono-Regular,Consolas,monospace" font-size="10.2" id="schem-s2"><tspan x="16" dy="0" id="schem-s2-a">4th intercostal space,</tspan><tspan x="16" dy="13" id="schem-s2-b">right sternal border</tspan></text>
             <!-- ecg:panel-b-v1:start -->
             <line x1="333" y1="138" x2="333" y2="266" stroke="#191a20" stroke-width="1"/>
             <line x1="442" y1="138" x2="442" y2="266" stroke="#191a20" stroke-width="1"/>
             <line x1="551" y1="138" x2="551" y2="266" stroke="#191a20" stroke-width="1"/>
-            <path id="ecg-path-v1" data-provenance="synthetic-dynamical-model" d="M224 148.2 L225.7 142.6 L226 142.7 L227.7 147.3 L227.9 148.2 L229.7 155.3 L229.9 156 L231.6 158.4 L231.9 158.4 L233.6 156.8 L234.5 156.2 L235.6 157.2 L235.8 157.6 L237.5 164.4 L237.7 165.6 L239.5 175.4 L239.7 176.5 L241.4 184 L241.7 184.7 L243.4 189 L244.7 190.2 L245.6 189.4 L245.8 189 L247.6 182.1 L247.8 180.7 L249.5 166.7 L249.7 164.7 L251.5 150.6 L251.7 149.3 L253.4 144.3 L253.7 144.4 L255.4 149.5 L255.6 150.4 L257.4 157 L258.5 158.3 L259.3 157.3 L259.6 156.8 L261.3 151.9 L261.5 151.3 L262.8 149.7 L263.5 150.6 L265.2 159.3 L265.4 161 L267.4 178 L267.6 179.7 L269.4 189.8 L270.2 191.2 L271.3 189.7 L271.5 189.1 L273.3 181.6 L273.5 180.5 L275.3 172.6 L275.5 171.7 L277.2 164.5 L277.4 163.7 L279.2 158.2 L279.4 157.7 L281.1 154.9 L282 154.8 L283.1 155.3 L283.3 155.5 L284.6 156.1 L285.3 155.8 L287 153.1 L287.3 152.6 L288.8 150.9 L289.4 151.5 L291.2 158.5 L291.4 159.8 L293.1 172.2 L293.4 173.8 L295.1 184.8 L295.3 185.7 L296.6 188.5 L297.3 188 L299 182 L299.2 180.9 L301 172.8 L301.2 171.9 L303 167.3 L303.2 167.1 L304 166.7 L305.1 167 L306.4 167.4 L307.1 167.1 L308.8 164.2 L309.1 163.7 L311 157.8 L311.2 157.1 L313 152.4 L313.2 151.9 L315 149.7 L315.4 149.4 L316.9 150.2 L317.1 150.5 L318.9 153.9 L319.1 154.5 L320.8 160.2 L321.1 161 L322.8 168.7 L323 169.7 L324.8 177.9 L325 178.8 L326.7 184.2 L327.4 184.8 L328.7 183.4 L328.9 182.9 L330.7 177.2 L330.9 176.4 L332.8 170.7 L333.1 170.4 L333.9 169.6 L335 170.2 L336.8 172.5 L337 172.8 L337.9 173.5 L338.9 172.7 L340.7 166.8 L340.9 165.6 L342.7 155.5 L342.9 154.2 L344.6 146.1 L344.8 145.6 L345.7 144.5 L346.8 146 L348.5 152.9 L348.8 154 L350.5 163 L350.7 164 L352.5 170.3 L352.7 170.9 L354.6 174.3 L354.9 174.5 L356.6 176.1 L356.8 176.3 L358.6 177.2 L358.8 177.3 L360.5 176.8 L360.8 176.7 L362.5 175.4 L362.7 175.3 L364.5 174.5 L365.3 174.3 L365.8 174.4 L366.6 174.3 L368.4 173 L368.6 172.7 L370.4 167.8 L370.6 166.9 L372.3 159.2 L372.5 158.2 L374.3 152.2 L375.4 150.9 L376.5 152 L376.7 152.5 L378.4 158.8 L378.6 159.8 L380.4 166.7 L380.6 167.4 L382.3 170.7 L383.2 171 L384.3 170.6 L384.5 170.4 L386.3 169.6 L386.5 169.6 L388.2 170.5 L388.5 170.7 L390.2 173.1 L390.4 173.4 L392.2 175.5 L392.4 175.7 L393.5 176.1 L394.3 175.8 L396.1 174.4 L396.3 174.1 L398.3 171.2 L398.5 170.8 L400.2 167.7 L400.5 167.3 L402.2 164 L402.4 163.6 L404.2 161 L404.4 160.8 L406.1 159.7 L406.3 159.7 L408.1 161 L408.3 161.2 L410 164.3 L410.3 164.8 L412 167.8 L412.2 168.1 L414 169.2 L414.2 169.2 L415.9 168.3 L416.2 168.2 L417.2 168 L418.1 168.3 L420.1 171.5 L420.3 172.1 L422 176.9 L422.3 177.4 L424 180.1 L424.2 180.2 L426 178.1 L426.2 177.5 L427.9 171.8 L428.2 171 L429.9 165 L430.1 164.4 L431.9 161 L432.1 160.7 L433.8 159.6 L434 159.6 L434.9 159.4 L436.2 159.5 L437.7 160.1 L438 160.3 L439.7 161.6 L439.9 161.8 L441.9 163.7 L442.1 163.8 L443.9 165.2 L444.1 165.3 L445.8 167 L446 167.3 L447.8 171 L448 171.7 L449.7 178.5 L450 179.6 L451.7 187.8 L451.9 188.6 L453.2 191.4 L453.9 190.9 L455.6 183.5 L455.8 182.1 L457.6 168.7 L457.8 167.1 L459.6 157.4 L459.8 156.8 L460.6 155.6 L461.7 156.5 L463.7 160.2 L464.6 160.8 L465.7 159.7 L465.9 159.4 L467.6 154.9 L467.8 154.4 L469.4 152 L469.8 152 L471.6 155.6 L471.8 156.3 L473.5 164.4 L473.7 165.6 L475.5 175 L475.7 176 L477.4 184.8 L477.7 185.9 L479.4 192.1 L479.6 192.6 L480.9 194 L481.6 193.1 L483.3 185.3 L483.5 183.9 L485.5 169.7 L485.7 168.2 L487.5 158.9 L487.7 158.2 L488.8 156.7 L489.7 157.6 L491.4 161.3 L491.6 161.7 L492.7 162.6 L493.6 161.8 L495.3 155.9 L495.5 154.8 L497.3 147.4 L497.5 146.8 L498.8 145.3 L499.5 146.2 L501.2 154.1 L501.4 155.5 L503.2 168.9 L503.4 170.6 L505.1 181.7 L505.4 182.8 L507.3 188.1 L507.8 188.2 L509.3 186.9 L509.5 186.5 L511.2 183 L511.5 182.4 L513.2 178 L513.4 177.4 L515.2 172 L515.4 171.2 L517.1 166.4 L517.4 165.9 L519.1 163.6 L519.3 163.5 L521.1 162.8 L521.3 162.7 L523 159.9 L523.2 159.3 L525 152.6 L525.2 151.6 L527 145.9 L527.4 145.5 L529.1 150 L529.4 151.2 L531.1 164.5 L531.3 166.4 L533.1 179.5 L533.3 180.7 L535 185.7 L535.2 185.7 L537 183.1 L537.2 182.5 L538.9 177.7 L539.2 177.3 L540.9 174.6 L541.6 174.5 L542.9 174.9 L543.1 175 L544 175.3 L545.1 175 L546.8 172.2 L547 171.6 L548.8 166.2 L549 165.4 L550.9 158.3 L551.2 157.5 L552.9 152.1 L553.1 151.4 L554.9 147.3 L555.1 147 L556.2 146.2 L557.1 147 L558.8 152.6 L559 153.8 L560.8 165.7 L561 167.4 L562.7 178.8 L562.9 179.8 L564.7 183.3 L564.9 183.2 L566.6 179 L566.9 178.3 L568.6 173.4 L569.5 172.7 L570.6 173.7 L570.8 174.1 L572.8 179.4 L573 179.9 L573.8 181 L574.9 179.4 L576.7 169.8 L576.9 168.2 L578.6 155 L578.9 153.7 L580.6 145.9 L581.7 144.9 L582.6 145.8 L582.8 146.2 L584.5 150.7 L584.8 151.3 L586.5 157.4 L586.7 158.3 L588.5 165.3 L588.7 166.1 L590.4 172.2 L590.6 172.8 L592.4 175.5 L592.6 175.6 L594.6 174 L594.8 173.8 L595.7 173.3 L596.7 173.9 L598.5 177.7 L598.7 178.2 L600.2 180.1 L600.7 179.9 L602.4 174.3 L602.6 173.1 L604.4 161.9 L604.6 160.4 L606.3 150.7 L606.6 150 L607.7 148.5 L608.5 149.3 L610.3 154.7 L610.5 155.5 L612.2 160.8 L612.5 161.4 L614.2 163.8 L614.4 164 L616.4 165.2 L616.6 165.4 L618.3 167.5 L618.6 167.8 L620.3 170.4 L620.5 170.7 L622.3 172.6 L622.5 172.8 L624.2 173.7 L624.4 173.8 L626 174.3 L626.4 174.2 L628.2 172.8 L628.4 172.5 L630.1 168.8 L630.3 168.2 L632.1 162.6 L632.3 161.9 L634 157.5 L634.3 157.2 L635.4 156.4 L636.2 156.8 L638.2 159.9 L638.4 160.3 L640.2 163.3 L640.4 163.6 L641.9 164.3 L642.3 164.3 L644.1 163.4 L644.3 163.3 L645.4 163 L646.3 163.2 L648 165 L648.2 165.3 L650 168.6 L650.2 169.1 L651.9 172.4 L652.1 172.7 L653.9 174.4 L654.3 174.5 L655.9 174 L656.1 173.8 L657.8 171.6 L658 171.3 L660 167.8" fill="none" stroke="#ff821f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path id="ecg-path-v1" data-provenance="synthetic-dynamical-model" d="M224 144.5 L225.7 141.7 L226 141.4 L227.7 140.1 L228.1 140 L229.7 140.6 L229.9 140.8 L231.6 143 L231.9 143.4 L233.6 146.9 L233.8 147.4 L235.6 151.5 L235.8 152.1 L237.5 156.1 L237.7 156.6 L239.5 160.3 L239.7 160.7 L241.4 163.6 L241.7 163.8 L243.4 165.2 L244.1 165.3 L245.6 164.9 L245.8 164.7 L247.6 162.8 L247.8 162.4 L249.5 159.4 L249.7 159 L251.5 155.3 L251.7 154.9 L253.4 151.2 L253.7 150.7 L255.4 147.6 L255.6 147.3 L257.4 145.5 L258.5 145.1 L259.3 145.3 L259.6 145.5 L261.3 147.6 L261.5 148 L263.3 152 L263.5 152.6 L265.2 157.9 L265.4 158.6 L267.4 164.6 L267.6 165.2 L269.4 169.9 L269.6 170.4 L271.3 173.6 L271.5 173.9 L273.3 175.4 L273.9 175.5 L275.3 175.1 L275.5 174.9 L277.2 172.8 L277.4 172.5 L279.2 169.1 L279.4 168.6 L281.1 164.7 L281.4 164.2 L283.1 160.7 L283.3 160.3 L285.1 157.8 L285.3 157.6 L286.8 157 L287.3 157.1 L289.2 159 L289.4 159.4 L291.2 163.2 L291.4 163.8 L293.1 168.9 L293.4 169.6 L295.1 174.8 L295.3 175.4 L297.1 179.8 L297.3 180.3 L299 183 L299.2 183.3 L300.8 184 L301.2 183.9 L303 182.9 L303.2 182.6 L304.9 180.1 L305.1 179.8 L306.9 176.5 L307.1 176.1 L308.8 172.6 L309.1 172.2 L311 169 L311.2 168.7 L313 167 L313.2 166.9 L314.1 166.7 L315.2 167 L316.9 168.8 L317.1 169.2 L318.9 172.6 L319.1 173.1 L320.8 177.4 L321.1 178 L322.8 181.8 L323 182.3 L324.8 184.7 L325 184.9 L326.1 185.3 L326.9 185 L328.7 183.1 L328.9 182.8 L330.7 179.8 L330.9 179.4 L332.8 175.9 L333.1 175.6 L334.8 173.5 L335 173.3 L336.8 172.5 L337.2 172.5 L338.7 173 L338.9 173.1 L340.7 174.7 L340.9 175 L342.7 177.3 L342.9 177.6 L344.6 180.2 L344.8 180.6 L346.6 183.3 L346.8 183.6 L348.5 185.7 L348.8 186 L350.5 187.3 L350.7 187.4 L351.8 187.6 L352.7 187.4 L354.6 186 L354.9 185.7 L356.6 183.2 L356.8 182.8 L358.6 179.7 L358.8 179.3 L360.5 176.3 L360.8 176 L362.5 173.9 L362.7 173.7 L364.5 172.7 L365.3 172.6 L366.4 172.8 L366.6 172.9 L368.4 174 L368.6 174.2 L370.4 176 L370.6 176.3 L372.3 178.2 L372.5 178.4 L374.3 179.9 L374.5 180 L376.2 180.5 L376.7 180.4 L378.4 179.8 L378.6 179.6 L380.4 178.1 L380.6 177.8 L382.3 175.8 L382.6 175.5 L384.3 173.3 L384.5 173.1 L386.3 171.2 L386.5 171.1 L388.2 170.1 L388.5 170 L389.5 169.9 L390.4 170 L392.2 170.7 L392.4 170.8 L394.1 172.1 L394.3 172.3 L396.1 173.9 L396.3 174.2 L398.3 176.2 L398.5 176.4 L400.2 178 L400.5 178.1 L402.2 179.1 L402.4 179.2 L403.7 179.4 L404.4 179.3 L406.1 178.6 L406.3 178.4 L408.1 176.8 L408.3 176.6 L410 174.6 L410.3 174.3 L412 172.2 L412.2 171.9 L414 170.1 L414.2 169.9 L415.9 168.7 L416.2 168.6 L417.7 168.3 L418.1 168.3 L420.1 169 L420.3 169.2 L422 170.7 L422.3 171 L424 173.1 L424.2 173.3 L426 175.5 L426.2 175.7 L427.9 177.4 L428.2 177.5 L429.9 178.1 L430.1 178.1 L431.9 177.4 L432.1 177.2 L433.8 175.2 L434 174.8 L435.8 171.9 L436 171.5 L437.7 168.2 L438 167.8 L439.7 164.9 L439.9 164.5 L441.9 162.4 L442.1 162.3 L443.9 161.6 L444.1 161.6 L445.8 162.2 L446 162.4 L447.8 164.5 L448 164.8 L449.7 168.1 L450 168.6 L451.7 172.7 L451.9 173.2 L453.7 177.3 L453.9 177.8 L455.6 180.8 L455.8 181.1 L457.4 181.9 L457.8 181.8 L459.6 179.7 L459.8 179.2 L461.5 174.2 L461.7 173.4 L463.7 166 L463.9 165.2 L465.7 158.8 L465.9 158.1 L467.6 153.7 L467.8 153.4 L469.6 151.8 L469.8 151.8 L471.6 153 L471.8 153.3 L473.5 156.6 L473.7 157.1 L475.5 161.3 L475.7 161.9 L477.4 166 L477.7 166.5 L479.4 169.6 L479.6 169.9 L481.4 171.5 L482.2 171.7 L483.3 171.4 L483.5 171.2 L485.5 168.8 L485.7 168.4 L487.5 164.6 L487.7 164 L489.4 158.8 L489.7 158.1 L491.4 152.5 L491.6 151.8 L493.4 146.8 L493.6 146.2 L495.3 142.6 L495.5 142.3 L497.3 140.6 L497.9 140.5 L499.3 141 L499.5 141.2 L501.2 143.4 L501.4 143.8 L503.2 146.9 L503.4 147.3 L505.1 150.5 L505.4 150.9 L507.3 153.6 L507.5 153.8 L509.3 154.9 L509.9 155 L511.2 154.7 L511.5 154.6 L513.2 153.1 L513.4 152.9 L515.2 150.8 L515.4 150.5 L517.1 148.2 L517.4 148 L519.1 146.2 L519.3 146 L521.1 145.1 L521.3 145.1 L523 145.5 L523.2 145.6 L525 147.2 L525.2 147.5 L527 150 L527.2 150.3 L529.1 153 L529.4 153.3 L531.1 154.8 L531.3 154.9 L532.4 155.1 L533.3 154.9 L535 153.6 L535.2 153.4 L537 151.3 L537.2 151 L538.9 148.7 L539.2 148.4 L540.9 146.8 L541.1 146.7 L542.7 146.2 L543.1 146.2 L544.8 147 L545.1 147.2 L546.8 149.1 L547 149.4 L548.8 152.1 L549 152.4 L550.9 155.9 L551.2 156.3 L552.9 159.5 L553.1 159.8 L554.9 162.2 L555.1 162.4 L556.8 163.3 L557.1 163.3 L558.8 162.5 L559 162.3 L560.8 160 L561 159.7 L562.7 156.4 L562.9 155.9 L564.7 152.4 L564.9 151.9 L566.6 149 L566.9 148.7 L568.6 147.2 L569.3 147.1 L570.6 147.7 L570.8 147.9 L572.8 151.1 L573 151.5 L574.7 155.9 L574.9 156.4 L576.7 161.1 L576.9 161.7 L578.6 165.9 L578.9 166.4 L580.6 169.5 L580.8 169.8 L582.6 171.2 L582.8 171.3 L583.7 171.5 L584.8 171.3 L586.5 170.1 L586.7 169.9 L588.5 167.9 L588.7 167.6 L590.4 165.1 L590.6 164.8 L592.4 161.9 L592.6 161.6 L594.6 158.2 L594.8 157.9 L596.5 155.2 L596.7 154.9 L598.5 153.2 L598.7 153.1 L599.8 152.7 L600.7 153 L602.4 154.8 L602.6 155.1 L604.4 158.7 L604.6 159.3 L606.3 163.9 L606.6 164.5 L608.3 169.2 L608.5 169.7 L610.3 173.2 L610.5 173.6 L612.2 175.6 L612.5 175.8 L613.8 176.2 L614.4 176.1 L616.4 174.7 L616.6 174.4 L618.3 172 L618.6 171.7 L620.3 168.8 L620.5 168.4 L622.3 165.7 L622.5 165.4 L624.2 163.2 L624.4 162.9 L626.2 161.6 L626.4 161.5 L627.7 161.2 L628.4 161.3 L630.1 162.3 L630.3 162.5 L632.1 164.4 L632.3 164.8 L634 167.7 L634.3 168.1 L636 171.1 L636.2 171.5 L638.2 174.5 L638.4 174.7 L640.2 176.4 L640.4 176.5 L642.1 177 L642.3 177 L644.1 176.4 L644.3 176.3 L646 174.9 L646.3 174.7 L648 172.9 L648.2 172.7 L650 170.8 L650.2 170.6 L651.9 168.9 L652.1 168.8 L653.9 167.5 L654.1 167.3 L655.9 166.5 L656.1 166.4 L657.8 166 L658.3 166 L660 166.3" fill="none" stroke="#ff9139" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
             <!-- ecg:panel-b-v1:end -->
 
             <!-- Lead V5 (fast signal fades, regular deflections clearer, zero interpretation text) -->
-            <text x="16" y="232" fill="#f5f3ee" font-family="SFMono-Regular,Consolas,monospace" font-size="12" font-weight="700" id="schem-l3">Lead V5</text>
-            <text x="16" y="250" fill="#a8a7a2" font-family="SFMono-Regular,Consolas,monospace" font-size="11" id="schem-s3">Left lateral position</text>
+            <rect x="16" y="217" width="26" height="16" rx="2" fill="rgba(245,243,238,.1)" stroke="#f5f3ee" stroke-width="0.9"/>
+            <text x="29" y="228.5" fill="#f5f3ee" font-family="SFMono-Regular,Consolas,monospace" font-size="9.5" font-weight="700" text-anchor="middle" id="schem-badge-v5">V5</text>
+            <text x="49" y="229" fill="#f5f3ee" font-family="SFMono-Regular,Consolas,monospace" font-size="12" font-weight="700" id="schem-l3">Lead V5</text>
+            <text x="16" y="248" fill="#a8a7a2" font-family="SFMono-Regular,Consolas,monospace" font-size="10.5" id="schem-s3">Left lateral position</text>
             <!-- ecg:panel-b-v5:start -->
-            <path id="ecg-path-v5" data-provenance="synthetic-dynamical-model" d="M224 245 L225.5 210.8 L225.7 211.1 L227.5 250.9 L227.9 252.8 L229.5 248.5 L229.9 248.5 L230.5 248.5 L231.4 248.4 L233.2 248 L233.4 247.9 L235.1 247.4 L235.3 247.3 L236.9 247.1 L237.1 247.1 L238.8 246.8 L239 246.8 L240.8 246.3 L241 246.3 L242.5 245.9 L242.8 245.8 L244.5 244.7 L244.7 244.6 L246.5 243.4 L246.7 243.3 L248.4 244.6 L248.6 244.9 L250.2 246.7 L250.4 246.8 L251.9 247.4 L253.2 247.3 L254.1 247.4 L254.3 247.4 L255.8 247.8 L256.1 247.9 L257.8 248.3 L258 248.3 L259.8 247.8 L260 247.7 L261.5 247.1 L261.7 247 L263 246.8 L263.7 246.9 L265.4 247.8 L265.7 247.9 L267.4 249.4 L267.6 249.6 L269.1 250.5 L270 250.7 L271.1 250.5 L271.3 250.4 L273.1 249.6 L273.3 249.4 L274.8 248.6 L275 248.5 L276.8 247.6 L277 247.5 L278.7 246.8 L279 246.7 L280.5 246.4 L280.7 246.3 L282 246.2 L282.7 246.2 L284.4 246.3 L284.6 246.3 L286.2 246.2 L286.4 246.1 L288.1 245.7 L288.3 245.7 L290.1 245.6 L290.3 245.5 L292.1 245.1 L292.3 245 L293.4 244.7 L294 244.8 L295.8 246.9 L296 247.3 L297.7 249.4 L297.9 249.6 L298.6 249.7 L299.7 249.5 L301.4 248.7 L301.6 248.6 L303.4 248.2 L304.3 248.2 L305.1 248.2 L305.4 248.2 L307.1 248.5 L308.2 251.1 L309.1 244.5 L309.3 240.1 L310.6 212.3 L311.2 225.2 L312.8 254 L313 253.9 L314.7 248.7 L315 248.6 L316.7 248.4 L316.9 248.4 L318.4 248.5 L318.7 248.5 L320.4 248.7 L321.3 248.7 L322.4 248.7 L322.6 248.7 L324.1 248.4 L324.3 248.3 L326.1 247.8 L326.3 247.7 L328 246.9 L328.3 246.8 L329.8 245.3 L330 245 L331.7 243.5 L332 243.5 L333.7 245.5 L333.9 246 L335.7 249.9 L335.9 250.3 L337.4 252.2 L337.6 252.3 L338.7 252.6 L339.6 252.4 L341.3 251.4 L341.6 251.3 L343.1 250.2 L343.3 250 L345.1 249.2 L345.9 249 L347 249.2 L347.2 249.2 L348.8 249.9 L349 250 L350.7 250.9 L350.9 251 L352.7 251.5 L352.9 251.6 L354.6 251.8 L354.9 251.9 L356.4 252 L356.6 252 L358.1 252.1 L358.8 252.1 L360.3 252 L360.5 252 L362.1 251.9 L362.3 251.9 L364 251.8 L364.9 251.8 L366 251.8 L366.4 251.8 L367.7 251.7 L368 251.7 L369.7 251.4 L369.9 251.3 L371.7 250.6 L371.9 250.5 L373.4 249.8 L373.6 249.7 L375.4 249.3 L375.6 249.3 L377.3 248.8 L377.5 248.7 L379.3 247.7 L379.5 247.5 L380.4 247.2 L381.3 247.5 L383 249.7 L383.2 250 L385 252 L385.2 252.1 L386.7 252.7 L386.9 252.7 L388.7 252.9 L388.9 253 L390.6 253.2 L390.9 253.3 L392.4 253.5 L392.6 253.5 L394.3 253.5 L394.6 253.6 L396.1 256.7 L396.5 254.9 L398.3 217 L398.5 215.1 L400 249.7 L400.2 254.1 L401.1 260.8 L402.2 256.3 L403.9 254.6 L404.2 254.5 L405.7 254.2 L405.9 254.2 L407.6 254 L407.9 254 L409.6 253.8 L409.8 253.8 L411.4 253.3 L411.6 253.2 L413.3 252.2 L413.5 252.1 L415.3 250.8 L415.5 250.7 L417 249.8 L417.2 249.7 L419 248.7 L419.2 248.6 L421 247.8 L421.2 247.9 L422.9 249.6 L423.1 250 L424.7 253.3 L424.9 253.8 L426.6 256.5 L426.8 256.7 L428.2 257.1 L428.8 257 L430.3 256.5 L430.5 256.4 L432.3 255.9 L432.5 255.9 L434.3 255.6 L434.5 255.6 L436 255.4 L436.2 255.4 L438 255.3 L439.1 255.3 L439.9 255.3 L440.1 255.3 L441.9 255.4 L442.1 255.4 L443.6 255.4 L443.9 255.4 L445.6 255.5 L445.8 255.5 L447.6 255.8 L447.8 255.8 L449.3 256.4 L449.5 256.5 L451.3 257.3 L451.5 257.4 L453.2 257.8 L453.5 257.8 L455 257.3 L455.2 257.2 L456.9 255.8 L457.2 255.6 L458.9 254.3 L459.1 254.2 L460.6 253.8 L460.9 253.8 L462.6 254 L462.8 254 L464.6 254.3 L464.8 254.2 L466.5 253.9 L466.8 253.8 L468.3 253.3 L468.5 253.3 L470.2 252.6 L470.5 252.5 L472.2 251.4 L472.4 251.2 L474 250.6 L474.2 250.6 L475.9 252.5 L476.1 252.9 L477.9 256.1 L478.1 256.5 L479.6 258.1 L479.8 258.3 L481.2 258.6 L481.8 258.5 L483.5 257.5 L483.8 257.3 L485.5 255.8 L485.7 255.6 L487.3 254.7 L488.6 254.3 L489.2 254.7 L490.5 258 L491.2 254.2 L491.4 251 L492.9 215.6 L493.1 215.1 L494.9 256.3 L495.8 262.5 L496.9 257.6 L497.1 256.9 L498.6 255.4 L499.3 255.3 L500.6 255.6 L500.8 255.6 L502.5 256.6 L502.7 256.7 L504.3 257.4 L505.4 257.6 L506.2 257.5 L506.5 257.4 L508.2 256.3 L508.4 256.1 L510.2 254.4 L510.4 254.2 L511.9 252.9 L512.1 252.7 L513.9 251.1 L514.1 250.9 L515.8 248.8 L516 248.6 L517.4 247.9 L517.8 248.1 L519.5 250.5 L519.8 251 L521.5 254.6 L521.7 255 L523.2 256.4 L523.9 256.5 L525.2 256.1 L525.4 256 L527.2 255.2 L528 255.1 L529.1 255.3 L529.4 255.4 L530.9 256.3 L531.1 256.5 L532.8 257.6 L533.1 257.8 L534.6 258.1 L535 258.1 L536.6 257.7 L536.8 257.6 L538.5 256.9 L538.7 256.8 L540.5 256.2 L540.7 256.1 L542.2 255.9 L542.4 255.9 L544.2 255.7 L544.4 255.7 L546.1 255.4 L546.4 255.3 L547.9 254.7 L548.1 254.6 L549.9 253.7 L550.1 253.6 L551.8 252.8 L552 252.7 L553.8 252 L554 251.9 L555.5 251.5 L556.6 251.4 L557.5 251.5 L557.7 251.5 L559.5 252.2 L559.7 252.4 L561.2 253.4 L561.4 253.6 L563.2 254.6 L563.4 254.6 L564.3 254.7 L565.3 254.6 L566.9 253.8 L567.1 253.7 L568.8 252.1 L569 251.8 L570.8 249.9 L571.9 249.4 L572.8 249.8 L573 250 L574.5 251.9 L574.7 252.1 L576.2 252.9 L576.7 252.8 L578.4 251.7 L578.6 251.6 L580.2 250.6 L580.4 250.5 L582.1 250.2 L582.4 250.2 L584.1 250.4 L584.3 250.5 L585.8 251.1 L586.1 251.3 L587.4 254.6 L588 249.4 L589.8 214.5 L590 216.9 L591.5 256 L592.2 260.7 L593.5 255.9 L593.7 255.4 L595.4 254.4 L595.7 254.4 L597.4 254.2 L597.6 254.2 L599.1 254.2 L599.4 254.1 L601.1 253.4 L601.3 253.2 L603.1 251.2 L603.3 250.9 L604.8 248.5 L605 248.1 L606.8 246 L607 245.8 L608.7 244.8 L609 244.7 L610.5 244 L610.7 243.8 L612.2 243.3 L612.7 243.4 L614.4 245.6 L614.6 246 L616.4 249.8 L616.6 250.3 L618.1 252.5 L618.3 252.6 L620.1 253.4 L620.7 253.4 L622 253.4 L622.3 253.3 L623.8 253.1 L624 253.1 L625.8 252.8 L626 252.8 L627.7 252.3 L627.9 252.3 L629.5 251.7 L629.7 251.6 L631.4 250.8 L631.6 250.7 L633.4 249.8 L633.6 249.8 L635.1 249.3 L635.4 249.3 L636.4 249.2 L637.3 249.2 L639.1 249.4 L639.3 249.4 L640.4 249.5 L641.2 249.4 L642.8 249.2 L643 249.2 L644.7 248.9 L645 248.9 L646.7 248.8 L646.9 248.8 L648.4 248.9 L648.7 248.9 L650.4 249.1 L650.6 249.1 L652.4 249.3 L652.6 249.3 L653.5 249.4 L654.3 249.3 L656.1 249.1 L656.3 249.1 L658 248.7 L658.3 248.7 L660 248" fill="none" stroke="#f5f3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path id="ecg-path-v5" data-provenance="synthetic-dynamical-model" d="M224 244.5 L225.5 210.6 L225.7 210.8 L227.5 250.1 L227.9 251.7 L229.5 246.9 L229.7 246.7 L231 246.6 L231.4 246.6 L233.2 246.7 L234 246.7 L235.1 246.7 L235.3 246.6 L236.9 246.3 L237.1 246.2 L238.8 245.4 L239 245.3 L240.8 244.3 L241 244.2 L242.5 243.5 L242.8 243.4 L244.5 242.1 L244.7 241.9 L246.5 240.8 L246.7 240.9 L248.4 243 L248.6 243.4 L250.2 246.3 L250.4 246.7 L252.1 248 L252.6 248.1 L254.1 247.8 L254.3 247.7 L255.8 247.2 L256.1 247.2 L257.8 246.8 L258 246.7 L259.8 246.6 L260.2 246.6 L261.5 246.6 L261.7 246.7 L263.5 247 L263.7 247 L265.4 247.4 L265.7 247.5 L267.4 248 L267.6 248 L269.1 248.4 L269.4 248.4 L271.1 248.7 L271.3 248.7 L273.1 248.8 L273.3 248.8 L274.8 248.7 L275 248.7 L276.8 248.4 L277 248.4 L278.7 248 L279 247.9 L280.5 247.5 L280.7 247.4 L282.5 247 L282.7 246.9 L284.4 246.5 L284.6 246.5 L286.2 246.4 L287 246.3 L288.1 246.4 L289.2 246.4 L290.1 246.3 L290.3 246.3 L292.1 245.2 L292.3 245 L293.8 244.1 L294 244.1 L295.8 245.9 L296 246.2 L297.7 248.9 L297.9 249.1 L299.5 250 L299.7 250.1 L301 250.2 L301.6 250.2 L303.4 250 L303.6 250 L305.1 249.7 L305.4 249.6 L306.7 249.4 L308.2 252 L309.1 245.4 L309.3 241 L310.6 213.4 L311.2 226.5 L312.8 255.6 L313 255.5 L314.7 250.5 L315 250.5 L315.8 250.4 L316.9 250.5 L318.4 250.6 L318.7 250.6 L320 250.7 L320.6 250.7 L322.4 250.3 L322.6 250.2 L324.1 249.4 L324.3 249.3 L326.1 248.2 L326.3 248.1 L328 247 L328.3 246.8 L329.8 245.5 L330 245.2 L331.7 244 L332 244.1 L333.7 246.1 L333.9 246.5 L335.7 250.2 L335.9 250.5 L337.4 252.2 L337.6 252.3 L339.4 252.7 L339.6 252.7 L341.3 252.8 L341.6 252.8 L343.1 252.9 L343.3 252.9 L345.1 253.1 L345.3 253.1 L347 253.3 L347.2 253.3 L348.8 253.4 L349 253.5 L350.7 253.5 L350.9 253.5 L352.7 253.4 L352.9 253.4 L354.6 253.2 L354.9 253.2 L356.4 252.9 L356.6 252.9 L358.4 252.5 L358.6 252.4 L360.3 252.1 L360.5 252 L362.1 251.8 L362.3 251.8 L364 251.6 L365.1 251.6 L366 251.6 L366.2 251.6 L367.7 251.8 L368 251.8 L369.7 252 L369.9 252 L371.7 252.3 L371.9 252.3 L373.4 252.5 L373.6 252.5 L374.7 252.6 L375.6 252.5 L377.3 251.7 L377.5 251.5 L379.3 249.5 L379.5 249.3 L380.8 248.4 L381.3 248.5 L383 250.2 L383.2 250.5 L385 252.3 L385.2 252.4 L386.7 252.8 L386.9 252.8 L387.6 252.9 L389.5 252.8 L390.6 252.9 L390.9 252.9 L392.4 253 L392.6 253 L394.3 253.2 L394.6 253.3 L396.1 256.7 L396.5 255 L398.3 217.6 L398.5 215.7 L400 250.8 L400.2 255.3 L401.1 262.2 L402.2 258 L403.9 256.6 L404.2 256.6 L405.7 256.3 L405.9 256.3 L407.6 255.9 L407.9 255.8 L409.6 255.1 L409.8 255 L411.4 254 L411.6 253.9 L413.3 252.4 L413.5 252.2 L415.3 250.9 L415.5 250.7 L417 249.8 L417.2 249.7 L419 248.6 L419.2 248.5 L421 247.4 L421.2 247.4 L422.9 248.8 L423.1 249.2 L424.7 252.7 L424.9 253.2 L426.6 256.6 L426.8 256.9 L428.6 258 L428.8 258.1 L429.7 258.2 L430.5 258.1 L432.3 257.8 L432.5 257.7 L434.3 257.3 L434.5 257.2 L436 256.7 L436.2 256.7 L438 256.1 L438.2 256.1 L439.9 255.6 L440.1 255.5 L441.9 255.2 L442.1 255.2 L443.6 255 L443.9 255 L445.2 254.9 L445.8 255 L447.6 255.1 L447.8 255.1 L449.3 255.4 L449.5 255.4 L451.3 255.8 L451.5 255.8 L453.2 256.2 L453.5 256.3 L455 256.6 L455.2 256.6 L456.9 256.8 L457.2 256.8 L458.9 256.6 L459.1 256.6 L460.6 256.1 L460.9 256.1 L462.6 255.3 L462.8 255.2 L464.6 254.4 L464.8 254.3 L466.5 253.7 L466.8 253.6 L468.3 253.2 L468.5 253.1 L470.2 252.5 L470.5 252.4 L472.2 250.9 L472.4 250.7 L474 249.6 L474.2 249.5 L475.9 250.8 L476.1 251.2 L477.9 254 L478.1 254.3 L479.6 255.7 L479.8 255.8 L481.6 256.2 L482 256.2 L483.5 256.1 L483.8 256.1 L485.5 255.7 L485.7 255.7 L487.3 255.2 L487.5 255.2 L488.8 254.7 L490.5 257.5 L491.2 253.3 L491.4 250 L492.9 214 L493.1 213.4 L494.9 254.6 L495.8 261 L496.9 256.6 L497.1 255.9 L498.6 254.7 L498.8 254.7 L500.6 254.6 L500.8 254.6 L502.5 254.5 L502.7 254.5 L504.3 254.3 L504.5 254.3 L506.2 253.7 L506.5 253.6 L508.2 252.5 L508.4 252.4 L510.2 251.1 L510.4 250.9 L511.9 249.9 L512.1 249.8 L513.9 248.5 L514.1 248.3 L515.8 246.6 L516 246.4 L517.1 245.9 L517.8 246.1 L519.5 248.5 L519.8 249 L521.5 252.6 L521.7 253 L523.2 254.8 L523.5 255 L525.2 255.5 L525.4 255.6 L526.7 255.6 L527.4 255.6 L529.1 255.5 L529.4 255.5 L530.9 255.4 L531.1 255.4 L532.8 255.1 L533.1 255 L534.8 254.6 L535 254.6 L536.6 254.1 L536.8 254.1 L538.5 253.6 L538.7 253.5 L540.5 253 L540.7 253 L542.2 252.7 L542.4 252.7 L544.2 252.5 L544.4 252.5 L545.7 252.5 L546.4 252.5 L547.9 252.6 L548.1 252.6 L549.9 252.7 L550.1 252.8 L551.8 253 L552 253 L553.8 253.2 L554 253.2 L555.5 253.2 L555.7 253.2 L557.5 253.1 L557.7 253.1 L559.5 252.8 L559.7 252.7 L561.2 252.4 L561.4 252.3 L563.2 251.8 L563.4 251.7 L565.1 251.1 L565.3 251.1 L566.9 250.5 L567.1 250.4 L568.8 249.2 L569 249 L570.8 246.9 L571 246.7 L571.9 246.3 L573 246.9 L574.5 249.1 L574.7 249.5 L576.5 251.7 L576.7 251.9 L578.4 252.7 L578.6 252.7 L580.2 252.9 L580.4 253 L581 253 L582.4 253 L584.1 252.8 L584.3 252.8 L585.4 252.7 L587.2 255.6 L587.8 252.8 L588 249.9 L589.8 214.1 L590 216.3 L591.5 254.7 L592.2 259.3 L593.5 254.3 L593.7 253.8 L595.4 252.6 L595.7 252.5 L597.4 251.9 L597.6 251.8 L599.1 251.2 L599.4 251.2 L601.1 250.5 L601.3 250.4 L603.1 249.5 L603.3 249.4 L604.8 248.5 L605 248.4 L606.8 247.6 L607 247.6 L608.7 247 L609 246.9 L610.5 245.9 L610.7 245.8 L612.5 245 L612.7 245 L614.4 246.9 L614.6 247.4 L616.4 250.9 L616.6 251.3 L618.1 253 L618.3 253.2 L619.4 253.4 L620.3 253.2 L622 252.7 L622.3 252.6 L623.8 252 L624 252 L625.8 251.4 L626 251.4 L627.7 251 L627.9 251 L629.5 250.8 L629.7 250.7 L631.4 250.6 L631.6 250.6 L633.4 250.7 L633.6 250.7 L635.1 250.8 L635.4 250.8 L637.1 250.9 L637.3 250.9 L638.8 250.9 L639.3 250.9 L641 250.9 L641.2 250.8 L642.8 250.7 L643 250.7 L644.7 250.4 L645 250.3 L646.7 250 L646.9 249.9 L648.4 249.6 L648.7 249.6 L650.4 249.2 L650.6 249.2 L652.4 248.9 L652.6 248.8 L654.1 248.6 L654.3 248.6 L656.1 248.3 L656.3 248.3 L658 248.1 L658.3 248.1 L660 247.8" fill="none" stroke="#f5f3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
             <!-- ecg:panel-b-v5:end -->
           </svg>
+          <p class="ecg-vf-note" id="schem-vf-note"><strong>Why the monitor was fooled:</strong> Single-lead monitors flag high-rate irregular voltage as VF whether it comes from skeletal muscle tremor (Case 1, 5–15 Hz overlap) or an unseparated cardiac source (Case 2). True VF is disorganized ventricular firing with no effective cardiac output—assess the patient first, then verify across 12 leads.</p>
         </figure>
 
         <div class="gate secondary" id="gate-2">
@@ -1979,6 +2264,8 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
           <p class="lead">Six years before that night, surgeons had placed a donor heart in the right side of his chest alongside his own failing heart—a heterotopic (“piggyback”) transplant.</p>
           <p>Even with severe dysfunction of his native left ventricle documented on follow-up, both organs remained coupled in parallel. Each surface electrode recorded both hearts in proportion to proximity—while his native heart maintained enough circulation to keep him awake when the donor graft raced out of rhythm.</p>
         </div>
+
+        <aside class="calib-receipt" id="calib-receipt" hidden aria-live="polite"></aside>
 
         <div class="clue-strip">
           <div class="clue-box donor">
@@ -2377,7 +2664,35 @@ let diagCopyTimer = null;
 let shareCopyTimer = null;
 let barRaf = 0;
 const ISSUE_SLUG = 'wide-awake';
+const LEDGER_KEY = 'tic_ledger_' + ISSUE_SLUG;
 let voteCache = null;
+
+function loadLedger() {
+  try {
+    const raw = localStorage.getItem(LEDGER_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        hyp: ['A', 'B', 'C'].includes(parsed?.hyp) ? parsed.hyp : null,
+        threat: ['arrest', 'shock', 'collapse'].includes(parsed?.threat) ? parsed.threat : null,
+        conf: ['low', 'med', 'high'].includes(parsed?.conf) ? parsed.conf : null,
+      };
+    }
+  } catch {}
+  return { hyp: null, threat: null, conf: null };
+}
+
+function saveLedger() {
+  try {
+    if (!ledger.hyp && !ledger.threat && !ledger.conf) {
+      localStorage.removeItem(LEDGER_KEY);
+    } else {
+      localStorage.setItem(LEDGER_KEY, JSON.stringify(ledger));
+    }
+  } catch {}
+}
+
+let ledger = loadLedger();
 let lastModalTrigger = null;
 
 const COPY = {
@@ -2412,6 +2727,20 @@ const COPY = {
       '<p>When the emergency physician attaches a single ECG lead, the man is alert, oriented, and talking. Yet the single-channel monitor again displays apparent ventricular fibrillation.</p>'
     ].join(''),
     p2Src: 'Source [2] · JACC Case Reports, 2026 ↗ (opening early may reveal outcome)',
+    ledgerEye: 'Differential ledger · Pre-reveal commit',
+    ledgerReset: 'Reset',
+    ledgerHypLbl: 'Primary hypothesis',
+    ledgerHyp: { A: 'Lead / shivering artifact', B: 'True ventricular arrhythmia', C: 'Two overlapping signals' },
+    ledgerThreatLbl: 'Must-rule-out threat',
+    ledgerThreat: { arrest: 'Unrecognized true VF / arrest', shock: 'Unnecessary shock while awake', collapse: 'Impending hemodynamic collapse' },
+    ledgerConfLbl: 'Confidence',
+    ledgerConf: { low: 'Low', med: 'Moderate', high: 'High' },
+    ledgerFootOpen: 'Saved locally in this browser · Editable until the reveal.',
+    ledgerFootLocked: 'Logged before reveal · Locked for calibration below.',
+    calibHead: 'Calibration receipt · Pre-reveal ledger',
+    calibUnset: 'Not selected',
+    calibOutcomeLbl: 'Documented case finding:',
+    calibOutcomeText: 'Sustained polymorphic VT (220/min) in a right-chest heterotopic donor graft running alongside native sinus rhythm that preserved consciousness.',
     gateEye: 'Your call',
     gateLock: 'Locked',
     gateQ: 'The monitor reads VF while he talks. What do you do?',
@@ -2428,15 +2757,18 @@ const COPY = {
     schemNote: 'Conceptual schematic · Not a patient recording · Different recording times',
     schemTitle: 'Conceptual schematic separating the earlier home single-lead recording from the later hospital arrival Lead V1 and Lead V5 patterns',
     schemDesc: 'Top panel shows the earlier home single-lead chaotic trace. After a dashed temporal separator, the bottom panel shows two leads recorded simultaneously later on hospital arrival: Lead V1 on the right anterior chest shows a dominant fast irregular waveform, while Lead V5 on the left lateral chest shows that fast waveform fading and a regular periodic rhythm becoming clearer.',
-    schemT1: 'PANEL A · EARLIER AT HOME',
+    schemT1: 'CASE 2 · EARLIER AT HOME',
+    schemBadgeA: 'ALARM CH',
     schemL1: 'Single-lead alarm trace',
     schemS1: 'One surface channel',
     schemGap: 'LATER · SEPARATE RECORDING',
-    schemT2: 'PANEL B · HOSPITAL 12-LEAD (RECORDED TOGETHER)',
+    schemT2: 'CASE 2 · HOSPITAL 12-LEAD (RECORDED TOGETHER)',
     schemL2: 'Lead V1',
-    schemS2: 'Right chest position',
+    schemS2A: '4th intercostal space,',
+    schemS2B: 'right sternal border',
     schemL3: 'Lead V5',
     schemS3: 'Left lateral position',
+    schemVfNote: '<strong>Why the monitor was fooled:</strong> Single-lead monitors flag high-rate irregular voltage as VF whether it comes from skeletal muscle tremor (Case 1, 5–15 Hz overlap) or an unseparated cardiac source (Case 2). True VF is disorganized ventricular firing with no effective cardiac output—assess the patient first, then verify across 12 leads.',
     gate2Eye: 'Waveform observation',
     gate2Lock: 'Locked',
     gate2Q: 'What changes from V1 to V5?',
@@ -2619,6 +2951,20 @@ const COPY = {
       '<p>Lorsque le médecin urgentiste pose une unique dérivation d’ECG, le patient est conscient, orienté et parle. Pourtant, le moniteur affiche de nouveau une apparente fibrillation ventriculaire.</p>'
     ].join(''),
     p2Src: 'Source [2] · JACC Case Reports, 2026 ↗ (ouvrir avant la fin révèle la suite)',
+    ledgerEye: 'Carnet différentiel · Engagement avant révélation',
+    ledgerReset: 'Réinitialiser',
+    ledgerHypLbl: 'Hypothèse principale',
+    ledgerHyp: { A: 'Artéfact d’électrode ou de frissons', B: 'Véritable arythmie ventriculaire', C: 'Deux signaux superposés' },
+    ledgerThreatLbl: 'Risque à écarter en priorité',
+    ledgerThreat: { arrest: 'FV réelle / arrêt méconnu', shock: 'Choc inutile chez un patient conscient', collapse: 'Décompensation hémodynamique' },
+    ledgerConfLbl: 'Degré de certitude',
+    ledgerConf: { low: 'Faible', med: 'Modérée', high: 'Élevée' },
+    ledgerFootOpen: 'Enregistré localement dans ce navigateur · Modifiable avant la révélation.',
+    ledgerFootLocked: 'Consigné avant révélation · Verrouillé pour calibration ci-dessous.',
+    calibHead: 'Reçu de calibration · Carnet pré-révélation',
+    calibUnset: 'Non renseigné',
+    calibOutcomeLbl: 'Constatation documentée\u00A0:',
+    calibOutcomeText: 'TV polymorphe soutenue (220/min) d’un greffon hétérotopique droit évoluant en parallèle d’un rythme sinusal natif maintenant la conscience.',
     gateEye: 'À vous',
     gateLock: 'Verrouillé',
     gateQ: 'Le moniteur affiche une FV alors qu’il vous parle. Que faites-vous\u00A0?',
@@ -2635,15 +2981,18 @@ const COPY = {
     schemNote: 'Schéma conceptuel · Pas un tracé patient · Moments d’enregistrement distincts',
     schemTitle: 'Schéma conceptuel séparant le tracé monocanal à domicile des dérivations V1 et V5 enregistrées plus tard à l’arrivée',
     schemDesc: 'En haut, le tracé monocanal antérieur enregistré à domicile. Après une ligne de séparation temporelle, le panneau du bas montre deux dérivations enregistrées au même instant à l’hôpital\u00A0: V1 sur l’hémithorax droit présente une onde rapide dominante, tandis que V5 à gauche montre ce signal rapide s’atténuer et un rythme régulier devenir plus net.',
-    schemT1: 'PANNEAU A · PLUS TÔT À DOMICILE',
+    schemT1: 'CAS 2 · PLUS TÔT À DOMICILE',
+    schemBadgeA: 'VOIE ALARME',
     schemL1: 'Tracé d’alarme (1 voie)',
     schemS1: 'Une dérivation de surface',
     schemGap: 'PLUS TARD · AUTRE ENREGISTREMENT',
-    schemT2: 'PANNEAU B · ECG 12 DÉRIVATIONS (MÊME INSTANT)',
+    schemT2: 'CAS 2 · ECG 12 DÉRIVATIONS (MÊME INSTANT)',
     schemL2: 'Dérivation V1',
-    schemS2: 'Précordiale droite',
+    schemS2A: '4e espace intercostal,',
+    schemS2B: 'bord sternal droit',
     schemL3: 'Dérivation V5',
     schemS3: 'Précordiale gauche',
+    schemVfNote: '<strong>Pourquoi le moniteur a été trompé\u00A0:</strong> un tracé monocanal signale tout voltage rapide et irrégulier comme une FV, qu’il vienne d’un tremblement musculaire (Cas 1, chevauchement 5–15 Hz) ou d’un foyer cardiaque non dissocié (Cas 2). Une vraie FV est une activité ventriculaire désorganisée sans débit efficace — évaluez le patient d’abord, puis vérifiez sur 12 dérivations.',
     gate2Eye: 'Observation du tracé',
     gate2Lock: 'Verrouillé',
     gate2Q: 'Qu’est-ce qui change entre V1 et V5\u00A0?',
@@ -2848,14 +3197,17 @@ function renderCopy() {
   $('schem-title').textContent = c.schemTitle;
   $('schem-desc').textContent = c.schemDesc;
   $('schem-t1').textContent = c.schemT1;
+  if ($('schem-badge-a')) $('schem-badge-a').textContent = c.schemBadgeA;
   $('schem-l1').textContent = c.schemL1;
   $('schem-s1').textContent = c.schemS1;
   $('schem-gap').textContent = c.schemGap;
   $('schem-t2').textContent = c.schemT2;
   $('schem-l2').textContent = c.schemL2;
-  $('schem-s2').textContent = c.schemS2;
+  if ($('schem-s2-a')) $('schem-s2-a').textContent = c.schemS2A;
+  if ($('schem-s2-b')) $('schem-s2-b').textContent = c.schemS2B;
   $('schem-l3').textContent = c.schemL3;
   $('schem-s3').textContent = c.schemS3;
+  if ($('schem-vf-note')) $('schem-vf-note').innerHTML = c.schemVfNote;
   $('clue-12-big').textContent = c.clue12Big;
   $('clue-12-txt').textContent = c.clue12Txt;
   $('clue-36-big').textContent = c.clue36Big;
@@ -2946,9 +3298,86 @@ function renderCopy() {
   $('foot-refs').textContent = c.footRefs;
 
   renderCitation();
+  renderLedger();
   renderReaction();
+  renderCalibrationReceipt();
   renderFocus();
   if ($('modal').open) showRefs();
+}
+
+function renderLedger() {
+  const c = COPY[fr ? 'fr' : 'en'];
+  if ($('ledger-eye')) $('ledger-eye').textContent = c.ledgerEye;
+  if ($('ledger-reset')) $('ledger-reset').textContent = c.ledgerReset;
+  if ($('ledger-hyp-lbl')) $('ledger-hyp-lbl').textContent = c.ledgerHypLbl;
+  if ($('lh-a')) $('lh-a').textContent = c.ledgerHyp.A;
+  if ($('lh-b')) $('lh-b').textContent = c.ledgerHyp.B;
+  if ($('lh-c')) $('lh-c').textContent = c.ledgerHyp.C;
+  if ($('ledger-threat-lbl')) $('ledger-threat-lbl').textContent = c.ledgerThreatLbl;
+  if ($('lt-arrest')) $('lt-arrest').textContent = c.ledgerThreat.arrest;
+  if ($('lt-shock')) $('lt-shock').textContent = c.ledgerThreat.shock;
+  if ($('lt-collapse')) $('lt-collapse').textContent = c.ledgerThreat.collapse;
+  if ($('ledger-conf-lbl')) $('ledger-conf-lbl').textContent = c.ledgerConfLbl;
+  if ($('lc-low')) $('lc-low').textContent = c.ledgerConf.low;
+  if ($('lc-med')) $('lc-med').textContent = c.ledgerConf.med;
+  if ($('lc-high')) $('lc-high').textContent = c.ledgerConf.high;
+
+  const hasAny = Boolean(ledger.hyp || ledger.threat || ledger.conf);
+  const locked = isOpen2;
+  document.querySelectorAll('#diff-ledger [data-act="ledger-hyp"]').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(ledger.hyp === btn.dataset.val));
+    btn.disabled = locked;
+  });
+  document.querySelectorAll('#diff-ledger [data-act="ledger-threat"]').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(ledger.threat === btn.dataset.val));
+    btn.disabled = locked;
+  });
+  document.querySelectorAll('#diff-ledger [data-act="ledger-conf"]').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(ledger.conf === btn.dataset.val));
+    btn.disabled = locked;
+  });
+  if ($('ledger-reset')) $('ledger-reset').hidden = !hasAny || locked;
+  if ($('ledger-foot')) $('ledger-foot').textContent = locked && hasAny ? c.ledgerFootLocked : c.ledgerFootOpen;
+}
+
+function renderCalibrationReceipt() {
+  const box = $('calib-receipt');
+  if (!box) return;
+  const hasAny = Boolean(ledger.hyp || ledger.threat || ledger.conf);
+  if (!isOpen2 || !hasAny) {
+    box.hidden = true;
+    box.innerHTML = '';
+    return;
+  }
+  const c = COPY[fr ? 'fr' : 'en'];
+  const hypText = ledger.hyp ? c.ledgerHyp[ledger.hyp] : c.calibUnset;
+  const threatText = ledger.threat ? c.ledgerThreat[ledger.threat] : c.calibUnset;
+  const confText = ledger.conf ? c.ledgerConf[ledger.conf] : c.calibUnset;
+
+  let crowdHtml = '';
+  const qData = voteCache ? voteCache.ledger_hyp : null;
+  if (qData && typeof qData.total === 'number' && qData.total >= 5) {
+    const cA = Number(qData.options?.A || 0);
+    const cB = Number(qData.options?.B || 0);
+    const pA = Math.round((cA / qData.total) * 100);
+    const pB = Math.min(100 - pA, Math.round((cB / qData.total) * 100));
+    const pC = Math.max(0, 100 - pA - pB);
+    const line = fr
+      ? 'Hypothèses des lecteurs · Artéfact ' + pA + '\u00A0% · Arythmie ' + pB + '\u00A0% · Deux signaux ' + pC + '\u00A0% (n = ' + qData.total + ')'
+      : 'Reader hypotheses · Artifact ' + pA + '% · Arrhythmia ' + pB + '% · Overlapping signals ' + pC + '% (n = ' + qData.total + ')';
+    crowdHtml = '<div class="calib-crowd">' + line + '</div>';
+  }
+
+  box.innerHTML =
+    '<div class="calib-head">' + c.calibHead + '</div>' +
+    '<div class="calib-grid">' +
+      '<div class="calib-item"><div class="calib-k">' + c.ledgerHypLbl + '</div><div class="calib-v">' + hypText + '</div></div>' +
+      '<div class="calib-item"><div class="calib-k">' + c.ledgerThreatLbl + '</div><div class="calib-v">' + threatText + '</div></div>' +
+      '<div class="calib-item"><div class="calib-k">' + c.ledgerConfLbl + '</div><div class="calib-v">' + confText + '</div></div>' +
+    '</div>' +
+    '<div class="calib-outcome"><strong>' + c.calibOutcomeLbl + '</strong> ' + c.calibOutcomeText + '</div>' +
+    crowdHtml;
+  box.hidden = false;
 }
 
 function getButtondownAction(username) {
@@ -3094,6 +3523,7 @@ async function fetchVotes() {
     voteCache = payload.questions;
     if (picked) renderConsensus('q1', 'gate1-consensus');
     if (picked2) renderConsensus('q2', 'gate2-consensus');
+    renderCalibrationReceipt();
   } catch {} finally {
     if (tid) clearTimeout(tid);
   }
@@ -3123,7 +3553,11 @@ async function submitVote(qId, optKey) {
     try { localStorage.setItem(storeKey, optKey); } catch {}
     if (!voteCache) voteCache = {};
     voteCache[qId] = { total: payload.total, options: payload.options };
-    renderConsensus(qId, qId === 'q1' ? 'gate1-consensus' : 'gate2-consensus');
+    if (qId === 'ledger_hyp') {
+      renderCalibrationReceipt();
+    } else {
+      renderConsensus(qId, qId === 'q1' ? 'gate1-consensus' : 'gate2-consensus');
+    }
   } catch {} finally {
     if (tid) clearTimeout(tid);
   }
@@ -3220,7 +3654,11 @@ function unlockStage1(scrollTarget) {
 function unlockStage2(scrollTarget) {
   const wasOpen = isOpen2;
   isOpen2 = true;
+  renderLedger();
   renderReaction();
+  renderCalibrationReceipt();
+  if (ledger.hyp) submitVote('ledger_hyp', ledger.hyp);
+  else if (!voteCache) fetchVotes();
   const rev = $('reveal-hearts');
   rev.setAttribute('data-unlocked', 'true');
   if (!wasOpen) {
@@ -3377,6 +3815,22 @@ document.addEventListener('click', e => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   } else if (act === 'start') {
     $('patient-one').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else if (act === 'ledger-hyp' && !isOpen2) {
+    ledger.hyp = ledger.hyp === b.dataset.val ? null : b.dataset.val;
+    saveLedger();
+    renderLedger();
+  } else if (act === 'ledger-threat' && !isOpen2) {
+    ledger.threat = ledger.threat === b.dataset.val ? null : b.dataset.val;
+    saveLedger();
+    renderLedger();
+  } else if (act === 'ledger-conf' && !isOpen2) {
+    ledger.conf = ledger.conf === b.dataset.val ? null : b.dataset.val;
+    saveLedger();
+    renderLedger();
+  } else if (act === 'ledger-reset' && !isOpen2) {
+    ledger = { hyp: null, threat: null, conf: null };
+    saveLedger();
+    renderLedger();
   } else if (act === 'pick') {
     if (picked === null) {
       picked = b.dataset.choice;
@@ -3488,7 +3942,9 @@ document.addEventListener('click', e => {
     $('reveal-hearts').setAttribute('data-unlocked', 'false');
     $('reveal-ecg').classList.remove('just-opened');
     $('reveal-hearts').classList.remove('just-opened');
+    renderLedger();
     renderReaction();
+    renderCalibrationReceipt();
     renderFocus();
     window.scrollTo({ top: 0, behavior: 'smooth' });
     updateBar();

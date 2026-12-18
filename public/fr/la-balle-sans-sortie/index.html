@@ -144,6 +144,11 @@
   --surface-quiet:#141519;
   --gutter:clamp(20px,5vw,56px);
   --container:min(1160px,calc(100% - 2 * var(--gutter)));
+  --space-1:8px;
+  --space-2:16px;
+  --space-3:24px;
+  --space-4:32px;
+  --space-6:48px;
   --serif:Bod,Georgia,serif;
   --sans:DM,-apple-system,BlinkMacSystemFont,Arial,sans-serif;
   --mono:'SFMono-Regular',ui-monospace,Consolas,'Liberation Mono',monospace;
@@ -154,6 +159,8 @@ html{
   background:var(--coal);
   color:var(--ink);
   font:400 18px/1.58 var(--sans);
+  font-kerning:normal;
+  font-feature-settings:"kern" 1,"liga" 1;
   font-variant-numeric:tabular-nums;
   scroll-behavior:smooth;
   -webkit-text-size-adjust:100%;
@@ -581,6 +588,122 @@ figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:14px;min-
 }
 .run:hover{border-color:var(--orange);color:var(--orange-soft)}
 .route-controls{display:flex;justify-content:flex-start}
+
+/* Commit-Before-Reveal Differential Ledger & Neutral Calibration Receipt */
+.diff-ledger{
+  margin:14px 0 18px;
+  padding:18px;
+  background:var(--surface-quiet);
+  border:1px solid var(--rule);
+  border-radius:4px;
+}
+.ledger-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.ledger-reset{
+  min-height:44px;
+  padding:6px 10px;
+  font:500 13px/1.2 var(--mono);
+  color:var(--hint);
+  text-decoration:underline;
+  text-decoration-color:var(--rule-strong);
+  text-underline-offset:4px;
+}
+.ledger-reset:hover,.ledger-reset:focus-visible{color:var(--orange);text-decoration-color:var(--orange)}
+.ledger-row{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:10px 0;
+  border-top:1px solid var(--rule-quiet);
+}
+.ledger-lbl{
+  font:500 11.5px/1.3 var(--mono);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--hint);
+}
+.ledger-pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.ledger-pill{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:8px 13px;
+  border:1px solid var(--rule-strong);
+  border-radius:3px;
+  background:var(--surface);
+  color:var(--body);
+  font:500 13.5px/1.3 var(--sans);
+  transition:border-color .15s,color .15s,background .15s;
+}
+.ledger-pill:hover:not(:disabled){border-color:var(--orange);color:var(--tan)}
+.ledger-pill[aria-pressed="true"]{
+  border-color:var(--orange);
+  background:rgba(255,145,57,.1);
+  color:var(--tan);
+}
+.ledger-pill:disabled{opacity:.68;cursor:default}
+.ledger-foot{
+  margin:8px 0 0;
+  font:400 12.5px/1.45 var(--mono);
+  color:var(--dim);
+}
+.calib-receipt{
+  margin:14px 0 18px;
+  padding:16px 18px;
+  background:var(--surface-quiet);
+  border:1px solid var(--rule-strong);
+  border-radius:4px;
+}
+.calib-head{
+  font:500 11.5px/1.3 var(--mono);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--hint);
+  margin-bottom:10px;
+}
+.calib-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:8px 14px;
+}
+.calib-item{
+  border-top:1px solid var(--rule-quiet);
+  padding-top:7px;
+}
+.calib-k{
+  font:500 11px/1.3 var(--mono);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--dim);
+  margin-bottom:3px;
+}
+.calib-v{
+  font:500 14px/1.4 var(--sans);
+  color:var(--tan);
+}
+.calib-outcome{
+  margin-top:10px;
+  padding-top:9px;
+  border-top:1px solid var(--rule);
+  font:400 13.5px/1.5 var(--sans);
+  color:var(--body);
+}
+.calib-outcome strong{color:var(--tan);font-weight:600}
+.calib-crowd{
+  margin-top:8px;
+  font:500 12.5px/1.45 var(--mono);
+  color:var(--hint);
+}
 
 /* End-of-issue share strip */
 .share-strip{
@@ -1094,6 +1217,22 @@ const DATA = {
     footLeft: 'The Impossible Case · Issue 002 · @readimpossiblecase',
     footAll: 'All issues',
     footRestart: 'Read again ↑',
+    ledger: {
+      eye: 'Differential ledger · Pre-reveal commit',
+      reset: 'Reset',
+      hypLbl: 'Primary hypothesis',
+      hyp: { A: 'Obscured inside the chest', B: 'Migrated beyond the chest', C: 'Exited or superficial tract' },
+      threatLbl: 'Must-rule-out threat',
+      threat: { bleed: 'Active intrathoracic bleeding', vascular: 'Vascular or distal migration', mediastinal: 'Delayed mediastinal injury' },
+      confLbl: 'Confidence',
+      conf: { low: 'Low', med: 'Moderate', high: 'High' },
+      footOpen: 'Saved locally in this browser · Editable until the next film.',
+      footLocked: 'Logged before reveal · Locked for calibration ahead.',
+      calibHead: 'Calibration receipt · Pre-reveal ledger',
+      unset: 'Not selected',
+      outcomeLbl: 'Documented mechanism:',
+      outcomeText: 'Right-atrial entry on Monday, retrograde venous migration down the IVC to the pelvis by Tuesday, and antegrade embolization to the left pulmonary artery three months later.'
+    },
     labels: [
       'Heart',
       'Pelvis',
@@ -1266,6 +1405,22 @@ const DATA = {
     footLeft: 'The Impossible Case · Numéro 002 · @readimpossiblecase',
     footAll: 'Tous les numéros',
     footRestart: 'Relire ↑',
+    ledger: {
+      eye: 'Carnet différentiel · Engagement avant révélation',
+      reset: 'Réinitialiser',
+      hypLbl: 'Hypothèse principale',
+      hyp: { A: 'Masquée dans le thorax', B: 'Migrée hors du thorax', C: 'Ressortie ou trajet superficiel' },
+      threatLbl: 'Risque à écarter en priorité',
+      threat: { bleed: 'Hémorragie intrathoracique active', vascular: 'Lésion vasculaire ou à distance', mediastinal: 'Lésion médiastinale occulte' },
+      confLbl: 'Degré de certitude',
+      conf: { low: 'Faible', med: 'Modérée', high: 'Élevée' },
+      footOpen: 'Enregistré localement dans ce navigateur · Modifiable avant le cliché suivant.',
+      footLocked: 'Consigné avant révélation · Verrouillé pour calibration.',
+      calibHead: 'Reçu de calibration · Carnet pré-révélation',
+      unset: 'Non renseigné',
+      outcomeLbl: 'Mécanisme documenté\u00A0:',
+      outcomeText: 'Entrée dans l’oreillette droite lundi, migration veineuse rétrograde par la VCI vers le bassin mardi, puis embolie antérograde vers l’artère pulmonaire gauche trois mois plus tard.'
+    },
     labels: [
       'Cœur',
       'Bassin',
@@ -1433,9 +1588,37 @@ let citeTimer = null;
 let voteCache = null;
 let lastTrigger = null;
 const ISSUE_SLUG = 'bullet-with-no-exit';
+const LEDGER_KEY = 'tic_ledger_' + ISSUE_SLUG;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const STATE_KEY = 'tic_002_state';
 let historyDepth = 0;
+
+function loadLedger() {
+  try {
+    const raw = localStorage.getItem(LEDGER_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        hyp: ['A', 'B', 'C'].includes(p?.hyp) ? p.hyp : null,
+        threat: ['bleed', 'vascular', 'mediastinal'].includes(p?.threat) ? p.threat : null,
+        conf: ['low', 'med', 'high'].includes(p?.conf) ? p.conf : null,
+      };
+    }
+  } catch {}
+  return { hyp: null, threat: null, conf: null };
+}
+
+function saveLedger() {
+  try {
+    if (!ledger.hyp && !ledger.threat && !ledger.conf) {
+      localStorage.removeItem(LEDGER_KEY);
+    } else {
+      localStorage.setItem(LEDGER_KEY, JSON.stringify(ledger));
+    }
+  } catch {}
+}
+
+let ledger = loadLedger();
 
 function hashFor(s, op) {
   if (!s) return '';
@@ -1660,24 +1843,95 @@ function qIdForStep(s) {
   return null;
 }
 
+function renderLedgerMarkup(a) {
+  if (step !== 1) return '';
+  const lg = a.ledger;
+  const hasAny = Boolean(ledger.hyp || ledger.threat || ledger.conf);
+  const locked = opened;
+  const pill = (act, val, label, active) =>
+    '<button type="button" class="ledger-pill" data-act="' + act + '" data-val="' + val + '" aria-pressed="' + String(active) + '"' + (locked ? ' disabled' : '') + '>' + label + '</button>';
+
+  return '<section class="diff-ledger" id="diff-ledger" aria-labelledby="ledger-eye">' +
+    '<div class="ledger-head"><span class="eyebrow" id="ledger-eye">' + lg.eye + '</span>' +
+    (!locked && hasAny ? '<button type="button" class="ledger-reset" data-act="ledger-reset">' + lg.reset + '</button>' : '') +
+    '</div>' +
+    '<div class="ledger-row"><span class="ledger-lbl" id="ledger-hyp-lbl">' + lg.hypLbl + '</span><div class="ledger-pills" role="group" aria-labelledby="ledger-hyp-lbl">' +
+    pill('ledger-hyp', 'A', lg.hyp.A, ledger.hyp === 'A') +
+    pill('ledger-hyp', 'B', lg.hyp.B, ledger.hyp === 'B') +
+    pill('ledger-hyp', 'C', lg.hyp.C, ledger.hyp === 'C') +
+    '</div></div>' +
+    '<div class="ledger-row"><span class="ledger-lbl" id="ledger-threat-lbl">' + lg.threatLbl + '</span><div class="ledger-pills" role="group" aria-labelledby="ledger-threat-lbl">' +
+    pill('ledger-threat', 'bleed', lg.threat.bleed, ledger.threat === 'bleed') +
+    pill('ledger-threat', 'vascular', lg.threat.vascular, ledger.threat === 'vascular') +
+    pill('ledger-threat', 'mediastinal', lg.threat.mediastinal, ledger.threat === 'mediastinal') +
+    '</div></div>' +
+    '<div class="ledger-row"><span class="ledger-lbl" id="ledger-conf-lbl">' + lg.confLbl + '</span><div class="ledger-pills" role="group" aria-labelledby="ledger-conf-lbl">' +
+    pill('ledger-conf', 'low', lg.conf.low, ledger.conf === 'low') +
+    pill('ledger-conf', 'med', lg.conf.med, ledger.conf === 'med') +
+    pill('ledger-conf', 'high', lg.conf.high, ledger.conf === 'high') +
+    '</div></div>' +
+    '<p class="ledger-foot">' + (locked && hasAny ? lg.footLocked : lg.footOpen) + '</p>' +
+  '</section>';
+}
+
+function renderCalibrationMarkup(a) {
+  const hasAny = Boolean(ledger.hyp || ledger.threat || ledger.conf);
+  if (!hasAny || (step !== 2 && step !== 5)) return '';
+  const lg = a.ledger;
+  const hypText = ledger.hyp ? lg.hyp[ledger.hyp] : lg.unset;
+  const threatText = ledger.threat ? lg.threat[ledger.threat] : lg.unset;
+  const confText = ledger.conf ? lg.conf[ledger.conf] : lg.unset;
+
+  let crowdHtml = '';
+  const qData = voteCache ? voteCache.ledger_hyp : null;
+  if (qData && typeof qData.total === 'number' && qData.total >= 5) {
+    const cA = Number(qData.options?.A || 0);
+    const cB = Number(qData.options?.B || 0);
+    const pA = Math.round((cA / qData.total) * 100);
+    const pB = Math.min(100 - pA, Math.round((cB / qData.total) * 100));
+    const pC = Math.max(0, 100 - pA - pB);
+    const line = lang === 'fr'
+      ? 'Hypothèses des lecteurs · Thorax ' + pA + '\u00A0% · Migrée ' + pB + '\u00A0% · Ressortie ' + pC + '\u00A0% (n = ' + qData.total + ')'
+      : 'Reader hypotheses · Chest ' + pA + '% · Migrated ' + pB + '% · Exited ' + pC + '% (n = ' + qData.total + ')';
+    crowdHtml = '<div class="calib-crowd">' + line + '</div>';
+  }
+
+  return '<aside class="calib-receipt" id="calib-receipt" aria-live="polite">' +
+    '<div class="calib-head">' + lg.calibHead + '</div>' +
+    '<div class="calib-grid">' +
+      '<div class="calib-item"><div class="calib-k">' + lg.hypLbl + '</div><div class="calib-v">' + hypText + '</div></div>' +
+      '<div class="calib-item"><div class="calib-k">' + lg.threatLbl + '</div><div class="calib-v">' + threatText + '</div></div>' +
+      '<div class="calib-item"><div class="calib-k">' + lg.confLbl + '</div><div class="calib-v">' + confText + '</div></div>' +
+    '</div>' +
+    '<div class="calib-outcome"><strong>' + lg.outcomeLbl + '</strong> ' + lg.outcomeText + '</div>' +
+    crowdHtml +
+  '</aside>';
+}
+
 function renderConsensus() {
   const el = $('#feedback-consensus');
-  if (!el) return;
-  const qId = qIdForStep(step);
-  const qData = qId && voteCache ? voteCache[qId] : null;
-  if (!qData || typeof qData.total !== 'number' || qData.total < 5) {
-    el.hidden = true;
-    el.innerHTML = '';
-    return;
+  if (el) {
+    const qId = qIdForStep(step);
+    const qData = qId && voteCache ? voteCache[qId] : null;
+    if (!qData || typeof qData.total !== 'number' || qData.total < 5) {
+      el.hidden = true;
+      el.innerHTML = '';
+    } else {
+      const countA = Number(qData.options?.A || 0);
+      const pctA = Math.round((countA / qData.total) * 100);
+      const pctB = 100 - pctA;
+      const text = lang === 'fr'
+        ? 'Répartition des lecteurs · ' + pctA + ' % ont choisi A · ' + pctB + ' % ont choisi B (n = ' + qData.total + ')'
+        : 'Reader split · ' + pctA + '% chose A · ' + pctB + '% chose B (n = ' + qData.total + ')';
+      el.innerHTML = '<span>' + text + '</span><div class="consensus-bar" aria-hidden="true"><span class="consensus-seg-a" style="width:' + pctA + '%"></span><span class="consensus-seg-b" style="width:' + pctB + '%"></span></div>';
+      el.hidden = false;
+    }
   }
-  const countA = Number(qData.options?.A || 0);
-  const pctA = Math.round((countA / qData.total) * 100);
-  const pctB = 100 - pctA;
-  const text = lang === 'fr'
-    ? 'Répartition des lecteurs · ' + pctA + ' % ont choisi A · ' + pctB + ' % ont choisi B (n = ' + qData.total + ')'
-    : 'Reader split · ' + pctA + '% chose A · ' + pctB + '% chose B (n = ' + qData.total + ')';
-  el.innerHTML = '<span>' + text + '</span><div class="consensus-bar" aria-hidden="true"><span class="consensus-seg-a" style="width:' + pctA + '%"></span><span class="consensus-seg-b" style="width:' + pctB + '%"></span></div>';
-  el.hidden = false;
+  const calibEl = $('#calib-receipt');
+  if (calibEl && (step === 2 || step === 5)) {
+    const html = renderCalibrationMarkup(L());
+    if (html) calibEl.outerHTML = html;
+  }
 }
 
 async function fetchVotes() {
@@ -1771,13 +2025,15 @@ function render() {
 
   const back = btn('back', '← ' + a.back, 'back');
   const advance = waitingReveal ? btn('reveal', s.show) : step === 5 ? btn('restart', a.again) : s.q && n === undefined ? '' : btn('next', s.after);
-  const acts = '<div class="actions">' + res + quiz(s, a) + conclusion + note + '<div class="bar">' + back + advance + '</div></div>';
+  const ledgerBlock = renderLedgerMarkup(a);
+  const calibBlock = renderCalibrationMarkup(a);
+  const acts = '<div class="actions">' + res + ledgerBlock + calibBlock + quiz(s, a) + conclusion + note + '<div class="bar">' + back + advance + '</div></div>';
   m.innerHTML = '<div class="left stage-enter">' + pro + acts + '</div>' + figure();
 
   const at = step;
   const noteEl = $('main .note');
   if (noteEl) noteEl.ontoggle = e => { notes[at] = e.target.open; };
-  if (n !== undefined) renderConsensus();
+  if (n !== undefined || (step === 2 || step === 5)) renderConsensus();
 }
 
 function openSources() {
@@ -1951,6 +2207,31 @@ document.addEventListener('click', e => {
     return;
   }
 
+  if (c === 'ledger-hyp' && step === 1 && !opened) {
+    ledger.hyp = ledger.hyp === b.dataset.val ? null : b.dataset.val;
+    saveLedger();
+    render();
+    return;
+  }
+  if (c === 'ledger-threat' && step === 1 && !opened) {
+    ledger.threat = ledger.threat === b.dataset.val ? null : b.dataset.val;
+    saveLedger();
+    render();
+    return;
+  }
+  if (c === 'ledger-conf' && step === 1 && !opened) {
+    ledger.conf = ledger.conf === b.dataset.val ? null : b.dataset.val;
+    saveLedger();
+    render();
+    return;
+  }
+  if (c === 'ledger-reset' && step === 1 && !opened) {
+    ledger = { hyp: null, threat: null, conf: null };
+    saveLedger();
+    render();
+    return;
+  }
+
   let shouldPush = false;
   if (c === 'restart') {
     step = 0;
@@ -1991,6 +2272,10 @@ document.addEventListener('click', e => {
     opened = true;
     target = '#result';
     shouldPush = true;
+    if (step === 1) {
+      if (ledger.hyp) submitVote('ledger_hyp', ledger.hyp);
+      else if (!voteCache) fetchVotes();
+    }
   } else if (c.startsWith('pick') || c === 'skip') {
     const choiceIdx = c === 'skip' ? -1 : Number(c.slice(-1));
     picks[step] = choiceIdx;
@@ -2068,4 +2353,4 @@ render();
 </script>
 </body>
 </html>
-<!-- sync-checksum:57dd87e4c628f1bd82398acef68d918c3128e28b3641e7c54b0079e7d6af4d0d -->
+<!-- sync-checksum:ab90fdb8ced94d2df3dc73bf505ca0322bb69b3113f777e59668ba0ff9bebe0e -->

@@ -165,11 +165,11 @@ function main() {
 
   const pathElA =
     `${ticksA}\n            ` +
-    `<path id="ecg-path-a" data-provenance="${waveA.provenance}" d="${pathA.d}" fill="none" stroke="#ff9d4d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+    `<path id="ecg-path-a" data-provenance="${waveA.provenance}" d="${pathA.d}" fill="none" stroke="#7fa6c9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`;
 
   const pathElV1 =
     `${ticksB}\n            ` +
-    `<path id="ecg-path-v1" data-provenance="${waveV1.provenance}" d="${pathV1.d}" fill="none" stroke="#ff821f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>`;
+    `<path id="ecg-path-v1" data-provenance="${waveV1.provenance}" d="${pathV1.d}" fill="none" stroke="#ff9139" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>`;
 
   // Panel B Lead V5 replaces BOTH the stray unlabeled orange ghost path and the hand-drawn P-QRS-T path
   const pathElV5 = `<path id="ecg-path-v5" data-provenance="${waveV5.provenance}" d="${pathV5.d}" fill="none" stroke="#f5f3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
