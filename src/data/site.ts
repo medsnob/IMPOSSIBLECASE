@@ -6,6 +6,10 @@ export const AUTHOR = {
   name: 'Mohamed Hamadi',
   citationName: 'Hamadi M.',
   bibtexName: 'Hamadi, Mohamed',
+  linkedin: 'https://www.linkedin.com/in/mhamadi0/',
+  personId: `${SITE_ORIGIN}/mohamed-hamadi/#person`,
+  profileEn: '/mohamed-hamadi/',
+  profileFr: '/fr/mohamed-hamadi/',
   affiliationEn:
     'Medical student, Faculty of Medicine, Pharmacy and Dentistry of Fès (FMPDF), Morocco',
   affiliationFr:

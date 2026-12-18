@@ -310,6 +310,8 @@ function verifyCanonicalAndAssets() {
     { file: 'dist/fr/errata/index.html', canonical: `${SITE_ORIGIN}/fr/errata/` },
     { file: 'dist/editorial/index.html', canonical: `${SITE_ORIGIN}/editorial/` },
     { file: 'dist/fr/editorial/index.html', canonical: `${SITE_ORIGIN}/fr/editorial/` },
+    { file: 'dist/mohamed-hamadi/index.html', canonical: `${SITE_ORIGIN}/mohamed-hamadi/` },
+    { file: 'dist/fr/mohamed-hamadi/index.html', canonical: `${SITE_ORIGIN}/fr/mohamed-hamadi/` },
     { file: 'dist/wide-awake/index.html', canonical: `${SITE_ORIGIN}/wide-awake/` },
     { file: 'dist/fr/wide-awake/index.html', canonical: `${SITE_ORIGIN}/fr/wide-awake/` },
     { file: 'dist/bullet-with-no-exit/index.html', canonical: `${SITE_ORIGIN}/bullet-with-no-exit/` },
@@ -535,6 +537,14 @@ function verifyHreflangLinks(htmlFiles) {
         ['en', `${SITE_ORIGIN}/errata/`],
         ['fr', `${SITE_ORIGIN}/fr/errata/`],
         ['x-default', `${SITE_ORIGIN}/errata/`],
+      ],
+    },
+    {
+      files: ['dist/mohamed-hamadi/index.html', 'dist/fr/mohamed-hamadi/index.html'],
+      expected: [
+        ['en', `${SITE_ORIGIN}/mohamed-hamadi/`],
+        ['fr', `${SITE_ORIGIN}/fr/mohamed-hamadi/`],
+        ['x-default', `${SITE_ORIGIN}/mohamed-hamadi/`],
       ],
     },
   ];
@@ -824,6 +834,50 @@ function verifyIssue002NoEarlySpoilers() {
   }
 }
 
+function verifyIssue001EcgSchematic() {
+  const bands = [
+    { id: 'ecg-path-a', yMin: 30, yMax: 82 },
+    { id: 'ecg-path-v1', yMin: 140, yMax: 194 },
+    { id: 'ecg-path-v5', yMin: 208, yMax: 266 },
+  ];
+
+  for (const rel of ['dist/wide-awake/index.html', 'dist/fr/wide-awake/index.html']) {
+    const html = fs.readFileSync(path.join(rootDir, rel), 'utf8');
+    for (const band of bands) {
+      const tagMatch = html.match(
+        new RegExp(`<path\\b[^>]*id=["']${band.id}["'][^>]*>`, 'i')
+      );
+      if (!tagMatch) {
+        throw new Error(`${rel} is missing dynamical ECG <path id="${band.id}">.`);
+      }
+      const attrs = parseTagAttributes(tagMatch[0]);
+      const d = attrs.d ?? '';
+      if (!d || /NaN|Infinity/i.test(d)) {
+        throw new Error(`${rel} #${band.id} has empty or non-finite SVG path data.`);
+      }
+      const coordPairs = [...d.matchAll(/[ML]\s*(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)/g)];
+      if (coordPairs.length < 100) {
+        throw new Error(`${rel} #${band.id} has too few SVG points (${coordPairs.length}).`);
+      }
+      for (const pair of coordPairs) {
+        const x = Number(pair[1]);
+        const y = Number(pair[2]);
+        if (!Number.isFinite(x) || !Number.isFinite(y)) {
+          throw new Error(`${rel} #${band.id} contains non-finite coordinate.`);
+        }
+        if (x < 224 || x > 660) {
+          throw new Error(`${rel} #${band.id} x=${x} out of bounds [224, 660].`);
+        }
+        if (y < band.yMin || y > band.yMax) {
+          throw new Error(
+            `${rel} #${band.id} y=${y} out of bounds [${band.yMin}, ${band.yMax}].`
+          );
+        }
+      }
+    }
+  }
+}
+
 function verifySocialMetadata() {
   const socialPages = [
     'dist/index.html',
@@ -832,6 +886,8 @@ function verifySocialMetadata() {
     'dist/fr/errata/index.html',
     'dist/editorial/index.html',
     'dist/fr/editorial/index.html',
+    'dist/mohamed-hamadi/index.html',
+    'dist/fr/mohamed-hamadi/index.html',
     'dist/wide-awake/index.html',
     'dist/fr/wide-awake/index.html',
     'dist/bullet-with-no-exit/index.html',
@@ -983,6 +1039,7 @@ async function main() {
   const socialPageCount = verifySocialMetadata();
   const frNbspBlocks = verifyFrenchNbsp(publishedIssues);
   verifyIssue002NoEarlySpoilers();
+  verifyIssue001EcgSchematic();
   verifyNoStrayConsoleLogs(htmlFiles);
 
   const jsonLdPattern = /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
@@ -995,6 +1052,12 @@ async function main() {
     'dist/fr/errata/index.html',
     'dist/editorial/index.html',
     'dist/fr/editorial/index.html',
+    'dist/mohamed-hamadi/index.html',
+    'dist/fr/mohamed-hamadi/index.html',
+  ]);
+  const profileRequired = new Set([
+    'dist/mohamed-hamadi/index.html',
+    'dist/fr/mohamed-hamadi/index.html',
   ]);
   const articleRequired = new Set([
     'dist/wide-awake/index.html',
@@ -1038,10 +1101,28 @@ async function main() {
         throw new Error(`${relSource} JSON-LD is missing a BreadcrumbList schema.`);
       }
     }
+    if (profileRequired.has(relSource)) {
+      const profileNode = nodes.find((n) => n && n['@type'] === 'ProfilePage');
+      const entity = profileNode?.mainEntity;
+      if (
+        !profileNode ||
+        entity?.['@type'] !== 'Person' ||
+        entity?.name !== 'Mohamed Hamadi' ||
+        !entity?.sameAs?.includes('https://www.linkedin.com/in/mhamadi0/')
+      ) {
+        throw new Error(`${relSource} ProfilePage JSON-LD is missing valid Person / LinkedIn sameAs.`);
+      }
+    }
     if (articleRequired.has(relSource)) {
-      const articleNode = nodes.find((n) => n && n['@type'] === 'MedicalScholarlyArticle');
-      if (!articleNode || !articleNode.author) {
-        throw new Error(`${relSource} MedicalScholarlyArticle JSON-LD is missing author.`);
+      const articleNode = nodes.find(
+        (n) => n && (n['@type'] === 'Article' || n['@type'] === 'MedicalScholarlyArticle')
+      );
+      if (
+        !articleNode ||
+        articleNode.author?.name !== 'Mohamed Hamadi' ||
+        !articleNode.author?.sameAs?.includes('https://www.linkedin.com/in/mhamadi0/')
+      ) {
+        throw new Error(`${relSource} Article JSON-LD is missing Mohamed Hamadi author / LinkedIn sameAs.`);
       }
     }
   }

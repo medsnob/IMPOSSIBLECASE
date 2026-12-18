@@ -1,0 +1,200 @@
+---
+import Analytics from '@vercel/analytics/astro';
+import { brand, name, linkedin, origin, home, profile, copy, graph, jsonLd } from './identity.mjs';
+export const prerender = true;
+const fr = Astro.url.pathname.startsWith('/fr/');
+const lang = fr ? 'fr' : 'en';
+const other = fr ? 'en' : 'fr';
+const root = home(lang);
+const c = copy[lang];
+const canonical = origin + profile(lang);
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>{c.profileTitle}</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" href="/IC_Obsidian.png" />
+  <link rel="apple-touch-icon" href="/IC_Obsidian.png" />
+  <link rel="preload" href="/fonts/bodoni-moda-400.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="/fonts/dm-sans-400.ttf" as="font" type="font/ttf" crossorigin />
+  <meta name="description" content={c.profileDescription} />
+  <meta name="author" content={name} />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="en" href={origin + profile('en')} />
+  <link rel="alternate" hreflang="fr" href={origin + profile('fr')} />
+  <link rel="alternate" hreflang="x-default" href={origin + profile('en')} />
+  <link rel="alternate" type="application/rss+xml" title="The Impossible Case RSS" href={`${origin}/rss.xml`} />
+  <meta property="og:type" content="profile" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:site_name" content={brand} />
+  <meta property="og:locale" content={fr ? 'fr_FR' : 'en_US'} />
+  <meta property="og:locale:alternate" content={fr ? 'en_US' : 'fr_FR'} />
+  <meta property="og:title" content={c.profileTitle} />
+  <meta property="og:description" content={c.profileDescription} />
+  <meta property="og:image" content={origin + '/IC_Obsidian.png'} />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="1024" />
+  <meta property="og:image:alt" content={fr ? 'Monogramme de The Impossible Case' : 'The Impossible Case monogram'} />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content={c.profileTitle} />
+  <meta name="twitter:description" content={c.profileDescription} />
+  <meta name="twitter:image" content={origin + '/IC_Obsidian.png'} />
+  <script is:inline type="application/ld+json" set:html={jsonLd(graph(lang))}></script>
+  <Analytics />
+</head>
+<body>
+  <a class="skip-to-main" href="#main">{fr ? 'Aller au contenu principal' : 'Skip to main content'}</a>
+  <header>
+    <div class="bar">
+      <a class="brand" href={root}>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="30"
+          viewBox="158 112 388 480"
+          shape-rendering="geometricPrecision"
+          aria-hidden="true"
+        >
+          <path
+            fill="#F5F2E9"
+            d="M172 124 H330 V132 C297 134 289 145 289 176 V303 H263 V330 H236 V375 H263 V393 H172 V384 C205 383 212 372 212 340 V176 C212 145 205 134 172 132 Z"
+          />
+          <path
+            fill="#F5F2E9"
+            d="M308 308 C333 286 368 271 412 271 C464 271 487 294 502 294 C510 294 513 284 516 273 H526 L527 373 H517 C501 317 471 284 426 284 C372 284 339 334 339 427 C339 516 371 567 426 567 C472 567 507 529 521 470 H531 L532 578 H522 C519 562 515 551 506 551 C491 551 467 580 415 580 C326 580 260 522 260 426 C260 417 261 409 262.25 402 H308 V375 H335 V330 H308 Z"
+          />
+          <path
+            fill="#FF9139"
+            d="M274 315 H297 V341 H323 V364 H297 V390 H274 V364 H248 V341 H274 Z"
+          />
+        </svg>
+        <span>{brand}</span>
+      </a>
+      <nav aria-label={fr ? 'Navigation' : 'Primary'}>
+        <a href={root}>{fr ? 'Numéros' : 'Issues'}</a>
+        <a hreflang={other} lang={other} href={profile(other)} aria-label={fr ? 'Read in English' : 'Lire en français'}>{other.toUpperCase()}</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="intro" aria-labelledby="author">
+      <div class="identity">
+        <p class="label mark">{fr ? 'L’auteur' : 'The author'}</p>
+        <h1 id="author">Mohamed <span>Hamadi</span></h1>
+        <p class="location">{c.role} <span aria-hidden="true">·</span> {fr ? 'Fès, Maroc' : 'Fès, Morocco'}</p>
+        <a href={linkedin} rel="me" class="text-link">{fr ? 'Mon profil LinkedIn' : 'Find me on LinkedIn'} <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="note">
+        <p class="label">{fr ? 'Pourquoi ce projet ?' : 'Why I made this'}</p>
+        {fr ? <>
+          <p class="lede">Le moniteur affiche un rythme mortel. Le patient vous regarde. Que vérifiez-vous en premier ?</p>
+          <p>J’ai créé <em>The Impossible Case</em> pour vous laisser le temps de répondre avant de découvrir ce que l’équipe a fait.</p>
+          <p>J’étudie à la {c.school}, au Maroc. J’adapte en français et en anglais des cas cliniques publiés dans des revues à comité de lecture. Chaque récit renvoie aux publications des équipes qui ont décrit les cas.</p>
+        </> : <>
+          <p class="lede">The monitor shows a lethal rhythm. The patient looks you in the eye. What do you check first?</p>
+          <p>I created <em>The Impossible Case</em> to give you time to answer that question before you read what the team did.</p>
+          <p>I study at the {c.school} in Morocco. I adapt peer-reviewed case reports into interactive stories in English and French. Each story links back to the reports by the teams who documented the cases.</p>
+        </>}
+        <a class="text-link" href={root + 'editorial/'}>{fr ? 'La charte éditoriale' : 'How the stories are made'} <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+    <section aria-labelledby="work">
+      <div class="line"><h2 id="work">{fr ? 'Récits choisis' : 'Selected stories'}</h2><a href={root}>{fr ? 'Tous les numéros' : 'All issues'} <span aria-hidden="true">↗</span></a></div>
+      {c.stories.map(story => (
+        <a class="story" href={root + story.slug + '/'}>
+          <span class="label">{story.id}</span>
+          <span class="title">{story.title}</span>
+          <span class="hook">{story.hook}</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      ))}
+    </section>
+  </main>
+  <footer>
+    <p>{fr ? 'Ces récits pédagogiques ne remplacent pas un avis médical.' : 'These stories are for education and do not replace medical advice.'}</p>
+    <div class="foot-links">
+      <a href={root + 'editorial/'}>{fr ? 'Éditorial' : 'Editorial'} <span aria-hidden="true">↗</span></a>
+      <a href={root + 'errata/'}>{fr ? 'Sources et corrections' : 'Sources and corrections'} <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>
+<style is:global>
+@font-face{font-family:Bod;font-weight:400;font-display:swap;src:url('/fonts/bodoni-moda-400.ttf') format('truetype')}
+@font-face{font-family:Bod;font-weight:700;font-display:swap;src:url('/fonts/bodoni-moda-700.ttf') format('truetype')}
+@font-face{font-family:DM;font-weight:400;font-display:swap;src:url('/fonts/dm-sans-400.ttf') format('truetype')}
+@font-face{font-family:DM;font-weight:700;font-display:swap;src:url('/fonts/dm-sans-700.ttf') format('truetype')}
+:root{--paper:#f5f2e9;--amber:#ff9139;--ash:#b8b6b0;--rule:#303135;--serif:Bod,Georgia,serif;--body:DM,Arial,sans-serif;--mono:ui-monospace,Menlo,monospace;color:var(--paper);background:#101114;font:400 17px/1.56 var(--body);color-scheme:dark}
+*{box-sizing:border-box}
+body,p,h1,h2{margin:0}
+a{color:inherit;text-decoration:none}
+a:hover,.text-link,.mark,.story:hover .title,.story:hover .arrow{color:var(--amber)}
+a:focus-visible,main:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+a.text-link:hover{text-decoration:underline;text-underline-offset:.2em}
+.skip-to-main{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;background:var(--amber);color:#111214;font:700 14px/1 var(--sans,DM,sans-serif);padding:12px 18px;border-radius:3px;z-index:200}
+.skip-to-main:focus{position:fixed;left:16px;top:16px;width:auto;height:auto;overflow:visible}
+header{border-bottom:1px solid var(--rule)}
+main,.bar,footer{width:min(90%,1150px);margin:auto}
+.bar,nav,.brand,.line,footer,.foot-links{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.bar{min-height:70px}
+.brand{font:400 clamp(17px,2vw,25px)/1.1 var(--serif);gap:10px;letter-spacing:-.035em;white-space:nowrap}
+.brand svg{display:block;flex:0 0 auto}
+nav,.text-link,.line a{font-size:15px}
+nav{gap:28px}
+nav a,.brand,.line a,.text-link{display:inline-flex;align-items:center;min-height:44px}
+nav a+ a,.line a span,.text-link span,footer a span{color:var(--amber)}
+.line a span,.text-link span{margin-left:8px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7%;padding:clamp(52px,6vw,90px) 0;border-bottom:1px solid var(--rule)}
+.label{font:400 12px/1.45 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.mark{display:flex;gap:12px;align-items:center}
+.mark:before{content:'';display:block;height:7px;width:7px;border-radius:50%;background:var(--amber)}
+h1{font:400 clamp(64px,9vw,118px)/.97 var(--serif);letter-spacing:-.066em;margin:28px 0 24px -.035em}
+h1 span{display:block}
+.location{font-size:clamp(16px,1.5vw,20px)}
+.location span{color:var(--amber);margin:0 .25em}
+.identity .text-link{margin-top:8px}
+.note{color:var(--ash);max-width:54ch}
+.note p+p{margin-top:16px}
+.note .lede{font:400 clamp(25px,2.6vw,34px)/1.22 var(--serif);letter-spacing:-.035em;color:var(--paper);margin-top:24px;text-wrap:pretty}
+.note em{color:var(--paper)}
+.note a{margin-top:6px}
+.line{margin:25px 0 16px}
+.line a{white-space:nowrap}
+h2,.title{font:400 clamp(24px,2.6vw,34px)/1.2 var(--serif);letter-spacing:-.035em}
+.story{display:grid;grid-template-columns:6% minmax(0,.98fr) minmax(0,1fr) 26px;align-items:center;gap:18px;border-top:1px solid var(--rule);padding:24px 0;transition:color .2s ease}
+.story .label{color:var(--amber)}
+.hook{font-size:16px;color:var(--ash);max-width:45ch}
+.arrow{color:var(--paper);font-size:24px;text-align:right;transition:transform .2s ease,color .2s ease}
+.story:hover .arrow{transform:translateX(4px)}
+footer{border-top:1px solid var(--rule);padding:29px 0 40px;color:var(--ash);font-size:14px;flex-wrap:wrap}
+footer a{white-space:nowrap;color:var(--paper);min-height:44px;display:inline-flex;align-items:center}
+.foot-links{gap:20px;flex-wrap:wrap;justify-content:flex-start}
+@media(max-width:800px){
+  .intro{grid-template-columns:1fr;gap:30px;padding-block:40px}
+  h1{font-size:clamp(60px,15vw,95px);margin:22px 0 18px -.035em}
+  .note{max-width:100%;border-top:1px solid var(--rule);padding-top:28px}
+  .note .lede{margin-top:13px}
+  .story{grid-template-columns:36px 1fr 25px;gap:7px}
+  .story .arrow{grid-column:3;grid-row:1}
+  .hook{grid-row:2;grid-column:2 / -1}
+  .line{margin:15px 0}
+  footer{align-items:start;flex-direction:column;gap:8px}
+}
+@media(max-width:520px){
+  :root{font-size:16px}
+  .brand{font-size:clamp(15px,4.35vw,20px);gap:8px}
+  .bar{min-height:60px;gap:6px}
+  nav{gap:14px}
+  .line{gap:8px}
+  .line a,nav a{font-size:14px}
+  .line h2{font-size:22px}
+  .line a span{margin-left:4px}
+  .location{font-size:15px}
+}
+@media(max-width:355px){nav{gap:10px}.brand svg{width:20px;height:25px}.line{flex-wrap:wrap;gap:0}}
+@media(prefers-reduced-motion:reduce){.story,.arrow{transition:none}.story:hover .arrow{transform:none}}
+</style>

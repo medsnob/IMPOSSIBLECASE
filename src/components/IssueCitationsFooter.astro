@@ -22,7 +22,10 @@ const labels = isFr
       copy: 'Copier les citations',
       copied: 'Copié',
       note: 'Pour tout usage académique ou clinique, veuillez citer les cas cliniques originaux ci-dessus.',
-      byline: AUTHOR.bylineFr,
+      bylinePrefix: 'Édition interactive par ',
+      bylineSuffix: ` — ${AUTHOR.affiliationFr}. Adapté de cas cliniques publiés dans des revues à comité de lecture.`,
+      profileHref: AUTHOR.profileFr,
+      authorLinkLabel: 'Auteur ↗',
       colophonAria: 'Auteur et colophon éditorial',
       allIssues: 'Tous les numéros ↗',
       allIssuesHref: '/fr/',
@@ -41,7 +44,10 @@ const labels = isFr
       copy: 'Copy citations',
       copied: 'Copied',
       note: 'For academic or clinical work, cite the original peer-reviewed case reports above.',
-      byline: AUTHOR.bylineEn,
+      bylinePrefix: 'Interactive edition by ',
+      bylineSuffix: ` — ${AUTHOR.affiliationEn}. Adapted from published peer-reviewed case reports.`,
+      profileHref: AUTHOR.profileEn,
+      authorLinkLabel: 'Author ↗',
       colophonAria: 'Author and editorial colophon',
       allIssues: 'All issues ↗',
       allIssuesHref: '/',
@@ -72,9 +78,12 @@ const labels = isFr
 </details>
 
 <section class="tic-signoff" aria-label={labels.colophonAria}>
-  <span>{labels.byline}</span>
+  <span>
+    {labels.bylinePrefix}<a class="tic-author-link" href={labels.profileHref} rel="author">{AUTHOR.name}</a>{labels.bylineSuffix}
+  </span>
   <div class="tic-signoff-links">
     <a href={labels.allIssuesHref}>{labels.allIssues}</a>
+    <a href={labels.profileHref}>{labels.authorLinkLabel}</a>
     <a href={labels.editorialHref}>{labels.editorial}</a>
     <a href={labels.errataHref}>{labels.errata}</a>
     <a href="/rss.xml">{labels.rss}</a>
@@ -208,9 +217,21 @@ const labels = isFr
     text-decoration-color: #474850;
     text-underline-offset: 4px;
   }
-  .tic-signoff-links a:hover {
-    color: #ff821f;
-    text-decoration-color: #ff821f;
+  .tic-signoff-links a:hover,
+  .tic-author-link:hover {
+    color: #ff9139;
+    text-decoration-color: #ff9139;
+  }
+  .tic-author-link {
+    color: #f5f3ee;
+    text-decoration: underline;
+    text-decoration-color: #ff9139;
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+  .tic-author-link:focus-visible {
+    outline: 2px solid #ff9139;
+    outline-offset: 3px;
   }
 </style>
 

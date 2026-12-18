@@ -44,3 +44,9 @@
 
 /fr/editorial/
   Cache-Control: public, max-age=0, must-revalidate
+
+/mohamed-hamadi/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/fr/mohamed-hamadi/
+  Cache-Control: public, max-age=0, must-revalidate
