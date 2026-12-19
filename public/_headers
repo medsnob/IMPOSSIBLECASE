@@ -45,8 +45,26 @@
 /fr/editorial/
   Cache-Control: public, max-age=0, must-revalidate
 
+/methodology/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/fr/methodologie/
+  Cache-Control: public, max-age=0, must-revalidate
+
 /mohamed-hamadi/
   Cache-Control: public, max-age=0, must-revalidate
 
 /fr/mohamed-hamadi/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/false-signals/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/fr/faux-signaux/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/false-signals/the-85-percent-ceiling/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/fr/faux-signaux/le-plafond-85/
   Cache-Control: public, max-age=0, must-revalidate

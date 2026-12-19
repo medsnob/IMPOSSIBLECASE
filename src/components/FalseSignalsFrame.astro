@@ -1,0 +1,234 @@
+---
+import { origin, paths, editions, refs, type Lang } from '../lib/falseSignalsEdition';
+import '../styles/false-signals-page.css';
+
+interface Props {
+  lang: Lang;
+  kind: 'index' | 'entry';
+}
+
+const { lang, kind } = Astro.props;
+const fr = lang === 'fr';
+const other: Lang = fr ? 'en' : 'fr';
+const t = editions[lang];
+const entry = kind === 'entry';
+
+const homePath = fr ? '/fr/' : '/';
+const profilePath = `${homePath}mohamed-hamadi/`;
+const enURL = origin + paths.en[kind];
+const frURL = origin + paths.fr[kind];
+const url = origin + paths[lang][kind];
+const ogImageUrl = `${origin}/IC_Obsidian.png`;
+
+const heading = entry ? t.title : t.part;
+const title = `${entry ? `${heading} · ${t.part}` : heading} — The Impossible Case`;
+const description = entry ? t.desc : t.intro;
+
+const person = {
+  '@type': 'Person',
+  '@id': `${origin}/mohamed-hamadi/#person`,
+  name: 'Mohamed Hamadi',
+  url: origin + profilePath,
+  sameAs: ['https://www.linkedin.com/in/mhamadi0/'],
+  jobTitle: fr ? 'Étudiant en médecine' : 'Medical student',
+  affiliation: {
+    '@type': 'EducationalOrganization',
+    name: fr
+      ? 'Faculté de médecine, de pharmacie et de médecine dentaire de Fès'
+      : 'Faculty of Medicine, Pharmacy and Dentistry of Fès',
+  },
+};
+
+const breadcrumbItems = [
+  {
+    '@type': 'ListItem',
+    position: 1,
+    name: fr ? 'Accueil' : 'Home',
+    item: origin + homePath,
+  },
+  {
+    '@type': 'ListItem',
+    position: 2,
+    name: t.part,
+    item: origin + paths[lang].index,
+  },
+  ...(entry
+    ? [
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: t.title,
+          item: url,
+        },
+      ]
+    : []),
+];
+
+const data = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': entry ? 'WebPage' : 'CollectionPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: heading,
+      description,
+      inLanguage: lang,
+      isPartOf: {
+        '@type': 'WebSite',
+        '@id': `${origin}/#website`,
+        name: 'The Impossible Case',
+        url: `${origin}/`,
+      },
+      author: person,
+      publisher: {
+        '@type': 'Organization',
+        name: 'The Impossible Case',
+        url: `${origin}/`,
+        logo: {
+          '@type': 'ImageObject',
+          url: ogImageUrl,
+        },
+      },
+      ...(entry
+        ? {
+            mainEntity: {
+              '@type': 'LearningResource',
+              name: t.title,
+              url,
+              inLanguage: lang,
+              learningResourceType: fr ? 'Simulation interactive' : 'Interactive simulation',
+              citation: refs.map((r) => `https://doi.org/${r.doi}`),
+            },
+          }
+        : {
+            hasPart: {
+              '@type': 'WebPage',
+              name: t.title,
+              url: origin + paths[lang].entry,
+            },
+          }),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: breadcrumbItems,
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#101114" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Mohamed Hamadi" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/IC_Obsidian.png" />
+    <link rel="apple-touch-icon" href="/IC_Obsidian.png" />
+    <link rel="preload" href="/fonts/Fraunces_400Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="canonical" href={url} />
+    <link rel="alternate" hreflang="en" href={enURL} />
+    <link rel="alternate" hreflang="fr" href={frURL} />
+    <link rel="alternate" hreflang="x-default" href={enURL} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="The Impossible Case RSS"
+      href={`${origin}/rss.xml`}
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="The Impossible Case" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:locale" content={fr ? 'fr_FR' : 'en_US'} />
+    <meta property="og:locale:alternate" content={fr ? 'en_US' : 'fr_FR'} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(data).replaceAll('<', '\\u003c')}></script>
+  </head>
+  <body class="fs">
+    <a href="#main" class="fs-skip">{fr ? 'Aller au contenu' : 'Skip to content'}</a>
+    <header>
+      <nav class="fs-wrap" aria-label={fr ? 'Navigation principale' : 'Main navigation'}>
+        <a href={homePath} class="brand" aria-label="The Impossible Case">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="30"
+            viewBox="158 112 388 480"
+            shape-rendering="geometricPrecision"
+            aria-hidden="true"
+          >
+            <path
+              fill="#F5F2E9"
+              d="M172 124 H330 V132 C297 134 289 145 289 176 V303 H263 V330 H236 V375 H263 V393 H172 V384 C205 383 212 372 212 340 V176 C212 145 205 134 172 132 Z"
+            />
+            <path
+              fill="#F5F2E9"
+              d="M308 308 C333 286 368 271 412 271 C464 271 487 294 502 294 C510 294 513 284 516 273 H526 L527 373 H517 C501 317 471 284 426 284 C372 284 339 334 339 427 C339 516 371 567 426 567 C472 567 507 529 521 470 H531 L532 578 H522 C519 562 515 551 506 551 C491 551 467 580 415 580 C326 580 260 522 260 426 C260 417 261 409 262.25 402 H308 V375 H335 V330 H308 Z"
+            />
+            <path
+              fill="#FF9139"
+              d="M274 315 H297 V341 H323 V364 H297 V390 H274 V364 H248 V341 H274 Z"
+            />
+          </svg>
+          <span>The Impossible Case</span>
+        </a>
+        <a class="nav-link" href={`${homePath}#issues`}>{fr ? 'Numéros' : 'Issues'}</a>
+        <a
+          class="nav-link nav-social"
+          href="https://www.instagram.com/readimpossiblecase/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={fr ? 'The Impossible Case sur Instagram' : 'The Impossible Case on Instagram'}
+        >
+          @readimpossiblecase
+        </a>
+        <a
+          id="fs-switch"
+          class="switch"
+          lang={other}
+          hreflang={other}
+          aria-label={fr ? 'English' : 'Français'}
+          href={paths[other][kind]}
+        >
+          {fr ? 'EN' : 'FR'}
+        </a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1" class="fs-wrap"><slot /></main>
+    <footer class="fs-wrap">
+      <span>
+        {fr ? 'Édition interactive par' : 'Interactive edition by'}{' '}
+        <a rel="author" href={profilePath}>Mohamed Hamadi</a>
+      </span>
+      <div class="foot-links">
+        <a href={`${homePath}#issues`}>{fr ? 'Numéros' : 'Issues'}</a>
+        <a href={`${homePath}editorial/`}>{fr ? 'Éditorial' : 'Editorial'}</a>
+        <a href={fr ? '/fr/methodologie/' : '/methodology/'}>{fr ? 'Méthodologie' : 'Methodology'}</a>
+        <a href={`${homePath}errata/`}>Errata</a>
+        <a href="/rss.xml">RSS</a>
+        <a
+          href="https://www.instagram.com/readimpossiblecase/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={fr ? 'The Impossible Case sur Instagram' : 'The Impossible Case on Instagram'}
+        >
+          @readimpossiblecase ↗
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>

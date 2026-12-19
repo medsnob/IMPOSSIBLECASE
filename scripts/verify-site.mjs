@@ -310,12 +310,24 @@ function verifyCanonicalAndAssets() {
     { file: 'dist/fr/errata/index.html', canonical: `${SITE_ORIGIN}/fr/errata/` },
     { file: 'dist/editorial/index.html', canonical: `${SITE_ORIGIN}/editorial/` },
     { file: 'dist/fr/editorial/index.html', canonical: `${SITE_ORIGIN}/fr/editorial/` },
+    { file: 'dist/methodology/index.html', canonical: `${SITE_ORIGIN}/methodology/` },
+    { file: 'dist/fr/methodologie/index.html', canonical: `${SITE_ORIGIN}/fr/methodologie/` },
     { file: 'dist/mohamed-hamadi/index.html', canonical: `${SITE_ORIGIN}/mohamed-hamadi/` },
     { file: 'dist/fr/mohamed-hamadi/index.html', canonical: `${SITE_ORIGIN}/fr/mohamed-hamadi/` },
     { file: 'dist/wide-awake/index.html', canonical: `${SITE_ORIGIN}/wide-awake/` },
     { file: 'dist/fr/wide-awake/index.html', canonical: `${SITE_ORIGIN}/fr/wide-awake/` },
     { file: 'dist/bullet-with-no-exit/index.html', canonical: `${SITE_ORIGIN}/bullet-with-no-exit/` },
     { file: 'dist/fr/la-balle-sans-sortie/index.html', canonical: `${SITE_ORIGIN}/fr/la-balle-sans-sortie/` },
+    { file: 'dist/false-signals/index.html', canonical: `${SITE_ORIGIN}/false-signals/` },
+    { file: 'dist/fr/faux-signaux/index.html', canonical: `${SITE_ORIGIN}/fr/faux-signaux/` },
+    {
+      file: 'dist/false-signals/the-85-percent-ceiling/index.html',
+      canonical: `${SITE_ORIGIN}/false-signals/the-85-percent-ceiling/`,
+    },
+    {
+      file: 'dist/fr/faux-signaux/le-plafond-85/index.html',
+      canonical: `${SITE_ORIGIN}/fr/faux-signaux/le-plafond-85/`,
+    },
   ];
 
   const assetRefPattern = /\/(?:images\/[A-Za-z0-9._-]+|fonts\/[A-Za-z0-9._-]+|IC_Obsidian\.png)/g;
@@ -532,6 +544,14 @@ function verifyHreflangLinks(htmlFiles) {
       ],
     },
     {
+      files: ['dist/methodology/index.html', 'dist/fr/methodologie/index.html'],
+      expected: [
+        ['en', `${SITE_ORIGIN}/methodology/`],
+        ['fr', `${SITE_ORIGIN}/fr/methodologie/`],
+        ['x-default', `${SITE_ORIGIN}/methodology/`],
+      ],
+    },
+    {
       files: ['dist/errata/index.html', 'dist/fr/errata/index.html'],
       expected: [
         ['en', `${SITE_ORIGIN}/errata/`],
@@ -545,6 +565,25 @@ function verifyHreflangLinks(htmlFiles) {
         ['en', `${SITE_ORIGIN}/mohamed-hamadi/`],
         ['fr', `${SITE_ORIGIN}/fr/mohamed-hamadi/`],
         ['x-default', `${SITE_ORIGIN}/mohamed-hamadi/`],
+      ],
+    },
+    {
+      files: ['dist/false-signals/index.html', 'dist/fr/faux-signaux/index.html'],
+      expected: [
+        ['en', `${SITE_ORIGIN}/false-signals/`],
+        ['fr', `${SITE_ORIGIN}/fr/faux-signaux/`],
+        ['x-default', `${SITE_ORIGIN}/false-signals/`],
+      ],
+    },
+    {
+      files: [
+        'dist/false-signals/the-85-percent-ceiling/index.html',
+        'dist/fr/faux-signaux/le-plafond-85/index.html',
+      ],
+      expected: [
+        ['en', `${SITE_ORIGIN}/false-signals/the-85-percent-ceiling/`],
+        ['fr', `${SITE_ORIGIN}/fr/faux-signaux/le-plafond-85/`],
+        ['x-default', `${SITE_ORIGIN}/false-signals/the-85-percent-ceiling/`],
       ],
     },
   ];
@@ -743,7 +782,10 @@ function verifyFrenchNbsp(publishedIssues) {
     'dist/fr/wide-awake/index.html',
     'dist/fr/la-balle-sans-sortie/index.html',
     'dist/fr/editorial/index.html',
+    'dist/fr/methodologie/index.html',
     'dist/fr/errata/index.html',
+    'dist/fr/faux-signaux/index.html',
+    'dist/fr/faux-signaux/le-plafond-85/index.html',
   ]) {
     const frHtml = fs.readFileSync(path.join(rootDir, frRel), 'utf8')
       .replace(/<head[\s\S]*?<\/head>/i, ' ')
@@ -886,12 +928,18 @@ function verifySocialMetadata() {
     'dist/fr/errata/index.html',
     'dist/editorial/index.html',
     'dist/fr/editorial/index.html',
+    'dist/methodology/index.html',
+    'dist/fr/methodologie/index.html',
     'dist/mohamed-hamadi/index.html',
     'dist/fr/mohamed-hamadi/index.html',
     'dist/wide-awake/index.html',
     'dist/fr/wide-awake/index.html',
     'dist/bullet-with-no-exit/index.html',
     'dist/fr/la-balle-sans-sortie/index.html',
+    'dist/false-signals/index.html',
+    'dist/fr/faux-signaux/index.html',
+    'dist/false-signals/the-85-percent-ceiling/index.html',
+    'dist/fr/faux-signaux/le-plafond-85/index.html',
   ];
   const requiredProps = ['og:title', 'og:description', 'og:image', 'og:url', 'og:locale'];
   const requiredNames = ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image'];
@@ -933,6 +981,242 @@ function verifySocialMetadata() {
   }
 
   return socialPages.length;
+}
+
+async function verifyFalseSignals(sitemapXml, rssXml) {
+  const { paths: fsPaths, editions } = await import('../src/lib/falseSignalsEdition.ts');
+  const { cases, model } = await import('../src/lib/pulseOxModel.ts');
+  const { fmt } = await import('../src/lib/falseSignalsFormat.ts');
+
+  for (const lang of ['en', 'fr']) {
+    const other = lang === 'en' ? 'fr' : 'en';
+    const expectedProfile = lang === 'fr' ? '/fr/mohamed-hamadi/' : '/mohamed-hamadi/';
+
+    for (const kind of ['index', 'entry']) {
+      const route = fsPaths[lang][kind];
+      const canonical = `${SITE_ORIGIN}${route}`;
+      const sitemapHits = sitemapXml.match(
+        new RegExp(`<loc>${canonical.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</loc>`, 'g')
+      );
+      if (!sitemapHits || sitemapHits.length !== 1) {
+        throw new Error(
+          `False Signals route ${canonical} must appear once in dist/sitemap-0.xml (found ${sitemapHits?.length ?? 0}).`
+        );
+      }
+      if (rssXml.includes(canonical)) {
+        throw new Error(`False Signals route ${canonical} must not appear in issue-only dist/rss.xml.`);
+      }
+
+      const relHtml = `dist${route}index.html`;
+      const html = fs.readFileSync(path.join(rootDir, relHtml), 'utf8');
+
+      const h1s = html.match(/<h1\b[^>]*>/gi) || [];
+      if (h1s.length !== 1) {
+        throw new Error(`${relHtml} must have exactly 1 <h1> (found ${h1s.length}).`);
+      }
+
+      const headers = html.match(/<header\b[^>]*>[\s\S]*?<\/header>/gi) || [];
+      if (headers.length !== 1) {
+        throw new Error(`${relHtml} must have exactly 1 <header> (found ${headers.length}).`);
+      }
+      if (headers[0].includes('Mohamed Hamadi')) {
+        throw new Error(`${relHtml} must not place author credit in <header>.`);
+      }
+
+      const footerMatch = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/i);
+      if (!footerMatch) {
+        throw new Error(`${relHtml} is missing <footer>.`);
+      }
+      const authorLinks = [...html.matchAll(/<a\b[^>]*\brel=["']author["'][^>]*>([\s\S]*?)<\/a>/gi)];
+      if (authorLinks.length !== 1 || !footerMatch[1].includes(authorLinks[0][0])) {
+        throw new Error(`${relHtml} must have exactly one rel="author" link inside <footer>.`);
+      }
+      const authorAttrs = parseTagAttributes(authorLinks[0][0]);
+      if (authorAttrs.href !== expectedProfile || authorLinks[0][1].trim() !== 'Mohamed Hamadi') {
+        throw new Error(
+          `${relHtml} footer author link mismatch: href=${authorAttrs.href}, text=${authorLinks[0][1].trim()}.`
+        );
+      }
+
+      const switchMatch = html.match(/<a\b[^>]*\bid=["']fs-switch["'][^>]*>/i);
+      if (!switchMatch || parseTagAttributes(switchMatch[0]).href !== fsPaths[other][kind]) {
+        throw new Error(`${relHtml} #fs-switch must point to ${fsPaths[other][kind]}.`);
+      }
+
+      const ids = [...html.matchAll(/\bid=["']([^"']+)["']/gi)].map((m) => m[1]);
+      if (ids.length !== new Set(ids).size) {
+        throw new Error(`${relHtml} contains duplicate id attributes.`);
+      }
+
+      if (kind === 'index') {
+        const features = [...html.matchAll(/<a\b[^>]*\bclass=["'][^"']*\bfeature\b[^"']*["'][^>]*>/gi)];
+        if (features.length !== 1 || parseTagAttributes(features[0][0]).href !== fsPaths[lang].entry) {
+          throw new Error(`${relHtml} must have exactly 1 .feature link to ${fsPaths[lang].entry}.`);
+        }
+        if (/<script\b[^>]*\btype=["']module["']/i.test(html)) {
+          throw new Error(`${relHtml} index page must not emit <script type="module">.`);
+        }
+      } else {
+        if (!/<noscript\b/i.test(html)) {
+          throw new Error(`${relHtml} is missing <noscript> fallback introduction.`);
+        }
+        if (!/<section\b[^>]*\bclass=["'][^"']*\bmachine\b[^"']*["'][^>]*\bhidden\b/i.test(html)) {
+          throw new Error(`${relHtml} .machine section must start hidden for no-JS fallback.`);
+        }
+        const fallbackMatch = html.match(/<div\b[^>]*\bclass=["'][^"']*\bfallback\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i);
+        if (!fallbackMatch || /\bhidden\b/i.test(fallbackMatch[0].split('>')[0])) {
+          throw new Error(`${relHtml} .fallback must be visible by default.`);
+        }
+        const tbodyMatch = fallbackMatch[1].match(/<tbody\b[^>]*>([\s\S]*?)<\/tbody>/i);
+        const rows = tbodyMatch ? [...tbodyMatch[1].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)] : [];
+        if (rows.length !== 3) {
+          throw new Error(`${relHtml} .fallback tbody must have 3 rows (found ${rows.length}).`);
+        }
+        const { n } = fmt(lang);
+        rows.forEach((row, i) => {
+          const cells = [...row[1].matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map((m) =>
+            m[1].replace(/<[^>]+>/g, '').trim()
+          );
+          const v = model(...cases[i]);
+          const expectedCells = [
+            String(cases[i][0]),
+            String(cases[i][1]),
+            n(v.spo2, 1),
+            n(v.fO2Hb * 100, 2),
+          ];
+          if (JSON.stringify(cells) !== JSON.stringify(expectedCells)) {
+            throw new Error(
+              `${relHtml} .fallback row ${i} mismatch: got ${JSON.stringify(cells)}, expected ${JSON.stringify(expectedCells)}.`
+            );
+          }
+        });
+
+        const caseButtons = html.match(/<button\b[^>]*\bdata-case=/gi) || [];
+        if (caseButtons.length !== 3) {
+          throw new Error(`${relHtml} must have 3 preset buttons (found ${caseButtons.length}).`);
+        }
+        const ranges = html.match(/<input\b[^>]*\btype=["']range["']/gi) || [];
+        if (ranges.length !== 2) {
+          throw new Error(`${relHtml} must have 2 range sliders (found ${ranges.length}).`);
+        }
+        const sourcesMatch = html.match(/<details\b[^>]*\bid=["']sources["'][^>]*>([\s\S]*?)<\/details>/i);
+        const sourceItems = sourcesMatch ? sourcesMatch[1].match(/<li\b[^>]*>/gi) || [] : [];
+        if (sourceItems.length !== 5) {
+          throw new Error(`${relHtml} #sources must list 5 references (found ${sourceItems.length}).`);
+        }
+        const words = editions[lang].paragraphs
+          .map(([p]) => p)
+          .join(' ')
+          .split(/\s+/).length;
+        if (words < 250 || words > 350) {
+          throw new Error(`${relHtml} prose word count ${words} out of [250, 350].`);
+        }
+      }
+    }
+  }
+
+  const luminance = (hex) => {
+    const a = hex
+      .match(/../g)
+      .map((x) => parseInt(x, 16) / 255)
+      .map((v) => (v < 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return a[0] * 0.2126 + a[1] * 0.7152 + a[2] * 0.0722;
+  };
+  for (const [fg, bg, minimum] of [
+    ['f5f2e9', '101114', 4.5],
+    ['b6b6b9', '15161a', 4.5],
+    ['aeafb3', '101114', 4.5],
+    ['ff9139', '15161a', 4.5],
+    ['d65a5a', '2a2c31', 3],
+    ['7fa6c9', '2a2c31', 3],
+    ['707278', '101114', 3],
+  ]) {
+    const contrast = (luminance(fg) + 0.05) / (luminance(bg) + 0.05);
+    if (contrast < minimum) {
+      throw new Error(`False Signals contrast failure: #${fg} on #${bg} = ${contrast.toFixed(2)} < ${minimum}`);
+    }
+  }
+
+  return 4;
+}
+
+function verifyMethodologyPages(htmlFiles, sitemapXml) {
+  for (const htmlFile of htmlFiles) {
+    const html = fs.readFileSync(htmlFile, 'utf8');
+    const relSource = path.relative(rootDir, htmlFile);
+    const headerMatch = html.match(/<header\b[^>]*>[\s\S]*?<\/header>/i);
+    if (headerMatch) {
+      const headerWithoutLangSwitch = headerMatch[0].replace(
+        /<a\b[^>]*\bhreflang=["'](?:en|fr)["'][^>]*>[\s\S]*?<\/a>/gi,
+        ''
+      );
+      if (
+        /\/(?:methodology|fr\/methodologie)\//i.test(headerWithoutLangSwitch) ||
+        /\b(?:methodology|méthodologie)\b/i.test(headerWithoutLangSwitch)
+      ) {
+        throw new Error(`${relSource} must not place Methodology in the top <header> navigation.`);
+      }
+    }
+  }
+
+  for (const cfg of [
+    {
+      rel: 'dist/methodology/index.html',
+      route: '/methodology/',
+      errata: '/errata/',
+      profile: '/mohamed-hamadi/',
+    },
+    {
+      rel: 'dist/fr/methodologie/index.html',
+      route: '/fr/methodologie/',
+      errata: '/fr/errata/',
+      profile: '/fr/mohamed-hamadi/',
+    },
+  ]) {
+    const canonical = `${SITE_ORIGIN}${cfg.route}`;
+    const sitemapHits = sitemapXml.match(
+      new RegExp(`<loc>${canonical.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</loc>`, 'g')
+    );
+    if (!sitemapHits || sitemapHits.length !== 1) {
+      throw new Error(
+        `Methodology route ${canonical} must appear once in dist/sitemap-0.xml (found ${sitemapHits?.length ?? 0}).`
+      );
+    }
+
+    const html = fs.readFileSync(path.join(rootDir, cfg.rel), 'utf8');
+    for (const num of ['01', '02', '03', '04', '05']) {
+      if (!html.includes(`>${num}<`)) {
+        throw new Error(`${cfg.rel} is missing numbered standard section ${num}.`);
+      }
+    }
+    if (!html.includes(`href="${cfg.errata}"`) || !html.includes(`href="${cfg.errata}#report-form"`)) {
+      throw new Error(`${cfg.rel} must link to ${cfg.errata} and ${cfg.errata}#report-form.`);
+    }
+    if (!html.includes(`rel="author" href="${cfg.profile}"`)) {
+      throw new Error(`${cfg.rel} is missing footer rel="author" credit to ${cfg.profile}.`);
+    }
+  }
+
+  const luminance = (hex) => {
+    const a = hex
+      .match(/../g)
+      .map((x) => parseInt(x, 16) / 255)
+      .map((v) => (v < 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return a[0] * 0.2126 + a[1] * 0.7152 + a[2] * 0.0722;
+  };
+  for (const [fg, bg, min] of [
+    ['f5f2e9', '101114', 4.5],
+    ['d4d1c8', '101114', 4.5],
+    ['b6b6b9', '101114', 4.5],
+    ['ff9139', '101114', 4.5],
+  ]) {
+    const ratio = (luminance(fg) + 0.05) / (luminance(bg) + 0.05);
+    if (ratio < min) {
+      throw new Error(`Methodology contrast failure: #${fg} on #${bg} = ${ratio.toFixed(2)} < ${min}`);
+    }
+  }
+
+  return 2;
 }
 
 async function main() {
@@ -1040,6 +1324,8 @@ async function main() {
   const frNbspBlocks = verifyFrenchNbsp(publishedIssues);
   verifyIssue002NoEarlySpoilers();
   verifyIssue001EcgSchematic();
+  const falseSignalsRouteCount = await verifyFalseSignals(sitemapXml, rssXml);
+  const methodologyRouteCount = verifyMethodologyPages(htmlFiles, sitemapXml);
   verifyNoStrayConsoleLogs(htmlFiles);
 
   const jsonLdPattern = /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
@@ -1052,8 +1338,14 @@ async function main() {
     'dist/fr/errata/index.html',
     'dist/editorial/index.html',
     'dist/fr/editorial/index.html',
+    'dist/methodology/index.html',
+    'dist/fr/methodologie/index.html',
     'dist/mohamed-hamadi/index.html',
     'dist/fr/mohamed-hamadi/index.html',
+    'dist/false-signals/index.html',
+    'dist/fr/faux-signaux/index.html',
+    'dist/false-signals/the-85-percent-ceiling/index.html',
+    'dist/fr/faux-signaux/le-plafond-85/index.html',
   ]);
   const profileRequired = new Set([
     'dist/mohamed-hamadi/index.html',
@@ -1132,7 +1424,7 @@ async function main() {
   }
 
   console.log(
-    `VERIFY PASSED: vercel.json valid (${vercelRuleCount} header rule(s)), ${allFiles.length} dist files scanned (0 forbidden hits, 0 stray inline console.log), ${publishedIssues.length} published issue(s) passed bilingual/provenance & citation_* checks, ${frNbspBlocks} French NBSP block(s) clean, ${htmlMetaCount} HTML page(s) passed title/description/canonical/landmark checks, ${socialPageCount} social card page(s) verified, ${assetCount} local asset(s), ${routeCount} route canonicals, ${hostUrlCount} canonical/og:url/sitemap host URL(s), ${internalLinkCount} unique internal link(s), ${anchorCount} fragment anchor(s), and ${hreflangCount} hreflang tag(s) (with reciprocal / <-> /fr/) verified, ${jsonLdCount} JSON-LD block(s) parsed cleanly, security.txt & RSS atom:link valid.`
+    `VERIFY PASSED: vercel.json valid (${vercelRuleCount} header rule(s)), ${allFiles.length} dist files scanned (0 forbidden hits, 0 stray inline console.log), ${publishedIssues.length} published issue(s) passed bilingual/provenance & citation_* checks, ${falseSignalsRouteCount} False Signals route(s) and ${methodologyRouteCount} Methodology route(s) passed structure/contrast checks, ${frNbspBlocks} French NBSP block(s) clean, ${htmlMetaCount} HTML page(s) passed title/description/canonical/landmark checks, ${socialPageCount} social card page(s) verified, ${assetCount} local asset(s), ${routeCount} route canonicals, ${hostUrlCount} canonical/og:url/sitemap host URL(s), ${internalLinkCount} unique internal link(s), ${anchorCount} fragment anchor(s), and ${hreflangCount} hreflang tag(s) (with reciprocal / <-> /fr/) verified, ${jsonLdCount} JSON-LD block(s) parsed cleanly, security.txt & RSS atom:link valid.`
   );
 }
 

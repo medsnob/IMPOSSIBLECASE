@@ -1,0 +1,118 @@
+---
+import FalseSignalsFrame from './FalseSignalsFrame.astro';
+import PulseOxOptics from './PulseOxOptics.astro';
+import PulseOxInstrument from './PulseOxInstrument.astro';
+import { paths, editions, refs, type Lang } from '../lib/falseSignalsEdition';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const t = editions[lang];
+---
+<FalseSignalsFrame lang={lang} kind="entry">
+  <article>
+    <div class="mast">
+      <div>
+        <div class="kicker">
+          <a href={paths[lang].index}>{t.part}</a> 01 <i></i>
+          <span>{t.type}</span>
+        </div>
+        <h1>
+          {fr ? (
+            <>
+              Le plafond des <em>85&nbsp;%</em>
+            </>
+          ) : (
+            <>
+              The <em>85%</em> Ceiling
+            </>
+          )}
+        </h1>
+        <p>{t.hook}</p>
+      </div>
+      <PulseOxOptics fr={fr} />
+    </div>
+    <PulseOxInstrument lang={lang} />
+    <div class="footnote">
+      <span>{fr ? 'Simulation pédagogique · Aucune utilisation clinique' : 'Teaching model · No clinical use'}</span>
+      <span>{fr ? 'Pointillés sous 70\u00A0%\u00A0: extrapolation' : 'Dashed curve below 70% indicates extrapolation'}</span>
+    </div>
+    <div class="body-text">
+      <div class="kicker">{fr ? 'Le mécanisme' : 'The mechanism'}</div>
+      <h2>{fr ? 'Un seul rapport pour trois formes' : 'Three forms, one ratio'}</h2>
+      {t.paragraphs.map(([p, refIds], i) => (
+        <>
+          {i === t.paragraphs.length - 1 && <h3>{fr ? 'Au lit du patient' : 'At the bedside'}</h3>}
+          <p>
+            {p}
+            {refIds.map((id) => (
+              <sup>
+                <a aria-label={(fr ? 'Référence ' : 'Reference ') + id} href={'#ref' + id}>
+                  {id}
+                </a>
+              </sup>
+            ))}
+          </p>
+        </>
+      ))}
+      <details>
+        <summary>{fr ? 'Comment fonctionne le modèle\u00A0?' : 'How the model works'}</summary>
+        <p>
+          {fr
+            ? 'Un oxymètre réel utilise un étalonnage empirique. Ici, une somme pondérée inspirée de Beer-Lambert représente la modulation normalisée de chaque canal. Les coefficients sont illustratifs. Ils ne proviennent ni de mesures spectrales ni d’un appareil commercial.'
+            : 'Real probes use empirical calibration. Here, a weighted sum inspired by Beer–Lambert absorption stands in for each normalized pulse amplitude. The weights are illustrative. They come from neither measured spectra nor a commercial device.'}
+        </p>
+        <p>
+          {fr
+            ? 'm est la fraction de MetHb et s la saturation fonctionnelle, entre 0 et 1. Le modèle ne comprend que trois formes. La co-oxymétrie simulée affiche les fractions utilisées pour le calcul.'
+            : 'm is the MetHb fraction and s is functional saturation, expressed from 0 to 1. The model includes only three species. The simulated co-oximetry panel reveals the fractions used as inputs.'}
+        </p>
+        <div class="math">
+          <div>o = FO₂Hb = (1 − m) × s</div>
+          <div>h = FHHb = (1 − m) × (1 − s)</div>
+          <div>{fr ? 'A₆₆₀ = 0,43o + 3,88h + 5,20m' : 'A₆₆₀ = 0.43o + 3.88h + 5.20m'}</div>
+          <div>{fr ? 'A₉₄₀ = 1,00o + 0,65h + 5,20m' : 'A₉₄₀ = 1.00o + 0.65h + 5.20m'}</div>
+          <div>R = (AC/DC)₆₆₀ / (AC/DC)₉₄₀</div>
+          <div>R{fr ? ' (modèle)' : ' (model)'} = A₆₆₀ / A₉₄₀</div>
+          <div>
+            {fr
+              ? 'SpO₂ (%) = 100 × (3,88 − 0,65R) / (3,45 + 0,35R)'
+              : 'SpO₂ (%) = 100 × (3.88 − 0.65R) / (3.45 + 0.35R)'}
+          </div>
+        </div>
+        <p>
+          {fr
+            ? 'Les deux tracés partagent un même gain. La courbe représente la conversion pour deux formes, même en présence de MetHb. À R = 1, elle donne exactement 85\u00A0% par construction. La convergence clinique est approximative\u00A0: l’analyse spectrale humaine de Zijlstra indiquait un point d’égalité distinct proche de 70\u00A0%, tandis que le plateau à 84–86\u00A0% rapporté par Barker concernait cinq chiens anesthésiés et trois appareils sous 100\u00A0% d’oxygène. L’exemple à 88,4\u00A0% est une illustration indépendante.'
+            : 'Both traces use the same gain. The curve converts the ratio under a two-species assumption, even when MetHb is present. R = 1 gives exactly 85% by design. Clinical convergence is approximate: Zijlstra’s human spectral analysis reported a different crossover near 70%, whereas Barker’s 84–86% plateau involved five anesthetized dogs and three devices under 100% inspired oxygen. Our 88.4% benzocaine example is an independent illustration.'}
+        </p>
+        <p>
+          {fr
+            ? 'Les écarts en points de pourcentage sont calculés avant arrondi. L’affichage orange signale un écart d’au moins cinq points entre SpO₂ et FO₂Hb. C’est un repère graphique sans valeur diagnostique. Le second curseur règle la saturation fonctionnelle. La fraction inspirée en oxygène (FiO₂) ne figure pas dans le modèle. La simulation ne prédit ni la PaO₂, ni le transport d’oxygène, ni la réponse au traitement.'
+            : 'Differences are in percentage points, calculated before rounding. Orange marks a difference of at least five points between SpO₂ and FO₂Hb. This visual cue has no diagnostic significance. Functional saturation is a model input separate from inspired oxygen (FiO₂). The simulation predicts neither PaO₂, oxygen delivery nor response to treatment.'}
+        </p>
+        <a href="https://www.fda.gov/media/162986/download#page=18" target="_blank" rel="noopener noreferrer">
+          {fr ? 'Plage habituelle de précision des oxymètres · FDA, p. 18 ↗' : 'Typical accuracy range for pulse oximeters · FDA, p. 18 ↗'}
+        </a>
+      </details>
+      <details id="sources">
+        <summary>{fr ? 'Références' : 'Sources'}</summary>
+        <ol>
+          {refs.map((ref, i) => (
+            <li id={'ref' + (i + 1)} tabindex="-1">
+              <span class="ref-type">{t.refTypes[i]}</span>
+              <span lang="en">
+                {ref.authors}{' '}
+                <a href={'https://doi.org/' + ref.doi} target="_blank" rel="noopener noreferrer">
+                  {ref.title}
+                </a>{' '}
+                {ref.journal}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </details>
+    </div>
+  </article>
+</FalseSignalsFrame>

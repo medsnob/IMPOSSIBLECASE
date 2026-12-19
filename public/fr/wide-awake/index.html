@@ -2465,6 +2465,7 @@ Zernikow J, Hintz I, Spethmann S, Gröschel J, Dagres N, Schoenrath F, Hindricks
     <div class="signoff-links">
       <a href="/fr/" id="signoff-index">Tous les numéros ↗</a>
       <a href="/fr/editorial/" id="signoff-editorial">Charte éditoriale ↗</a>
+      <a href="/fr/methodologie/" id="signoff-methodology">Méthodologie ↗</a>
       <a href="/fr/errata/" id="signoff-errata">Errata ↗</a>
       <a href="/rss.xml" id="signoff-rss">Flux RSS ↗</a>
     </div>
@@ -2793,6 +2794,8 @@ const COPY = {
     signoffIndexHref: '/',
     signoffEditorial: 'Editorial standards ↗',
     signoffEditorialHref: '/editorial/',
+    signoffMethodology: 'Methodology ↗',
+    signoffMethodologyHref: '/methodology/',
     signoffErrata: 'Errata ↗',
     signoffErrataHref: '/errata/',
     signoffRss: 'RSS feed ↗',
@@ -3018,6 +3021,8 @@ const COPY = {
     signoffIndexHref: '/fr/',
     signoffEditorial: 'Charte éditoriale ↗',
     signoffEditorialHref: '/fr/editorial/',
+    signoffMethodology: 'Méthodologie ↗',
+    signoffMethodologyHref: '/fr/methodologie/',
     signoffErrata: 'Errata ↗',
     signoffErrataHref: '/fr/errata/',
     signoffRss: 'Flux RSS ↗',
@@ -3202,6 +3207,8 @@ function renderCopy() {
   $('signoff-index').setAttribute('href', c.signoffIndexHref);
   $('signoff-editorial').textContent = c.signoffEditorial;
   $('signoff-editorial').setAttribute('href', c.signoffEditorialHref);
+  $('signoff-methodology').textContent = c.signoffMethodology;
+  $('signoff-methodology').setAttribute('href', c.signoffMethodologyHref);
   $('signoff-errata').textContent = c.signoffErrata;
   $('signoff-errata').setAttribute('href', c.signoffErrataHref);
   $('signoff-rss').textContent = c.signoffRss;

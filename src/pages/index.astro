@@ -1,5 +1,6 @@
 ---
 import Analytics from '@vercel/analytics/astro';
+import FalseSignalsHomeRow from '@/components/FalseSignalsHomeRow.astro';
 import { getButtondownAction, INSTAGRAM_URL } from '@/data/site';
 
 const buttondownAction = getButtondownAction();
@@ -772,7 +773,7 @@ const jsonLd = {
     <a class="skip-to-main" href="#main">Skip to main content</a>
     <header>
       <div class="header-inner">
-        <a class="brand" href="/">
+        <a class="brand" href="/" aria-label="The Impossible Case">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="24"
@@ -869,6 +870,8 @@ const jsonLd = {
         </a>
       </section>
 
+      <FalseSignalsHomeRow lang="en" />
+
       <section class="alert-wrap" id="release-alert" aria-labelledby="alert-eyebrow">
         <div class="alert-card">
           <div class="alert-copy">
@@ -925,6 +928,7 @@ const jsonLd = {
       <div class="foot-links">
         <a class="foot-link" href="/mohamed-hamadi/">Author</a>
         <a class="foot-link" href="/editorial/">Editorial</a>
+        <a class="foot-link" href="/methodology/">Methodology</a>
         <a class="foot-link" href="/errata/">Errata</a>
         <a class="foot-link" href="/rss.xml">RSS</a>
         <a

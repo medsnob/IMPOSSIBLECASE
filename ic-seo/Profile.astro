@@ -50,7 +50,7 @@ const canonical = origin + profile(lang);
   <a class="skip-to-main" href="#main">{fr ? 'Aller au contenu principal' : 'Skip to main content'}</a>
   <header>
     <div class="bar">
-      <a class="brand" href={root}>
+      <a class="brand" href={root} aria-label="The Impossible Case">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="24"
@@ -118,6 +118,7 @@ const canonical = origin + profile(lang);
     <p>{fr ? 'Ces récits pédagogiques ne remplacent pas un avis médical.' : 'These stories are for education and do not replace medical advice.'}</p>
     <div class="foot-links">
       <a href={root + 'editorial/'}>{fr ? 'Éditorial' : 'Editorial'} <span aria-hidden="true">↗</span></a>
+      <a href={fr ? '/fr/methodologie/' : '/methodology/'}>{fr ? 'Méthodologie' : 'Methodology'} <span aria-hidden="true">↗</span></a>
       <a href={root + 'errata/'}>{fr ? 'Sources et corrections' : 'Sources and corrections'} <span aria-hidden="true">↗</span></a>
     </div>
   </footer>
@@ -146,7 +147,7 @@ main,.bar,footer{width:min(90%,1150px);margin:auto}
 nav,.text-link,.line a{font-size:15px}
 nav{gap:28px}
 nav a,.brand,.line a,.text-link{display:inline-flex;align-items:center;min-height:44px}
-nav a+ a,.line a span,.text-link span,footer a span{color:var(--amber)}
+nav a:last-child,.line a span,.text-link span,footer a span{color:var(--amber)}
 .line a span,.text-link span{margin-left:8px}
 .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7%;padding:clamp(52px,6vw,90px) 0;border-bottom:1px solid var(--rule)}
 .label{font:400 12px/1.45 var(--mono);letter-spacing:.12em;text-transform:uppercase}

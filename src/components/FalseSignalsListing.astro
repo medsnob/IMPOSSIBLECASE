@@ -1,0 +1,30 @@
+---
+import FalseSignalsFrame from './FalseSignalsFrame.astro';
+import PulseOxOptics from './PulseOxOptics.astro';
+import { paths, editions, type Lang } from '../lib/falseSignalsEdition';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const t = editions[lang];
+---
+<FalseSignalsFrame lang={lang} kind="index">
+  <div class="index-intro">
+    <div class="kicker">{fr ? 'Physique clinique interactive' : 'Interactive clinical physics'}</div>
+    <h1>{t.part}</h1>
+    <p>{t.intro}</p>
+  </div>
+  <a href={paths[lang].entry} class="feature">
+    <div>
+      <div class="kicker">
+        01 <i></i> {t.type}
+      </div>
+      <h2>{t.title}</h2>
+      <p>{t.hook}</p>
+      <span class="feature-link">{t.short}</span>
+    </div>
+    <PulseOxOptics fr={fr} />
+  </a>
+</FalseSignalsFrame>

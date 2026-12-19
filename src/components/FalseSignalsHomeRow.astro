@@ -1,0 +1,423 @@
+---
+import { bpm, gains, model, ppg } from '../lib/pulseOxModel';
+import { paths, type Lang } from '../lib/falseSignalsEdition';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const href = paths[lang].entry;
+
+// Build-time static dual-wavelength SVG fallback (used under <noscript>)
+const sample = model(1, 98);
+const [redGain, irGain] = gains(sample);
+const buildPath = (gain: number) =>
+  Array.from({ length: 181 }, (_, i) => {
+    const x = (i / 180) * 320;
+    const t = (i / 180) * 2.85 + 0.12;
+    const y = 92 - ppg(t) * gain * 76;
+    return `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`;
+  }).join(' ');
+const irFallbackPath = buildPath(irGain);
+const redFallbackPath = buildPath(redGain);
+---
+
+<section
+  class="fs-home-wrap"
+  aria-label={fr ? 'Faux Signaux — Interactif' : 'False Signals — Interactive'}
+>
+  <a class="fs-home-row" href={href}>
+    <div class="fs-home-copy">
+      <div class="fs-home-kicker">
+        {fr ? 'Faux Signaux — Interactif' : 'False Signals — Interactive'}
+      </div>
+      <h2 class="fs-home-title">
+        {fr ? (
+          <>
+            Le plafond des <em>85&nbsp;%</em>
+          </>
+        ) : (
+          <>
+            The <em>85%</em> Ceiling
+          </>
+        )}
+      </h2>
+      <p class="fs-home-hook">
+        {fr
+          ? 'Peut-on diviser par deux la fraction d’hémoglobine oxygénée sans que la valeur affichée ne bouge\u00A0?'
+          : 'Can you halve the fraction of hemoglobin carrying oxygen without changing the reading?'}
+      </p>
+      <p class="fs-home-sub">
+        {fr
+          ? 'Une exploration interactive de l’oxymétrie de pouls.'
+          : 'An interactive exploration of pulse oximetry.'}
+      </p>
+      <span class="fs-home-cta">
+        {fr ? 'Manipuler le capteur' : 'Explore the instrument'}
+        <span class="fs-home-arrow" aria-hidden="true">→</span>
+      </span>
+    </div>
+
+    <div class="fs-home-visual" aria-hidden="true">
+      <div class="fs-home-wave-key">
+        <span class="fs-wave-red">660 nm</span>
+        <span class="fs-wave-ir">940 nm</span>
+        <span class="fs-wave-bpm">{bpm} bpm</span>
+      </div>
+      <div class="fs-home-canvas-box">
+        <canvas class="fs-home-canvas" data-fs-mini-wave></canvas>
+        <noscript>
+          <svg class="fs-home-fallback-svg" viewBox="0 0 320 104" fill="none">
+            <line x1="0" y1="92" x2="320" y2="92" stroke="#2c2d33" stroke-width="1" />
+            <path d={redFallbackPath} stroke="#d65a5a" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" />
+            <path d={irFallbackPath} stroke="#7fa6c9" stroke-width="1.75" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </noscript>
+      </div>
+    </div>
+  </a>
+</section>
+
+<script>
+  import { bpm, gains, model, ppg } from '../lib/pulseOxModel';
+
+  const canvases = document.querySelectorAll<HTMLCanvasElement>('[data-fs-mini-wave]');
+  if (canvases.length > 0) {
+    const sample = model(1, 98);
+    const [redGain, irGain] = gains(sample);
+    const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    canvases.forEach((canvas) => {
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let width = 0;
+      let height = 0;
+      let phase = 0.14;
+      let lastTime = 0;
+      let rafId = 0;
+      let inView = true;
+
+      const resize = () => {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width < 10 || rect.height < 10) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        width = rect.width;
+        height = rect.height;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        draw();
+      };
+
+      const trace = (gain: number, stroke: string, dashed: boolean) => {
+        const baseline = height - 10;
+        const amp = Math.max(24, height - 24);
+        const beats = 2.85;
+        const steps = Math.max(120, Math.round(width / 1.5));
+
+        ctx.beginPath();
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = dashed ? 1.65 : 1.85;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.setLineDash(dashed ? [5, 4] : []);
+
+        for (let i = 0; i <= steps; i++) {
+          const frac = i / steps;
+          const x = frac * width;
+          const y = baseline - ppg(frac * beats - phase) * gain * amp;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+      };
+
+      const draw = () => {
+        if (!width || !height) return;
+        ctx.clearRect(0, 0, width, height);
+
+        const baseline = height - 10;
+        ctx.strokeStyle = '#26272d';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, baseline);
+        ctx.lineTo(width, baseline);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#1b1c21';
+        ctx.beginPath();
+        ctx.moveTo(0, Math.round(height * 0.45) + 0.5);
+        ctx.lineTo(width, Math.round(height * 0.45) + 0.5);
+        ctx.stroke();
+
+        trace(redGain, '#d65a5a', false);
+        trace(irGain, '#7fa6c9', true);
+      };
+
+      const stop = () => {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        lastTime = 0;
+      };
+
+      const tick = (now: number) => {
+        rafId = 0;
+        if (!inView || document.hidden || reduceQuery.matches) return;
+        if (lastTime) {
+          const dt = Math.min((now - lastTime) / 1000, 0.1);
+          phase = (phase + dt * (bpm / 60)) % 1000;
+        }
+        lastTime = now;
+        draw();
+        rafId = requestAnimationFrame(tick);
+      };
+
+      const syncRun = () => {
+        if (inView && !document.hidden && !reduceQuery.matches) {
+          if (!rafId) rafId = requestAnimationFrame(tick);
+        } else {
+          stop();
+          draw();
+        }
+      };
+
+      const ro = new ResizeObserver(resize);
+      ro.observe(canvas);
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          inView = entries[0]?.isIntersecting ?? true;
+          syncRun();
+        },
+        { threshold: 0.05 }
+      );
+      io.observe(canvas);
+
+      const onVisibility = () => syncRun();
+      const onMotion = () => syncRun();
+      const onPageHide = () => {
+        stop();
+        ro.disconnect();
+        io.disconnect();
+        document.removeEventListener('visibilitychange', onVisibility);
+        reduceQuery.removeEventListener('change', onMotion);
+      };
+
+      document.addEventListener('visibilitychange', onVisibility);
+      reduceQuery.addEventListener('change', onMotion);
+      window.addEventListener('pagehide', onPageHide, { once: true });
+
+      resize();
+      syncRun();
+    });
+  }
+</script>
+
+<style is:global>
+  @font-face {
+    font-family: Fraunces;
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    src: url(/fonts/Fraunces_400Regular.woff2) format('woff2');
+  }
+
+  @font-face {
+    font-family: Fraunces;
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+    src: url(/fonts/Fraunces_400Regular_Italic.woff2) format('woff2');
+  }
+
+  .fs-home-wrap {
+    width: var(--container);
+    margin: 0 auto clamp(28px, 4.2vh, 44px);
+    border-top: 1px solid var(--rule);
+  }
+
+  .fs-home-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    align-items: center;
+    gap: clamp(24px, 4.5vw, 60px);
+    padding: clamp(28px, 4vw, 44px) 0 clamp(14px, 2.2vh, 22px);
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .fs-home-kicker {
+    font: 500 12.5px/1.4 var(--mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #ff9139;
+  }
+
+  h2.fs-home-title {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(28px, 3.2vw, 42px);
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    color: var(--tan);
+    margin: 10px 0 12px -0.02em;
+    text-wrap: balance;
+    transition: color 240ms ease-out;
+  }
+
+  .fs-home-title em {
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .fs-home-hook {
+    font: 400 clamp(15.5px, 1.2vw, 17.5px)/1.5 var(--sans);
+    color: var(--body);
+    max-width: 48ch;
+    text-wrap: pretty;
+    orphans: 2;
+    widows: 2;
+  }
+
+  .fs-home-sub {
+    margin-top: 8px;
+    font: italic 400 15px/1.45 var(--sans);
+    color: var(--hint);
+  }
+
+  .fs-home-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    font: 600 14.5px/1.2 var(--sans);
+    color: var(--tan);
+    text-decoration: underline;
+    text-decoration-color: var(--rule-strong);
+    text-underline-offset: 5px;
+    transition: color 240ms ease-out, text-decoration-color 240ms ease-out;
+  }
+
+  .fs-home-arrow {
+    display: inline-block;
+    color: #ff9139;
+    transition: transform 240ms ease-out;
+  }
+
+  .fs-home-row:hover .fs-home-title,
+  .fs-home-row:focus-visible .fs-home-title {
+    color: #ff9139;
+  }
+
+  .fs-home-row:hover .fs-home-cta,
+  .fs-home-row:focus-visible .fs-home-cta {
+    color: #ff9139;
+    text-decoration-color: #ff9139;
+  }
+
+  .fs-home-row:hover .fs-home-arrow,
+  .fs-home-row:focus-visible .fs-home-arrow {
+    transform: translateX(4px);
+  }
+
+  .fs-home-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    pointer-events: none;
+  }
+
+  .fs-home-wave-key {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font: 400 12px/1.2 var(--mono);
+    color: var(--dim);
+  }
+
+  .fs-wave-red,
+  .fs-wave-ir {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .fs-wave-red::before,
+  .fs-wave-ir::before {
+    content: '';
+    display: inline-block;
+    width: 14px;
+    height: 0;
+  }
+
+  .fs-wave-red::before {
+    border-top: 2px solid #d65a5a;
+  }
+
+  .fs-wave-ir::before {
+    border-top: 2px dashed #7fa6c9;
+  }
+
+  .fs-wave-bpm {
+    margin-left: auto;
+  }
+
+  .fs-home-canvas-box {
+    position: relative;
+    width: 100%;
+    height: 108px;
+  }
+
+  .fs-home-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .fs-home-fallback-svg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  @media (max-width: 860px) {
+    .fs-home-row {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 26px 0 12px;
+    }
+    .fs-home-canvas-box {
+      height: 88px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    h2.fs-home-title {
+      font-size: 30px;
+    }
+    .fs-home-hook {
+      font-size: 15.5px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fs-home-title,
+    .fs-home-cta,
+    .fs-home-arrow {
+      transition: none;
+    }
+    .fs-home-row:hover .fs-home-arrow,
+    .fs-home-row:focus-visible .fs-home-arrow {
+      transform: none;
+    }
+  }
+</style>

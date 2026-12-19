@@ -64,6 +64,23 @@ for(const page of pages){
     const heading=only([...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)],path+' H1')[1].replace(/<[^>]+>/g,'').trim();
     ensure(heading===name,path+' heading');
     for(const story of copy[lang].stories) ensure(anchors.some(a=>a.href===home(lang)+story.slug+'/'),path+' story '+story.id);
+  } else if(kind==='section-index'){
+    ensure(anchors.some(a=>a.href===profile(lang) && a.rel==='author' && a.text===name),path+' missing visible byline');
+    const entity=get('CollectionPage');
+    person(entity.author);
+    const entryTarget=pages.find(p=>p.lang===lang && p.kind==='instrument' && p.id==='fs-01');
+    ensure(entity.url===canonical && entity.hasPart?.url===origin+entryTarget.path,path+' CollectionPage hasPart');
+  } else if(kind==='methodology'){
+    ensure(anchors.some(a=>a.href===profile(lang) && a.rel==='author' && a.text===name),path+' missing visible byline');
+    const entity=get('WebPage');
+    person(entity.author);
+    ensure(entity.url===canonical,path+' methodology WebPage URL');
+  } else if(kind==='instrument'){
+    ensure(anchors.some(a=>a.href===profile(lang) && a.rel==='author' && a.text===name),path+' missing visible byline');
+    const entity=get('WebPage');
+    person(entity.author);
+    ensure(entity.url===canonical && entity.mainEntity?.['@type']==='LearningResource' && entity.mainEntity.url===canonical,path+' LearningResource');
+    ensure(Array.isArray(entity.mainEntity.citation) && entity.mainEntity.citation.length===5,path+' LearningResource citations');
   } else if(kind!=='errata'){
     ensure(anchors.some(a=>a.href===profile(lang) && a.text===name),path+' missing visible byline');
     const entity=get(kind==='home'?'CollectionPage':kind==='issue'?'Article':'WebPage');

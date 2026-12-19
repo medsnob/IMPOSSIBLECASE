@@ -909,7 +909,7 @@ const jsonLd = {
     <a class="skip-to-main" href="#main">Skip to main content</a>
     <header>
       <div class="header-inner">
-        <a class="brand" href="/">
+        <a class="brand" href="/" aria-label="The Impossible Case">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="24"
@@ -1174,6 +1174,7 @@ const jsonLd = {
         <a class="foot-link" href="/">Issues</a>
         <a class="foot-link" href="/mohamed-hamadi/">Author</a>
         <a class="foot-link" href="/editorial/">Editorial</a>
+        <a class="foot-link" href="/methodology/">Methodology</a>
         <a class="foot-link" href="/errata/" aria-current="page">Errata</a>
         <a class="foot-link" href="/rss.xml">RSS</a>
         <a
@@ -1190,6 +1191,10 @@ const jsonLd = {
 
     <script is:inline>
       (function () {
+        var box = document.getElementById('report-form');
+        if (box && window.location.hash === '#report-form') {
+          box.open = true;
+        }
         var form = document.getElementById('errata-submit-form');
         if (!form) return;
         var btn = document.getElementById('sub-btn');

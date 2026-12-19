@@ -7,8 +7,11 @@ import { origin, name, brand, home, profile, languages, person, copy, jsonLd } f
 export const pages = languages.flatMap(lang => [
   {lang,kind:'home',path:home(lang)},
   {lang,kind:'editorial',path:home(lang)+'editorial/'},
+  {lang,kind:'methodology',path:lang==='fr'?'/fr/methodologie/':'/methodology/',id:'methodology'},
   {lang,kind:'errata',path:home(lang)+'errata/'},
   {lang,kind:'profile',path:profile(lang)},
+  {lang,kind:'section-index',path:lang==='fr'?'/fr/faux-signaux/':'/false-signals/',id:'false-signals'},
+  {lang,kind:'instrument',path:lang==='fr'?'/fr/faux-signaux/le-plafond-85/':'/false-signals/the-85-percent-ceiling/',id:'fs-01'},
   ...copy[lang].stories.map(s => ({lang,kind:'issue',path:home(lang)+s.slug+'/',id:s.id}))
 ]);
 export const locationOf = (dir,path) => {
@@ -86,7 +89,7 @@ function metadata(input,page) {
 }
 export function patch(input,page){
   const {kind,lang,path,id}=page;
-  if(kind==='errata'||kind==='profile'||input.includes(marker)) return input;
+  if(kind==='errata'||kind==='profile'||kind==='section-index'||kind==='instrument'||kind==='methodology'||input.includes(marker)) return input;
   const link = '<a class="ic-credit" href="'+profile(lang)+'" rel="author">'+name+'</a>';
   let html = metadata(input,page);
   if(kind==='home'){
@@ -130,6 +133,12 @@ export function applyStatic(dir){
     const after=patch(before,page);
     if(page.kind==='profile') {
       ensure(after.includes('"@type":"ProfilePage"') && after.includes('"@type":"Person"'),page.path+' profile collision');
+    } else if(page.kind==='section-index'||page.kind==='instrument'||page.kind==='methodology') {
+      const targetHref = profile(page.lang).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const authorRx = new RegExp(
+        `<a\\b[^>]*\\b(?:rel="author"[^>]*\\bhref="${targetHref}"|href="${targetHref}"[^>]*\\brel="author")[^>]*>${name}<\\/a>`
+      );
+      ensure(authorRx.test(after), page.path+' author missing');
     } else if(page.kind!=='errata') {
       ensure(after.includes('href="'+profile(page.lang)+'" rel="author">'+name+'</a>'),page.path+' author missing');
     }

@@ -1,0 +1,217 @@
+---
+import { cases, model, plotX, plotY, bpm } from '../lib/pulseOxModel';
+import { editions, type Lang } from '../lib/falseSignalsEdition';
+import { fmt } from '../lib/falseSignalsFormat';
+import '../styles/false-signals-instrument.css';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const t = editions[lang];
+const { n, pct } = fmt(lang);
+const initial = model(...cases[0]);
+
+const segment = (a: number, b: number) =>
+  Array.from({ length: 1 + Math.round((a - b) * 4) }, (_, i) => {
+    const s = a - i / 4;
+    return (i ? 'L' : 'M') + plotX(model(0, s).R).toFixed(2) + ' ' + plotY(s).toFixed(2);
+  }).join(' ');
+---
+<fs-oximeter data-lang={lang}>
+  <section class="machine" aria-label={t.type} hidden>
+    <div class="plot">
+      <div class="readout">
+        <div class="caption">{fr ? 'Capteur au doigt' : 'Finger probe'}</div>
+        <div class="reading">
+          <span id="read">{n(initial.spo2)}</span><small>%</small>
+        </div>
+        <div class="read-meta">
+          <b>SpO₂</b><span id="ratio">R = {n(initial.R, 3)}</span>
+        </div>
+      </div>
+      <div class="wave">
+        <div class="wave-key">
+          <span class="red">660 nm</span>
+          <span class="ir">940 nm</span>
+          <button class="motion" type="button" id="motion">
+            <span class="pauseIcon" aria-hidden="true"></span>
+            <span id="motionText">Pause</span>
+          </button>
+        </div>
+        <div class="grid">
+          <canvas
+            id="strip"
+            role="img"
+            aria-label={fr ? 'Tracés pulsatiles normalisés' : 'Normalized pulsatile traces'}
+          ></canvas>
+        </div>
+        <div class="numbers">
+          <span>{fr ? 'Gain commun' : 'Shared gain'}</span>
+          <span>{bpm} bpm</span>
+        </div>
+      </div>
+      <div class="cal">
+        <div class="caption">{fr ? 'Courbe du modèle' : 'Model curve'}</div>
+        <svg
+          viewBox="0 0 300 168"
+          id="curve"
+          role="img"
+          aria-label={fr ? 'SpO₂ en fonction du rapport R' : 'SpO₂ versus optical ratio R'}
+        >
+          <g font-size="13.5" font-family="ui-monospace,monospace">
+            {[100, 85, 70, 50].map((p) => (
+              <g>
+                <text fill={p === 85 ? '#f5f2e9' : '#b5b6b8'} text-anchor="end" x="31" y={plotY(p) + 4}>
+                  {p}%
+                </text>
+                <path
+                  stroke={p === 85 ? '#7d7f86' : '#34363b'}
+                  d={`M38 ${plotY(p)} H286`}
+                  stroke-dasharray={p === 85 ? '4 4' : undefined}
+                />
+              </g>
+            ))}
+            {[0.4, 1, 2, 2.7].map((r) => (
+              <g>
+                <text x={plotX(r)} y="154" text-anchor="middle" fill="#c2c3c5">
+                  {n(r, 1)}
+                </text>
+                <path
+                  d={`M${plotX(r)} 12 V133`}
+                  stroke={r === 1 ? '#757980' : '#34363b'}
+                  stroke-dasharray={r === 1 ? '4 4' : undefined}
+                />
+              </g>
+            ))}
+            <text x="157" y="154" fill="#e4e1d9" text-anchor="middle">
+              R
+            </text>
+          </g>
+          <path d={segment(100, 70)} stroke="#e1ded5" stroke-width="1.9" fill="none" />
+          <path d={segment(70, 50)} stroke="#c0bfba" stroke-width="1.9" stroke-dasharray="5 4" fill="none" />
+          <circle id="point" cx={plotX(initial.R)} cy={plotY(initial.spo2)} r="6" fill="#ff9139" stroke="#111216" stroke-width="2" />
+        </svg>
+      </div>
+      <div class="reveal">
+        <button type="button" id="labToggle" aria-controls="lab" aria-expanded="false">
+          <span aria-hidden="true" class="plus">+</span> {fr ? 'Co-oxymétrie' : 'Co-oximetry'}
+        </button>
+      </div>
+      <div id="lab" hidden>
+        <div class="labContent">
+          <div>
+            <div class="caption">{fr ? 'Co-oxymétrie sanguine simulée' : 'Simulated blood co-oximetry'}</div>
+            <div class="species">
+              <span>FO₂Hb <b id="fo"></b></span>
+              <span>FHHb <b id="fh"></b></span>
+              <span>FMetHb <b id="fm"></b></span>
+            </div>
+            <div class="bar" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </div>
+          </div>
+          <div class="deltas">
+            <div class="caption" id="precise"></div>
+            <div>
+              <span>SpO₂ − {fr ? 'saturation fonctionnelle' : 'functional saturation'}</span>
+              <strong id="diffS"></strong>
+            </div>
+            <div>
+              <span>SpO₂ − FO₂Hb</span>
+              <strong id="diffF"></strong>
+            </div>
+          </div>
+        </div>
+        <p id="explain"></p>
+      </div>
+    </div>
+    <div class="controls">
+      {[
+        { id: 'm', min: 0, max: 70, label: fr ? 'Méthémoglobine' : 'Methemoglobin', note: 'MetHb', value: 1 },
+        { id: 's', min: 50, max: 100, label: fr ? 'Saturation fonctionnelle' : 'Functional saturation', note: 'sO₂', value: 98 },
+      ].map((c) => (
+        <div class="control">
+          <div>
+            <label for={c.id}>
+              {c.label} <span>{c.note}</span>
+            </label>
+            <span class="amount" id={c.id + 'Value'}>
+              {pct(c.value)}
+            </span>
+          </div>
+          <input id={c.id} type="range" min={c.min} max={c.max} step="1" value={c.value} aria-describedby={c.id + 'Desc'} />
+          <div class="endpoints">
+            <span>{pct(c.min)}</span>
+            <span>{pct(c.max)}</span>
+          </div>
+        </div>
+      ))}
+      <span id="mDesc" class="sr">
+        {fr ? 'Part de l’hémoglobine totale sous forme de MetHb' : 'Percentage of total hemoglobin present as MetHb'}
+      </span>
+      <span id="sDesc" class="sr">
+        {fr
+          ? 'Saturation de l’hémoglobine encore capable de fixer l’oxygène. Ce réglage est indépendant de la FiO₂.'
+          : 'Saturation of hemoglobin still able to bind oxygen. This control is independent of inspired oxygen.'}
+      </span>
+    </div>
+    <div class="examples">
+      <div role="group" aria-label={fr ? 'Situations simulées' : 'Simulated scenarios'}>
+        {t.scenario.map((name, i) => (
+          <button data-case={i} aria-pressed={i === 0 ? 'true' : 'false'} type="button">
+            {name}
+          </button>
+        ))}
+      </div>
+      <button type="button" id="experiment">
+        {fr ? 'Expérience à 85\u00A0%' : 'Try the 85% experiment'}
+      </button>
+    </div>
+    <div id="caution" hidden>
+      {fr
+        ? 'Sous 70\u00A0% de saturation fonctionnelle, la simulation extrapole au-delà de la plage habituelle de validation.'
+        : 'Below 70% functional saturation, this simulation extrapolates beyond the usual validation range.'}
+    </div>
+    <div id="status" role="status" aria-atomic="true" class="sr"></div>
+  </section>
+  <div class="fallback">
+    <noscript>
+      <p>{fr ? 'Trois situations simulées, sans animation.' : 'Three modeled states, shown without animation.'}</p>
+    </noscript>
+    <table>
+      <caption>{fr ? 'Trois mélanges simulés, en pourcentage' : 'Three simulated mixtures in percent'}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{fr ? 'Exemple' : 'Example'}</th>
+          {['MetHb', 'sO₂', 'SpO₂', 'FO₂Hb'].map((x) => (
+            <th scope="col">{x}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {cases.map(([m, s], i) => (
+          <tr>
+            <th scope="row">{t.scenario[i]}</th>
+            <td>{m}</td>
+            <td>{s}</td>
+            <td>{n(model(m, s).spo2, 1)}</td>
+            <td>{n(model(m, s).fO2Hb * 100, 2)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p>
+      {fr
+        ? 'sO₂ désigne la saturation fonctionnelle. À 85\u00A0% de sO₂, passer de 0 à 50\u00A0% de MetHb fait chuter la FO₂Hb de 85 à 42,5\u00A0%. Le modèle affiche toujours 85\u00A0%.'
+        : 'sO₂ is functional saturation. Hold it at 85% and raise MetHb from 0 to 50%. FO₂Hb falls from 85% to 42.5%. The model still displays 85%.'}
+    </p>
+  </div>
+</fs-oximeter>
+<script>
+  import { PulseInstrument } from '../lib/pulseOxInstrument';
+  if (!customElements.get('fs-oximeter')) {
+    customElements.define('fs-oximeter', PulseInstrument);
+  }
+</script>
