@@ -1,5 +1,5 @@
 import { cases, model, plotX, plotY, bpm, PPG_LUT_SIZE, ppgLut, gains } from './pulseOxModel';
-import { fmt } from './falseSignalsFormat';
+import { evaluateDisplayState, fmt } from './falseSignalsFormat';
 
 export class PulseInstrument extends HTMLElement {
   private stop?: () => void;
@@ -11,8 +11,9 @@ export class PulseInstrument extends HTMLElement {
 
   connectedCallback() {
     if (this.stop) return;
-    const fr = this.dataset.lang === 'fr';
-    const { pct, n, signed } = fmt(fr ? 'fr' : 'en');
+    const lang = this.dataset.lang === 'fr' ? 'fr' : 'en';
+    const fr = lang === 'fr';
+    const { pct } = fmt(lang);
     const el = (id: string) => this.querySelector<HTMLElement>('#' + id)!;
     const input = (id: string) => el(id) as HTMLInputElement;
     const m = input('m');
@@ -104,7 +105,8 @@ export class PulseInstrument extends HTMLElement {
     const updateFields = (announce = true) => {
       const M = m.valueAsNumber;
       const S = s.valueAsNumber;
-      const v = model(M, S);
+      const state = evaluateDisplayState(lang, M, S);
+      const v = state.output;
       const val = (key: string, value: string) => {
         el(key).textContent = value;
       };
@@ -120,14 +122,13 @@ export class PulseInstrument extends HTMLElement {
       }
 
       ratioGains = gains(v);
-      val('read', n(v.spo2));
-      el('read').classList.toggle('three', Math.round(v.spo2) === 100);
-      el('read').parentElement?.classList.toggle('highlight', Math.abs(v.vsFractional) >= 5 - 1e-10);
-      val('ratio', 'R=' + n(v.R, 3));
+      val('read', state.read);
+      el('read').classList.toggle('three', state.isHundred);
+      el('read').parentElement?.classList.toggle('highlight', state.highlight);
+      val('ratio', state.ratioCompact);
       point.setAttribute('cx', String(plotX(v.R)));
       point.setAttribute('cy', String(plotY(v.spo2)));
 
-      const optical = 'R = ' + n(v.R, 3) + ', SpO₂ ≈ ' + pct(v.spo2, 1);
       const comparison =
         S === 85
           ? fr
@@ -141,65 +142,31 @@ export class PulseInstrument extends HTMLElement {
               ? 'amplitude rouge plus grande'
               : 'larger red pulse';
 
-      curve.setAttribute('aria-label', (fr ? 'Courbe du modèle. ' : 'Model curve. ') + optical);
+      curve.setAttribute(
+        'aria-label',
+        (fr ? 'SpO₂ simulée selon R. ' : 'Model SpO₂ vs R. ') + state.optical
+      );
       canvas.setAttribute(
         'aria-label',
         (fr ? 'Rouge continu et infrarouge en tirets, ' : 'Solid red and dashed infrared, ') +
           comparison +
           '. ' +
-          optical
+          state.optical
       );
 
-      const fo = ((100 - M) * S) / 100;
-      const fh = ((100 - M) * (100 - S)) / 100;
-      const pretty = (value: number) =>
-        pct(value, Number.isInteger(value) ? 0 : Math.round(value * 100) % 10 === 0 ? 1 : 2);
-
-      val('fo', pretty(fo));
-      val('fh', pretty(fh));
-      val('fm', pct(M));
+      val('fo', state.foText);
+      val('fh', state.fhText);
+      val('fm', state.fmText);
       this.querySelectorAll<HTMLElement>('.bar i').forEach((bar, i) => {
-        bar.style.width = [fo, fh, M][i] + '%';
+        bar.style.width = [state.fo, state.fh, M][i] + '%';
       });
-      val('precise', (fr ? 'SpO₂ simulée ' : 'Model SpO₂ ') + pct(v.spo2, 1));
-      val('diffS', signed(v.vsFunctional));
-      val('diffF', signed(v.vsFractional));
+      val('precise', (fr ? 'SpO₂ simulée ' : 'Model SpO₂ ') + state.spo2OneDecimal);
+      val('diffS', state.diffS);
+      val('diffF', state.diffF);
       toggle.setAttribute('aria-expanded', String(!lab.hidden));
       toggle.querySelector('.plus')!.textContent = lab.hidden ? '+' : '−';
 
-      const insight =
-        S === 85 && M === 50
-          ? fr
-            ? 'La FO₂Hb a diminué de moitié, de 85 à 42,5\u00A0%. Le capteur affiche toujours 85\u00A0%.'
-            : 'FO₂Hb has halved, from 85% to 42.5%. The probe still reads 85%.'
-          : S === 85
-            ? fr
-              ? 'À 85\u00A0% de saturation fonctionnelle, déplacez le curseur de MetHb. La FO₂Hb change, le rapport R reste égal à 1.'
-              : 'With functional saturation at 85%, move MetHb. FO₂Hb changes while R stays at 1.'
-            : M === 38 && S === 100
-              ? fr
-                ? 'Les 62\u00A0% d’hémoglobine encore capables de fixer l’oxygène sont saturés. La SpO₂ affichée se situe entre les deux mesures.'
-                : 'All 62% of the hemoglobin that can bind oxygen is saturated. The display sits between the two measures.'
-              : M === 50 && S === 60
-                ? fr
-                  ? 'Le capteur affiche 81\u00A0%. Seuls 30\u00A0% de l’hémoglobine totale transportent de l’oxygène.'
-                  : 'The probe reads 81%. Just 30% of all hemoglobin carries oxygen.'
-                : M === 0
-                  ? fr
-                    ? 'Sans MetHb, les deux définitions de la saturation coïncident.'
-                    : 'With no MetHb, both definitions of saturation agree.'
-                  : fr
-                    ? 'Sur la totalité de l’hémoglobine, ' +
-                      pretty(fo) +
-                      ' transporte de l’oxygène. Le capteur ' +
-                      (S > 85 ? 'sous-estime' : 'surestime') +
-                      ' la saturation fonctionnelle.'
-                    : pretty(fo) +
-                      ' of all hemoglobin carries oxygen. The probe ' +
-                      (S > 85 ? 'underestimates' : 'overestimates') +
-                      ' functional saturation.';
-
-      val('explain', insight);
+      val('explain', state.insight);
       val(
         'experiment',
         S !== 85 || lab.hidden
@@ -219,7 +186,7 @@ export class PulseInstrument extends HTMLElement {
         btn.setAttribute('aria-pressed', String(M === cases[i][0] && S === cases[i][1]));
       });
 
-      el('caution').hidden = S >= 70;
+      el('caution').hidden = !state.caution;
       if (localized && route) {
         localized.setAttribute('href', route + '#m=' + M + '&s=' + S + '&lab=' + Number(!lab.hidden));
       }
@@ -234,9 +201,9 @@ export class PulseInstrument extends HTMLElement {
               ', sO₂ ' +
               pct(S) +
               '. ' +
-              optical +
-              (lab.hidden ? '' : '. FO₂Hb ' + pretty(fo) + '. ' + insight) +
-              (S < 70 ? ' ' + el('caution').textContent : '')
+              state.optical +
+              (lab.hidden ? '' : '. FO₂Hb ' + state.foText + '. ' + state.insight) +
+              (state.caution ? ' ' + el('caution').textContent : '')
           );
         }, 260);
       }
@@ -357,8 +324,8 @@ export class PulseInstrument extends HTMLElement {
     document.addEventListener('visibilitychange', syncMotion, options);
     window.addEventListener('resize', onResize, options);
 
-    // Open the References disclosure automatically when clicking an inline citation superscript.
-    document.querySelectorAll<HTMLAnchorElement>('.body-text sup a[href^="#ref"]').forEach((link) => {
+    // Open the References disclosure automatically when clicking any inline citation superscript.
+    document.querySelectorAll<HTMLAnchorElement>('article sup a[href^="#ref"]').forEach((link) => {
       link.addEventListener(
         'click',
         () => {

@@ -53,12 +53,12 @@ const segment = (a: number, b: number) =>
         </div>
       </div>
       <div class="cal">
-        <div class="caption">{fr ? 'Courbe du modèle' : 'Model curve'}</div>
+        <div class="caption">{fr ? 'SpO₂ simulée selon R' : 'Model SpO₂ vs R'}</div>
         <svg
-          viewBox="0 0 300 168"
+          viewBox="-10 0 314 168"
           id="curve"
           role="img"
-          aria-label={fr ? 'SpO₂ en fonction du rapport R' : 'SpO₂ versus optical ratio R'}
+          aria-label={fr ? 'SpO₂ simulée selon R' : 'Model SpO₂ vs R'}
         >
           <g font-size="13.5" font-family="ui-monospace,monospace">
             {[100, 85, 70, 50].map((p) => (
@@ -89,8 +89,7 @@ const segment = (a: number, b: number) =>
               R
             </text>
           </g>
-          <path d={segment(100, 70)} stroke="#e1ded5" stroke-width="1.9" fill="none" />
-          <path d={segment(70, 50)} stroke="#c0bfba" stroke-width="1.9" stroke-dasharray="5 4" fill="none" />
+          <path d={segment(100, 50)} stroke="#e1ded5" stroke-width="1.9" fill="none" />
           <circle id="point" cx={plotX(initial.R)} cy={plotY(initial.spo2)} r="6" fill="#ff9139" stroke="#111216" stroke-width="2" />
         </svg>
       </div>
@@ -102,7 +101,7 @@ const segment = (a: number, b: number) =>
       <div id="lab" hidden>
         <div class="labContent">
           <div>
-            <div class="caption">{fr ? 'Co-oxymétrie sanguine simulée' : 'Simulated blood co-oximetry'}</div>
+            <div class="caption">{fr ? 'Fractions simulées à partir des réglages' : 'Simulated fractions from the sliders'}</div>
             <div class="species">
               <span>FO₂Hb <b id="fo"></b></span>
               <span>FHHb <b id="fh"></b></span>
@@ -158,7 +157,7 @@ const segment = (a: number, b: number) =>
       </span>
     </div>
     <div class="examples">
-      <div role="group" aria-label={fr ? 'Situations simulées' : 'Simulated scenarios'}>
+      <div role="group" aria-label={fr ? 'Mélanges simulés' : 'Simulated mixtures'}>
         {t.scenario.map((name, i) => (
           <button data-case={i} aria-pressed={i === 0 ? 'true' : 'false'} type="button">
             {name}
@@ -171,8 +170,8 @@ const segment = (a: number, b: number) =>
     </div>
     <div id="caution" hidden>
       {fr
-        ? 'Sous 70\u00A0% de saturation fonctionnelle, la simulation extrapole au-delà de la plage habituelle de validation.'
-        : 'Below 70% functional saturation, this simulation extrapolates beyond the usual validation range.'}
+        ? 'La saturation fonctionnelle est inférieure à 70\u00A0%, en dehors de la plage habituellement étudiée pour évaluer la précision des oxymètres.'
+        : 'Functional saturation is below 70%, outside the range typically studied in pulse oximeter accuracy tests.'}
     </div>
     <div id="status" role="status" aria-atomic="true" class="sr"></div>
   </section>
@@ -193,7 +192,10 @@ const segment = (a: number, b: number) =>
       <tbody>
         {cases.map(([m, s], i) => (
           <tr>
-            <th scope="row">{t.scenario[i]}</th>
+            <th scope="row">
+              {t.scenario[i]}
+              {i === 2 ? '\u00A0*' : ''}
+            </th>
             <td>{m}</td>
             <td>{s}</td>
             <td>{n(model(m, s).spo2, 1)}</td>
@@ -204,8 +206,8 @@ const segment = (a: number, b: number) =>
     </table>
     <p>
       {fr
-        ? 'sO₂ désigne la saturation fonctionnelle. À 85\u00A0% de sO₂, passer de 0 à 50\u00A0% de MetHb fait chuter la FO₂Hb de 85 à 42,5\u00A0%. Le modèle affiche toujours 85\u00A0%.'
-        : 'sO₂ is functional saturation. Hold it at 85% and raise MetHb from 0 to 50%. FO₂Hb falls from 85% to 42.5%. The model still displays 85%.'}
+        ? 'sO₂ désigne la saturation fonctionnelle. À 85\u00A0% de sO₂, passer de 0 à 50\u00A0% de MetHb fait chuter la FO₂Hb de 85 à 42,5\u00A0%. Le modèle affiche toujours 85\u00A0%. * sO₂ basse (60\u00A0%)\u00A0: La saturation fonctionnelle est inférieure à 70\u00A0%, en dehors de la plage habituellement étudiée pour évaluer la précision des oxymètres.'
+        : 'sO₂ is functional saturation. Hold it at 85% and raise MetHb from 0 to 50%. FO₂Hb falls from 85% to 42.5%. The model still displays 85%. * Low sO₂ (60%): Functional saturation is below 70%, outside the range typically studied in pulse oximeter accuracy tests.'}
     </p>
   </div>
 </fs-oximeter>

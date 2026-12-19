@@ -3965,15 +3965,35 @@ $('modal').addEventListener('close', () => {
 
 function scrollToGateContext() {
   const p2 = $('patient-two');
-  if (p2) p2.scrollIntoView({ behavior: 'auto', block: 'start' });
+  if (p2) p2.scrollIntoView({ behavior: 'instant', block: 'start' });
+}
+
+function revealChestExplorerForHash() {
+  if (!isOpen1 || !isOpen2) {
+    isOpen1 = true;
+    isOpen2 = true;
+    if (!committedCall && !skipped1) skipped1 = true;
+    if (!picked2) picked2 = 'skip';
+    $('reveal-ecg').setAttribute('data-unlocked', 'true');
+    $('reveal-hearts').setAttribute('data-unlocked', 'true');
+    renderReaction();
+    saveHistory001();
+  }
+  requestAnimationFrame(() => {
+    const ce = $('chest-explorer');
+    if (ce) ce.scrollIntoView({ behavior: 'instant', block: 'start' });
+    updateBar(true);
+  });
 }
 
 window.addEventListener('hashchange', () => {
   if (window.location.hash === '#gate' && !isOpen1) {
     requestAnimationFrame(() => {
       scrollToGateContext();
-      updateBar();
+      updateBar(true);
     });
+  } else if (window.location.hash === '#chest-explorer') {
+    revealChestExplorerForHash();
   }
 });
 
@@ -4048,22 +4068,15 @@ if (handoff001 && restorePayload001(handoff001)) {
   if ((isOpen2 && committedCall) || (picked2 && picked2 !== 'skip')) {
     scheduleVotesAfterPaint();
   }
-  updateBar();
+  if (window.location.hash === '#chest-explorer') {
+    revealChestExplorerForHash();
+  } else {
+    updateBar(true);
+  }
 } else {
   renderCopy();
   if (window.location.hash === '#chest-explorer') {
-    isOpen1 = true;
-    isOpen2 = true;
-    skipped1 = true;
-    picked2 = 'skip';
-    $('reveal-ecg').setAttribute('data-unlocked', 'true');
-    $('reveal-hearts').setAttribute('data-unlocked', 'true');
-    renderReaction();
-    saveHistory001();
-    requestAnimationFrame(() => {
-      $('chest-explorer').scrollIntoView({ behavior: 'auto', block: 'start' });
-      updateBar();
-    });
+    revealChestExplorerForHash();
   } else if (window.location.hash === '#gate') {
     saveHistory001();
     requestAnimationFrame(() => {
@@ -4072,7 +4085,7 @@ if (handoff001 && restorePayload001(handoff001)) {
     });
   } else {
     saveHistory001();
-    updateBar();
+    updateBar(true);
   }
 }
 </script>
