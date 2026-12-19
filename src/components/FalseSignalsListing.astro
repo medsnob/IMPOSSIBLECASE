@@ -19,7 +19,7 @@ const t = editions[lang];
   <a href={paths[lang].entry} class="feature">
     <div>
       <div class="kicker">
-        01 <i></i> {t.type}
+        {t.part} · 01
       </div>
       <h2>
         {fr ? (
@@ -33,6 +33,7 @@ const t = editions[lang];
         )}
       </h2>
       <p>{t.hook}</p>
+      <p class="feature-sub">{t.subline}</p>
       <span class="feature-link">{t.short}</span>
     </div>
     <PulseOxOptics fr={fr} />

@@ -1358,6 +1358,31 @@ details.clin-note[open] .clin-note-body{
   color:var(--body)!important;
 }
 .safety strong{color:var(--tan)}
+.pillar-bridge{
+  margin-top:28px;
+  padding-top:18px;
+  border-top:1px solid var(--rule);
+  font:400 15px/1.55 var(--sans)!important;
+  color:var(--body)!important;
+  text-wrap:pretty;
+}
+.pillar-bridge a{
+  color:var(--tan);
+  text-decoration:underline;
+  text-decoration-color:var(--rule-strong);
+  text-underline-offset:4px;
+  transition:color .15s,text-decoration-color .15s;
+}
+.pillar-bridge a:hover{
+  color:var(--orange);
+  text-decoration-color:var(--orange);
+}
+.pillar-bridge-kicker{
+  font:500 12.5px/1 var(--mono);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--orange);
+}
 
 /* End-of-issue share strip */
 .share-strip{
@@ -2376,6 +2401,7 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
         </div>
         <p class="epigraph" id="epigraph">Sometimes an apparent VF trace is shivering artifact. Sometimes two hearts are producing two rhythms at once.</p>
         <p class="safety" id="safety"><strong>Bedside priority:</strong> Assess the patient immediately. For health care professionals assessing an unresponsive adult with absent or abnormal breathing, check for a pulse for no more than 10 seconds—if no definite pulse is felt, start CPR immediately and defibrillate VF promptly without delaying to hunt for artifact. <span style="opacity:.85">[3, 4]</span></p>
+        <p class="pillar-bridge" id="pillar-bridge"><a href="/false-signals/the-85-percent-ceiling/" id="bridge-fs-link"><span class="pillar-bridge-kicker" id="bridge-fs-kicker">False Signals · 01</span><span id="bridge-fs-title"> — The 85% Ceiling:</span></a> <span id="bridge-fs-desc">when a pulse oximeter hides falling oxygen delivery behind a calm number.</span></p>
       </div>
     </section>
   </div>
@@ -2798,6 +2824,10 @@ const COPY = {
     signoffIndexHref: '/',
     signoffEditorial: 'Editorial standards ↗',
     signoffEditorialHref: '/editorial/',
+    bridgeFsHref: '/false-signals/the-85-percent-ceiling/',
+    bridgeFsKicker: 'False Signals · 01',
+    bridgeFsTitle: ' — The 85% Ceiling:',
+    bridgeFsDesc: 'when a pulse oximeter hides falling oxygen delivery behind a calm number.',
     signoffMethodology: 'Methodology ↗',
     signoffMethodologyHref: '/methodology/',
     signoffErrata: 'Errata ↗',
@@ -3025,6 +3055,10 @@ const COPY = {
     signoffIndexHref: '/fr/',
     signoffEditorial: 'Charte éditoriale ↗',
     signoffEditorialHref: '/fr/editorial/',
+    bridgeFsHref: '/fr/faux-signaux/le-plafond-85/',
+    bridgeFsKicker: 'Faux Signaux · 01',
+    bridgeFsTitle: ' — Le plafond des 85\u00A0%\u00A0:',
+    bridgeFsDesc: 'quand un oxymètre de pouls masque une chute du transport d’oxygène derrière un chiffre rassurant.',
     signoffMethodology: 'Méthodologie ↗',
     signoffMethodologyHref: '/fr/methodologie/',
     signoffErrata: 'Errata ↗',
@@ -3206,6 +3240,10 @@ function renderCopy() {
   $('cite-fmt-bibtex').textContent = c.citeFmtBibtex;
   $('cite-copy').textContent = c.citeCopy;
   $('cite-note').textContent = c.citeNote;
+  if ($('bridge-fs-link')) $('bridge-fs-link').setAttribute('href', c.bridgeFsHref);
+  if ($('bridge-fs-kicker')) $('bridge-fs-kicker').textContent = c.bridgeFsKicker;
+  if ($('bridge-fs-title')) $('bridge-fs-title').textContent = c.bridgeFsTitle;
+  if ($('bridge-fs-desc')) $('bridge-fs-desc').textContent = c.bridgeFsDesc;
   $('signoff-copy').textContent = c.signoffCopy;
   $('signoff-index').textContent = c.signoffIndex;
   $('signoff-index').setAttribute('href', c.signoffIndexHref);

@@ -56,8 +56,10 @@
 .fs :is(h1,h2,h3,p){margin:0}
 .fs h1,.fs h2,.fs h3{font:400 clamp(3rem,5.8vw,5.45rem)/1.05 var(--display);letter-spacing:-.056em;text-wrap:balance}
 .fs h1{margin:.15em 0 .21em}
-.fs h1 em,.fs h2 em{font-style:italic;font-weight:400;letter-spacing:-.05em;padding-inline:.02em .08em}
+.fs h1 em,.fs h2 em{font-style:italic;font-weight:400;letter-spacing:-.05em;padding-inline:.02em .06em}
 .fs .mast p,.fs .index-intro p,.fs .feature p{color:#ceced0;font-size:clamp(1.05rem,1.4vw,1.26rem);max-width:50ch;text-wrap:balance;line-height:1.45}
+.fs .feature .feature-sub{margin-top:.55rem;font-style:italic;font-size:clamp(.95rem,1.15vw,1.06rem);color:var(--soft);text-wrap:pretty}
+.fs .vignette{max-width:62ch;margin:0 0 clamp(22px,2.8vw,32px);padding:2px 0 2px 16px;border-inline-start:2px solid var(--amber);color:#e4e1d9;font:400 clamp(1.02rem,1.25vw,1.14rem)/1.58 var(--sans);text-wrap:pretty}
 .fs .fs-optics{width:100%;max-width:390px;justify-self:end;display:block}
 .fs .footnote{font:.8rem/1.6 var(--mono);color:#aeafb3;display:flex;justify-content:space-between;gap:14px;margin-top:14px}
 .fs .body-text{max-width:63ch;margin:clamp(52px,6vw,90px) auto 0;font:1.135rem/1.76 var(--sans);color:#dededb;overflow-wrap:anywhere;text-wrap:pretty}
@@ -110,7 +112,8 @@
   .fs .mast{display:contents}
   .fs .mast>div{padding-block:26px}
   .fs article{display:flex;flex-direction:column}
-  .fs .mast>div,.fs article>fs-oximeter,.fs .footnote{order:-1}
+  .fs .mast>div,.fs .vignette,.fs article>fs-oximeter,.fs .footnote{order:-1}
+  .fs .vignette{margin:0 0 20px;font-size:.98rem;line-height:1.54}
   .fs article>.body-text{margin-top:34px;min-width:0;width:100%}
   .fs .kicker{gap:6px;font-size:.75rem;letter-spacing:.045em;flex-wrap:wrap}
   .fs .kicker i{width:20px}

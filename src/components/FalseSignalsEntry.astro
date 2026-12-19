@@ -34,6 +34,11 @@ const t = editions[lang];
       </div>
       <PulseOxOptics fr={fr} />
     </div>
+    <p class="vignette">
+      {fr
+        ? 'Quelques minutes après une anesthésie locale à la benzocaïne avant une ETO, le patient devient gris ardoise. La SpO₂ reste bloquée autour de 85\u00A0% malgré 100\u00A0% d’oxygène, alors que la PaO₂ artérielle revient à 290\u00A0mmHg.'
+        : 'Minutes after topical benzocaine for a bedside transesophageal echo, the patient turns slate-gray. SpO₂ locks near 85% despite 100% oxygen, yet arterial PaO₂ returns at 290 mmHg.'}
+    </p>
     <PulseOxInstrument lang={lang} />
     <div class="footnote">
       <span>{fr ? 'Simulation pédagogique · Aucune utilisation clinique' : 'Teaching model · No clinical use'}</span>

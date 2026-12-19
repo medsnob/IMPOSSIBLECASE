@@ -62,7 +62,8 @@ export const editions = {
       'What happens when a bedside instrument meets something it cannot measure? Change one variable at a time and see what the monitor misses.',
     hook: 'Can you halve the fraction of hemoglobin carrying oxygen without changing the reading?',
     desc: 'Explore methemoglobinemia with two live optical traces. Compare a simulated pulse oximeter with blood co-oximetry and see why SpO₂ can drift toward 85%.',
-    short: 'Explore the instrument',
+    subline: 'When the diagnostic trap is built into the monitor itself.',
+    short: 'Inspect the signal →',
     scenario: ['Room air', 'After benzocaine', 'Severe desaturation'] as const,
     paragraphs: [
       [
@@ -106,7 +107,8 @@ export const editions = {
       'Que se passe-t-il quand un appareil rencontre un phénomène qu’il ne sait pas mesurer\u00A0? Faites varier un paramètre à la fois et observez ce qui échappe au moniteur.',
     hook: 'Peut-on diviser par deux la fraction d’hémoglobine oxygénée sans que la valeur affichée ne bouge\u00A0?',
     desc: 'Explorez la méthémoglobinémie grâce à deux tracés optiques. Comparez l’oxymétrie de pouls à la co-oxymétrie sanguine et découvrez pourquoi la SpO₂ tend vers 85\u00A0%.',
-    short: 'Manipuler le capteur',
+    subline: 'Quand le piège diagnostique est inscrit dans le moniteur lui-même.',
+    short: 'Inspecter le signal →',
     scenario: ['Air ambiant', 'Après benzocaïne', 'Désaturation sévère'] as const,
     paragraphs: [
       [
