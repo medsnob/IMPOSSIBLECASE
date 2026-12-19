@@ -31,7 +31,7 @@ export const copy = {
     editorialTitle: 'Charte éditoriale et auteur | The Impossible Case',
     stories: [
       {id:'002', slug:'la-balle-sans-sortie', title:'La balle sans sortie.', hook:'Un orifice d’entrée. Aucune sortie. Où chercheriez-vous la balle ?'},
-      {id:'001', slug:'wide-awake', title:'Les yeux ouverts.', hook:'Deux moniteurs affichent le même rythme mortel. Les deux patients sont éveillés.'}
+      {id:'001', slug:'wide-awake', title:'Les yeux ouverts.', hook:'Deux moniteurs évoquent le même rythme mortel. Les deux patients sont éveillés.'}
     ]
   }
 };

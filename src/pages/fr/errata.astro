@@ -56,6 +56,13 @@ const badgeLabels = {
   derived: 'reconstruit',
   discrepancy: 'nuance',
 } as const;
+
+const roleLabels = {
+  case: 'Cas clinique',
+  review: 'Revue contextuelle',
+  guideline: 'Recommandation',
+  anatomy: 'Référence anatomique / physiologique',
+} as const;
 ---
 
 <!doctype html>
@@ -553,6 +560,27 @@ const badgeLabels = {
         gap: 6px;
       }
 
+      .prov-source-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 10px;
+      }
+
+      .prov-role-badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 2px;
+        border: 1px solid var(--rule-strong);
+        font: 600 12.5px/1.25 var(--mono);
+        color: var(--hint);
+      }
+
+      .prov-role-badge[data-role='case'] {
+        border-color: var(--tan);
+        color: var(--tan);
+      }
+
       .prov-source-title {
         font: 700 15px/1.35 var(--sans);
         color: var(--tan);
@@ -948,7 +976,10 @@ const badgeLabels = {
 
         <div class="errata-stack">
           {publishedIssues.map((issue) => {
-            const sourcesLabel = issue.fr.primarySources
+            const caseSources = issue.fr.primarySources.filter(
+              (s) => s.role === 'case' || s.isPrimaryCase
+            );
+            const sourcesLabel = (caseSources.length ? caseSources : issue.fr.primarySources)
               .map((s) => `${s.journal} (${s.year})`)
               .join(' & ');
 
@@ -1018,40 +1049,62 @@ const badgeLabels = {
                       <span class="prov-badge" data-type={note.type}>
                         {badgeLabels[note.type]}
                       </span>
-                      {(note.id || note.section) && (
+                      {(note.id || note.sectionFr || note.section) && (
                         <span class="prov-note-meta">
-                          {[note.id, note.section].filter(Boolean).join(' · ')}
+                          {[note.id, note.sectionFr || note.section].filter(Boolean).join(' · ')}
                         </span>
                       )}
                     </div>
-                    <p>{note.notesFr || note.claim}</p>
+                    <p>{note.claimFr || note.notesFr || note.claim}</p>
+                    {note.claimFr && note.notesFr && (
+                      <div class="prov-bilingual">
+                        <p class="prov-subnote">{note.notesFr}</p>
+                      </div>
+                    )}
                     <span class="prov-ref">{note.sourceRef}</span>
                   </li>
                 ))}
               </ul>
 
               <div class="prov-sources-wrap">
-                <div class="prov-sources-label">Littérature primaire</div>
+                <div class="prov-sources-label">Littérature primaire &amp; références</div>
                 <ul class="prov-sources">
                   {issue.fr.primarySources.map((src) => (
                     <li class="prov-source-item">
-                      {src.citationText && (
-                        <span class="prov-source-title">{src.citationText}</span>
-                      )}
+                      <div class="prov-source-head">
+                        {src.role && (
+                          <span class="prov-role-badge" data-role={src.role}>
+                            {roleLabels[src.role]}
+                          </span>
+                        )}
+                        {src.citationText && (
+                          <span class="prov-source-title">{src.citationText}</span>
+                        )}
+                      </div>
                       <span class="prov-source-cite">{src.citation}</span>
                       <div class="prov-source-meta">
                         <span>
-                          {src.journal} · {src.year}
+                          {src.journal} · {src.dateLabelFr || src.year}
                         </span>
                         {src.doi && <span>DOI&nbsp;: {src.doi}</span>}
                         {src.pmid && <span>PMID&nbsp;: {src.pmid}</span>}
+                        {src.license && src.licenseUrl && (
+                          <a
+                            class="prov-source-link"
+                            href={src.licenseUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {src.license} ↗
+                          </a>
+                        )}
                         <a
                           class="prov-source-link"
                           href={src.url}
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          Ouvrir l’article ↗
+                          {src.role === 'case' ? 'Ouvrir le cas clinique ↗' : 'Ouvrir la source ↗'}
                         </a>
                       </div>
                     </li>
@@ -1101,7 +1154,7 @@ const badgeLabels = {
             </div>
             <div class="submit-field">
               <label for="sub-contact">E-mail ou identifiant de contact (optionnel)</label>
-              <input id="sub-contact" name="contact" type="text" maxlength="160" placeholder="vous@chu.fr ou @identifiant" />
+              <input id="sub-contact" name="contact" type="text" maxlength="160" placeholder="vous@hopital.fr ou @identifiant" />
             </div>
             <div class="submit-actions">
               <button class="submit-btn" id="sub-btn" type="submit">Envoyer la note</button>

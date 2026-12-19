@@ -117,8 +117,8 @@ struct CardSpec {
   let title: String
   let titleSize: CGFloat
   let dek: String
-  let donorLabel: String
-  let nativeLabel: String
+  let traceLabel: String
+  let subLabel: String
   let urlLabel: String
 }
 
@@ -137,9 +137,9 @@ let cards = [
     kickerRight: "THE IMPOSSIBLE CASE",
     title: "Wide awake.",
     titleSize: 72,
-    dek: "Two conscious patients, two rhythms: shivering artifact vs. heterotopic heart transplant.",
-    donorLabel: "V1–V2 · 220/MIN",
-    nativeLabel: "V3–V6 · SINUS",
+    dek: "Two monitors suggested ventricular fibrillation. Both patients were awake. Would you make the same call twice?",
+    traceLabel: "SINGLE-LEAD MONITOR · SUGGESTED VF",
+    subLabel: "AWAKE & RESPONSIVE · 3 MIN · EN / FR",
     urlLabel: "readimpossiblecase.com/wide-awake/"
   ),
   CardSpec(
@@ -148,9 +148,9 @@ let cards = [
     kickerRight: "THE IMPOSSIBLE CASE",
     title: "Les yeux ouverts.",
     titleSize: 58,
-    dek: "Deux patients conscients, deux rythmes\\u{00A0}: artéfact de frissons contre greffe hétérotopique.",
-    donorLabel: "V1–V2 · 220/MIN",
-    nativeLabel: "V3–V6 · SINUSAL",
+    dek: "Deux moniteurs évoquaient une fibrillation ventriculaire. Les deux patients étaient éveillés. Feriez-vous deux fois le même choix\\u{00A0}?",
+    traceLabel: "MONITEUR 1 DÉRIVATION · FV ÉVOQUÉE",
+    subLabel: "ÉVEILLÉS ET CONSCIENTS · 3 MIN · EN / FR",
     urlLabel: "readimpossiblecase.com/fr/wide-awake/"
   )
 ]
@@ -253,7 +253,7 @@ for card in cards {
     kern: 0.0
   )
 
-  // Dual-signal heterotopic motif card (y: 128..236 from bottom)
+  // Spoiler-free single monitor trace motif card (y: 126..236 from bottom)
   let motifRect = CGRect(x: 72.5, y: 126.5, width: 576, height: 110)
   cg.setFillColor(color(24, 25, 29, 0.92).cgColor)
   cg.fill(motifRect)
@@ -261,52 +261,43 @@ for card in cards {
   cg.setLineWidth(1.0)
   cg.stroke(motifRect)
 
-  // Donor fast polymorphic signal trace (upper row inside motif)
+  // Conceptual rapid irregular single-channel trace
   cg.setStrokeColor(color(255, 130, 31).cgColor)
   cg.setLineWidth(2.0)
-  let donorY: CGFloat = 200.0
-  let donorPoints: [(CGFloat, CGFloat)] = [
+  let traceY: CGFloat = 196.0
+  let tracePoints: [(CGFloat, CGFloat)] = [
     (0, 0), (14, 0), (20, -14), (26, 12), (32, -16), (38, 10), (44, -12),
     (52, 8), (58, -15), (65, 13), (71, -11), (78, 9), (86, -16), (92, 14),
     (99, -12), (106, 8), (114, -15), (121, 11), (128, -14), (136, 9),
     (144, -13), (152, 12), (160, -15), (168, 8), (176, -11), (186, 0), (204, 0)
   ]
-  cg.move(to: CGPoint(x: 92 + donorPoints[0].0, y: donorY + donorPoints[0].1))
-  for pt in donorPoints.dropFirst() {
-    cg.addLine(to: CGPoint(x: 92 + pt.0, y: donorY + pt.1))
+  cg.move(to: CGPoint(x: 92 + tracePoints[0].0, y: traceY + tracePoints[0].1))
+  for pt in tracePoints.dropFirst() {
+    cg.addLine(to: CGPoint(x: 92 + pt.0, y: traceY + pt.1))
   }
   cg.strokePath()
 
   drawText(
-    card.donorLabel,
+    card.traceLabel,
     font: dmSignal,
     textColor: color(255, 160, 82),
-    rect: CGRect(x: 316, y: 190, width: 310, height: 22),
+    rect: CGRect(x: 312, y: 186, width: 324, height: 22),
     lineHeightMultiple: 1.0,
-    kern: 1.2
+    kern: 1.0
   )
 
-  // Native calm sinus rhythm trace (lower row inside motif)
-  cg.setStrokeColor(color(200, 197, 189).cgColor)
-  cg.setLineWidth(1.8)
-  let nativeY: CGFloat = 154.0
-  let nativePoints: [(CGFloat, CGFloat)] = [
-    (0, 0), (24, 0), (30, -3), (36, 0), (44, 0), (47, 3), (50, -17), (54, 6), (57, 0),
-    (72, 0), (79, -5), (86, 0),
-    (120, 0), (126, -3), (132, 0), (140, 0), (143, 3), (146, -17), (150, 6), (153, 0),
-    (168, 0), (175, -5), (182, 0), (204, 0)
-  ]
-  cg.move(to: CGPoint(x: 92 + nativePoints[0].0, y: nativeY + nativePoints[0].1))
-  for pt in nativePoints.dropFirst() {
-    cg.addLine(to: CGPoint(x: 92 + pt.0, y: nativeY + pt.1))
-  }
+  // Hairline divider inside motif card
+  cg.setStrokeColor(color(44, 45, 51, 0.85).cgColor)
+  cg.setLineWidth(1.0)
+  cg.move(to: CGPoint(x: 92, y: 168.5))
+  cg.addLine(to: CGPoint(x: 628, y: 168.5))
   cg.strokePath()
 
   drawText(
-    card.nativeLabel,
+    card.subLabel,
     font: dmSignal,
     textColor: color(200, 197, 189),
-    rect: CGRect(x: 316, y: 144, width: 310, height: 22),
+    rect: CGRect(x: 92, y: 140, width: 536, height: 22),
     lineHeightMultiple: 1.0,
     kern: 1.2
   )

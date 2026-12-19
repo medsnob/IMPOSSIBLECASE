@@ -426,7 +426,7 @@ export function generateSingleLeadArtifactTrace(
       const d = (t - b.center) / b.sigma;
       env += b.gain * Math.exp(-0.5 * d * d);
     }
-    // Add 7 Hz shivering tremor amplitude ripple inside the 5–15 Hz band
+    // Add synthetic low-frequency shivering tremor amplitude ripple for visual non-stationarity
     const tremorCarrier = 0.24 * Math.sin(2 * Math.PI * 8.4 * t + 0.6 * Math.sin(2 * Math.PI * 1.3 * t));
 
     let spikeVal = 0;

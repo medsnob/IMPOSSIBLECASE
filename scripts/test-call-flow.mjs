@@ -198,21 +198,63 @@ function testBuiltArtifacts() {
       }
     }
 
+    // WA-05 guard: no unsupported 5-15 Hz numeric sub-band anywhere in Issue 001 educational content
+    assert.ok(
+      !/5\s*(?:[–-]|to|à)\s*15\s*Hz/i.test(html),
+      `${rel} must not contain unreferenced 5–15 Hz frequency range (WA-05)`
+    );
+
+    // Medical accuracy & terminology guards for Issue 001 (v1.2.0)
+    const forbidden001 = [
+      'ALARM CH',
+      'VOIE ALARME',
+      'Why the monitor was fooled',
+      'Pourquoi le moniteur s’est trompé',
+      'Twenty days after discharge',
+      'Vingt jours après sa sortie',
+      'that night',
+      'cette nuit-là',
+      'in proportion to proximity',
+      'selon la distance',
+      'foyer droit vs gauche',
+      'cross-talk',
+      'vous@chu.fr',
+    ];
+    for (const bad of forbidden001) {
+      assert.ok(!html.includes(bad), `${rel} must not contain stale Issue 001 wording "${bad}"`);
+    }
+
+    // Precordial V4, V5, V6 horizontal alignment at y=264 (5th left ICS)
+    assert.ok(html.includes('cx="432" cy="264"'), `${rel} V4 must align at cy=264`);
+    assert.ok(html.includes('cx="484" cy="264"'), `${rel} V5 must align at cy=264`);
+    assert.ok(html.includes('cx="538" cy="264"'), `${rel} V6 must align horizontally with V4–V5 at cy=264`);
+    assert.ok(html.includes('roTraceTwelveDonor36'), `${rel} must explicitly handle Donor + V3–V6 state`);
+
     // Required exact copy
     const expected = isFr
       ? [
           'Degré de certitude (facultatif)',
           'Voir l’ECG à 12 dérivations ↓',
           'Partager la question',
-          'Le premier patient frissonnait. Cet homme avait perdu connaissance avant même la pose des électrodes. Comment expliquer ce malaise initial',
-          'Il avait déjà perdu connaissance chez lui. L’ECG réalisé à l’hôpital permettait de comparer plusieurs dérivations au même instant.',
+          'Ne retardez jamais la réanimation ni un choc indiqué pour obtenir un ECG à 12 dérivations.',
+          'Pourquoi un tracé peut tromper',
+          'ECG à domicile · une dérivation',
+          'Vingt jours plus tard, toujours hospitalisé',
+          'Circulation dans ce cas',
+          'À l’admission, le greffon était en TV polymorphe à 220/min et le cœur natif en rythme sinusal.',
+          '/fr/la-balle-sans-sortie/',
         ]
       : [
           'Confidence (optional)',
           'See the 12-lead ECG ↓',
           'Share this question',
-          'The first patient was shivering. This man had lost consciousness before anyone attached an electrode. What could explain that earlier collapse?',
-          'He had already collapsed at home. The hospital ECG gave you a way to compare what different leads recorded at the same moment.',
+          'Never delay resuscitation or an indicated shock to obtain a 12-lead ECG.',
+          'Why one trace can mislead',
+          'Home ECG · single lead',
+          'Twenty days later, still in hospital',
+          'Circulation in this case',
+          'At admission, the graft was in polymorphic VT at 220/min and the native heart was in sinus rhythm.',
+          '/bullet-with-no-exit/',
         ];
     for (const s of expected) {
       assert.ok(html.includes(s), `${rel} missing required copy: ${s}`);
@@ -229,6 +271,24 @@ function testBuiltArtifacts() {
     assert.ok(html.includes('data-act="predict-conf"'), `${rel} must use distinct predict-conf action`);
     assert.ok(html.includes("const CALL_KEY = 'tic:call:v1:002:pre-ct';"), `${rel} must use versioned 002 localStorage key`);
     assert.ok(html.includes('aria-labelledby="scene-heading"'), `${rel} prediction group must be labelled by scene heading`);
+    assert.ok(html.includes('[0, 2, 3, 4].map'), `${rel} Evidence-only SVG aria-label must include Tuesday pelvic film [0, 2, 3, 4]`);
+
+    const forbidden002 = [
+      'chest X-ray is empty',
+      'radio du thorax est vide',
+      'au CHU',
+      'Artère lobaire inférieure gauche',
+      'he goes home',
+      'il rentre chez lui',
+      '0,36 pouce',
+      'One large vein connects',
+      'Une grosse veine relie',
+      'Documented mechanism',
+      'Mécanisme documenté',
+    ];
+    for (const bad of forbidden002) {
+      assert.ok(!html.includes(bad), `${rel} must not contain stale Issue 002 wording "${bad}"`);
+    }
 
     const expected = isFr
       ? [
@@ -238,6 +298,16 @@ function testBuiltArtifacts() {
           'Partager la question',
           'À trois semaines, l’image situait la balle dans le bassin. Qu’est-ce qui indiquait qu’elle y était restée',
           'On savait déjà que la balle pouvait se déplacer. Les symptômes seuls ne permettaient pas de la localiser.',
+          'La radio du thorax montre un hémothorax droit. Aucune trace de la balle. Le drain évacue 400 mL de sang.',
+          'à l’hôpital d’enseignement',
+          'Aucun signe d’occlusion vasculaire.',
+          'la revue de 2024 portait sur les cas aigus et excluait les migrations après la sortie',
+          'branche artérielle pulmonaire du lobe inférieur gauche',
+          'embolie pulmonaire par projectile',
+          'calibre .36',
+          'quitte l’hôpital',
+          'CC BY-NC 4.0',
+          '25 juin 2025',
         ]
       : [
           'Still in the pelvis',
@@ -246,11 +316,41 @@ function testBuiltArtifacts() {
           'Share this question',
           'At three weeks, the scan put the bullet in the pelvis. What evidence did we have that it had stayed there?',
           'The earlier images showed that the bullet could move. His symptoms alone couldn’t tell us where it had gone.',
+          'The chest X-ray shows a right hemothorax. No bullet. A chest tube drains 400 mL of blood. Where would you look next?',
+          'No evidence of vascular occlusion.',
+          'the 2024 review covered acute cases and excluded migration after discharge',
+          'pulmonary artery branch supplying the left lower lobe',
+          'pulmonary artery bullet embolism',
+          '.36-caliber',
+          'leaves hospital',
+          'CC BY-NC 4.0',
+          'June 25, 2025',
         ];
     for (const s of expected) {
       assert.ok(html.includes(s), `${rel} missing required copy: ${s}`);
     }
   }
+
+  // Homepage & Errata regression assertions
+  const homeEn = fs.readFileSync(path.join(rootDir, 'dist/index.html'), 'utf8');
+  const homeFr = fs.readFileSync(path.join(rootDir, 'dist/fr/index.html'), 'utf8');
+  assert.ok(!homeEn.includes('chest X-ray is empty'), 'dist/index.html must not say chest X-ray is empty');
+  assert.ok(homeEn.includes('The chest X-ray shows a right hemothorax. No bullet.'), 'dist/index.html missing updated Issue 002 dek');
+  assert.ok(!homeFr.includes('radio du thorax est vide'), 'dist/fr/index.html must not say radio du thorax est vide');
+  assert.ok(homeFr.includes('La radio du thorax montre un hémothorax droit. Aucune trace de la balle.'), 'dist/fr/index.html missing updated Issue 002 dek');
+  assert.ok(!homeFr.includes('vous@chu.fr'), 'dist/fr/index.html must not use vous@chu.fr');
+
+  const errataEn = fs.readFileSync(path.join(rootDir, 'dist/errata/index.html'), 'utf8');
+  const errataFr = fs.readFileSync(path.join(rootDir, 'dist/fr/errata/index.html'), 'utf8');
+  for (const [label, html, tokens] of [
+    ['dist/errata/index.html', errataEn, ['v1.2.0', 'v1.1.1', 'v1.1.0', 'v1.0.0', 'CC BY 4.0', 'CC BY-NC 4.0', 'Last updated June 25, 2025', 'Adult Basic Life Support', 'Adult Advanced Life Support']],
+    ['dist/fr/errata/index.html', errataFr, ['v1.2.0', 'v1.1.1', 'v1.1.0', 'v1.0.0', 'CC BY 4.0', 'CC BY-NC 4.0', 'Mise à jour le 25 juin 2025', 'Adult Basic Life Support', 'Adult Advanced Life Support']],
+  ]) {
+    for (const t of tokens) {
+      assert.ok(html.includes(t), `${label} missing expected provenance token: ${t}`);
+    }
+  }
+  assert.ok(!errataFr.includes('vous@chu.fr'), 'dist/fr/errata/index.html must not use vous@chu.fr');
 }
 
 testCallStateHelper();
