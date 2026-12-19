@@ -54,6 +54,8 @@ export interface SvgPathOptions {
   baselineY: number;
   pxPerMv?: number;
   buckets?: number;
+  /** Optional Ramer-Douglas-Peucker perpendicular tolerance in SVG px to remove redundant collinear vertices. */
+  simplifyTolerancePx?: number;
 }
 
 export interface SvgPathResult {
@@ -167,8 +169,25 @@ export function generateRrSeries(params: McSharryParams, totalTimeSec: number): 
   return rrList;
 }
 
+/** Bounded memoization cache so ODE/signal synthesis is precomputed once per parameter signature. */
+const MAX_WAVEFORM_CACHE = 24;
+const waveformCache = new Map<string, GeneratedWaveform>();
+
+function cachedWaveform(key: string, compute: () => GeneratedWaveform): GeneratedWaveform {
+  const hit = waveformCache.get(key);
+  if (hit) return hit;
+  const computed = compute();
+  if (waveformCache.size >= MAX_WAVEFORM_CACHE) {
+    const oldest = waveformCache.keys().next().value;
+    if (oldest !== undefined) waveformCache.delete(oldest);
+  }
+  waveformCache.set(key, computed);
+  return computed;
+}
+
 /**
  * Integrates the 3-state McSharry–Clifford ODE system using classical 4th-order Runge-Kutta (RK4).
+ * Results are memoized by parameter signature so repeated callers read precomputed sample arrays.
  */
 export function generateSinusEcgMcSharry(
   overrides: Partial<McSharryParams> = {},
@@ -178,6 +197,7 @@ export function generateSinusEcgMcSharry(
     ...overrides,
     waves: overrides.waves ?? DEFAULT_MCSHARRY_PARAMS.waves,
   };
+  return cachedWaveform(`mcsharry:${JSON.stringify(params)}`, () => {
 
   const fs = params.samplingRateHz;
   const dt = 1 / fs;
@@ -295,6 +315,7 @@ export function generateSinusEcgMcSharry(
     provenance: 'synthetic-dynamical-model',
     modelCitation: 'McSharry PE et al., IEEE Trans Biomed Eng 2003;50(3):289-294',
   };
+  });
 }
 
 /** Simple deterministic zero-phase-like 2nd-order Butterworth biquad filter (forward + backward pass). */
@@ -372,6 +393,7 @@ export function generateSingleLeadArtifactTrace(
   durationSec = 4.0,
   seed = 2026101,
 ): GeneratedWaveform {
+  return cachedWaveform(`artifact:${samplingRateHz}:${durationSec}:${seed}`, () => {
   const rand = createPrng(seed);
   const n = Math.round(samplingRateHz * durationSec);
   const dt = 1 / samplingRateHz;
@@ -448,6 +470,7 @@ export function generateSingleLeadArtifactTrace(
     provenance: 'synthetic-dynamical-model',
     modelCitation: 'Non-stationary band-limited EMG tremor (20-150 Hz) + 0.15-0.5 Hz wander',
   };
+  });
 }
 
 /**
@@ -461,6 +484,7 @@ export function generateFastPolymorphicTrace(
   durationSec = 4.0,
   seed = 2026202,
 ): GeneratedWaveform {
+  return cachedWaveform(`poly:${samplingRateHz}:${durationSec}:${seed}`, () => {
   const rand = createPrng(seed);
   const n = Math.round(samplingRateHz * durationSec);
   const dt = 1 / samplingRateHz;
@@ -526,6 +550,7 @@ export function generateFastPolymorphicTrace(
     modelCitation:
       'Discrete-cycle polymorphic ventricular complex generator with beat-to-beat QRS-axis rotation (coupled with McSharry-Clifford sinus V5)',
   };
+  });
 }
 
 /**
@@ -642,12 +667,62 @@ export function samplesToSvgPath(
     points.push(lastPoint);
   }
 
+  // Optional peak-preserving Ramer-Douglas-Peucker simplification
+  const simplifyPts = (
+    pts: Array<{ x: number; y: number }>,
+    eps: number,
+  ): Array<{ x: number; y: number }> => {
+    if (pts.length <= 2 || eps <= 0) return pts;
+    const epsSq = eps * eps;
+    const keep = new Uint8Array(pts.length);
+    keep[0] = 1;
+    keep[pts.length - 1] = 1;
+    const stack: Array<[number, number]> = [[0, pts.length - 1]];
+    while (stack.length > 0) {
+      const [start, end] = stack.pop()!;
+      const ax = pts[start].x;
+      const ay = pts[start].y;
+      const dx = pts[end].x - ax;
+      const dy = pts[end].y - ay;
+      const lenSq = dx * dx + dy * dy;
+      let maxDistSq = -1;
+      let maxIdx = -1;
+      for (let i = start + 1; i < end; i++) {
+        const px = pts[i].x - ax;
+        const py = pts[i].y - ay;
+        let distSq: number;
+        if (lenSq === 0) {
+          distSq = px * px + py * py;
+        } else {
+          const t = Math.max(0, Math.min(1, (px * dx + py * dy) / lenSq));
+          const cx = px - t * dx;
+          const cy = py - t * dy;
+          distSq = cx * cx + cy * cy;
+        }
+        if (distSq > maxDistSq) {
+          maxDistSq = distSq;
+          maxIdx = i;
+        }
+      }
+      if (maxDistSq > epsSq && maxIdx !== -1) {
+        keep[maxIdx] = 1;
+        stack.push([start, maxIdx], [maxIdx, end]);
+      }
+    }
+    return pts.filter((_, i) => keep[i] === 1);
+  };
+
+  const finalPoints =
+    opts.simplifyTolerancePx && opts.simplifyTolerancePx > 0
+      ? simplifyPts(points, opts.simplifyTolerancePx)
+      : points;
+
   let minX = Infinity;
   let maxX = -Infinity;
   let minY = Infinity;
   let maxY = -Infinity;
 
-  const commands = points.map((pt, idx) => {
+  const commands = finalPoints.map((pt, idx) => {
     const xr = Math.round(pt.x * 10) / 10;
     const yr = Math.round(pt.y * 10) / 10;
     if (!Number.isFinite(xr) || !Number.isFinite(yr)) {
@@ -662,7 +737,7 @@ export function samplesToSvgPath(
 
   return {
     d: commands.join(' '),
-    pointCount: points.length,
+    pointCount: finalPoints.length,
     minX,
     maxX,
     minY,

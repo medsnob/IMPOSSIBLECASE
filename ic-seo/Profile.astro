@@ -20,7 +20,6 @@ const canonical = origin + profile(lang);
   <link rel="icon" type="image/png" href="/IC_Obsidian.png" />
   <link rel="apple-touch-icon" href="/IC_Obsidian.png" />
   <link rel="preload" href="/fonts/bodoni-moda-400.ttf" as="font" type="font/ttf" crossorigin />
-  <link rel="preload" href="/fonts/dm-sans-400.ttf" as="font" type="font/ttf" crossorigin />
   <meta name="description" content={c.profileDescription} />
   <meta name="author" content={name} />
   <link rel="canonical" href={canonical} />
@@ -127,8 +126,8 @@ const canonical = origin + profile(lang);
 <style is:global>
 @font-face{font-family:Bod;font-weight:400;font-display:swap;src:url('/fonts/bodoni-moda-400.ttf') format('truetype')}
 @font-face{font-family:Bod;font-weight:700;font-display:swap;src:url('/fonts/bodoni-moda-700.ttf') format('truetype')}
-@font-face{font-family:DM;font-weight:400;font-display:swap;src:url('/fonts/dm-sans-400.ttf') format('truetype')}
-@font-face{font-family:DM;font-weight:700;font-display:swap;src:url('/fonts/dm-sans-700.ttf') format('truetype')}
+@font-face{font-family:DM;font-weight:400;font-display:swap;src:url('/fonts/DMSans_400Regular.woff2') format('woff2')}
+@font-face{font-family:DM;font-weight:700;font-display:swap;src:url('/fonts/DMSans_700Bold.woff2') format('woff2')}
 :root{--paper:#f5f2e9;--amber:#ff9139;--ash:#b8b6b0;--rule:#303135;--serif:Bod,Georgia,serif;--body:DM,Arial,sans-serif;--mono:ui-monospace,Menlo,monospace;color:var(--paper);background:#101114;font:400 17px/1.56 var(--body);font-kerning:normal;font-feature-settings:"kern" 1,"liga" 1;color-scheme:dark}
 *{box-sizing:border-box}
 body,p,h1,h2{margin:0}

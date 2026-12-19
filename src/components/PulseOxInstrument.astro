@@ -14,9 +14,9 @@ const { n, pct } = fmt(lang);
 const initial = model(...cases[0]);
 
 const segment = (a: number, b: number) =>
-  Array.from({ length: 1 + Math.round((a - b) * 4) }, (_, i) => {
-    const s = a - i / 4;
-    return (i ? 'L' : 'M') + plotX(model(0, s).R).toFixed(2) + ' ' + plotY(s).toFixed(2);
+  Array.from({ length: 1 + Math.round(a - b) }, (_, i) => {
+    const s = a - i;
+    return (i ? 'L' : 'M') + plotX(model(0, s).R).toFixed(1) + ' ' + plotY(s).toFixed(1);
   }).join(' ');
 ---
 <fs-oximeter data-lang={lang}>

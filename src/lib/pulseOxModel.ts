@@ -33,9 +33,32 @@ export function invertRatio(R: number): number {
   return (100 * (red.h - R * ir.h)) / (red.h - red.o + R * (ir.o - ir.h));
 }
 
-export function model(metHbPct: number, functionalSaO2Pct: number) {
-  const m = checked(metHbPct, 0, 70) / 100;
-  const s = checked(functionalSaO2Pct, 50, 100) / 100;
+export interface PulseOxOutput {
+  readonly fO2Hb: number;
+  readonly fHHb: number;
+  readonly fMetHb: number;
+  readonly a660: number;
+  readonly a940: number;
+  readonly R: number;
+  readonly spo2: number;
+  readonly vsFunctional: number;
+  readonly vsFractional: number;
+}
+
+const modelCache = new Map<number, PulseOxOutput>();
+
+export function model(metHbPct: number, functionalSaO2Pct: number): PulseOxOutput {
+  const mPct = checked(metHbPct, 0, 70);
+  const sPct = checked(functionalSaO2Pct, 50, 100);
+  const cacheable = Number.isInteger(mPct) && Number.isInteger(sPct);
+  const cacheKey = cacheable ? mPct * 128 + sPct : -1;
+  if (cacheable) {
+    const cached = modelCache.get(cacheKey);
+    if (cached) return cached;
+  }
+
+  const m = mPct / 100;
+  const s = sPct / 100;
   const fO2Hb = (1 - m) * s;
   const fHHb = (1 - m) * (1 - s);
   const mix = (w: typeof red | typeof ir) => w.o * fO2Hb + w.h * fHHb + w.m * m;
@@ -43,7 +66,7 @@ export function model(metHbPct: number, functionalSaO2Pct: number) {
   const a940 = mix(ir);
   const R = a660 / a940;
   const spo2 = Math.min(100, Math.max(0, invertRatio(R)));
-  return {
+  const result: PulseOxOutput = Object.freeze({
     fO2Hb,
     fHHb,
     fMetHb: m,
@@ -51,9 +74,11 @@ export function model(metHbPct: number, functionalSaO2Pct: number) {
     a940,
     R,
     spo2,
-    vsFunctional: spo2 - functionalSaO2Pct,
+    vsFunctional: spo2 - sPct,
     vsFractional: spo2 - 100 * fO2Hb,
-  };
+  });
+  if (cacheable) modelCache.set(cacheKey, result);
+  return result;
 }
 
 // Smooth periodic schematic. Knots [beat fraction, height, slope per beat].
@@ -81,6 +106,17 @@ export function ppg(beat: number): number {
   const dx = x1 - x0;
   const u = (phase - x0) / dx;
   return y0 + (y1 - y0) * u * u * (3 - 2 * u) + dx * u * (1 - u) * ((1 - u) * d0 - u * d1);
+}
+
+/** Shared precomputed unit-beat lookup table (O(1) sampling for 60 fps canvas traces). */
+export const PPG_LUT_SIZE = 2048;
+export const ppgLut: Float32Array = Float32Array.from({ length: PPG_LUT_SIZE + 1 }, (_, i) =>
+  ppg(i / PPG_LUT_SIZE)
+);
+
+export function ppgFast(beat: number): number {
+  const phase = beat - Math.floor(beat);
+  return ppgLut[(phase * PPG_LUT_SIZE + 0.5) | 0];
 }
 
 export function gains(x: ReturnType<typeof model>): readonly [number, number] {

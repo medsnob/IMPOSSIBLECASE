@@ -69,7 +69,6 @@ const jsonLd = {
     <link rel="icon" type="image/png" href="/IC_Obsidian.png" />
     <link rel="apple-touch-icon" href="/IC_Obsidian.png" />
     <link rel="preload" href="/fonts/bodoni-moda-700.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="preload" href="/fonts/dm-sans-400.ttf" as="font" type="font/ttf" crossorigin />
     <meta name="description" content={errataDescription} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang="en" href={canonicalUrl} />
@@ -115,13 +114,13 @@ const jsonLd = {
         font-family: DM;
         font-weight: 400;
         font-display: swap;
-        src: url(/fonts/dm-sans-400.ttf) format('truetype');
+        src: url(/fonts/DMSans_400Regular.woff2) format('woff2');
       }
       @font-face {
         font-family: DM;
         font-weight: 700;
         font-display: swap;
-        src: url(/fonts/dm-sans-700.ttf) format('truetype');
+        src: url(/fonts/DMSans_700Bold.woff2) format('woff2');
       }
 
       :root {
@@ -231,9 +230,7 @@ const jsonLd = {
         position: sticky;
         top: 0;
         z-index: 30;
-        background: rgba(17, 18, 20, 0.9);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
+        background: #111214;
         border-bottom: 1px solid var(--rule);
       }
 

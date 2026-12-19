@@ -11,7 +11,6 @@
 <link rel="icon" type="image/png" href="/IC_Obsidian.png">
 <link rel="apple-touch-icon" href="/IC_Obsidian.png">
 <link rel="preload" href="/fonts/bodoni-moda-700.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="/fonts/dm-sans-400.ttf" as="font" type="font/ttf" crossorigin>
 <meta name="description" content="The chest X-ray shows a right hemothorax. No bullet. A chest tube drains 400 mL of blood. Where would you look next?">
 <link rel="canonical" href="https://www.readimpossiblecase.com/bullet-with-no-exit/">
 <link rel="alternate" hreflang="en" href="https://www.readimpossiblecase.com/bullet-with-no-exit/">
@@ -124,8 +123,8 @@
 <style>
 @font-face{font-family:Bod;font-weight:400;font-display:swap;src:url(/fonts/bodoni-moda-400.ttf) format('truetype')}
 @font-face{font-family:Bod;font-weight:700;font-display:swap;src:url(/fonts/bodoni-moda-700.ttf) format('truetype')}
-@font-face{font-family:DM;font-weight:400;font-display:swap;src:url(/fonts/dm-sans-400.ttf) format('truetype')}
-@font-face{font-family:DM;font-weight:700;font-display:swap;src:url(/fonts/dm-sans-700.ttf) format('truetype')}
+@font-face{font-family:DM;font-weight:400;font-display:swap;src:url(/fonts/DMSans_400Regular.woff2) format('woff2')}
+@font-face{font-family:DM;font-weight:700;font-display:swap;src:url(/fonts/DMSans_700Bold.woff2) format('woff2')}
 
 :root{
   --coal:#111214;
@@ -231,9 +230,7 @@ header.site-header{
   position:sticky;
   top:0;
   z-index:30;
-  background:rgba(17,18,20,0.9);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
+  background:#111214;
   border-bottom:1px solid var(--rule);
 }
 .header-inner{
@@ -2063,6 +2060,7 @@ function renderCitation() {
 }
 
 function render() {
+  if (stopPlayCleanup) { stopPlayCleanup(); stopPlayCleanup = null; }
   cancelAnimationFrame(frame);
   const a = L();
   const m = $('#main');
@@ -2124,7 +2122,10 @@ function openSources() {
   dia.scrollTop = 0;
 }
 
+let stopPlayCleanup = null;
+
 function play() {
+  if (stopPlayCleanup) { stopPlayCleanup(); stopPlayCleanup = null; }
   cancelAnimationFrame(frame);
   if (reduce.matches) return;
   if (!hasPlayed) {
@@ -2143,37 +2144,48 @@ function play() {
   g.setAttribute('visibility', 'visible');
   if (raHold) raHold.setAttribute('visibility', 'hidden');
 
-  const start = performance.now();
-  // Timeline:
-  // 0..250 start hold
-  // 250..1850 leg1 (retrograde RA -> pelvic vein)
-  // 1850..2350 pause at pelvic vein
-  // 2350..3950 leg2 (antegrade pelvic vein -> RA re-entry)
-  // 3950..4700 hold briefly (750ms) when re-entering right atrium
-  // 4700..6200 leg3 (RA -> RV -> pulmonary trunk -> left lower lobe)
-  // 6200..6800 dwell at pulmonary artery then hide
+  // Precompute segment path lengths once before starting rAF (zero per-frame SVG length queries).
+  const lengths = [p[0].getTotalLength(), p[1].getTotalLength(), p[2].getTotalLength()];
+  let elapsed = 0;
+  let lastNow = 0;
+  let inView = true;
+
+  function cleanup() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    document.removeEventListener('visibilitychange', sync);
+    if (io) io.disconnect();
+  }
+
   function move(now) {
-    const t = now - start;
+    frame = 0;
+    if (!inView || document.visibilityState !== 'visible') {
+      lastNow = 0;
+      return;
+    }
+    if (lastNow) elapsed += Math.min(100, now - lastNow);
+    lastNow = now;
+    const t = elapsed;
     let pt;
     if (t < 250) {
       pt = p[0].getPointAtLength(0);
     } else if (t < 1850) {
       const f = (t - 250) / 1600;
-      pt = p[0].getPointAtLength(p[0].getTotalLength() * f);
+      pt = p[0].getPointAtLength(lengths[0] * f);
     } else if (t < 2350) {
-      pt = p[0].getPointAtLength(p[0].getTotalLength());
+      pt = p[0].getPointAtLength(lengths[0]);
     } else if (t < 3950) {
       const f = (t - 2350) / 1600;
-      pt = p[1].getPointAtLength(p[1].getTotalLength() * f);
+      pt = p[1].getPointAtLength(lengths[1] * f);
     } else if (t < 4700) {
-      pt = p[1].getPointAtLength(p[1].getTotalLength());
+      pt = p[1].getPointAtLength(lengths[1]);
       if (raHold) raHold.setAttribute('visibility', 'visible');
     } else if (t < 6200) {
       if (raHold) raHold.setAttribute('visibility', 'hidden');
       const f = (t - 4700) / 1500;
-      pt = p[2].getPointAtLength(p[2].getTotalLength() * f);
+      pt = p[2].getPointAtLength(lengths[2] * f);
     } else {
-      pt = p[2].getPointAtLength(p[2].getTotalLength());
+      pt = p[2].getPointAtLength(lengths[2]);
     }
     g.setAttribute('transform', 'translate(' + pt.x + ' ' + pt.y + ')');
     if (t < 6800) {
@@ -2181,9 +2193,34 @@ function play() {
     } else {
       g.setAttribute('visibility', 'hidden');
       if (raHold) raHold.setAttribute('visibility', 'hidden');
+      cleanup();
+      stopPlayCleanup = null;
     }
   }
-  frame = requestAnimationFrame(move);
+
+  function sync() {
+    if (inView && document.visibilityState === 'visible' && elapsed < 6800) {
+      if (!frame) {
+        lastNow = 0;
+        frame = requestAnimationFrame(move);
+      }
+    } else if (frame) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      lastNow = 0;
+    }
+  }
+
+  const io = typeof IntersectionObserver !== 'undefined'
+    ? new IntersectionObserver((entries) => {
+        inView = Boolean(entries[0] && entries[0].isIntersecting);
+        sync();
+      }, { threshold: 0.05 })
+    : null;
+  if (io && (figArt || g.ownerSVGElement)) io.observe(figArt || g.ownerSVGElement);
+  document.addEventListener('visibilitychange', sync);
+  stopPlayCleanup = cleanup;
+  sync();
 }
 
 function focusPoint(el, scrollTo = 'nearest') {

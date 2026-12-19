@@ -19,14 +19,14 @@
   font-family: "DM";
   font-weight: 400;
   font-display: swap;
-  src: url(/fonts/dm-sans-400.ttf) format("truetype");
+  src: url(/fonts/DMSans_400Regular.woff2) format("woff2");
 }
 
 @font-face {
   font-family: "DM";
   font-weight: 700;
   font-display: swap;
-  src: url(/fonts/dm-sans-700.ttf) format("truetype");
+  src: url(/fonts/DMSans_700Bold.woff2) format("woff2");
 }
 
 @theme {

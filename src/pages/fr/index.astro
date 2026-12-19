@@ -64,7 +64,6 @@ const jsonLd = {
     <link rel="icon" type="image/png" href="/IC_Obsidian.png" />
     <link rel="apple-touch-icon" href="/IC_Obsidian.png" />
     <link rel="preload" href="/fonts/bodoni-moda-700.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="preload" href="/fonts/dm-sans-400.ttf" as="font" type="font/ttf" crossorigin />
     <meta name="description" content={pageDescription} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang="en" href={`${siteUrl}/`} />
@@ -111,13 +110,13 @@ const jsonLd = {
         font-family: DM;
         font-weight: 400;
         font-display: swap;
-        src: url(/fonts/dm-sans-400.ttf) format('truetype');
+        src: url(/fonts/DMSans_400Regular.woff2) format('woff2');
       }
       @font-face {
         font-family: DM;
         font-weight: 700;
         font-display: swap;
-        src: url(/fonts/dm-sans-700.ttf) format('truetype');
+        src: url(/fonts/DMSans_700Bold.woff2) format('woff2');
       }
 
       :root {
@@ -234,9 +233,7 @@ const jsonLd = {
         position: sticky;
         top: 0;
         z-index: 30;
-        background: rgba(17, 18, 20, 0.9);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
+        background: #111214;
         border-bottom: 1px solid var(--rule);
       }
 
@@ -418,6 +415,12 @@ const jsonLd = {
           #000 46%,
           transparent 94%
         );
+      }
+
+      .issue-art picture {
+        display: block;
+        width: 100%;
+        height: 100%;
       }
 
       .issue-art img {
@@ -858,14 +861,17 @@ const jsonLd = {
             <span class="issue-cta">Ouvrir le cas <span class="cta-arrow" aria-hidden="true">→</span> · 3 min</span>
           </div>
           <div class="issue-art">
-            <img
-              src="/images/wide-awake-eye.webp"
-              width="1122"
-              height="815"
-              loading="lazy"
-              decoding="async"
-              alt={"Gros plan d’un œil humain grand ouvert sur fond sombre illustrant le numéro 001\u00A0: Les yeux ouverts"}
-            />
+            <picture>
+              <source srcset="/images/wide-awake-eye.avif" type="image/avif" />
+              <img
+                src="/images/wide-awake-eye.webp"
+                width="1122"
+                height="815"
+                loading="lazy"
+                decoding="async"
+                alt={"Gros plan d’un œil humain grand ouvert sur fond sombre illustrant le numéro 001\u00A0: Les yeux ouverts"}
+              />
+            </picture>
           </div>
         </a>
       </section>

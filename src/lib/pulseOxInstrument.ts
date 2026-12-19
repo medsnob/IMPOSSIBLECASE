@@ -1,4 +1,4 @@
-import { cases, model, plotX, plotY, bpm, ppg, gains } from './pulseOxModel';
+import { cases, model, plotX, plotY, bpm, PPG_LUT_SIZE, ppgLut, gains } from './pulseOxModel';
 import { fmt } from './falseSignalsFormat';
 
 export class PulseInstrument extends HTMLElement {
@@ -52,14 +52,11 @@ export class PulseInstrument extends HTMLElement {
     let height = 0;
     let ratioGains = gains(model(+m.value, +s.value));
 
-    // Unit-wave lookup avoids solving a new spline for every CSS pixel on every frame.
-    const pulse = Float64Array.from({ length: 2049 }, (_, i) => ppg(i / 2048));
-
     function draw() {
       if (!pen || !width || !height) return;
       pen.clearRect(0, 0, width, height);
       const beats = reduce.matches || width < 410 ? 3 : 4;
-      const steps = Math.ceil(width * 1.4);
+      const steps = Math.ceil(width * 1.25);
       const same = Math.abs(ratioGains[0] - ratioGains[1]) < 0.025;
       for (const ch of [0, 1]) {
         pen.beginPath();
@@ -69,7 +66,7 @@ export class PulseInstrument extends HTMLElement {
         pen.lineJoin = 'round';
         for (let i = 0; i <= steps; i++) {
           const time = (i / steps) * beats + phase;
-          const sample = pulse[Math.round((time - Math.floor(time)) * 2048)];
+          const sample = ppgLut[((time - Math.floor(time)) * PPG_LUT_SIZE + 0.5) | 0];
           const y = height - 9 - sample * (height - 19) * ratioGains[ch];
           if (!i) pen.moveTo(0, y);
           else pen.lineTo((i / steps) * width, y);
@@ -82,7 +79,7 @@ export class PulseInstrument extends HTMLElement {
       const rect = canvas.getBoundingClientRect();
       width = rect.width;
       height = rect.height;
-      const d = Math.min(3, devicePixelRatio || 1);
+      const d = Math.min(2, devicePixelRatio || 1);
       canvas.width = Math.round(width * d);
       canvas.height = Math.round(height * d);
       pen?.setTransform(d, 0, 0, d, 0, 0);
@@ -101,8 +98,11 @@ export class PulseInstrument extends HTMLElement {
       last = 0;
       el('motionText').textContent = paused ? (fr ? 'Animer' : 'Play') : 'Pause';
       el('motion').classList.toggle('stopped', paused);
-      if (!paused && visible && !document.hidden) request = requestAnimationFrame(tick);
-      else draw();
+      if (!paused && visible && document.visibilityState === 'visible') {
+        request = requestAnimationFrame(tick);
+      } else {
+        draw();
+      }
     }
 
     const update = (announce = true) => {

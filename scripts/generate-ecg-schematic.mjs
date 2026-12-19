@@ -23,7 +23,10 @@ import { ALLOWED_OPEN_LICENSES } from './import-ecg-strip.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
-const wideAwakePath = path.join(rootDir, 'public/wide-awake/index.html');
+const wideAwakePaths = [
+  path.join(rootDir, 'public/wide-awake/index.html'),
+  path.join(rootDir, 'public/fr/wide-awake/index.html'),
+];
 
 function parseArgs(argv) {
   const args = new Map();
@@ -98,7 +101,7 @@ function replaceBlockOrLegacyLine(html, startMarker, endMarker, legacyRegex, rep
   if (legacyRegex.test(html)) {
     return html.replace(legacyRegex, block);
   }
-  throw new Error(`Could not locate target slot for ${label} in ${path.relative(rootDir, wideAwakePath)}`);
+  throw new Error(`Could not locate target slot for ${label}`);
 }
 
 function main() {
@@ -120,8 +123,24 @@ function main() {
   const sinusBase = generateSinusEcgMcSharry();
   const waveV5 = fixtureV5 ?? generateLeadV5CompositeTrace(sinusBase, waveV1, 0.085);
 
-  const boundsA = { xStart: 224, xEnd: 660, yMin: 30, yMax: 82, baselineY: 56, buckets: 240 };
-  const boundsV1 = { xStart: 224, xEnd: 660, yMin: 140, yMax: 194, baselineY: 167, buckets: 220 };
+  const boundsA = {
+    xStart: 224,
+    xEnd: 660,
+    yMin: 30,
+    yMax: 82,
+    baselineY: 56,
+    buckets: 240,
+    simplifyTolerancePx: 0.45,
+  };
+  const boundsV1 = {
+    xStart: 224,
+    xEnd: 660,
+    yMin: 140,
+    yMax: 194,
+    baselineY: 167,
+    buckets: 220,
+    simplifyTolerancePx: 0.45,
+  };
   const boundsV5 = {
     xStart: 224,
     xEnd: 660,
@@ -130,6 +149,7 @@ function main() {
     baselineY: 252,
     pxPerMv: 31,
     buckets: 230,
+    simplifyTolerancePx: 0.25,
   };
 
   const pathA = samplesToSvgPath(waveA.samplesMv, boundsA);
@@ -153,8 +173,6 @@ function main() {
 
   if (dryRun) return;
 
-  let html = fs.readFileSync(wideAwakePath, 'utf8');
-
   // Subtle 1-second time markers inside Panel A and Panel B (4.0 s window: 224..660 -> 109 px/s)
   const ticksA = [333, 442, 551]
     .map((x) => `<line x1="${x}" y1="30" x2="${x}" y2="82" stroke="#191a20" stroke-width="1"/>`)
@@ -174,35 +192,39 @@ function main() {
   // Panel B Lead V5 replaces BOTH the stray unlabeled orange ghost path and the hand-drawn P-QRS-T path
   const pathElV5 = `<path id="ecg-path-v5" data-provenance="${waveV5.provenance}" d="${pathV5.d}" fill="none" stroke="#f5f3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
 
-  html = replaceBlockOrLegacyLine(
-    html,
-    '<!-- ecg:panel-a:start -->',
-    '<!-- ecg:panel-a:end -->',
-    /<path d="M224 54 L232 32[^"]*" fill="none" stroke="#ff9d4d"[^>]*\/>/,
-    pathElA,
-    'Panel A'
-  );
+  for (const targetFile of wideAwakePaths) {
+    let html = fs.readFileSync(targetFile, 'utf8');
 
-  html = replaceBlockOrLegacyLine(
-    html,
-    '<!-- ecg:panel-b-v1:start -->',
-    '<!-- ecg:panel-b-v1:end -->',
-    /<path d="M224 168 L231 143[^"]*" fill="none" stroke="#ff821f"[^>]*\/>/,
-    pathElV1,
-    'Panel B Lead V1'
-  );
+    html = replaceBlockOrLegacyLine(
+      html,
+      '<!-- ecg:panel-a:start -->',
+      '<!-- ecg:panel-a:end -->',
+      /<path d="M224 54 L232 32[^"]*" fill="none" stroke="#ff9d4d"[^>]*\/>/,
+      pathElA,
+      'Panel A'
+    );
 
-  html = replaceBlockOrLegacyLine(
-    html,
-    '<!-- ecg:panel-b-v5:start -->',
-    '<!-- ecg:panel-b-v5:end -->',
-    /<path d="M224 240 L238 238[^"]*" fill="none" stroke="#ff821f"[^>]*\/>\s*<path d="M224 240 L244 240[^"]*" fill="none" stroke="#f5f3ee"[^>]*\/>/,
-    pathElV5,
-    'Panel B Lead V5'
-  );
+    html = replaceBlockOrLegacyLine(
+      html,
+      '<!-- ecg:panel-b-v1:start -->',
+      '<!-- ecg:panel-b-v1:end -->',
+      /<path d="M224 168 L231 143[^"]*" fill="none" stroke="#ff821f"[^>]*\/>/,
+      pathElV1,
+      'Panel B Lead V1'
+    );
 
-  fs.writeFileSync(wideAwakePath, html, 'utf8');
-  console.log(`Updated ${path.relative(rootDir, wideAwakePath)} cleanly.`);
+    html = replaceBlockOrLegacyLine(
+      html,
+      '<!-- ecg:panel-b-v5:start -->',
+      '<!-- ecg:panel-b-v5:end -->',
+      /<path d="M224 240 L238 238[^"]*" fill="none" stroke="#ff821f"[^>]*\/>\s*<path d="M224 240 L244 240[^"]*" fill="none" stroke="#f5f3ee"[^>]*\/>/,
+      pathElV5,
+      'Panel B Lead V5'
+    );
+
+    fs.writeFileSync(targetFile, html, 'utf8');
+    console.log(`Updated ${path.relative(rootDir, targetFile)} cleanly.`);
+  }
 }
 
 main();
