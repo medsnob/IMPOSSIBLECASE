@@ -43,16 +43,42 @@ export class PulseInstrument extends HTMLElement {
     const options = { signal: controller.signal };
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     let paused = reduce.matches;
-    let visible = false;
-    let last = 0;
-    let request = 0;
+    let intersecting = false;
+    let frameId = 0;
+    let previous = 0;
+    let sizeDirty = true;
+    let fieldsDirty = false;
+    let repaint = true;
+    let pixelRatio = 0;
     let phase = 0;
     let timer = 0;
     let width = 0;
     let height = 0;
     let ratioGains = gains(model(+m.value, +s.value));
 
-    function draw() {
+    function queueFrame() {
+      if (!frameId && document.visibilityState === 'visible') {
+        frameId = requestAnimationFrame(frame);
+      }
+    }
+
+    function resizeIfNeeded(): boolean {
+      const box = canvas.getBoundingClientRect();
+      const ratio = Math.min(2, window.devicePixelRatio || 1);
+      if (box.width <= 0 || box.height <= 0) return false;
+      if (width === box.width && height === box.height && pixelRatio === ratio) return false;
+      width = box.width;
+      height = box.height;
+      pixelRatio = ratio;
+      const nextWidth = Math.round(width * ratio);
+      const nextHeight = Math.round(height * ratio);
+      if (canvas.width !== nextWidth) canvas.width = nextWidth;
+      if (canvas.height !== nextHeight) canvas.height = nextHeight;
+      pen!.setTransform(ratio, 0, 0, ratio, 0, 0);
+      return true;
+    }
+
+    function drawWaveform() {
       if (!pen || !width || !height) return;
       pen.clearRect(0, 0, width, height);
       const beats = reduce.matches || width < 410 ? 3 : 4;
@@ -75,37 +101,7 @@ export class PulseInstrument extends HTMLElement {
       }
     }
 
-    function resize() {
-      const rect = canvas.getBoundingClientRect();
-      width = rect.width;
-      height = rect.height;
-      const d = Math.min(2, devicePixelRatio || 1);
-      canvas.width = Math.round(width * d);
-      canvas.height = Math.round(height * d);
-      pen?.setTransform(d, 0, 0, d, 0, 0);
-      draw();
-    }
-
-    function tick(now: number) {
-      if (last) phase = (phase + (Math.min(100, now - last) * bpm) / 60000) % 1;
-      last = now;
-      draw();
-      request = requestAnimationFrame(tick);
-    }
-
-    function syncMotion() {
-      cancelAnimationFrame(request);
-      last = 0;
-      el('motionText').textContent = paused ? (fr ? 'Animer' : 'Play') : 'Pause';
-      el('motion').classList.toggle('stopped', paused);
-      if (!paused && visible && document.visibilityState === 'visible') {
-        request = requestAnimationFrame(tick);
-      } else {
-        draw();
-      }
-    }
-
-    const update = (announce = true) => {
+    const updateFields = (announce = true) => {
       const M = m.valueAsNumber;
       const S = s.valueAsNumber;
       const v = model(M, S);
@@ -244,17 +240,71 @@ export class PulseInstrument extends HTMLElement {
           );
         }, 260);
       }
+    };
 
-      draw();
+    function frame(now: number) {
+      frameId = 0;
+      if (document.visibilityState !== 'visible') return;
+      const resized = sizeDirty && resizeIfNeeded();
+      sizeDirty = false;
+      const changed = fieldsDirty;
+      fieldsDirty = false;
+      if (changed) updateFields();
+      const running = !paused && intersecting;
+      if (running && previous) {
+        phase = (phase + (Math.min(100, now - previous) * bpm) / 60000) % 1;
+      }
+      previous = running ? now : 0;
+      if (running || changed || resized || repaint) drawWaveform();
+      repaint = false;
+      if (running) queueFrame();
+    }
+
+    function onInput() {
+      fieldsDirty = true;
+      queueFrame();
+    }
+
+    function onResize() {
+      sizeDirty = true;
+      queueFrame();
+    }
+
+    function syncMotion() {
+      cancelAnimationFrame(frameId);
+      frameId = 0;
+      previous = 0;
+      el('motionText').textContent = paused ? (fr ? 'Animer' : 'Play') : 'Pause';
+      el('motion').classList.toggle('stopped', paused);
+      repaint = true;
+      queueFrame();
+    }
+
+    const commitImmediate = (announce = true) => {
+      fieldsDirty = false;
+      updateFields(announce);
+      repaint = true;
+      queueFrame();
     };
 
     const set = (M: number, S: number) => {
       m.value = String(M);
       s.value = String(S);
-      update();
+      commitImmediate();
     };
 
-    for (const field of [m, s]) field.addEventListener('input', () => update(), options);
+    for (const field of [m, s]) field.addEventListener('input', onInput, options);
+
+    if (localized && route) {
+      const flushBeforeSwitch = () => {
+        if (fieldsDirty) {
+          fieldsDirty = false;
+          updateFields(false);
+        }
+      };
+      localized.addEventListener('pointerdown', flushBeforeSwitch, options);
+      localized.addEventListener('click', flushBeforeSwitch, options);
+    }
 
     this.querySelectorAll<HTMLButtonElement>('[data-case]').forEach((btn, i) => {
       btn.addEventListener('click', () => set(cases[i][0], cases[i][1]), options);
@@ -264,7 +314,7 @@ export class PulseInstrument extends HTMLElement {
       'click',
       () => {
         lab.hidden = !lab.hidden;
-        update();
+        commitImmediate();
       },
       options
     );
@@ -279,7 +329,7 @@ export class PulseInstrument extends HTMLElement {
           this.getBoundingClientRect().top < 0 ||
           experiment.getBoundingClientRect().bottom > window.innerHeight
         ) {
-          this.scrollIntoView({ block: 'start' });
+          this.scrollIntoView({ block: 'start', behavior: 'instant' });
         }
       },
       options
@@ -305,7 +355,7 @@ export class PulseInstrument extends HTMLElement {
     );
 
     document.addEventListener('visibilitychange', syncMotion, options);
-    window.addEventListener('resize', resize, options);
+    window.addEventListener('resize', onResize, options);
 
     // Open the References disclosure automatically when clicking an inline citation superscript.
     document.querySelectorAll<HTMLAnchorElement>('.body-text sup a[href^="#ref"]').forEach((link) => {
@@ -319,15 +369,16 @@ export class PulseInstrument extends HTMLElement {
       );
     });
 
-    const box = new ResizeObserver(resize);
+    const box = new ResizeObserver(onResize);
     const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
+      intersecting = entry.isIntersecting;
       syncMotion();
     });
 
     this.stop = () => {
       clearTimeout(timer);
-      cancelAnimationFrame(request);
+      cancelAnimationFrame(frameId);
+      frameId = 0;
       observer.disconnect();
       box.disconnect();
       controller.abort();
@@ -339,14 +390,14 @@ export class PulseInstrument extends HTMLElement {
       chart.classList.toggle('mobile-cal', compact.matches);
       if (compact.matches) machine.append(chart);
       else this.querySelector('.reveal')!.before(chart);
+      onResize();
     };
 
     compact.addEventListener('change', organize, options);
     organize();
-    update(false);
     machine.hidden = false;
     this.querySelector<HTMLElement>('.fallback')!.hidden = true;
-    resize();
+    commitImmediate(false);
     box.observe(canvas);
     observer.observe(canvas);
     syncMotion();

@@ -161,7 +161,7 @@ html{
   font-kerning:normal;
   font-feature-settings:"kern" 1,"liga" 1;
   font-variant-numeric:tabular-nums;
-  scroll-behavior:smooth;
+  scroll-behavior:auto;
   -webkit-text-size-adjust:100%;
 }
 body{
@@ -967,6 +967,7 @@ dialog .minor{margin:6px 0 0;font-size:13px;overflow-wrap:anywhere}
   margin-bottom:14px;
 }
 
+#plate,#feedback,#result,#question{scroll-margin-top:80px}
 .pulse,.stage-enter{animation:open 220ms ease-out both}
 .route-draw{
   stroke-dasharray:1;
@@ -983,6 +984,7 @@ dialog .minor{margin:6px 0 0;font-size:13px;overflow-wrap:anywhere}
   h1{font-size:clamp(46px,7.4vw,86px)}
 }
 @media(max-width:760px){
+  #plate,#feedback,#result,#question{scroll-margin-top:68px}
   .header-inner{min-height:56px;gap:12px}
   .brand{font-size:15.5px;gap:8px}
   .brand svg{width:20px}
@@ -2059,6 +2061,47 @@ function renderCitation() {
   });
 }
 
+function updateDraftControls() {
+  const panel = $('#predict-block');
+  if (!panel) return render();
+  panel.querySelectorAll('[data-act="predict-location"]').forEach(b => {
+    b.setAttribute('aria-pressed', String(draftPred === b.dataset.val));
+  });
+  const row = panel.querySelector('.conf-row');
+  if (!draftPred) {
+    if (row) row.remove();
+    return;
+  }
+  if (!row) {
+    const template = document.createElement('template');
+    template.innerHTML = renderPreCtPrediction(L());
+    const controls = template.content.querySelector('.conf-row');
+    if (controls) panel.append(controls);
+  }
+  panel.querySelectorAll('[data-act="predict-conf"]').forEach(b => {
+    b.setAttribute('aria-pressed', String(draftPredConf === b.dataset.val));
+  });
+}
+
+function refreshAnswer() {
+  const a = L();
+  const scene = a.scenes[step - 1];
+  const old = $('#main #question, #main #feedback');
+  const nav = $('#main .actions .bar');
+  const plate = $('#main #plate');
+  if (!old || !nav || !scene || !scene.q || (step === 2 && !plate)) return render();
+  old.outerHTML = quiz(scene, a);
+  const next = nav.querySelector('[data-act="next"]');
+  if (picks[step] === undefined) {
+    if (next) next.remove();
+  } else {
+    if (!next) nav.insertAdjacentHTML('beforeend', btn('next', scene.after));
+    renderConsensus();
+  }
+  // Only step 2 changes the illustration when an answer is shown or removed.
+  if (step === 2) plate.outerHTML = figure();
+}
+
 function render() {
   if (stopPlayCleanup) { stopPlayCleanup(); stopPlayCleanup = null; }
   cancelAnimationFrame(frame);
@@ -2223,10 +2266,20 @@ function play() {
   sync();
 }
 
-function focusPoint(el, scrollTo = 'nearest') {
+function focusPoint(el, scrollTo = 'nearest', plate = null) {
   if (!el) return;
-  if (!el.hasAttribute('tabindex') && el.tagName !== 'BUTTON') el.setAttribute('tabindex', '-1');
+  if (!el.hasAttribute('tabindex') && el.tagName !== 'BUTTON') el.tabIndex = -1;
   el.focus({ preventScroll: true });
+  if (plate) {
+    const headerEl = $('header.site-header');
+    const headerH = headerEl ? headerEl.getBoundingClientRect().height : 68;
+    const top = plate.getBoundingClientRect().top;
+    const end = el.getBoundingClientRect().bottom;
+    if (end - top <= window.innerHeight - headerH - 24) {
+      plate.scrollIntoView({ block: 'start', behavior: 'instant' });
+      return;
+    }
+  }
   el.scrollIntoView({ block: scrollTo, behavior: 'instant' });
 }
 
@@ -2353,7 +2406,7 @@ document.addEventListener('click', e => {
       draftPredConf = null;
     }
     try { history.replaceState(snapshot(historyDepth), '', urlFor(step, opened)); } catch {}
-    render();
+    updateDraftControls();
     const refocused = $('[data-act="predict-location"][data-val="' + val + '"]');
     if (refocused) refocused.focus({ preventScroll: true });
     return;
@@ -2363,7 +2416,7 @@ document.addEventListener('click', e => {
     if (!val) return;
     draftPredConf = draftPredConf === val ? null : val;
     try { history.replaceState(snapshot(historyDepth), '', urlFor(step, opened)); } catch {}
-    render();
+    updateDraftControls();
     const refocused = $('[data-act="predict-conf"][data-val="' + val + '"]');
     if (refocused) refocused.focus({ preventScroll: true });
     return;
@@ -2452,18 +2505,17 @@ document.addEventListener('click', e => {
     try { history.pushState(snapshot(historyDepth), '', urlFor(step, opened)); } catch {}
   }
 
-  render();
+  if (target === '#question' || target === '#feedback') refreshAnswer();
+  else render();
 
   if (target) {
     if ((step === 2 && target === '#feedback' || target === '#result') && matchMedia('(max-width:760px)').matches) {
-      focusPoint($(target));
-      const pl = $('#plate');
-      if (pl) pl.scrollIntoView({ block: 'start' });
+      focusPoint($(target), 'center', $('#plate'));
       return;
     }
     focusPoint($(target), target === '#feedback' ? 'center' : 'nearest');
   } else {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     const heading = $('#main h1');
     if (heading) heading.focus({ preventScroll: true });
   }
@@ -2489,7 +2541,7 @@ window.addEventListener('popstate', e => {
     if (ctOpenedInAttempt) ctOpenedByAttempt[attemptId] = true;
   }
   render();
-  window.scrollTo(0, 0);
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   const heading = $('#main h1');
   if (heading) heading.focus({ preventScroll: true });
 });

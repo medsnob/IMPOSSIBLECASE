@@ -357,7 +357,7 @@ html{
   font-feature-settings:"kern" 1,"liga" 1;
   font-variant-numeric:tabular-nums;
   text-align:left;
-  scroll-behavior:smooth;
+  scroll-behavior:auto;
   -webkit-text-size-adjust:100%;
 }
 body{margin:0;font-weight:400;overflow-x:hidden}
@@ -3571,28 +3571,26 @@ function renderFocus() {
   }
 }
 
+function revealSection(rev, wasOpen, scrollTarget, id, focusId) {
+  rev.setAttribute('data-unlocked', 'true');
+  if (!wasOpen) rev.classList.add('just-opened');
+  if (scrollTarget) {
+    const target = $(id);
+    const title = $(focusId);
+    if (title) {
+      if (!title.hasAttribute('tabindex')) title.tabIndex = -1;
+      title.focus({ preventScroll: true });
+    }
+    if (target) target.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+  scheduleBar(true);
+}
+
 function unlockStage1(scrollTarget) {
   const wasOpen = isOpen1;
   isOpen1 = true;
   renderReaction();
-  const rev = $('reveal-ecg');
-  rev.setAttribute('data-unlocked', 'true');
-  if (!wasOpen) {
-    rev.classList.remove('just-opened');
-    void rev.offsetWidth;
-    rev.classList.add('just-opened');
-  }
-  if (scrollTarget) {
-    setTimeout(() => {
-      const target = $('the-ecg');
-      if (target) {
-        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        target.focus({ preventScroll: true });
-      }
-    }, 60);
-  }
-  updateBar();
+  revealSection($('reveal-ecg'), wasOpen, scrollTarget, 'the-ecg', 'the-ecg');
 }
 
 function unlockStage2(scrollTarget) {
@@ -3602,25 +3600,7 @@ function unlockStage2(scrollTarget) {
   if (committedCall && (!voteCache || !voteCache.q1)) {
     fetchVotes();
   }
-  const rev = $('reveal-hearts');
-  rev.setAttribute('data-unlocked', 'true');
-  if (!wasOpen) {
-    rev.classList.remove('just-opened');
-    void rev.offsetWidth;
-    rev.classList.add('just-opened');
-  }
-  if (scrollTarget) {
-    setTimeout(() => {
-      const target = $('the-reveal');
-      const title = $('rev-title');
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      if (title) {
-        if (!title.hasAttribute('tabindex')) title.setAttribute('tabindex', '-1');
-        title.focus({ preventScroll: true });
-      }
-    }, 60);
-  }
-  updateBar();
+  revealSection($('reveal-hearts'), wasOpen, scrollTarget, 'the-reveal', 'rev-title');
 }
 
 function showRefs() {
@@ -3785,9 +3765,9 @@ document.addEventListener('click', e => {
   if (!b) return;
   const act = b.dataset.act;
   if (act === 'top') {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   } else if (act === 'start') {
-    $('patient-one').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('patient-one').scrollIntoView({ behavior: 'instant', block: 'start' });
   } else if (act === 'pick') {
     if (isOpen1) return;
     const choice = b.dataset.choice;
@@ -3964,13 +3944,13 @@ document.addEventListener('click', e => {
       try { history.replaceState(history.state, '', window.location.pathname + window.location.search); } catch {}
     }
     saveHistory001();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    updateBar();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    updateBar(true);
   }
 });
 
 document.querySelectorAll('details.clin-note, details.cite-box').forEach(d => {
-  d.addEventListener('toggle', updateBar);
+  d.addEventListener('toggle', () => scheduleBar(true));
 });
 
 $('modal').addEventListener('click', e => {
@@ -3999,6 +3979,25 @@ window.addEventListener('hashchange', () => {
 
 window.addEventListener('scroll', () => scheduleBar(false), { passive: true });
 window.addEventListener('resize', () => scheduleBar(true), { passive: true });
+// A new lead, note or late response may change height without a viewport resize.
+const refreshLandmarks = () => scheduleBar(true);
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(refreshLandmarks);
+}
+window.addEventListener('pageshow', refreshLandmarks);
+if (typeof ResizeObserver !== 'undefined') {
+  const barObserver = new ResizeObserver(refreshLandmarks);
+  document.querySelectorAll('body, main, main section, .gate, footer')
+    .forEach(el => barObserver.observe(el));
+}
+for (const id of ['reveal-ecg', 'reveal-hearts']) {
+  const el = $(id);
+  if (el) {
+    el.addEventListener('animationend', event => {
+      if (event.target === el) refreshLandmarks();
+    });
+  }
+}
 
 function scheduleVotesAfterPaint() {
   requestAnimationFrame(() => {
@@ -4069,10 +4068,7 @@ if (handoff001 && restorePayload001(handoff001)) {
     saveHistory001();
     requestAnimationFrame(() => {
       scrollToGateContext();
-      setTimeout(() => {
-        scrollToGateContext();
-        updateBar();
-      }, 40);
+      updateBar(true);
     });
   } else {
     saveHistory001();
