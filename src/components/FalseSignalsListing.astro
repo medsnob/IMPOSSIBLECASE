@@ -21,7 +21,17 @@ const t = editions[lang];
       <div class="kicker">
         01 <i></i> {t.type}
       </div>
-      <h2>{t.title}</h2>
+      <h2>
+        {fr ? (
+          <>
+            Le plafond des <em>85&nbsp;%</em>
+          </>
+        ) : (
+          <>
+            The <em>85%</em> Ceiling
+          </>
+        )}
+      </h2>
       <p>{t.hook}</p>
       <span class="feature-link">{t.short}</span>
     </div>

@@ -1,6 +1,6 @@
 fs-oximeter{display:block;scroll-margin-top:80px}
 fs-oximeter button{font:inherit;background:none;border:0;padding:0;cursor:pointer;min-height:44px;min-width:44px}
-fs-oximeter .machine{border-block:1px solid #505158}
+fs-oximeter .machine{border-block:1px solid #505158;contain:layout style}
 fs-oximeter .plot{display:grid;grid-template-areas:"read wave cal" "labBtn wave cal" "lab lab lab";grid-template-columns:20% minmax(0,1fr) 29%;background:#15161a;padding:20px 0}
 fs-oximeter .readout{grid-area:read;padding-inline:clamp(16px,2vw,32px);align-self:end}
 fs-oximeter .reading{font:400 clamp(4.6rem,7.2vw,6.55rem)/1 var(--mono);letter-spacing:-.095em;margin:.1em 0 .08em -.06em;display:flex;align-items:baseline}
@@ -33,7 +33,7 @@ fs-oximeter .labContent{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-
 fs-oximeter .species,fs-oximeter .deltas>div{display:flex;justify-content:space-between;gap:8px;align-items:center}
 fs-oximeter .species{margin:10px 0;font:.92rem var(--mono);color:var(--soft)}
 fs-oximeter .species b,fs-oximeter .deltas strong{font:1.05rem var(--mono);white-space:nowrap;color:var(--ink)}
-fs-oximeter .bar{display:flex;height:6px}
+fs-oximeter .bar{display:flex;height:6px;contain:layout style paint}
 fs-oximeter .bar i{background:var(--ink)}
 fs-oximeter .bar i:nth-child(2){background:#868891}
 fs-oximeter .bar i:nth-child(3){background:repeating-linear-gradient(110deg,#ff9139 0 3px,transparent 3px 5px)}

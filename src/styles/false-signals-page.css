@@ -56,7 +56,7 @@
 .fs :is(h1,h2,h3,p){margin:0}
 .fs h1,.fs h2,.fs h3{font:400 clamp(3rem,5.8vw,5.45rem)/1.05 var(--display);letter-spacing:-.056em;text-wrap:balance}
 .fs h1{margin:.15em 0 .21em}
-.fs h1 em{font-weight:400;letter-spacing:-.065em}
+.fs h1 em,.fs h2 em{font-style:italic;font-weight:400;letter-spacing:-.05em;padding-inline:.02em .08em}
 .fs .mast p,.fs .index-intro p,.fs .feature p{color:#ceced0;font-size:clamp(1.05rem,1.4vw,1.26rem);max-width:50ch;text-wrap:balance;line-height:1.45}
 .fs .fs-optics{width:100%;max-width:390px;justify-self:end;display:block}
 .fs .footnote{font:.8rem/1.6 var(--mono);color:#aeafb3;display:flex;justify-content:space-between;gap:14px;margin-top:14px}

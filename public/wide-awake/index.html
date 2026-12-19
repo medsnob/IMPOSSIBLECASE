@@ -3615,8 +3615,11 @@ function showRefs() {
 }
 
 let maxBarRatio = 0;
+let barPts = null;
+let barCap = 0.37;
+let barStateKey = '';
 
-function updateBar() {
+function recomputeBarMetrics() {
   const doc = document.documentElement;
   const maxScroll = Math.max(1, doc.scrollHeight - doc.clientHeight);
   const y = window.scrollY;
@@ -3649,10 +3652,22 @@ function updateBar() {
     add('later', 0.89);
   }
 
-  const cap = isOpen2 ? 1.0 : isOpen1 ? 0.59 : 0.37;
+  barCap = isOpen2 ? 1.0 : isOpen1 ? 0.59 : 0.37;
   if (maxScroll > pts[pts.length - 1].y + 8) {
-    pts.push({ y: maxScroll, p: cap });
+    pts.push({ y: maxScroll, p: barCap });
   }
+  barPts = pts;
+  barStateKey = (isOpen1 ? '1' : '0') + (isOpen2 ? '1' : '0');
+}
+
+function updateBar(remeasure = true) {
+  const stateKey = (isOpen1 ? '1' : '0') + (isOpen2 ? '1' : '0');
+  if (remeasure || !barPts || barStateKey !== stateKey) {
+    recomputeBarMetrics();
+  }
+  const pts = barPts;
+  const cap = barCap;
+  const y = window.scrollY;
 
   let ratio = pts[pts.length - 1].p;
   if (y <= pts[0].y) {
@@ -3676,11 +3691,15 @@ function updateBar() {
   $('readbar').style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
 }
 
-function scheduleBar() {
+let barNeedsMeasure = false;
+function scheduleBar(remeasure) {
+  if (remeasure === true) barNeedsMeasure = true;
   if (barRaf) return;
   barRaf = requestAnimationFrame(() => {
     barRaf = 0;
-    updateBar();
+    const doMeasure = barNeedsMeasure;
+    barNeedsMeasure = false;
+    updateBar(doMeasure);
   });
 }
 
@@ -3940,8 +3959,8 @@ window.addEventListener('hashchange', () => {
   }
 });
 
-window.addEventListener('scroll', scheduleBar, { passive: true });
-window.addEventListener('resize', scheduleBar, { passive: true });
+window.addEventListener('scroll', () => scheduleBar(false), { passive: true });
+window.addEventListener('resize', () => scheduleBar(true), { passive: true });
 
 function scheduleVotesAfterPaint() {
   requestAnimationFrame(() => {
