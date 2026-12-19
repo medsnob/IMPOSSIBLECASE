@@ -390,7 +390,7 @@ h3{font-family:var(--sans);color:var(--tan);font-weight:700}
 [hidden]{display:none!important}
 .js #reveal-ecg:not([data-unlocked="true"]),
 .js #reveal-hearts:not([data-unlocked="true"]){display:none!important}
-.no-js #readbar,.no-js .scroll-cue,.no-js .diff-ledger,.no-js .gate,.no-js .diagram-controls,.no-js .diag-copy-btn,.no-js .share-strip,.no-js .cite-controls,.no-js .src-btn,.no-js .foot-actions{display:none!important}
+.no-js #readbar,.no-js .scroll-cue,.no-js .call-reflection,.no-js .conf-row,.no-js .gate,.no-js .diagram-controls,.no-js .diag-copy-btn,.no-js .share-strip,.no-js .cite-controls,.no-js .src-btn,.no-js .foot-actions{display:none!important}
 
 /* Sticky minimal editorial header */
 header{
@@ -717,6 +717,7 @@ details.clin-note[open] .clin-note-body{
   border:1px solid var(--rule);
   border-top:1px solid var(--rule-strong);
   border-radius:4px;
+  scroll-margin-top:84px;
 }
 .gate.secondary{
   margin:36px auto 0;
@@ -728,19 +729,6 @@ details.clin-note[open] .clin-note-body{
   justify-content:space-between;
   gap:12px;
   flex-wrap:wrap;
-}
-.lock-badge{
-  font:700 14px/1 var(--mono);
-  color:var(--orange);
-  border:1px solid rgba(255,130,31,.45);
-  background:rgba(255,130,31,.1);
-  padding:5px 10px;
-  border-radius:2px;
-}
-.gate.secondary .lock-badge{
-  color:var(--orange);
-  border-color:rgba(255,130,31,.45);
-  background:rgba(255,130,31,.1);
 }
 .gate-q{
   font-family:var(--sans);
@@ -776,14 +764,16 @@ details.clin-note[open] .clin-note-body{
   gap:12px;
   transition:border-color .15s,background .15s,color .15s,opacity .15s;
 }
-.choice span{font-family:var(--mono);font-size:15px;color:var(--hint);font-weight:400}
+.choice .choice-mark{font-family:var(--mono);font-size:15px;color:var(--hint);font-weight:500;flex:none}
 .choice:hover:not(:disabled){border-color:var(--orange);background:#1f1912}
 .choice[aria-pressed="true"]{
   background:#28190b;
   border-color:var(--orange);
+  border-left-width:3px;
+  padding-left:16px;
   color:#fff;
 }
-.choice[aria-pressed="true"] span{color:var(--orange)}
+.choice[aria-pressed="true"] .choice-mark{color:var(--orange);font-weight:700}
 .choice:disabled{
   cursor:default;
 }
@@ -794,147 +784,92 @@ details.clin-note[open] .clin-note-body{
 .gate.secondary .choice[aria-pressed="true"]{
   background:#28190b;
   border-color:var(--orange);
+  border-left-width:3px;
+  padding-left:16px;
   color:#fff;
 }
-.gate.secondary .choice span{color:var(--hint)}
-.gate.secondary .choice[aria-pressed="true"] span{color:var(--orange)}
+.gate.secondary .choice[aria-pressed="true"] .choice-mark{color:var(--orange)}
 .gate.secondary .gate-reaction strong{color:var(--orange)}
-.consensus{
-  margin-top:12px;
-  padding-top:10px;
-  border-top:1px solid var(--rule);
-  font:500 13px/1.45 var(--mono);
-  color:#b9b8b4;
-}
-.consensus[hidden]{display:none}
-.consensus-bar{
-  display:flex;
-  gap:2px;
-  height:2px;
-  margin-top:7px;
-  background:var(--rule);
-  overflow:hidden;
-}
-.consensus-seg-a{background:#ff9139;height:100%}
-.consensus-seg-b{background:#5d5e66;height:100%}
-.consensus-seg-c{background:#34363d;height:100%}
 
-/* Commit-Before-Reveal Differential Ledger & Neutral Calibration Receipt */
-.diff-ledger{
-  margin-top:var(--space-4,32px);
-  padding:var(--space-3,24px);
-  background:var(--surface-quiet);
-  border:1px solid var(--rule);
-  border-radius:4px;
-}
-.ledger-head{
+/* Optional single-tap confidence row (revealed only after selecting a choice) */
+.conf-row{
+  margin-top:16px;
+  padding-top:14px;
+  border-top:1px solid var(--rule-quiet);
   display:flex;
   align-items:center;
-  justify-content:space-between;
-  gap:12px;
+  gap:10px 14px;
   flex-wrap:wrap;
-  margin-bottom:14px;
 }
-.ledger-reset{
-  min-height:44px;
-  padding:8px 12px;
-  font:500 13px/1.2 var(--mono);
+.conf-row[hidden]{display:none}
+.conf-lbl{
+  font:500 13px/1.35 var(--mono);
   color:var(--hint);
-  text-decoration:underline;
-  text-decoration-color:var(--rule-strong);
-  text-underline-offset:4px;
+  flex:0 1 auto;
 }
-.ledger-reset:hover,.ledger-reset:focus-visible{color:var(--orange);text-decoration-color:var(--orange)}
-.ledger-row{
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-  padding:12px 0;
-  border-top:1px solid var(--rule-quiet);
-}
-.ledger-row:first-of-type{padding-top:10px}
-.ledger-lbl{
-  font:500 12px/1.3 var(--mono);
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  color:var(--hint);
-}
-.ledger-pills{
+.conf-pills{
   display:flex;
   flex-wrap:wrap;
   gap:8px;
 }
-.ledger-pill{
+.conf-pill{
   display:inline-flex;
   align-items:center;
+  gap:7px;
   min-height:44px;
-  padding:9px 14px;
+  padding:8px 14px;
   border:1px solid var(--rule-strong);
   border-radius:3px;
-  background:var(--surface);
+  background:var(--coal);
   color:var(--body);
-  font:500 14px/1.3 var(--sans);
-  transition:border-color .15s,color .15s,background .15s;
+  font:500 14px/1.25 var(--sans);
+  transition:border-color .15s,background .15s,color .15s;
 }
-.ledger-pill:hover:not(:disabled){border-color:var(--orange);color:var(--tan)}
-.ledger-pill[aria-pressed="true"]{
+.conf-pill:hover:not(:disabled){border-color:var(--orange);color:var(--tan)}
+.conf-pill[aria-pressed="true"]{
   border-color:var(--orange);
-  background:rgba(255,145,57,.1);
-  color:var(--tan);
+  background:#28190b;
+  color:#fff;
+  font-weight:600;
 }
-.ledger-pill:disabled{opacity:.68;cursor:default}
-.ledger-foot{
-  margin-top:8px;
-  font:400 13px/1.45 var(--mono);
-  color:var(--dim);
+.conf-pill[aria-pressed="true"]::before{
+  content:'';
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--orange);
+  flex:none;
 }
-.calib-receipt{
-  margin:var(--space-3,24px) 0 0;
-  padding:18px 20px;
-  background:var(--surface-quiet);
-  border:1px solid var(--rule-strong);
-  border-radius:4px;
-}
-.calib-head{
-  font:500 12px/1.3 var(--mono);
-  letter-spacing:.1em;
-  text-transform:uppercase;
-  color:var(--hint);
-  margin-bottom:12px;
-}
-.calib-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
-  gap:10px 18px;
-}
-.calib-item{
-  border-top:1px solid var(--rule-quiet);
-  padding-top:8px;
-}
-.calib-k{
-  font:500 11.5px/1.3 var(--mono);
-  letter-spacing:.06em;
-  text-transform:uppercase;
-  color:var(--dim);
-  margin-bottom:4px;
-}
-.calib-v{
-  font:500 14.5px/1.4 var(--sans);
-  color:var(--tan);
-}
-.calib-outcome{
-  margin-top:12px;
-  padding-top:10px;
+.conf-pill:disabled{opacity:.68;cursor:default}
+
+/* Quiet post-reveal reflection (no card background, single top rule) */
+.call-reflection{
+  margin:28px 0 0;
+  padding-top:20px;
   border-top:1px solid var(--rule);
-  font:400 14px/1.5 var(--sans);
-  color:var(--body);
 }
-.calib-outcome strong{color:var(--tan);font-weight:600}
-.calib-crowd{
-  margin-top:8px;
+.call-reflection[hidden]{display:none}
+.call-reflection-meta{
+  margin:0 0 10px;
   font:500 13px/1.45 var(--mono);
   color:var(--hint);
+  overflow-wrap:break-word;
 }
+.call-reflection-body{
+  margin:0;
+  font-family:var(--sans);
+  font-size:clamp(16.5px,1.35vw,18px);
+  line-height:1.62;
+  color:var(--body);
+  max-width:65ch;
+  text-wrap:pretty;
+}
+.call-reflection-stat{
+  margin:10px 0 0;
+  font:400 13.5px/1.45 var(--mono);
+  color:var(--dim);
+}
+
 .skip-wrap{
   margin-top:16px;
   display:flex;
@@ -982,123 +917,6 @@ details.clin-note[open] .clin-note-body{
 .consensus-seg-a{background:#ff9139;height:100%}
 .consensus-seg-b{background:#5d5e66;height:100%}
 .consensus-seg-c{background:#34363d;height:100%}
-
-/* Commit-Before-Reveal Differential Ledger & Neutral Calibration Receipt */
-.diff-ledger{
-  margin-top:var(--space-4,32px);
-  padding:var(--space-3,24px);
-  background:var(--surface-quiet);
-  border:1px solid var(--rule);
-  border-radius:4px;
-}
-.ledger-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-bottom:14px;
-}
-.ledger-reset{
-  min-height:44px;
-  padding:8px 12px;
-  font:500 13px/1.2 var(--mono);
-  color:var(--hint);
-  text-decoration:underline;
-  text-decoration-color:var(--rule-strong);
-  text-underline-offset:4px;
-}
-.ledger-reset:hover,.ledger-reset:focus-visible{color:var(--orange);text-decoration-color:var(--orange)}
-.ledger-row{
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-  padding:12px 0;
-  border-top:1px solid var(--rule-quiet);
-}
-.ledger-row:first-of-type{padding-top:10px}
-.ledger-lbl{
-  font:500 12px/1.3 var(--mono);
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  color:var(--hint);
-}
-.ledger-pills{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-}
-.ledger-pill{
-  display:inline-flex;
-  align-items:center;
-  min-height:44px;
-  padding:9px 14px;
-  border:1px solid var(--rule-strong);
-  border-radius:3px;
-  background:var(--surface);
-  color:var(--body);
-  font:500 14px/1.3 var(--sans);
-  transition:border-color .15s,color .15s,background .15s;
-}
-.ledger-pill:hover:not(:disabled){border-color:var(--orange);color:var(--tan)}
-.ledger-pill[aria-pressed="true"]{
-  border-color:var(--orange);
-  background:rgba(255,145,57,.1);
-  color:var(--tan);
-}
-.ledger-pill:disabled{opacity:.68;cursor:default}
-.ledger-foot{
-  margin-top:8px;
-  font:400 13px/1.45 var(--mono);
-  color:var(--dim);
-}
-.calib-receipt{
-  margin:var(--space-3,24px) 0 0;
-  padding:18px 20px;
-  background:var(--surface-quiet);
-  border:1px solid var(--rule-strong);
-  border-radius:4px;
-}
-.calib-head{
-  font:500 12px/1.3 var(--mono);
-  letter-spacing:.1em;
-  text-transform:uppercase;
-  color:var(--hint);
-  margin-bottom:12px;
-}
-.calib-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
-  gap:10px 18px;
-}
-.calib-item{
-  border-top:1px solid var(--rule-quiet);
-  padding-top:8px;
-}
-.calib-k{
-  font:500 11.5px/1.3 var(--mono);
-  letter-spacing:.06em;
-  text-transform:uppercase;
-  color:var(--dim);
-  margin-bottom:4px;
-}
-.calib-v{
-  font:500 14.5px/1.4 var(--sans);
-  color:var(--tan);
-}
-.calib-outcome{
-  margin-top:12px;
-  padding-top:10px;
-  border-top:1px solid var(--rule);
-  font:400 14px/1.5 var(--sans);
-  color:var(--body);
-}
-.calib-outcome strong{color:var(--tan);font-weight:600}
-.calib-crowd{
-  margin-top:8px;
-  font:500 13px/1.45 var(--mono);
-  color:var(--hint);
-}
 
 /* Reveal wrapper animation & dramatic transition */
 #reveal-ecg,#reveal-hearts{scroll-margin-top:84px}
@@ -1549,6 +1367,12 @@ details.clin-note[open] .clin-note-body{
   color:var(--body);
   max-width:54ch;
 }
+.share-actions{
+  display:flex;
+  align-items:center;
+  gap:12px 20px;
+  flex-wrap:wrap;
+}
 .share-action-btn{
   display:inline-flex;
   align-items:center;
@@ -1567,6 +1391,23 @@ details.clin-note[open] .clin-note-body{
 .share-action-btn[data-copied="true"]{
   border-color:var(--orange);
   color:var(--orange);
+}
+.share-question-link{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:8px 0;
+  font:500 14px/1.3 var(--sans);
+  color:var(--hint);
+  text-decoration:underline;
+  text-decoration-color:var(--rule-strong);
+  text-underline-offset:4px;
+  transition:color .15s,text-decoration-color .15s;
+}
+.share-question-link:hover,.share-question-link:focus-visible,
+.share-question-link[data-copied="true"]{
+  color:var(--orange);
+  text-decoration-color:var(--orange);
 }
 
 /* Whisper-quiet release alert strip */
@@ -2010,7 +1851,7 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
 @media print{
   @page{size:auto;margin:16mm 14mm}
   html,body{background:#fff !important;color:#111 !important;font-size:10.5pt;line-height:1.45}
-  header,nav,#readbar,.scroll-cue,.diag-copy-btn,.gate-btns,.skip-wrap,.src-btn,.diagram-controls,.focus-pills,.share-strip,.alert-strip,.cite-controls,#cite-copy,#share-case,.signoff-links,.foot-actions,dialog{display:none !important}
+  header,nav,#readbar,.scroll-cue,.diag-copy-btn,.gate,.conf-row,.call-reflection,.gate-btns,.skip-wrap,.continue-wrap,.src-btn,.diagram-controls,.focus-pills,.share-strip,.share-question-link,.alert-strip,.cite-controls,#cite-copy,#share-case,.signoff-links,.foot-actions,dialog{display:none !important}
   #reveal-ecg,#reveal-hearts{display:block !important}
   #reveal-ecg[hidden],#reveal-hearts[hidden]{display:block !important}
   main,section,.hero,.chapter,.chapter-wide,.gate,.clue-box,.diagram-card,.phys-readouts,.ro-item,.hcard,.tstep,details.clin-note,.safety,.cite-box,.cite-code,.signoff,footer{
@@ -2097,61 +1938,34 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
     </div>
     <button class="src-btn" data-act="refs" id="p2-src">Source [2] · JACC Case Reports, 2026 ↗ (opening early may reveal outcome)</button>
 
-    <section class="diff-ledger" id="diff-ledger" aria-labelledby="ledger-eye">
-      <div class="ledger-head">
-        <span class="eyebrow" id="ledger-eye">Differential ledger · Pre-reveal commit</span>
-        <button type="button" class="ledger-reset" data-act="ledger-reset" id="ledger-reset" hidden>Reset</button>
-      </div>
-      <div class="ledger-row">
-        <span class="ledger-lbl" id="ledger-hyp-lbl">Primary hypothesis</span>
-        <div class="ledger-pills" role="group" aria-labelledby="ledger-hyp-lbl">
-          <button type="button" class="ledger-pill" data-act="ledger-hyp" data-val="A" aria-pressed="false" id="lh-a">Lead / shivering artifact</button>
-          <button type="button" class="ledger-pill" data-act="ledger-hyp" data-val="B" aria-pressed="false" id="lh-b">True ventricular arrhythmia</button>
-          <button type="button" class="ledger-pill" data-act="ledger-hyp" data-val="C" aria-pressed="false" id="lh-c">Two overlapping signals</button>
-        </div>
-      </div>
-      <div class="ledger-row">
-        <span class="ledger-lbl" id="ledger-threat-lbl">Must-rule-out threat</span>
-        <div class="ledger-pills" role="group" aria-labelledby="ledger-threat-lbl">
-          <button type="button" class="ledger-pill" data-act="ledger-threat" data-val="arrest" aria-pressed="false" id="lt-arrest">Unrecognized true VF / arrest</button>
-          <button type="button" class="ledger-pill" data-act="ledger-threat" data-val="shock" aria-pressed="false" id="lt-shock">Unnecessary shock while awake</button>
-          <button type="button" class="ledger-pill" data-act="ledger-threat" data-val="collapse" aria-pressed="false" id="lt-collapse">Impending hemodynamic collapse</button>
-        </div>
-      </div>
-      <div class="ledger-row">
-        <span class="ledger-lbl" id="ledger-conf-lbl">Confidence</span>
-        <div class="ledger-pills" role="group" aria-labelledby="ledger-conf-lbl">
-          <button type="button" class="ledger-pill" data-act="ledger-conf" data-val="low" aria-pressed="false" id="lc-low">Low</button>
-          <button type="button" class="ledger-pill" data-act="ledger-conf" data-val="med" aria-pressed="false" id="lc-med">Moderate</button>
-          <button type="button" class="ledger-pill" data-act="ledger-conf" data-val="high" aria-pressed="false" id="lc-high">High</button>
-        </div>
-      </div>
-      <p class="ledger-foot" id="ledger-foot">Saved locally in this browser · Editable until the reveal.</p>
-    </section>
-
     <div class="gate" id="gate">
       <div class="gate-head">
         <div class="eyebrow" id="gate-eye">Your call</div>
-        <span class="lock-badge" id="gate-lock" hidden>Locked</span>
       </div>
       <p class="gate-q" id="gate-q">The monitor reads VF while he talks. What do you do?</p>
-      <div class="gate-btns" role="group" id="gate-group">
-        <button class="choice" data-act="pick" data-choice="artifact" aria-pressed="false">
+      <div class="gate-btns" role="group" aria-labelledby="gate-q" id="gate-group">
+        <button type="button" class="choice" data-act="pick" data-choice="artifact" aria-pressed="false">
           <span class="choice-label" id="btn-art-label" style="font-family:var(--sans);font-size:17px;font-weight:700;color:var(--tan)">Treat as artifact again</span>
-          <span aria-hidden="true">→</span>
+          <span class="choice-mark" aria-hidden="true">→</span>
         </button>
-        <button class="choice" data-act="pick" data-choice="other" aria-pressed="false">
+        <button type="button" class="choice" data-act="pick" data-choice="other" aria-pressed="false">
           <span class="choice-label" id="btn-oth-label" style="font-family:var(--sans);font-size:17px;font-weight:700;color:var(--tan)">Verify with a 12-lead ECG</span>
-          <span aria-hidden="true">→</span>
+          <span class="choice-mark" aria-hidden="true">→</span>
         </button>
+      </div>
+      <div class="conf-row" id="conf-row" role="group" aria-labelledby="conf-lbl" hidden>
+        <span class="conf-lbl" id="conf-lbl">Confidence (optional)</span>
+        <div class="conf-pills">
+          <button type="button" class="conf-pill" data-act="pick-conf" data-conf="low" aria-pressed="false" id="conf-low">Low</button>
+          <button type="button" class="conf-pill" data-act="pick-conf" data-conf="moderate" aria-pressed="false" id="conf-mod">Moderate</button>
+          <button type="button" class="conf-pill" data-act="pick-conf" data-conf="high" aria-pressed="false" id="conf-high">High</button>
+        </div>
       </div>
       <div class="skip-wrap" id="skip-wrap">
-        <button class="skip-link" data-act="skip" id="skip-btn">Skip question ↓</button>
+        <button type="button" class="skip-link" data-act="skip" id="skip-btn">Skip question ↓</button>
       </div>
-      <p class="gate-reaction" id="gate-reaction" hidden aria-live="polite"></p>
-      <div class="consensus" id="gate1-consensus" hidden aria-live="polite"></div>
       <div class="continue-wrap" id="continue1-wrap" hidden>
-        <button type="button" class="continue-btn" data-act="continue1" id="continue1-btn">Continue to the 12-lead ECG ↓</button>
+        <button type="button" class="continue-btn" data-act="continue1" id="continue1-btn">See the 12-lead ECG ↓</button>
       </div>
     </div>
   </section>
@@ -2224,25 +2038,24 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
         <div class="gate secondary" id="gate-2">
           <div class="gate-head">
             <div class="eyebrow" id="gate2-eye">Waveform observation</div>
-            <span class="lock-badge" id="gate2-lock" hidden>Locked</span>
           </div>
           <p class="gate-q" id="gate2-q">What changes from V1 to V5?</p>
-          <div class="gate-btns cols-3" role="group" id="gate2-group">
-            <button class="choice" data-act="pick2" data-choice="stops" aria-pressed="false">
+          <div class="gate-btns cols-3" role="group" aria-labelledby="gate2-q" id="gate2-group">
+            <button type="button" class="choice" data-act="pick2" data-choice="stops" aria-pressed="false">
               <span class="choice-label" id="btn2-stops-label" style="font-family:var(--sans);font-size:17px;font-weight:700;color:var(--tan)">A. The fast signal stops before the regular rhythm begins.</span>
-              <span aria-hidden="true">→</span>
+              <span class="choice-mark" aria-hidden="true">→</span>
             </button>
-            <button class="choice" data-act="pick2" data-choice="fades" aria-pressed="false">
+            <button type="button" class="choice" data-act="pick2" data-choice="fades" aria-pressed="false">
               <span class="choice-label" id="btn2-fades-label" style="font-family:var(--sans);font-size:17px;font-weight:700;color:var(--tan)">B. The fast signal fades and a regular rhythm becomes clearer.</span>
-              <span aria-hidden="true">→</span>
+              <span class="choice-mark" aria-hidden="true">→</span>
             </button>
-            <button class="choice" data-act="pick2" data-choice="equal" aria-pressed="false">
+            <button type="button" class="choice" data-act="pick2" data-choice="equal" aria-pressed="false">
               <span class="choice-label" id="btn2-equal-label" style="font-family:var(--sans);font-size:17px;font-weight:700;color:var(--tan)">C. The fast signal is equally prominent in both leads.</span>
-              <span aria-hidden="true">→</span>
+              <span class="choice-mark" aria-hidden="true">→</span>
             </button>
           </div>
           <div class="skip-wrap" id="skip2-wrap">
-            <button class="skip-link" data-act="skip2" id="skip2-btn">Skip question ↓</button>
+            <button type="button" class="skip-link" data-act="skip2" id="skip2-btn">Skip question ↓</button>
           </div>
           <p class="gate-reaction" id="gate2-reaction" hidden aria-live="polite"></p>
           <div class="consensus" id="gate2-consensus" hidden aria-live="polite"></div>
@@ -2265,8 +2078,6 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
           <p>Even with severe dysfunction of his native left ventricle documented on follow-up, both organs remained coupled in parallel. Each surface electrode recorded both hearts in proportion to proximity—while his native heart maintained enough circulation to keep him awake when the donor graft raced out of rhythm.</p>
         </div>
 
-        <aside class="calib-receipt" id="calib-receipt" hidden aria-live="polite"></aside>
-
         <div class="clue-strip">
           <div class="clue-box donor">
             <div class="eyebrow">V1 – V2</div>
@@ -2279,6 +2090,8 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
             <p id="clue-36-txt">Steady native cardiac rhythm left of the sternum—with a weaker electrical cross-talk echo from the graft still visible.</p>
           </div>
         </div>
+
+        <div class="call-reflection" id="call-reflection" hidden></div>
       </div>
 
       <figure class="diagram-card" id="chest-explorer">
@@ -2544,7 +2357,10 @@ dialog>p{font-size:16px;color:var(--body);line-height:1.42}
       <span class="eyebrow" id="share-eyebrow">Share this case</span>
       <p id="share-line">Pass the paradox to a colleague—without giving away the second half.</p>
     </div>
-    <button type="button" class="share-action-btn" data-act="share-case" id="share-case">Share this case</button>
+    <div class="share-actions">
+      <button type="button" class="share-action-btn" data-act="share-case" id="share-case">Share this case</button>
+      <button type="button" class="share-question-link" data-act="share-question" id="share-question">Share this question</button>
+    </div>
   </section>
 
   <!-- 2. RELEASE ALERT (PURE NATIVE BUTTONDOWN OR INSTAGRAM FALLBACK) -->
@@ -2644,56 +2460,114 @@ Zernikow J, Hintz I, Spethmann S, Gröschel J, Dagres N, Schoenrath F, Hindricks
 <dialog id="modal" aria-labelledby="modalTitle"></dialog>
 <div class="sr-only" id="live-status" aria-live="polite"></div>
 
+<script src="/js/call-state.js"></script>
 <script>
 'use strict';
 
 const $ = id => document.getElementById(id);
 const BUTTONDOWN_USERNAME = 'impossiblecase';
 const PLACEHOLDER_USERNAMES = new Set(['', 'placeholder', 'your-username', 'yourusername', 'username', 'example', 'changeme', 'test', 'todo', 'none']);
+const ISSUE_SLUG = 'wide-awake';
+const CALL_KEY = 'tic:call:v1:001:q1';
+const HANDOFF_KEY = 'tic:handoff:v1:001';
+const VALID_CHOICES_1 = ['artifact', 'other'];
+const CallState = window.TICCallState;
+
 let fr = false;
-let picked = null;       // null | 'artifact' | 'other' | 'skip'
-let picked2 = null;      // null | 'stops' | 'fades' | 'equal' | 'skip'
+let attemptId = CallState ? CallState.createAttemptId() : String(Date.now());
+let draftChoice = null;     // null | 'artifact' | 'other'
+let draftConf = null;       // null | 'low' | 'moderate' | 'high'
+let committedCall = null;   // null | { choice: 'artifact'|'other', confidence: 'low'|'moderate'|'high'|null }
+let skipped1 = false;       // true when user skipped gate 1
+let picked2 = null;         // null | 'stops' | 'fades' | 'equal' | 'skip'
 let isOpen1 = false;
 let isOpen2 = false;
-let leadView = 'twelve'; // 'single' | 'twelve'
-let physMode = 'combined'; // 'combined' | 'donor' | 'native'
-let focusMode = 'all';   // 'all' | 'v12' | 'v36'
-let citeFmt = 'plain';   // 'plain' | 'ama' | 'bibtex'
+let leadView = 'twelve';    // 'single' | 'twelve'
+let physMode = 'combined';  // 'combined' | 'donor' | 'native'
+let focusMode = 'all';      // 'all' | 'v12' | 'v36'
+let citeFmt = 'plain';      // 'plain' | 'ama' | 'bibtex'
 let citeCopyTimer = null;
 let diagCopyTimer = null;
 let shareCopyTimer = null;
+let shareQCopyTimer = null;
 let barRaf = 0;
-const ISSUE_SLUG = 'wide-awake';
-const LEDGER_KEY = 'tic_ledger_' + ISSUE_SLUG;
 let voteCache = null;
-
-function loadLedger() {
-  try {
-    const raw = localStorage.getItem(LEDGER_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      return {
-        hyp: ['A', 'B', 'C'].includes(parsed?.hyp) ? parsed.hyp : null,
-        threat: ['arrest', 'shock', 'collapse'].includes(parsed?.threat) ? parsed.threat : null,
-        conf: ['low', 'med', 'high'].includes(parsed?.conf) ? parsed.conf : null,
-      };
-    }
-  } catch {}
-  return { hyp: null, threat: null, conf: null };
-}
-
-function saveLedger() {
-  try {
-    if (!ledger.hyp && !ledger.threat && !ledger.conf) {
-      localStorage.removeItem(LEDGER_KEY);
-    } else {
-      localStorage.setItem(LEDGER_KEY, JSON.stringify(ledger));
-    }
-  } catch {}
-}
-
-let ledger = loadLedger();
+const inFlightVotes = new Set();
+const sessionVoted = new Set();
 let lastModalTrigger = null;
+
+function buildSessionPayload(extra) {
+  return Object.assign({
+    v: 1,
+    attemptId,
+    draftChoice,
+    draftConf,
+    committedCall: committedCall ? { choice: committedCall.choice, confidence: committedCall.confidence } : null,
+    skipped1,
+    picked2,
+    isOpen1,
+    isOpen2,
+    leadView,
+    physMode,
+    focusMode,
+    voted: Array.from(sessionVoted),
+  }, extra || {});
+}
+
+function saveHistory001() {
+  try {
+    const current = history.state && typeof history.state === 'object' ? history.state : {};
+    history.replaceState(
+      Object.assign({}, current, { tic001: buildSessionPayload() }),
+      '',
+      window.location.pathname + window.location.search + window.location.hash
+    );
+  } catch {}
+}
+
+function restorePayload001(s) {
+  if (!s || typeof s !== 'object' || s.v !== 1) return false;
+  if (typeof s.attemptId === 'string' && s.attemptId.length > 0 && s.attemptId.length <= 128) {
+    attemptId = s.attemptId;
+  }
+  draftChoice = VALID_CHOICES_1.includes(s.draftChoice) ? s.draftChoice : null;
+  draftConf = draftChoice && CallState ? CallState.normalizeConfidence(s.draftConf) : null;
+  isOpen1 = Boolean(s.isOpen1);
+  isOpen2 = Boolean(s.isOpen2) && isOpen1;
+  skipped1 = Boolean(s.skipped1) && isOpen1;
+  picked2 = ['stops', 'fades', 'equal', 'skip'].includes(s.picked2) ? s.picked2 : null;
+  if (!isOpen1) picked2 = null;
+  leadView = s.leadView === 'single' ? 'single' : 'twelve';
+  physMode = ['combined', 'donor', 'native'].includes(s.physMode) ? s.physMode : 'combined';
+  focusMode = ['all', 'v12', 'v36'].includes(s.focusMode) ? s.focusMode : 'all';
+  if (Array.isArray(s.voted)) {
+    s.voted.forEach(k => { if (k === 'q1' || k === 'q2') sessionVoted.add(k); });
+  }
+
+  const stored = CallState ? CallState.readCommitted(CALL_KEY, attemptId, VALID_CHOICES_1) : null;
+  if (stored && isOpen1) {
+    committedCall = stored;
+    draftChoice = null;
+    draftConf = null;
+    skipped1 = false;
+  } else if (
+    isOpen1 &&
+    s.committedCall &&
+    typeof s.committedCall === 'object' &&
+    VALID_CHOICES_1.includes(s.committedCall.choice)
+  ) {
+    committedCall = {
+      choice: s.committedCall.choice,
+      confidence: CallState ? CallState.normalizeConfidence(s.committedCall.confidence) : null,
+    };
+    draftChoice = null;
+    draftConf = null;
+    skipped1 = false;
+  } else {
+    committedCall = null;
+  }
+  return true;
+}
 
 const COPY = {
   en: {
@@ -2727,30 +2601,23 @@ const COPY = {
       '<p>When the emergency physician attaches a single ECG lead, the man is alert, oriented, and talking. Yet the single-channel monitor again displays apparent ventricular fibrillation.</p>'
     ].join(''),
     p2Src: 'Source [2] · JACC Case Reports, 2026 ↗ (opening early may reveal outcome)',
-    ledgerEye: 'Differential ledger · Pre-reveal commit',
-    ledgerReset: 'Reset',
-    ledgerHypLbl: 'Primary hypothesis',
-    ledgerHyp: { A: 'Lead / shivering artifact', B: 'True ventricular arrhythmia', C: 'Two overlapping signals' },
-    ledgerThreatLbl: 'Must-rule-out threat',
-    ledgerThreat: { arrest: 'Unrecognized true VF / arrest', shock: 'Unnecessary shock while awake', collapse: 'Impending hemodynamic collapse' },
-    ledgerConfLbl: 'Confidence',
-    ledgerConf: { low: 'Low', med: 'Moderate', high: 'High' },
-    ledgerFootOpen: 'Saved locally in this browser · Editable until the reveal.',
-    ledgerFootLocked: 'Logged before reveal · Locked for calibration below.',
-    calibHead: 'Calibration receipt · Pre-reveal ledger',
-    calibUnset: 'Not selected',
-    calibOutcomeLbl: 'Documented case finding:',
-    calibOutcomeText: 'Sustained polymorphic VT (220/min) in a right-chest heterotopic donor graft running alongside native sinus rhythm that preserved consciousness.',
     gateEye: 'Your call',
-    gateLock: 'Locked',
     gateQ: 'The monitor reads VF while he talks. What do you do?',
     btnArtifact: 'Treat as artifact again',
     btnOther: 'Verify with a 12-lead ECG',
+    confLbl: 'Confidence (optional)',
+    confLow: 'Low',
+    confMod: 'Moderate',
+    confHigh: 'High',
     skipBtn: 'Skip question ↓',
-    continue1Btn: 'Continue to the 12-lead ECG ↓',
-    reactArtifact: '<strong>Locked: Treat as artifact again.</strong> Careful—that’s anchoring. He collapsed and lost consciousness for several minutes before any electrode was placed. Artifact might explain a noisy tracing, not his prior collapse and weakness. You need a 12-lead ECG.',
-    reactOther: '<strong>Locked: Verify with a 12-lead ECG.</strong> Strong instinct. He lost consciousness before any electrode touched his chest—artifact could explain a chaotic trace, not a collapse at home and two hours of weakness. Twelve leads separate what a single channel blurs together.',
-    reactSkip: 'Question skipped — advancing to the hospital 12-lead ECG.',
+    continue1Btn: 'See the 12-lead ECG ↓',
+    callPrefix: 'Your call',
+    callSummary: { artifact: 'Artifact again', other: '12-lead ECG' },
+    callConf: { low: 'Low confidence', moderate: 'Moderate confidence', high: 'High confidence' },
+    callReflect: {
+      artifact: 'The first patient was shivering. This man had lost consciousness before anyone attached an electrode. What could explain that earlier collapse?',
+      other: 'He had already collapsed at home. The hospital ECG gave you a way to compare what different leads recorded at the same moment.'
+    },
     revClueEye: 'On arrival / 12-lead ECG',
     revClueLead: '<p class="lead">At the hospital, a single channel was no longer enough. A 12-lead ECG recorded across the chest showed two distinct patterns running simultaneously.</p>',
     schemEye: 'Recorded separately',
@@ -2770,17 +2637,15 @@ const COPY = {
     schemS3: 'Left lateral position',
     schemVfNote: '<strong>Why the monitor was fooled:</strong> Single-lead monitors flag high-rate irregular voltage as VF whether it comes from skeletal muscle tremor (Case 1, 5–15 Hz overlap) or an unseparated cardiac source (Case 2). True VF is disorganized ventricular firing with no effective cardiac output—assess the patient first, then verify across 12 leads.',
     gate2Eye: 'Waveform observation',
-    gate2Lock: 'Locked',
     gate2Q: 'What changes from V1 to V5?',
     btn2Stops: 'A. The fast signal stops before the regular rhythm begins.',
     btn2Fades: 'B. The fast signal fades and a regular rhythm becomes clearer.',
     btn2Equal: 'C. The fast signal is equally prominent in both leads.',
     skip2Btn: 'Skip question ↓',
     continue2Btn: 'Continue ↓',
-    react2Stops: '<strong>Locked: Option A.</strong> Look closely at the baseline across V5: both rhythms overlap in time rather than firing sequentially. Across the chest, the fast activity prominent in right-sided V1 drops sharply toward V5, letting an underlying regular rhythm stand out. Even two distinct regional patterns do not automatically prove two hearts—regional lead artifact remains on the differential until anatomy explains it.',
-    react2Fades: '<strong>Locked: Option B — Correct.</strong> Exactly what the 12-lead revealed spatially across the precordium: the rapid signal dominates right-sided V1, then attenuates toward left lateral V5 where a steady regular rhythm emerges. Notice that spatial separation alone does not automatically prove two hearts—localized artifact stays on the differential until clinical history resolves it.',
-    react2Equal: '<strong>Locked: Option C.</strong> Look horizontally from V1 down to V5: the fast deflections dominate right-sided V1, then shrink substantially by V5 as a regular rhythm becomes clear. Still, seeing two distinct spatial patterns on surface leads does not automatically prove two hearts—artifact or focal interference must always be weighed against clinical context.',
-    react2Skip: 'Question skipped — continuing to the anatomical explanation.',
+    react2Stops: 'Look at the same instant in both leads. In V5, the rapid deflections are still there beneath the regular pattern.',
+    react2Fades: 'The rapid signal is strongest in V1. In V5 it fades, and a regular rhythm stands out.',
+    react2Equal: 'Compare the height of the rapid deflections. They are much smaller in V5.',
     revEye: 'Six years earlier.',
     revTitle: 'He had two hearts.',
     revBody: [
@@ -2862,6 +2727,9 @@ const COPY = {
     shareCase: 'Share this case',
     shareCaseDone: 'Link copied \u2713',
     shareText: 'Two monitors suggested ventricular fibrillation. Both patients were awake. Would you make the same call twice?',
+    shareQuestion: 'Share this question',
+    shareQuestionDone: 'Link copied',
+    shareQuestionText: 'The monitor reads VF while he talks. What do you do?',
     alertEyebrow: 'Next issue',
     alertLine: 'One email when Issue 002 drops. No weekly digests, no noise.',
     alertFallbackLine: 'New issues are announced first on Instagram. No spam, no noise.',
@@ -2951,30 +2819,23 @@ const COPY = {
       '<p>Lorsque le médecin urgentiste pose une unique dérivation d’ECG, le patient est conscient, orienté et parle. Pourtant, le moniteur affiche de nouveau une apparente fibrillation ventriculaire.</p>'
     ].join(''),
     p2Src: 'Source [2] · JACC Case Reports, 2026 ↗ (ouvrir avant la fin révèle la suite)',
-    ledgerEye: 'Carnet différentiel · Engagement avant révélation',
-    ledgerReset: 'Réinitialiser',
-    ledgerHypLbl: 'Hypothèse principale',
-    ledgerHyp: { A: 'Artéfact d’électrode ou de frissons', B: 'Véritable arythmie ventriculaire', C: 'Deux signaux superposés' },
-    ledgerThreatLbl: 'Risque à écarter en priorité',
-    ledgerThreat: { arrest: 'FV réelle / arrêt méconnu', shock: 'Choc inutile chez un patient conscient', collapse: 'Décompensation hémodynamique' },
-    ledgerConfLbl: 'Degré de certitude',
-    ledgerConf: { low: 'Faible', med: 'Modérée', high: 'Élevée' },
-    ledgerFootOpen: 'Enregistré localement dans ce navigateur · Modifiable avant la révélation.',
-    ledgerFootLocked: 'Consigné avant révélation · Verrouillé pour calibration ci-dessous.',
-    calibHead: 'Reçu de calibration · Carnet pré-révélation',
-    calibUnset: 'Non renseigné',
-    calibOutcomeLbl: 'Constatation documentée\u00A0:',
-    calibOutcomeText: 'TV polymorphe soutenue (220/min) d’un greffon hétérotopique droit évoluant en parallèle d’un rythme sinusal natif maintenant la conscience.',
     gateEye: 'À vous',
-    gateLock: 'Verrouillé',
     gateQ: 'Le moniteur affiche une FV alors qu’il vous parle. Que faites-vous\u00A0?',
     btnArtifact: 'Traiter encore comme un artéfact',
     btnOther: 'Vérifier par un ECG 12 dérivations',
+    confLbl: 'Degré de certitude (facultatif)',
+    confLow: 'Faible',
+    confMod: 'Moyen',
+    confHigh: 'Élevé',
     skipBtn: 'Passer la question ↓',
-    continue1Btn: 'Continuer vers l’ECG 12 dérivations ↓',
-    reactArtifact: '<strong>Verrouillé\u00A0: Traiter comme un artéfact.</strong> Attention au biais d’ancrage. Il a perdu connaissance plusieurs minutes à domicile avant la pose de la moindre électrode. Un artéfact explique un écran parasité, pas cette perte de connaissance ni deux heures de faiblesse. Un ECG 12 dérivations s’impose.',
-    reactOther: '<strong>Verrouillé\u00A0: ECG 12 dérivations.</strong> Bon réflexe. La perte de connaissance a précédé les électrodes\u00A0: un artéfact explique un écran chaotique, jamais un malaise à domicile suivi de deux heures de faiblesse. Douze dérivations séparent ce qu’une voie confond.',
-    reactSkip: 'Question passée — accès direct à l’ECG 12 dérivations hospitalier.',
+    continue1Btn: 'Voir l’ECG à 12 dérivations ↓',
+    callPrefix: 'Votre choix',
+    callSummary: { artifact: 'Encore un artéfact', other: 'ECG à 12 dérivations' },
+    callConf: { low: 'Certitude faible', moderate: 'Certitude moyenne', high: 'Certitude élevée' },
+    callReflect: {
+      artifact: 'Le premier patient frissonnait. Cet homme avait perdu connaissance avant même la pose des électrodes. Comment expliquer ce malaise initial\u00A0?',
+      other: 'Il avait déjà perdu connaissance chez lui. L’ECG réalisé à l’hôpital permettait de comparer plusieurs dérivations au même instant.'
+    },
     revClueEye: 'À l’arrivée / ECG à 12 dérivations',
     revClueLead: '<p class="lead">À l’hôpital, une seule dérivation ne suffisait plus. Un ECG complet à 12 dérivations a capté deux motifs électriques distincts enregistrés simultanément.</p>',
     schemEye: 'Enregistrements séparés',
@@ -2994,17 +2855,15 @@ const COPY = {
     schemS3: 'Précordiale gauche',
     schemVfNote: '<strong>Pourquoi le moniteur a été trompé\u00A0:</strong> un tracé monocanal signale tout voltage rapide et irrégulier comme une FV, qu’il vienne d’un tremblement musculaire (Cas 1, chevauchement 5–15 Hz) ou d’un foyer cardiaque non dissocié (Cas 2). Une vraie FV est une activité ventriculaire désorganisée sans débit efficace — évaluez le patient d’abord, puis vérifiez sur 12 dérivations.',
     gate2Eye: 'Observation du tracé',
-    gate2Lock: 'Verrouillé',
     gate2Q: 'Qu’est-ce qui change entre V1 et V5\u00A0?',
     btn2Stops: 'A. Le signal rapide s’arrête avant le début du rythme régulier.',
     btn2Fades: 'B. Le signal rapide s’atténue et un rythme régulier devient plus net.',
     btn2Equal: 'C. Le signal rapide reste aussi marqué dans les deux dérivations.',
     skip2Btn: 'Passer la question ↓',
     continue2Btn: 'Continuer ↓',
-    react2Stops: '<strong>Verrouillé\u00A0: Choix A.</strong> Regardez la ligne de base en V5\u00A0: les deux activités se superposent au même instant plutôt que de se succéder. En passant du côté droit (V1) au côté gauche (V5), le signal rapide faiblit et laisse apparaître un rythme régulier sous-jacent. Deux tracés régionaux distincts ne prouvent pas automatiquement deux cœurs — un artéfact localisé reste possible tant que l’anatomie n’est pas connue.',
-    react2Fades: '<strong>Verrouillé\u00A0: Choix B — Exact.</strong> C’est ce que l’ECG 12 dérivations a montré dans l’espace\u00A0: l’onde rapide domine V1 à droite puis s’atténue en V5 à gauche, où un rythme régulier se détache nettement. Cette séparation spatiale ne prouve toutefois pas à elle seule la présence de deux cœurs\u00A0: un artéfact focal reste au diagnostic différentiel avant le contexte clinique.',
-    react2Equal: '<strong>Verrouillé\u00A0: Choix C.</strong> Comparez V1 et V5 sur le schéma\u00A0: l’amplitude du signal rapide domine nettement V1 puis diminue franchement en V5 tandis qu’un rythme régulier émerge. Néanmoins, observer deux motifs spatiaux différents ne suffit pas à prouver deux cœurs — un parasitage régional doit toujours être écarté par l’histoire clinique.',
-    react2Skip: 'Question passée — suite vers l’explication anatomique.',
+    react2Stops: 'Comparez les deux dérivations au même instant. En V5, les déflexions rapides restent visibles sous le tracé régulier.',
+    react2Fades: 'Le signal rapide domine en V1. En V5, il s’atténue et un rythme régulier se distingue.',
+    react2Equal: 'Comparez l’amplitude des déflexions rapides. Elle est nettement plus faible en V5.',
     revEye: 'Six ans plus tôt.',
     revTitle: 'Il avait deux cœurs.',
     revBody: [
@@ -3086,6 +2945,9 @@ const COPY = {
     shareCase: 'Partager ce cas',
     shareCaseDone: 'Lien copié \u2713',
     shareText: 'Deux moniteurs évoquaient une fibrillation ventriculaire. Les deux patients étaient éveillés. Feriez-vous deux fois le même choix\u00A0?',
+    shareQuestion: 'Partager la question',
+    shareQuestionDone: 'Lien copié',
+    shareQuestionText: 'Le moniteur affiche une FV alors qu’il vous parle. Que faites-vous\u00A0?',
     alertEyebrow: 'Prochain numéro',
     alertLine: 'Un seul e-mail à la sortie du Numéro 002. Zéro newsletter hebdomadaire.',
     alertFallbackLine: 'Les nouveaux numéros sont annoncés en priorité sur Instagram.',
@@ -3176,14 +3038,16 @@ function renderCopy() {
   $('p2-body').innerHTML = c.p2Body;
   $('p2-src').textContent = c.p2Src;
   $('gate-eye').textContent = c.gateEye;
-  $('gate-lock').textContent = c.gateLock;
   $('gate-q').textContent = c.gateQ;
   $('btn-art-label').textContent = c.btnArtifact;
   $('btn-oth-label').textContent = c.btnOther;
+  $('conf-lbl').textContent = c.confLbl;
+  $('conf-low').textContent = c.confLow;
+  $('conf-mod').textContent = c.confMod;
+  $('conf-high').textContent = c.confHigh;
   $('skip-btn').textContent = c.skipBtn;
   $('continue1-btn').textContent = c.continue1Btn;
   $('gate2-eye').textContent = c.gate2Eye;
-  $('gate2-lock').textContent = c.gate2Lock;
   $('gate2-q').textContent = c.gate2Q;
   $('btn2-stops-label').textContent = c.btn2Stops;
   $('btn2-fades-label').textContent = c.btn2Fades;
@@ -3266,6 +3130,7 @@ function renderCopy() {
   $('share-eyebrow').textContent = c.shareEyebrow;
   $('share-line').textContent = c.shareLine;
   $('share-case').textContent = c.shareCase;
+  if ($('share-question')) $('share-question').textContent = c.shareQuestion;
   $('alert-eyebrow').textContent = c.alertEyebrow;
   renderAlertControl(c);
   $('res-eyebrow').textContent = c.resEyebrow;
@@ -3298,86 +3163,9 @@ function renderCopy() {
   $('foot-refs').textContent = c.footRefs;
 
   renderCitation();
-  renderLedger();
   renderReaction();
-  renderCalibrationReceipt();
   renderFocus();
   if ($('modal').open) showRefs();
-}
-
-function renderLedger() {
-  const c = COPY[fr ? 'fr' : 'en'];
-  if ($('ledger-eye')) $('ledger-eye').textContent = c.ledgerEye;
-  if ($('ledger-reset')) $('ledger-reset').textContent = c.ledgerReset;
-  if ($('ledger-hyp-lbl')) $('ledger-hyp-lbl').textContent = c.ledgerHypLbl;
-  if ($('lh-a')) $('lh-a').textContent = c.ledgerHyp.A;
-  if ($('lh-b')) $('lh-b').textContent = c.ledgerHyp.B;
-  if ($('lh-c')) $('lh-c').textContent = c.ledgerHyp.C;
-  if ($('ledger-threat-lbl')) $('ledger-threat-lbl').textContent = c.ledgerThreatLbl;
-  if ($('lt-arrest')) $('lt-arrest').textContent = c.ledgerThreat.arrest;
-  if ($('lt-shock')) $('lt-shock').textContent = c.ledgerThreat.shock;
-  if ($('lt-collapse')) $('lt-collapse').textContent = c.ledgerThreat.collapse;
-  if ($('ledger-conf-lbl')) $('ledger-conf-lbl').textContent = c.ledgerConfLbl;
-  if ($('lc-low')) $('lc-low').textContent = c.ledgerConf.low;
-  if ($('lc-med')) $('lc-med').textContent = c.ledgerConf.med;
-  if ($('lc-high')) $('lc-high').textContent = c.ledgerConf.high;
-
-  const hasAny = Boolean(ledger.hyp || ledger.threat || ledger.conf);
-  const locked = isOpen2;
-  document.querySelectorAll('#diff-ledger [data-act="ledger-hyp"]').forEach(btn => {
-    btn.setAttribute('aria-pressed', String(ledger.hyp === btn.dataset.val));
-    btn.disabled = locked;
-  });
-  document.querySelectorAll('#diff-ledger [data-act="ledger-threat"]').forEach(btn => {
-    btn.setAttribute('aria-pressed', String(ledger.threat === btn.dataset.val));
-    btn.disabled = locked;
-  });
-  document.querySelectorAll('#diff-ledger [data-act="ledger-conf"]').forEach(btn => {
-    btn.setAttribute('aria-pressed', String(ledger.conf === btn.dataset.val));
-    btn.disabled = locked;
-  });
-  if ($('ledger-reset')) $('ledger-reset').hidden = !hasAny || locked;
-  if ($('ledger-foot')) $('ledger-foot').textContent = locked && hasAny ? c.ledgerFootLocked : c.ledgerFootOpen;
-}
-
-function renderCalibrationReceipt() {
-  const box = $('calib-receipt');
-  if (!box) return;
-  const hasAny = Boolean(ledger.hyp || ledger.threat || ledger.conf);
-  if (!isOpen2 || !hasAny) {
-    box.hidden = true;
-    box.innerHTML = '';
-    return;
-  }
-  const c = COPY[fr ? 'fr' : 'en'];
-  const hypText = ledger.hyp ? c.ledgerHyp[ledger.hyp] : c.calibUnset;
-  const threatText = ledger.threat ? c.ledgerThreat[ledger.threat] : c.calibUnset;
-  const confText = ledger.conf ? c.ledgerConf[ledger.conf] : c.calibUnset;
-
-  let crowdHtml = '';
-  const qData = voteCache ? voteCache.ledger_hyp : null;
-  if (qData && typeof qData.total === 'number' && qData.total >= 5) {
-    const cA = Number(qData.options?.A || 0);
-    const cB = Number(qData.options?.B || 0);
-    const pA = Math.round((cA / qData.total) * 100);
-    const pB = Math.min(100 - pA, Math.round((cB / qData.total) * 100));
-    const pC = Math.max(0, 100 - pA - pB);
-    const line = fr
-      ? 'Hypothèses des lecteurs · Artéfact ' + pA + '\u00A0% · Arythmie ' + pB + '\u00A0% · Deux signaux ' + pC + '\u00A0% (n = ' + qData.total + ')'
-      : 'Reader hypotheses · Artifact ' + pA + '% · Arrhythmia ' + pB + '% · Overlapping signals ' + pC + '% (n = ' + qData.total + ')';
-    crowdHtml = '<div class="calib-crowd">' + line + '</div>';
-  }
-
-  box.innerHTML =
-    '<div class="calib-head">' + c.calibHead + '</div>' +
-    '<div class="calib-grid">' +
-      '<div class="calib-item"><div class="calib-k">' + c.ledgerHypLbl + '</div><div class="calib-v">' + hypText + '</div></div>' +
-      '<div class="calib-item"><div class="calib-k">' + c.ledgerThreatLbl + '</div><div class="calib-v">' + threatText + '</div></div>' +
-      '<div class="calib-item"><div class="calib-k">' + c.ledgerConfLbl + '</div><div class="calib-v">' + confText + '</div></div>' +
-    '</div>' +
-    '<div class="calib-outcome"><strong>' + c.calibOutcomeLbl + '</strong> ' + c.calibOutcomeText + '</div>' +
-    crowdHtml;
-  box.hidden = false;
 }
 
 function getButtondownAction(username) {
@@ -3421,93 +3209,140 @@ function renderCitation() {
   $('cite-text').textContent = c.citeText[citeFmt] || c.citeText.plain;
 }
 
-function renderReaction() {
-  const c = COPY[fr ? 'fr' : 'en'];
-  const el = $('gate-reaction');
-  const artBtn = document.querySelector('[data-choice="artifact"]');
-  const othBtn = document.querySelector('[data-choice="other"]');
-  const locked1 = picked !== null;
-  artBtn.setAttribute('aria-pressed', String(picked === 'artifact'));
-  othBtn.setAttribute('aria-pressed', String(picked === 'other'));
-  artBtn.disabled = locked1;
-  othBtn.disabled = locked1;
-  $('skip-wrap').hidden = locked1;
-  $('gate-lock').hidden = !(picked === 'artifact' || picked === 'other');
-  $('continue1-wrap').hidden = !(picked && !isOpen1);
-
-  if (!picked) {
+function renderCallReflection() {
+  const el = $('call-reflection');
+  if (!el) return;
+  if (!isOpen2 || !committedCall) {
     el.hidden = true;
     el.innerHTML = '';
-    const c1 = $('gate1-consensus');
-    if (c1) { c1.hidden = true; c1.innerHTML = ''; }
-  } else {
-    el.hidden = false;
-    el.innerHTML = picked === 'artifact' ? c.reactArtifact : picked === 'other' ? c.reactOther : c.reactSkip;
-    renderConsensus('q1', 'gate1-consensus');
+    return;
   }
+  const c = COPY[fr ? 'fr' : 'en'];
+  const summaryLabel = c.callSummary[committedCall.choice];
+  const reflectText = c.callReflect[committedCall.choice];
+  if (!summaryLabel || !reflectText) {
+    el.hidden = true;
+    el.innerHTML = '';
+    return;
+  }
+  const confLabel = committedCall.confidence ? c.callConf[committedCall.confidence] : null;
+  const metaLine = c.callPrefix + ' · ' + summaryLabel + (confLabel ? ' · ' + confLabel : '');
+
+  el.innerHTML = '';
+  const metaP = document.createElement('p');
+  metaP.className = 'call-reflection-meta';
+  metaP.textContent = metaLine;
+  el.appendChild(metaP);
+
+  const bodyP = document.createElement('p');
+  bodyP.className = 'call-reflection-body';
+  bodyP.textContent = reflectText;
+  el.appendChild(bodyP);
+
+  const optKey = committedCall.choice === 'artifact' ? 'A' : 'B';
+  const stat = CallState
+    ? CallState.validateVoteSummary(voteCache ? voteCache.q1 : null, ['A', 'B'], optKey, 5)
+    : null;
+  if (stat) {
+    const statP = document.createElement('p');
+    statP.className = 'call-reflection-stat';
+    statP.textContent = fr
+      ? (stat.count <= 1
+          ? stat.count + ' réponse sur ' + stat.total + ' correspond à votre choix.'
+          : stat.count + ' réponses sur ' + stat.total + ' correspondent à votre choix.')
+      : stat.count + ' of ' + stat.total + ' responses matched your choice.';
+    el.appendChild(statP);
+  }
+  el.hidden = false;
+}
+
+function setChoiceState(btn, selected, disabled) {
+  if (!btn) return;
+  btn.setAttribute('aria-pressed', String(selected));
+  btn.disabled = disabled;
+  const mark = btn.querySelector('.choice-mark');
+  if (mark) mark.textContent = selected ? '✓' : '→';
+}
+
+function renderReaction() {
+  const c = COPY[fr ? 'fr' : 'en'];
+  const artBtn = document.querySelector('[data-choice="artifact"]');
+  const othBtn = document.querySelector('[data-choice="other"]');
+  const activeChoice = isOpen1 ? (committedCall ? committedCall.choice : null) : draftChoice;
+  setChoiceState(artBtn, activeChoice === 'artifact', isOpen1);
+  setChoiceState(othBtn, activeChoice === 'other', isOpen1);
+
+  const showConf = !isOpen1 && draftChoice !== null;
+  const confRow = $('conf-row');
+  if (confRow) {
+    confRow.hidden = !showConf;
+    confRow.querySelectorAll('[data-act="pick-conf"]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(showConf && draftConf === btn.dataset.conf));
+      btn.disabled = isOpen1;
+    });
+  }
+  $('skip-wrap').hidden = isOpen1 || draftChoice !== null;
+  $('continue1-wrap').hidden = isOpen1 || draftChoice === null;
 
   const el2 = $('gate2-reaction');
   const stopsBtn = document.querySelector('[data-choice="stops"]');
   const fadesBtn = document.querySelector('[data-choice="fades"]');
   const equalBtn = document.querySelector('[data-choice="equal"]');
   const locked2 = picked2 !== null;
-  stopsBtn.setAttribute('aria-pressed', String(picked2 === 'stops'));
-  fadesBtn.setAttribute('aria-pressed', String(picked2 === 'fades'));
-  equalBtn.setAttribute('aria-pressed', String(picked2 === 'equal'));
-  stopsBtn.disabled = locked2;
-  fadesBtn.disabled = locked2;
-  equalBtn.disabled = locked2;
+  setChoiceState(stopsBtn, picked2 === 'stops', locked2);
+  setChoiceState(fadesBtn, picked2 === 'fades', locked2);
+  setChoiceState(equalBtn, picked2 === 'equal', locked2);
   $('skip2-wrap').hidden = locked2;
-  $('gate2-lock').hidden = !(picked2 === 'stops' || picked2 === 'fades' || picked2 === 'equal');
-  $('continue2-wrap').hidden = !(picked2 && !isOpen2);
+  const hasRealPick2 = picked2 === 'stops' || picked2 === 'fades' || picked2 === 'equal';
+  $('continue2-wrap').hidden = !(hasRealPick2 && !isOpen2);
 
-  if (!picked2) {
+  if (!hasRealPick2) {
     el2.hidden = true;
-    el2.innerHTML = '';
+    el2.textContent = '';
     const c2 = $('gate2-consensus');
     if (c2) { c2.hidden = true; c2.innerHTML = ''; }
   } else {
     el2.hidden = false;
-    el2.innerHTML =
+    el2.textContent =
       picked2 === 'stops' ? c.react2Stops :
       picked2 === 'fades' ? c.react2Fades :
-      picked2 === 'equal' ? c.react2Equal :
-      c.react2Skip;
-    renderConsensus('q2', 'gate2-consensus');
+      c.react2Equal;
+    renderConsensus2();
   }
+
+  renderCallReflection();
 
   const cs = $('cite-spoiler');
   if (cs) cs.hidden = isOpen2;
-  $('foot-restart').hidden = !(picked !== null || isOpen1);
+  $('foot-restart').hidden = !(isOpen1 || draftChoice !== null);
 }
 
-function renderConsensus(qId, elId) {
-  const el = $(elId);
+function renderConsensus2() {
+  const el = $('gate2-consensus');
   if (!el) return;
-  const qData = voteCache ? voteCache[qId] : null;
-  if (!qData || typeof qData.total !== 'number' || qData.total < 5) {
+  const hasRealPick2 = picked2 === 'stops' || picked2 === 'fades' || picked2 === 'equal';
+  if (!hasRealPick2) {
     el.hidden = true;
     el.innerHTML = '';
     return;
   }
-  const cA = Number(qData.options?.A || 0);
-  const cB = Number(qData.options?.B || 0);
-  if (qId === 'q1') {
-    const pctA = Math.round((cA / qData.total) * 100);
-    const pctB = 100 - pctA;
-    const text = fr
-      ? 'Répartition des lecteurs · ' + pctA + ' % artéfact · ' + pctB + ' % ECG 12 dériv. (n = ' + qData.total + ')'
-      : 'Reader split · ' + pctA + '% chose artifact · ' + pctB + '% chose 12-lead (n = ' + qData.total + ')';
-    el.innerHTML = '<span>' + text + '</span><div class="consensus-bar" aria-hidden="true"><span class="consensus-seg-a" style="width:' + pctA + '%"></span><span class="consensus-seg-b" style="width:' + pctB + '%"></span></div>';
-    el.hidden = false;
+  const qData = voteCache ? voteCache.q2 : null;
+  const valid = CallState
+    ? CallState.validateVoteSummary(qData, ['A', 'B', 'C'], 'A', 5)
+    : null;
+  if (!valid) {
+    el.hidden = true;
+    el.innerHTML = '';
     return;
   }
-  const pctA = Math.round((cA / qData.total) * 100);
-  const pctB = Math.min(100 - pctA, Math.round((cB / qData.total) * 100));
+  const cA = Number(qData.options.A || 0);
+  const cB = Number(qData.options.B || 0);
+  const pctA = Math.round((cA / valid.total) * 100);
+  const pctB = Math.min(100 - pctA, Math.round((cB / valid.total) * 100));
   const pctC = Math.max(0, 100 - pctA - pctB);
   const text = fr
-    ? 'Répartition des lecteurs · A ' + pctA + ' % · B ' + pctB + ' % · C ' + pctC + ' % (n = ' + qData.total + ')'
-    : 'Reader split · A ' + pctA + '% · B ' + pctB + '% · C ' + pctC + '% (n = ' + qData.total + ')';
+    ? 'Répartition des lecteurs · A ' + pctA + '\u00A0% · B ' + pctB + '\u00A0% · C ' + pctC + '\u00A0% (n = ' + valid.total + ')'
+    : 'Reader split · A ' + pctA + '% · B ' + pctB + '% · C ' + pctC + '% (n = ' + valid.total + ')';
   el.innerHTML = '<span>' + text + '</span><div class="consensus-bar" aria-hidden="true"><span class="consensus-seg-a" style="width:' + pctA + '%"></span><span class="consensus-seg-b" style="width:' + pctB + '%"></span><span class="consensus-seg-c" style="width:' + pctC + '%"></span></div>';
   el.hidden = false;
 }
@@ -3519,11 +3354,10 @@ async function fetchVotes() {
     const res = await fetch('/api/votes?issue=' + ISSUE_SLUG, ctl ? { signal: ctl.signal } : undefined);
     if (!res.ok) return;
     const payload = await res.json();
-    if (!payload || payload.unavailable || !payload.questions) return;
+    if (!payload || payload.unavailable || payload.issue !== ISSUE_SLUG || !payload.questions) return;
     voteCache = payload.questions;
-    if (picked) renderConsensus('q1', 'gate1-consensus');
-    if (picked2) renderConsensus('q2', 'gate2-consensus');
-    renderCalibrationReceipt();
+    renderConsensus2();
+    renderCallReflection();
   } catch {} finally {
     if (tid) clearTimeout(tid);
   }
@@ -3531,13 +3365,19 @@ async function fetchVotes() {
 
 async function submitVote(qId, optKey) {
   if (!qId || !optKey) return;
+  if (inFlightVotes.has(qId) || sessionVoted.has(qId)) {
+    if (!voteCache) fetchVotes();
+    return;
+  }
   const storeKey = 'tic_vote_' + ISSUE_SLUG + '_' + qId;
   let alreadyVoted = false;
   try { alreadyVoted = Boolean(localStorage.getItem(storeKey)); } catch {}
   if (alreadyVoted) {
+    sessionVoted.add(qId);
     if (!voteCache) fetchVotes();
     return;
   }
+  inFlightVotes.add(qId);
   const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
   const tid = ctl ? setTimeout(() => ctl.abort(), 6000) : null;
   try {
@@ -3550,15 +3390,19 @@ async function submitVote(qId, optKey) {
     if (!res.ok) return;
     const payload = await res.json();
     if (!payload || payload.unavailable) return;
+    if (payload.issue !== ISSUE_SLUG || payload.questionId !== qId) return;
+    sessionVoted.add(qId);
     try { localStorage.setItem(storeKey, optKey); } catch {}
     if (!voteCache) voteCache = {};
     voteCache[qId] = { total: payload.total, options: payload.options };
-    if (qId === 'ledger_hyp') {
-      renderCalibrationReceipt();
-    } else {
-      renderConsensus(qId, qId === 'q1' ? 'gate1-consensus' : 'gate2-consensus');
+    if (qId === 'q1') {
+      renderCallReflection();
+    } else if (qId === 'q2') {
+      renderConsensus2();
     }
+    saveHistory001();
   } catch {} finally {
+    inFlightVotes.delete(qId);
     if (tid) clearTimeout(tid);
   }
 }
@@ -3654,11 +3498,10 @@ function unlockStage1(scrollTarget) {
 function unlockStage2(scrollTarget) {
   const wasOpen = isOpen2;
   isOpen2 = true;
-  renderLedger();
   renderReaction();
-  renderCalibrationReceipt();
-  if (ledger.hyp) submitVote('ledger_hyp', ledger.hyp);
-  else if (!voteCache) fetchVotes();
+  if (committedCall && (!voteCache || !voteCache.q1)) {
+    fetchVotes();
+  }
   const rev = $('reveal-hearts');
   rev.setAttribute('data-unlocked', 'true');
   if (!wasOpen) {
@@ -3808,6 +3651,17 @@ function copyText(text, done) {
 }
 
 document.addEventListener('click', e => {
+  const langLink = e.target.closest('a#lang');
+  if (langLink) {
+    if (CallState) {
+      CallState.writeHandoff(HANDOFF_KEY, buildSessionPayload({
+        scrollY: Math.round(window.scrollY || 0),
+        ts: Date.now(),
+      }));
+    }
+    return;
+  }
+
   const b = e.target.closest('button[data-act]');
   if (!b) return;
   const act = b.dataset.act;
@@ -3815,60 +3669,77 @@ document.addEventListener('click', e => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   } else if (act === 'start') {
     $('patient-one').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  } else if (act === 'ledger-hyp' && !isOpen2) {
-    ledger.hyp = ledger.hyp === b.dataset.val ? null : b.dataset.val;
-    saveLedger();
-    renderLedger();
-  } else if (act === 'ledger-threat' && !isOpen2) {
-    ledger.threat = ledger.threat === b.dataset.val ? null : b.dataset.val;
-    saveLedger();
-    renderLedger();
-  } else if (act === 'ledger-conf' && !isOpen2) {
-    ledger.conf = ledger.conf === b.dataset.val ? null : b.dataset.val;
-    saveLedger();
-    renderLedger();
-  } else if (act === 'ledger-reset' && !isOpen2) {
-    ledger = { hyp: null, threat: null, conf: null };
-    saveLedger();
-    renderLedger();
   } else if (act === 'pick') {
-    if (picked === null) {
-      picked = b.dataset.choice;
-      renderReaction();
-      submitVote('q1', picked === 'artifact' ? 'A' : 'B');
+    if (isOpen1) return;
+    const choice = b.dataset.choice;
+    if (!VALID_CHOICES_1.includes(choice)) return;
+    if (draftChoice === choice) {
+      draftChoice = null;
+      draftConf = null;
+    } else {
+      draftChoice = choice;
+      draftConf = null;
     }
+    renderReaction();
+    saveHistory001();
+  } else if (act === 'pick-conf') {
+    if (isOpen1 || !draftChoice) return;
+    const conf = CallState ? CallState.normalizeConfidence(b.dataset.conf) : null;
+    if (!conf) return;
+    draftConf = draftConf === conf ? null : conf;
+    renderReaction();
+    saveHistory001();
   } else if (act === 'continue1') {
+    if (isOpen1 || !draftChoice) return;
+    committedCall = { choice: draftChoice, confidence: draftConf };
+    draftChoice = null;
+    draftConf = null;
+    skipped1 = false;
+    if (CallState) {
+      CallState.writeCommitted(CALL_KEY, attemptId, committedCall.choice, committedCall.confidence, VALID_CHOICES_1);
+    }
     unlockStage1(true);
+    saveHistory001();
+    submitVote('q1', committedCall.choice === 'artifact' ? 'A' : 'B');
   } else if (act === 'pick2') {
-    if (picked2 === null) {
-      picked2 = b.dataset.choice;
+    if (picked2 === null && isOpen1) {
+      const c2 = b.dataset.choice;
+      if (!['stops', 'fades', 'equal'].includes(c2)) return;
+      picked2 = c2;
       renderReaction();
+      saveHistory001();
       submitVote('q2', picked2 === 'stops' ? 'A' : picked2 === 'fades' ? 'B' : 'C');
     }
   } else if (act === 'continue2') {
+    if (isOpen2 || !isOpen1) return;
     unlockStage2(true);
+    saveHistory001();
   } else if (act === 'skip') {
-    if (picked === null) {
-      picked = 'skip';
-      unlockStage1(true);
-      fetchVotes();
-    }
+    if (isOpen1) return;
+    draftChoice = null;
+    draftConf = null;
+    committedCall = null;
+    skipped1 = true;
+    unlockStage1(true);
+    saveHistory001();
   } else if (act === 'skip2') {
-    if (picked2 === null) {
-      picked2 = 'skip';
-      unlockStage2(true);
-      fetchVotes();
-    }
+    if (isOpen2 || picked2 !== null || !isOpen1) return;
+    picked2 = 'skip';
+    unlockStage2(true);
+    saveHistory001();
   } else if (act === 'lead') {
     leadView = b.dataset.lead;
     renderFocus();
+    saveHistory001();
   } else if (act === 'phys') {
     physMode = b.dataset.phys;
     renderFocus();
+    saveHistory001();
   } else if (act === 'focus') {
     if (leadView !== 'single') {
       focusMode = b.dataset.focus;
       renderFocus();
+      saveHistory001();
     }
   } else if (act === 'copy-diag') {
     const c = COPY[fr ? 'fr' : 'en'];
@@ -3905,6 +3776,27 @@ document.addEventListener('click', e => {
     } else {
       copyText(url, flashCopied);
     }
+  } else if (act === 'share-question') {
+    const c = COPY[fr ? 'fr' : 'en'];
+    const btn = $('share-question');
+    const url = window.location.origin + (fr ? '/fr/wide-awake/#gate' : '/wide-awake/#gate');
+    const flashCopied = () => {
+      btn.textContent = c.shareQuestionDone;
+      btn.dataset.copied = 'true';
+      announce(c.shareQuestionDone);
+      if (shareQCopyTimer) clearTimeout(shareQCopyTimer);
+      shareQCopyTimer = setTimeout(() => {
+        btn.textContent = c.shareQuestion;
+        delete btn.dataset.copied;
+      }, 2000);
+    };
+    if (navigator.share) {
+      navigator.share({ title: c.docTitle, text: c.shareQuestionText, url }).catch(err => {
+        if (err && err.name !== 'AbortError') copyText(url, flashCopied);
+      });
+    } else {
+      copyText(url, flashCopied);
+    }
   } else if (act === 'cite-fmt') {
     citeFmt = b.dataset.fmt || 'plain';
     renderCitation();
@@ -3927,7 +3819,11 @@ document.addEventListener('click', e => {
   } else if (act === 'close') {
     $('modal').close();
   } else if (act === 'restart') {
-    picked = null;
+    attemptId = CallState ? CallState.createAttemptId() : String(Date.now());
+    draftChoice = null;
+    draftConf = null;
+    committedCall = null;
+    skipped1 = false;
     picked2 = null;
     isOpen1 = false;
     isOpen2 = false;
@@ -3935,6 +3831,7 @@ document.addEventListener('click', e => {
     leadView = 'twelve';
     physMode = 'combined';
     focusMode = 'all';
+    if (CallState) CallState.clearCommitted(CALL_KEY);
     document.querySelectorAll('details.clin-note, details.cite-box').forEach(d => {
       d.open = false;
     });
@@ -3942,10 +3839,12 @@ document.addEventListener('click', e => {
     $('reveal-hearts').setAttribute('data-unlocked', 'false');
     $('reveal-ecg').classList.remove('just-opened');
     $('reveal-hearts').classList.remove('just-opened');
-    renderLedger();
     renderReaction();
-    renderCalibrationReceipt();
     renderFocus();
+    if (window.location.hash) {
+      try { history.replaceState(history.state, '', window.location.pathname + window.location.search); } catch {}
+    }
+    saveHistory001();
     window.scrollTo({ top: 0, behavior: 'smooth' });
     updateBar();
   }
@@ -3965,25 +3864,75 @@ $('modal').addEventListener('close', () => {
   lastModalTrigger = null;
 });
 
+function scrollToGateContext() {
+  const p2 = $('patient-two');
+  if (p2) p2.scrollIntoView({ behavior: 'auto', block: 'start' });
+}
+
+window.addEventListener('hashchange', () => {
+  if (window.location.hash === '#gate' && !isOpen1) {
+    requestAnimationFrame(() => {
+      scrollToGateContext();
+      updateBar();
+    });
+  }
+});
+
 window.addEventListener('scroll', scheduleBar, { passive: true });
 window.addEventListener('resize', scheduleBar, { passive: true });
 
-renderCopy();
-if (window.location.hash === '#chest-explorer') {
-  isOpen1 = true;
-  isOpen2 = true;
-  picked = 'skip';
-  picked2 = 'skip';
-  $('reveal-ecg').setAttribute('data-unlocked', 'true');
-  $('reveal-hearts').setAttribute('data-unlocked', 'true');
-  renderReaction();
-  fetchVotes();
+const handoff001 = CallState ? CallState.consumeHandoff(HANDOFF_KEY, 30000) : null;
+const hist001 = !handoff001 && history.state && history.state.tic001 ? history.state.tic001 : null;
+
+if (handoff001 && restorePayload001(handoff001)) {
+  if (isOpen1) $('reveal-ecg').setAttribute('data-unlocked', 'true');
+  if (isOpen2) $('reveal-hearts').setAttribute('data-unlocked', 'true');
+  renderCopy();
+  saveHistory001();
+  if ((isOpen2 && committedCall) || (picked2 && picked2 !== 'skip')) {
+    fetchVotes();
+  }
+  const restoreY = typeof handoff001.scrollY === 'number' && handoff001.scrollY >= 0 ? handoff001.scrollY : null;
   requestAnimationFrame(() => {
-    $('chest-explorer').scrollIntoView({ behavior: 'auto', block: 'start' });
+    if (restoreY !== null) window.scrollTo(0, restoreY);
     updateBar();
   });
-} else {
+} else if (hist001 && restorePayload001(hist001)) {
+  if (isOpen1) $('reveal-ecg').setAttribute('data-unlocked', 'true');
+  if (isOpen2) $('reveal-hearts').setAttribute('data-unlocked', 'true');
+  renderCopy();
+  if ((isOpen2 && committedCall) || (picked2 && picked2 !== 'skip')) {
+    fetchVotes();
+  }
   updateBar();
+} else {
+  renderCopy();
+  if (window.location.hash === '#chest-explorer') {
+    isOpen1 = true;
+    isOpen2 = true;
+    skipped1 = true;
+    picked2 = 'skip';
+    $('reveal-ecg').setAttribute('data-unlocked', 'true');
+    $('reveal-hearts').setAttribute('data-unlocked', 'true');
+    renderReaction();
+    saveHistory001();
+    requestAnimationFrame(() => {
+      $('chest-explorer').scrollIntoView({ behavior: 'auto', block: 'start' });
+      updateBar();
+    });
+  } else if (window.location.hash === '#gate') {
+    saveHistory001();
+    requestAnimationFrame(() => {
+      scrollToGateContext();
+      setTimeout(() => {
+        scrollToGateContext();
+        updateBar();
+      }, 40);
+    });
+  } else {
+    saveHistory001();
+    updateBar();
+  }
 }
 </script>
 </body>

@@ -589,120 +589,123 @@ figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:14px;min-
 .run:hover{border-color:var(--orange);color:var(--orange-soft)}
 .route-controls{display:flex;justify-content:flex-start}
 
-/* Commit-Before-Reveal Differential Ledger & Neutral Calibration Receipt */
-.diff-ledger{
-  margin:14px 0 18px;
-  padding:18px;
-  background:var(--surface-quiet);
-  border:1px solid var(--rule);
-  border-radius:4px;
+/* Optional pre-CT prediction (Scene 4, before chest CT opens) */
+.predict-block{
+  margin:18px 0 4px;
 }
-.ledger-head{
+.predict-choices{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.predict-choice{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:10px;
-  flex-wrap:wrap;
-  margin-bottom:10px;
-}
-.ledger-reset{
+  width:100%;
   min-height:44px;
-  padding:6px 10px;
-  font:500 13px/1.2 var(--mono);
-  color:var(--hint);
-  text-decoration:underline;
-  text-decoration-color:var(--rule-strong);
-  text-underline-offset:4px;
-}
-.ledger-reset:hover,.ledger-reset:focus-visible{color:var(--orange);text-decoration-color:var(--orange)}
-.ledger-row{
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-  padding:10px 0;
-  border-top:1px solid var(--rule-quiet);
-}
-.ledger-lbl{
-  font:500 11.5px/1.3 var(--mono);
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  color:var(--hint);
-}
-.ledger-pills{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-}
-.ledger-pill{
-  display:inline-flex;
-  align-items:center;
-  min-height:44px;
-  padding:8px 13px;
-  border:1px solid var(--rule-strong);
-  border-radius:3px;
-  background:var(--surface);
-  color:var(--body);
-  font:500 13.5px/1.3 var(--sans);
-  transition:border-color .15s,color .15s,background .15s;
-}
-.ledger-pill:hover:not(:disabled){border-color:var(--orange);color:var(--tan)}
-.ledger-pill[aria-pressed="true"]{
-  border-color:var(--orange);
-  background:rgba(255,145,57,.1);
-  color:var(--tan);
-}
-.ledger-pill:disabled{opacity:.68;cursor:default}
-.ledger-foot{
-  margin:8px 0 0;
-  font:400 12.5px/1.45 var(--mono);
-  color:var(--dim);
-}
-.calib-receipt{
-  margin:14px 0 18px;
-  padding:16px 18px;
-  background:var(--surface-quiet);
+  padding:12px 15px;
   border:1px solid var(--rule-strong);
   border-radius:4px;
+  background:var(--surface);
+  color:var(--tan);
+  font:500 15px/1.38 var(--sans);
+  text-align:left;
+  transition:border-color .15s,background-color .15s,color .15s,opacity .15s;
 }
-.calib-head{
-  font:500 11.5px/1.3 var(--mono);
-  letter-spacing:.1em;
-  text-transform:uppercase;
-  color:var(--hint);
-  margin-bottom:10px;
-}
-.calib-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
-  gap:8px 14px;
-}
-.calib-item{
-  border-top:1px solid var(--rule-quiet);
-  padding-top:7px;
-}
-.calib-k{
-  font:500 11px/1.3 var(--mono);
-  letter-spacing:.06em;
-  text-transform:uppercase;
-  color:var(--dim);
-  margin-bottom:3px;
-}
-.calib-v{
-  font:500 14px/1.4 var(--sans);
+.predict-choice:hover:not(:disabled){
+  background:#201d19;
+  border-color:var(--orange);
   color:var(--tan);
 }
-.calib-outcome{
-  margin-top:10px;
-  padding-top:9px;
-  border-top:1px solid var(--rule);
-  font:400 13.5px/1.5 var(--sans);
-  color:var(--body);
+.predict-choice[aria-pressed="true"]{
+  background:#28190b;
+  border-color:var(--orange);
+  border-left-width:3px;
+  padding-left:13px;
+  color:#fff;
+  font-weight:600;
 }
-.calib-outcome strong{color:var(--tan);font-weight:600}
-.calib-crowd{
-  margin-top:8px;
-  font:500 12.5px/1.45 var(--mono);
+.predict-choice-mark{
+  font:700 14px/1 var(--mono);
+  color:var(--orange);
+  flex:none;
+  opacity:0;
+}
+.predict-choice[aria-pressed="true"] .predict-choice-mark{
+  opacity:1;
+}
+.predict-choice:disabled{cursor:default}
+.predict-choice:disabled:not([aria-pressed="true"]){opacity:.65}
+
+.conf-row{
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px solid var(--rule-quiet);
+  display:flex;
+  align-items:center;
+  gap:8px 12px;
+  flex-wrap:wrap;
+}
+.conf-lbl{
+  font:500 13px/1.35 var(--mono);
   color:var(--hint);
+  flex:0 1 auto;
+}
+.conf-pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.conf-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  min-height:44px;
+  padding:8px 14px;
+  border:1px solid var(--rule-strong);
+  border-radius:3px;
+  background:var(--coal);
+  color:var(--body);
+  font:500 14px/1.25 var(--sans);
+  transition:border-color .15s,background-color .15s,color .15s;
+}
+.conf-pill:hover:not(:disabled){border-color:var(--orange);color:var(--tan)}
+.conf-pill[aria-pressed="true"]{
+  border-color:var(--orange);
+  background:#28190b;
+  color:#fff;
+  font-weight:600;
+}
+.conf-pill[aria-pressed="true"]::before{
+  content:'';
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--orange);
+  flex:none;
+}
+.conf-pill:disabled{opacity:.65;cursor:default}
+
+/* Quiet post-CT reflection (no card background, single subtle top rule) */
+.call-reflection{
+  margin:18px 0 0;
+  padding-top:16px;
+  border-top:1px solid var(--rule);
+}
+.call-reflection-meta{
+  margin:0 0 8px;
+  font:500 13px/1.45 var(--mono);
+  color:var(--hint);
+  overflow-wrap:break-word;
+}
+.call-reflection-body{
+  margin:0;
+  font:400 16.5px/1.58 var(--sans);
+  color:var(--body);
+  max-width:62ch;
+  text-wrap:pretty;
 }
 
 /* End-of-issue share strip */
@@ -723,6 +726,12 @@ figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:14px;min-
   color:var(--body);
   max-width:58ch;
 }
+.share-actions{
+  display:flex;
+  align-items:center;
+  gap:12px 20px;
+  flex-wrap:wrap;
+}
 .share-action-btn{
   display:inline-flex;
   align-items:center;
@@ -741,6 +750,23 @@ figcaption{font:400 14px/1.55 var(--sans);color:var(--body);margin-top:14px;min-
 .share-action-btn[data-copied="true"]{
   border-color:var(--orange);
   color:var(--orange);
+}
+.share-question-link{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:8px 0;
+  font:500 14px/1.3 var(--sans);
+  color:var(--hint);
+  text-decoration:underline;
+  text-decoration-color:var(--rule-strong);
+  text-underline-offset:4px;
+  transition:color .15s,text-decoration-color .15s;
+}
+.share-question-link:hover,.share-question-link:focus-visible,
+.share-question-link[data-copied="true"]{
+  color:var(--orange);
+  text-decoration-color:var(--orange);
 }
 
 /* Primary-case citation accordion */
@@ -989,6 +1015,9 @@ dialog .minor{margin:6px 0 0;font-size:13px;overflow-wrap:anywhere}
   .inside,dialog header{padding:16px}
   dialog h2{font-size:30px}
 }
+@media(max-width:540px){
+  .predict-choices{grid-template-columns:1fr}
+}
 @media(max-width:420px){
   h1>span{white-space:normal}
   .cite-summary{flex-wrap:wrap}
@@ -1001,7 +1030,7 @@ dialog .minor{margin:6px 0 0;font-size:13px;overflow-wrap:anywhere}
 @media print{
   @page{size:auto;margin:16mm 14mm}
   html,body{background:#fff!important;color:#000!important;font-size:10.5pt}
-  header.site-header,.readbar,.bar,.btn,.switch,.run,.share-strip,.alert-strip,.cite-controls,.foot-actions,dialog{display:none!important}
+  header.site-header,.readbar,.bar,.btn,.switch,.run,.predict-block,.conf-row,.call-reflection,.question,.answer,.share-strip,.share-question-link,.alert-strip,.cite-controls,.foot-actions,dialog{display:none!important}
   main.stage{display:block!important;width:100%!important;padding:0!important}
   h1,h2,h3,.prose p,.deck,.moment,.end,.cite-code,.cite-note,.signoff,figcaption{color:#000!important}
   .art{filter:invert(1) contrast(1.1);max-height:360px!important}
@@ -1043,7 +1072,7 @@ dialog .minor{margin:6px 0 0;font-size:13px;overflow-wrap:anywhere}
       </div>
     </div>
     <figure>
-      <svg class="art" viewBox="24 44 312 214" role="img" aria-label="Schéma anatomique du thorax sans projectile visible." xmlns="http://www.w3.org/2000/svg">
+      <svg class="art" width="312" height="214" viewBox="24 44 312 214" role="img" aria-label="Schéma anatomique du thorax sans projectile visible." xmlns="http://www.w3.org/2000/svg">
         <g opacity="0.96"><defs>
 <linearGradient id="ink" x1="0" x2="1" y1="0.2" y2="0.7"><stop stop-color="#e6dbc2"/><stop offset=".52" stop-color="#bfb69f"/><stop offset="1" stop-color="#fff3d6"/></linearGradient>
 <pattern id="hatch" patternUnits="userSpaceOnUse" width="3" height="3"><path d="M0 2.5L2.5 0 M2.5 3L3 2.5" stroke="#e4d7ba" stroke-width=".65"/></pattern>
@@ -1107,7 +1136,10 @@ dialog .minor{margin:6px 0 0;font-size:13px;overflow-wrap:anywhere}
       <span class="eyebrow" id="share-eyebrow">Partager ce cas</span>
       <p id="share-line">Une balle retombante touche un homme de 39 ans dans le dos, sans orifice de sortie. Le lendemain, un drain évacue 400 mL de sang — et la radio du thorax ne montre aucune trace du projectile.</p>
     </div>
-    <button type="button" class="share-action-btn" data-act="share-case" id="share-case">Partager ce cas</button>
+    <div class="share-actions">
+      <button type="button" class="share-action-btn" data-act="share-case" id="share-case">Partager ce cas</button>
+      <button type="button" class="share-question-link" data-act="share-question" id="share-question">Partager la question</button>
+    </div>
   </section>
 
   <details class="cite-box" id="cite">
@@ -1177,6 +1209,7 @@ Russell N, Vieira EJ, Freeman LR, Eastman AL, Khan U, Schluterman HM, Beakes C, 
 <path d="M180 355L154 347L148 358L154 378L180 402" stroke="url(#ink)" fill="url(#vert)" opacity=".65" stroke-width=".9"/><path d="M172 74 C141 59 118 65 120 90 C124 113 159 88 174 83 L174 87 C162 95 117 120 115 95 C110 62 141 54 172 69Z" fill="url(#hatch)" stroke="url(#ink)" stroke-width=".8"/><path d="M172 74 C141 59 118 65 120 90 C124 113 159 88 174 83 " transform="translate(-1 2)" stroke="url(#ink)" fill="none" stroke-opacity=".64" stroke-width=".74"/><path d="M172 87 C141 72 100 78 102 101 C106 124 158 102 173 97 L173 101 C161 109 99 131 97 106 C92 75 141 67 172 82Z" fill="url(#hatch)" stroke="url(#ink)" stroke-width=".8"/><path d="M172 87 C141 72 100 78 102 101 C106 124 158 102 173 97 " transform="translate(-1 2)" stroke="url(#ink)" fill="none" stroke-opacity=".64" stroke-width=".74"/><path d="M172 100 C141 85 87 91 89 114 C93 137 158 115 173 110 L173 114 C161 122 86 144 84 119 C79 88 141 80 172 95Z" fill="url(#hatch)" stroke="url(#ink)" stroke-width=".8"/><path d="M172 100 C141 85 87 91 89 114 C93 137 158 115 173 110 " transform="translate(-1 2)" stroke="url(#ink)" fill="none" stroke-opacity=".64" stroke-width=".74"/><path d="M172 113 C141 98 79 104 81 127 C85 150 158 130 173 125 L173 129 C161 137 78 157 76 132 C71 101 141 93 172 108Z" fill="url(#hatch)" stroke="url(#ink)" stroke-width=".8"/><path d="M172 113 C141 98 79 104 81 127 C85 150 158 130 173 125 " transform="translate(-1 2)" stroke="url(#ink)" fill="none" stroke-opacity=".64" stroke-width=".74"/><path d="M172 126 C141 111 74 117 76 140 C80 163 158 145 173 140 L173 144 C161 152 73 170 71 145 C66 114 141 106 172 121Z" fill="url(#hatch)" stroke="url(#ink)" stroke-width=".8"/><path d="M172 126 C141 111 74 117 76 140 C80 163 158 145 173 140 " transform="translate(-1 2)" stroke="url(#ink)" fill="none" stroke-opacity=".64" stroke-width=".74"/><path d="M172 139 C141 124 71 130 73 154 C77 177 158 160 173 155 L173 159 C161 167 70 184 68 159 C63 127 141 119 172 134Z" fill="url(#hatch)" stroke="url(#ink)" stroke-width=".8"/><path d="M172 139 C141 124 71 130 73 154 C77 177 158 160 173 155 " transform="translate(-1 2)" stroke="url(#ink)" fill="none" stroke-opacity=".64" stroke-width=".74"/><path d="M172 152 C141 137 68 143 70 169 C74 192 158 174 173 169 L173 173 C161 181 67 199 65 174 C60 140 141 132 172 147Z" fill="url(#hatch)" stroke="url(#ink)" stroke-width=".8"/><path d="M172 152 C141 137 68 143 70 169 C74 192 158 174 173 169 " transform="translate(-1 2)" stroke="url(#ink)" fill="none" stroke-opacity=".64" stroke-width=".74"/><path d="M172 165 C141 150 67 156 69 186 C73 209 146 193 161 188 L161 192 C149 200 66 216 64 191 C59 153 141 145 172 160Z" fill="url(#hatch)" stroke="url(#ink)" stroke-width=".8"/><path d="M172 165 C141 150 67 156 69 186 C73 209 146 193 161 188 " transform="translate(-1 2)" stroke="url(#ink)" fill="none" stroke-opacity=".64" stroke-width=".74"/><path d="M172 178 C141 163 67 169 69 205 C73 228 135 212 150 207 L150 211 C138 219 66 235 64 210 C59 166 141 158 172 173Z" fill="url(#hatch)" stroke="url(#ink)" stroke-width=".8"/><path d="M172 178 C141 163 67 169 69 205 C73 228 135 212 150 207 " transform="translate(-1 2)" stroke="url(#ink)" fill="none" stroke-opacity=".64" stroke-width=".74"/><path d="M172 191 C141 176 69 182 71 224 C75 247 117 234 132 229 L132 233 C120 241 68 254 66 229 C61 179 141 171 172 186Z" fill="url(#hatch)" stroke="url(#ink)" stroke-width=".8"/><path d="M172 191 C141 176 69 182 71 224 C75 247 117 234 132 229 " transform="translate(-1 2)" stroke="url(#ink)" fill="none" stroke-opacity=".64" stroke-width=".74"/><path d="M172 204 C141 189 75 195 77 240 C81 263 97 257 112 252 L112 256 C100 264 74 270 72 245 C67 192 141 184 172 199Z" fill="url(#hatch)" stroke="url(#ink)" stroke-width=".8"/><path d="M172 204 C141 189 75 195 77 240 C81 263 97 257 112 252 " transform="translate(-1 2)" stroke="url(#ink)" fill="none" stroke-opacity=".64" stroke-width=".74"/><path d="M172 217 C141 202 84 208 86 254 C90 277 83 272 98 267 L98 271 C86 279 83 284 81 259 C76 205 141 197 172 212Z" fill="url(#hatch)" stroke="url(#ink)" stroke-width=".8"/><path d="M172 217 C141 202 84 208 86 254 C90 277 83 272 98 267 " transform="translate(-1 2)" stroke="url(#ink)" fill="none" stroke-opacity=".64" stroke-width=".74"/></g><use href="#hemi" transform="translate(360 0) scale(-1 1)"/><path d="M170 69Q180 73 190 69L188 94L185 111L186 164L180 179L174 164L175 111L172 94Z" fill="#242426" stroke="#c0b8a3" stroke-width=".65"/>
 <path d="M170 69Q180 73 190 69L188 94L185 111L186 164L180 179L174 164L175 111L172 94Z" fill="url(#hatch)" opacity=".83"/></g></script>
 
+<script src="/js/call-state.js"></script>
 <script>
 'use strict';
 
@@ -1190,6 +1223,9 @@ const DATA = {
     shareCopy: 'A falling bullet struck a 39-year-old man in the back with no exit wound. The next day, a chest tube drained 400 mL of blood—and his chest X-ray showed no sign of the bullet.',
     shareBtn: 'Share this case',
     shareDone: 'Copied link ✓',
+    shareQuestion: 'Share this question',
+    shareQuestionDone: 'Link copied',
+    shareQuestionText: 'The last image put the bullet on the right side of his pelvis. Where is it today?',
     read: 'Read the story',
     time: '3 min read',
     issue: 'Issue 002',
@@ -1217,21 +1253,16 @@ const DATA = {
     footLeft: 'The Impossible Case · Issue 002 · @readimpossiblecase',
     footAll: 'All issues',
     footRestart: 'Read again ↑',
-    ledger: {
-      eye: 'Differential ledger · Pre-reveal commit',
-      reset: 'Reset',
-      hypLbl: 'Primary hypothesis',
-      hyp: { A: 'Obscured inside the chest', B: 'Migrated beyond the chest', C: 'Exited or superficial tract' },
-      threatLbl: 'Must-rule-out threat',
-      threat: { bleed: 'Active intrathoracic bleeding', vascular: 'Vascular or distal migration', mediastinal: 'Delayed mediastinal injury' },
-      confLbl: 'Confidence',
-      conf: { low: 'Low', med: 'Moderate', high: 'High' },
-      footOpen: 'Saved locally in this browser · Editable until the next film.',
-      footLocked: 'Logged before reveal · Locked for calibration ahead.',
-      calibHead: 'Calibration receipt · Pre-reveal ledger',
-      unset: 'Not selected',
-      outcomeLbl: 'Documented mechanism:',
-      outcomeText: 'Right-atrial entry on Monday, retrograde venous migration down the IVC to the pelvis by Tuesday, and antegrade embolization to the left pulmonary artery three months later.'
+    call: {
+      choices: { pelvis: 'Still in the pelvis', moved: 'It’s moved again' },
+      confLbl: 'Confidence (optional)',
+      conf: { low: 'Low', moderate: 'Moderate', high: 'High' },
+      prefix: 'Your call',
+      confText: { low: 'Low confidence', moderate: 'Moderate confidence', high: 'High confidence' },
+      reflect: {
+        pelvis: 'At three weeks, the scan put the bullet in the pelvis. What evidence did we have that it had stayed there?',
+        moved: 'The earlier images showed that the bullet could move. His symptoms alone couldn’t tell us where it had gone.'
+      }
     },
     labels: [
       'Heart',
@@ -1378,6 +1409,9 @@ const DATA = {
     shareCopy: 'Une balle retombante touche un homme de 39 ans dans le dos, sans orifice de sortie. Le lendemain, un drain évacue 400 mL de sang — et la radio du thorax ne montre aucune trace du projectile.',
     shareBtn: 'Partager ce cas',
     shareDone: 'Lien copié ✓',
+    shareQuestion: 'Partager la question',
+    shareQuestionDone: 'Lien copié',
+    shareQuestionText: 'Sur la dernière image dont on dispose, la balle se trouvait à droite, dans le bassin. Où est‑elle aujourd’hui\u00A0?',
     read: 'Lire l’histoire',
     time: '3 min de lecture',
     issue: 'Numéro 002',
@@ -1405,21 +1439,16 @@ const DATA = {
     footLeft: 'The Impossible Case · Numéro 002 · @readimpossiblecase',
     footAll: 'Tous les numéros',
     footRestart: 'Relire ↑',
-    ledger: {
-      eye: 'Carnet différentiel · Engagement avant révélation',
-      reset: 'Réinitialiser',
-      hypLbl: 'Hypothèse principale',
-      hyp: { A: 'Masquée dans le thorax', B: 'Migrée hors du thorax', C: 'Ressortie ou trajet superficiel' },
-      threatLbl: 'Risque à écarter en priorité',
-      threat: { bleed: 'Hémorragie intrathoracique active', vascular: 'Lésion vasculaire ou à distance', mediastinal: 'Lésion médiastinale occulte' },
-      confLbl: 'Degré de certitude',
-      conf: { low: 'Faible', med: 'Modérée', high: 'Élevée' },
-      footOpen: 'Enregistré localement dans ce navigateur · Modifiable avant le cliché suivant.',
-      footLocked: 'Consigné avant révélation · Verrouillé pour calibration.',
-      calibHead: 'Reçu de calibration · Carnet pré-révélation',
-      unset: 'Non renseigné',
-      outcomeLbl: 'Mécanisme documenté\u00A0:',
-      outcomeText: 'Entrée dans l’oreillette droite lundi, migration veineuse rétrograde par la VCI vers le bassin mardi, puis embolie antérograde vers l’artère pulmonaire gauche trois mois plus tard.'
+    call: {
+      choices: { pelvis: 'Toujours dans le bassin', moved: 'Elle a encore changé de place' },
+      confLbl: 'Degré de certitude (facultatif)',
+      conf: { low: 'Faible', moderate: 'Moyen', high: 'Élevé' },
+      prefix: 'Votre choix',
+      confText: { low: 'Certitude faible', moderate: 'Certitude moyenne', high: 'Certitude élevée' },
+      reflect: {
+        pelvis: 'À trois semaines, l’image situait la balle dans le bassin. Qu’est-ce qui indiquait qu’elle y était restée\u00A0?',
+        moved: 'On savait déjà que la balle pouvait se déplacer. Les symptômes seuls ne permettaient pas de la localiser.'
+      }
     },
     labels: [
       'Cœur',
@@ -1575,50 +1604,61 @@ const CITATIONS = {
 
 const $ = s => document.querySelector(s);
 const lang = 'fr';
+const ISSUE_SLUG = 'bullet-with-no-exit';
+const CALL_KEY = 'tic:call:v1:002:pre-ct';
+const VALID_PREDS = ['pelvis', 'moved'];
+const CallState = window.TICCallState;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const STATE_KEY = 'tic_002_state';
+
+let attemptId = CallState ? CallState.createAttemptId() : String(Date.now());
 let step = 0;
 let opened = false;
 let picks = {};
 let mode = 'route';
 let notes = {};
 let hasPlayed = false;
+let draftPred = null;       // null | 'pelvis' | 'moved'
+let draftPredConf = null;   // null | 'low' | 'moderate' | 'high'
+let committedPred = null;   // null | { choice: 'pelvis'|'moved', confidence: 'low'|'moderate'|'high'|null }
+let ctOpenedInAttempt = false;
+const committedByAttempt = Object.create(null);
+const ctOpenedByAttempt = Object.create(null);
+const inFlightVotes = new Set();
+const sessionVoted = new Set();
+
 let citeFmt = 'plain';
 let frame = 0;
 let shareTimer = null;
+let shareQTimer = null;
 let citeTimer = null;
 let voteCache = null;
 let lastTrigger = null;
-const ISSUE_SLUG = 'bullet-with-no-exit';
-const LEDGER_KEY = 'tic_ledger_' + ISSUE_SLUG;
-const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-const STATE_KEY = 'tic_002_state';
 let historyDepth = 0;
 
-function loadLedger() {
-  try {
-    const raw = localStorage.getItem(LEDGER_KEY);
-    if (raw) {
-      const p = JSON.parse(raw);
-      return {
-        hyp: ['A', 'B', 'C'].includes(p?.hyp) ? p.hyp : null,
-        threat: ['bleed', 'vascular', 'mediastinal'].includes(p?.threat) ? p.threat : null,
-        conf: ['low', 'med', 'high'].includes(p?.conf) ? p.conf : null,
-      };
-    }
-  } catch {}
-  return { hyp: null, threat: null, conf: null };
+function sanitizePredObj(obj) {
+  if (!obj || typeof obj !== 'object') return null;
+  if (!VALID_PREDS.includes(obj.choice)) return null;
+  return {
+    choice: obj.choice,
+    confidence: CallState ? CallState.normalizeConfidence(obj.confidence) : null,
+  };
 }
 
-function saveLedger() {
-  try {
-    if (!ledger.hyp && !ledger.threat && !ledger.conf) {
-      localStorage.removeItem(LEDGER_KEY);
-    } else {
-      localStorage.setItem(LEDGER_KEY, JSON.stringify(ledger));
-    }
-  } catch {}
+function resolveCommittedPred(attId, fallbackObj) {
+  if (attId && committedByAttempt[attId]) return committedByAttempt[attId];
+  const stored = CallState ? CallState.readCommitted(CALL_KEY, attId, VALID_PREDS) : null;
+  if (stored) {
+    committedByAttempt[attId] = stored;
+    return stored;
+  }
+  const cleanFallback = sanitizePredObj(fallbackObj);
+  if (cleanFallback && attId) {
+    committedByAttempt[attId] = cleanFallback;
+    return cleanFallback;
+  }
+  return null;
 }
-
-let ledger = loadLedger();
 
 function hashFor(s, op) {
   if (!s) return '';
@@ -1647,41 +1687,74 @@ function urlFor(s, op) {
 function snapshot(depth) {
   return {
     depth,
+    attemptId,
     step,
     opened,
     picks: { ...picks },
     mode,
     notes: { ...notes },
     hasPlayed,
+    draftPred,
+    draftPredConf,
+    committedPred: committedPred ? { choice: committedPred.choice, confidence: committedPred.confidence } : null,
+    ctOpenedInAttempt,
+    voted: Array.from(sessionVoted),
   };
 }
 
-let restoredFromSession = false;
-try {
-  const saved = sessionStorage.getItem(STATE_KEY);
-  if (saved) {
-    sessionStorage.removeItem(STATE_KEY);
-    const s = JSON.parse(saved);
-    if (s && typeof s.step === 'number') {
-      step = Math.max(0, Math.min(5, s.step));
-      opened = Boolean(s.opened);
-      picks = s.picks && typeof s.picks === 'object' ? s.picks : {};
-      mode = s.mode === 'images' ? 'images' : 'route';
-      notes = s.notes && typeof s.notes === 'object' ? s.notes : {};
-      hasPlayed = Boolean(s.hasPlayed);
-      restoredFromSession = true;
-    }
+function restoreState002(s) {
+  if (!s || typeof s !== 'object' || typeof s.step !== 'number') return false;
+  if (typeof s.attemptId === 'string' && s.attemptId.length > 0 && s.attemptId.length <= 128) {
+    attemptId = s.attemptId;
   }
-} catch {}
+  step = Math.max(0, Math.min(5, s.step));
+  opened = Boolean(s.opened);
+  picks = s.picks && typeof s.picks === 'object' ? { ...s.picks } : {};
+  mode = s.mode === 'images' ? 'images' : 'route';
+  notes = s.notes && typeof s.notes === 'object' ? { ...s.notes } : {};
+  hasPlayed = Boolean(s.hasPlayed);
+  if (Array.isArray(s.voted)) {
+    s.voted.forEach(k => { if (k === 'q2' || k === 'q3' || k === 'q4') sessionVoted.add(k); });
+  }
+  ctOpenedInAttempt = Boolean(ctOpenedByAttempt[attemptId] || s.ctOpenedInAttempt || (step === 4 && opened));
+  if (ctOpenedInAttempt) ctOpenedByAttempt[attemptId] = true;
+  committedPred = resolveCommittedPred(attemptId, s.committedPred);
+  if (committedPred) {
+    ctOpenedInAttempt = true;
+    ctOpenedByAttempt[attemptId] = true;
+    draftPred = null;
+    draftPredConf = null;
+  } else if (ctOpenedInAttempt) {
+    draftPred = null;
+    draftPredConf = null;
+  } else {
+    draftPred = VALID_PREDS.includes(s.draftPred) ? s.draftPred : null;
+    draftPredConf = draftPred && CallState ? CallState.normalizeConfidence(s.draftPredConf) : null;
+  }
+  return true;
+}
 
-if (!restoredFromSession && window.location.hash) {
+let restored = false;
+const handoff002 = CallState ? CallState.consumeHandoff(STATE_KEY, 30000) : null;
+if (handoff002 && restoreState002(handoff002)) {
+  restored = true;
+} else if (history.state && typeof history.state.step === 'number' && typeof history.state.attemptId === 'string') {
+  historyDepth = typeof history.state.depth === 'number' ? history.state.depth : 0;
+  restored = restoreState002(history.state);
+}
+
+if (!restored && window.location.hash) {
   const parsed = parseHash(window.location.hash);
   step = parsed.step;
   opened = parsed.opened;
+  if (step === 4 && opened) {
+    ctOpenedInAttempt = true;
+    ctOpenedByAttempt[attemptId] = true;
+  }
 }
 
 try {
-  history.replaceState(snapshot(0), '', urlFor(step, opened));
+  history.replaceState(snapshot(historyDepth), '', urlFor(step, opened));
 } catch {}
 
 const L = () => DATA[lang];
@@ -1843,95 +1916,80 @@ function qIdForStep(s) {
   return null;
 }
 
-function renderLedgerMarkup(a) {
-  if (step !== 1) return '';
-  const lg = a.ledger;
-  const hasAny = Boolean(ledger.hyp || ledger.threat || ledger.conf);
-  const locked = opened;
-  const pill = (act, val, label, active) =>
-    '<button type="button" class="ledger-pill" data-act="' + act + '" data-val="' + val + '" aria-pressed="' + String(active) + '"' + (locked ? ' disabled' : '') + '>' + label + '</button>';
+function renderPreCtPrediction(a) {
+  if (step !== 4 || opened) return '';
+  if (ctOpenedInAttempt && !committedPred) return '';
+  const c = a.call;
+  const locked = ctOpenedInAttempt;
+  const selected = locked ? (committedPred ? committedPred.choice : null) : draftPred;
 
-  return '<section class="diff-ledger" id="diff-ledger" aria-labelledby="ledger-eye">' +
-    '<div class="ledger-head"><span class="eyebrow" id="ledger-eye">' + lg.eye + '</span>' +
-    (!locked && hasAny ? '<button type="button" class="ledger-reset" data-act="ledger-reset">' + lg.reset + '</button>' : '') +
-    '</div>' +
-    '<div class="ledger-row"><span class="ledger-lbl" id="ledger-hyp-lbl">' + lg.hypLbl + '</span><div class="ledger-pills" role="group" aria-labelledby="ledger-hyp-lbl">' +
-    pill('ledger-hyp', 'A', lg.hyp.A, ledger.hyp === 'A') +
-    pill('ledger-hyp', 'B', lg.hyp.B, ledger.hyp === 'B') +
-    pill('ledger-hyp', 'C', lg.hyp.C, ledger.hyp === 'C') +
-    '</div></div>' +
-    '<div class="ledger-row"><span class="ledger-lbl" id="ledger-threat-lbl">' + lg.threatLbl + '</span><div class="ledger-pills" role="group" aria-labelledby="ledger-threat-lbl">' +
-    pill('ledger-threat', 'bleed', lg.threat.bleed, ledger.threat === 'bleed') +
-    pill('ledger-threat', 'vascular', lg.threat.vascular, ledger.threat === 'vascular') +
-    pill('ledger-threat', 'mediastinal', lg.threat.mediastinal, ledger.threat === 'mediastinal') +
-    '</div></div>' +
-    '<div class="ledger-row"><span class="ledger-lbl" id="ledger-conf-lbl">' + lg.confLbl + '</span><div class="ledger-pills" role="group" aria-labelledby="ledger-conf-lbl">' +
-    pill('ledger-conf', 'low', lg.conf.low, ledger.conf === 'low') +
-    pill('ledger-conf', 'med', lg.conf.med, ledger.conf === 'med') +
-    pill('ledger-conf', 'high', lg.conf.high, ledger.conf === 'high') +
-    '</div></div>' +
-    '<p class="ledger-foot">' + (locked && hasAny ? lg.footLocked : lg.footOpen) + '</p>' +
-  '</section>';
-}
+  const choiceBtn = val =>
+    '<button type="button" class="predict-choice" data-act="predict-location" data-val="' + val + '" aria-pressed="' + String(selected === val) + '"' + (locked ? ' disabled' : '') + '>' +
+      '<span>' + c.choices[val] + '</span>' +
+      '<span class="predict-choice-mark" aria-hidden="true">✓</span>' +
+    '</button>';
 
-function renderCalibrationMarkup(a) {
-  const hasAny = Boolean(ledger.hyp || ledger.threat || ledger.conf);
-  if (!hasAny || (step !== 2 && step !== 5)) return '';
-  const lg = a.ledger;
-  const hypText = ledger.hyp ? lg.hyp[ledger.hyp] : lg.unset;
-  const threatText = ledger.threat ? lg.threat[ledger.threat] : lg.unset;
-  const confText = ledger.conf ? lg.conf[ledger.conf] : lg.unset;
-
-  let crowdHtml = '';
-  const qData = voteCache ? voteCache.ledger_hyp : null;
-  if (qData && typeof qData.total === 'number' && qData.total >= 5) {
-    const cA = Number(qData.options?.A || 0);
-    const cB = Number(qData.options?.B || 0);
-    const pA = Math.round((cA / qData.total) * 100);
-    const pB = Math.min(100 - pA, Math.round((cB / qData.total) * 100));
-    const pC = Math.max(0, 100 - pA - pB);
-    const line = lang === 'fr'
-      ? 'Hypothèses des lecteurs · Thorax ' + pA + '\u00A0% · Migrée ' + pB + '\u00A0% · Ressortie ' + pC + '\u00A0% (n = ' + qData.total + ')'
-      : 'Reader hypotheses · Chest ' + pA + '% · Migrated ' + pB + '% · Exited ' + pC + '% (n = ' + qData.total + ')';
-    crowdHtml = '<div class="calib-crowd">' + line + '</div>';
+  let confHtml = '';
+  if (!locked && draftPred !== null) {
+    const confBtn = val =>
+      '<button type="button" class="conf-pill" data-act="predict-conf" data-val="' + val + '" aria-pressed="' + String(draftPredConf === val) + '">' +
+        c.conf[val] +
+      '</button>';
+    confHtml =
+      '<div class="conf-row" role="group" aria-labelledby="conf-lbl-002">' +
+        '<span class="conf-lbl" id="conf-lbl-002">' + c.confLbl + '</span>' +
+        '<div class="conf-pills">' +
+          confBtn('low') +
+          confBtn('moderate') +
+          confBtn('high') +
+        '</div>' +
+      '</div>';
   }
 
-  return '<aside class="calib-receipt" id="calib-receipt" aria-live="polite">' +
-    '<div class="calib-head">' + lg.calibHead + '</div>' +
-    '<div class="calib-grid">' +
-      '<div class="calib-item"><div class="calib-k">' + lg.hypLbl + '</div><div class="calib-v">' + hypText + '</div></div>' +
-      '<div class="calib-item"><div class="calib-k">' + lg.threatLbl + '</div><div class="calib-v">' + threatText + '</div></div>' +
-      '<div class="calib-item"><div class="calib-k">' + lg.confLbl + '</div><div class="calib-v">' + confText + '</div></div>' +
+  return '<div class="predict-block" id="predict-block">' +
+    '<div class="predict-choices" role="group" aria-labelledby="scene-heading">' +
+      choiceBtn('pelvis') +
+      choiceBtn('moved') +
     '</div>' +
-    '<div class="calib-outcome"><strong>' + lg.outcomeLbl + '</strong> ' + lg.outcomeText + '</div>' +
-    crowdHtml +
-  '</aside>';
+    confHtml +
+  '</div>';
+}
+
+function renderPostCtReflection(a) {
+  if (step !== 4 || !opened || !committedPred) return '';
+  const c = a.call;
+  const choiceLabel = c.choices[committedPred.choice];
+  const reflectText = c.reflect[committedPred.choice];
+  if (!choiceLabel || !reflectText) return '';
+  const confLabel = committedPred.confidence ? c.confText[committedPred.confidence] : null;
+  const metaLine = c.prefix + ' · ' + choiceLabel + (confLabel ? ' · ' + confLabel : '');
+  return '<div class="call-reflection" id="call-reflection">' +
+    '<p class="call-reflection-meta">' + metaLine + '</p>' +
+    '<p class="call-reflection-body">' + reflectText + '</p>' +
+  '</div>';
 }
 
 function renderConsensus() {
   const el = $('#feedback-consensus');
-  if (el) {
-    const qId = qIdForStep(step);
-    const qData = qId && voteCache ? voteCache[qId] : null;
-    if (!qData || typeof qData.total !== 'number' || qData.total < 5) {
-      el.hidden = true;
-      el.innerHTML = '';
-    } else {
-      const countA = Number(qData.options?.A || 0);
-      const pctA = Math.round((countA / qData.total) * 100);
-      const pctB = 100 - pctA;
-      const text = lang === 'fr'
-        ? 'Répartition des lecteurs · ' + pctA + ' % ont choisi A · ' + pctB + ' % ont choisi B (n = ' + qData.total + ')'
-        : 'Reader split · ' + pctA + '% chose A · ' + pctB + '% chose B (n = ' + qData.total + ')';
-      el.innerHTML = '<span>' + text + '</span><div class="consensus-bar" aria-hidden="true"><span class="consensus-seg-a" style="width:' + pctA + '%"></span><span class="consensus-seg-b" style="width:' + pctB + '%"></span></div>';
-      el.hidden = false;
-    }
+  if (!el) return;
+  const qId = qIdForStep(step);
+  const qData = qId && voteCache ? voteCache[qId] : null;
+  const valid = CallState
+    ? CallState.validateVoteSummary(qData, ['A', 'B'], 'A', 5)
+    : null;
+  if (!valid) {
+    el.hidden = true;
+    el.innerHTML = '';
+    return;
   }
-  const calibEl = $('#calib-receipt');
-  if (calibEl && (step === 2 || step === 5)) {
-    const html = renderCalibrationMarkup(L());
-    if (html) calibEl.outerHTML = html;
-  }
+  const countA = Number(qData.options.A || 0);
+  const pctA = Math.round((countA / valid.total) * 100);
+  const pctB = 100 - pctA;
+  const text = lang === 'fr'
+    ? 'Répartition des lecteurs · ' + pctA + '\u00A0% ont choisi A · ' + pctB + '\u00A0% ont choisi B (n = ' + valid.total + ')'
+    : 'Reader split · ' + pctA + '% chose A · ' + pctB + '% chose B (n = ' + valid.total + ')';
+  el.innerHTML = '<span>' + text + '</span><div class="consensus-bar" aria-hidden="true"><span class="consensus-seg-a" style="width:' + pctA + '%"></span><span class="consensus-seg-b" style="width:' + pctB + '%"></span></div>';
+  el.hidden = false;
 }
 
 async function fetchVotes() {
@@ -1941,7 +1999,7 @@ async function fetchVotes() {
     const res = await fetch('/api/votes?issue=' + ISSUE_SLUG, ctl ? { signal: ctl.signal } : undefined);
     if (!res.ok) return;
     const payload = await res.json();
-    if (!payload || payload.unavailable || !payload.questions) return;
+    if (!payload || payload.unavailable || payload.issue !== ISSUE_SLUG || !payload.questions) return;
     voteCache = payload.questions;
     renderConsensus();
   } catch {} finally {
@@ -1951,13 +2009,19 @@ async function fetchVotes() {
 
 async function submitVote(qId, optKey) {
   if (!qId || !optKey) return;
+  if (inFlightVotes.has(qId) || sessionVoted.has(qId)) {
+    if (!voteCache) fetchVotes();
+    return;
+  }
   const storeKey = 'tic_vote_' + ISSUE_SLUG + '_' + qId;
   let alreadyVoted = false;
   try { alreadyVoted = Boolean(localStorage.getItem(storeKey)); } catch {}
   if (alreadyVoted) {
+    sessionVoted.add(qId);
     if (!voteCache) fetchVotes();
     return;
   }
+  inFlightVotes.add(qId);
   const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
   const tid = ctl ? setTimeout(() => ctl.abort(), 6000) : null;
   try {
@@ -1970,11 +2034,15 @@ async function submitVote(qId, optKey) {
     if (!res.ok) return;
     const payload = await res.json();
     if (!payload || payload.unavailable) return;
+    if (payload.issue !== ISSUE_SLUG || payload.questionId !== qId) return;
+    sessionVoted.add(qId);
     try { localStorage.setItem(storeKey, optKey); } catch {}
     if (!voteCache) voteCache = {};
     voteCache[qId] = { total: payload.total, options: payload.options };
     renderConsensus();
+    try { history.replaceState(snapshot(historyDepth), '', urlFor(step, opened)); } catch {}
   } catch {} finally {
+    inFlightVotes.delete(qId);
     if (tid) clearTimeout(tid);
   }
 }
@@ -2016,7 +2084,7 @@ function render() {
 
   const s = a.scenes[step - 1];
   const n = picks[step];
-  const pro = '<div class="prose"><div class="step-head-meta"><div class="k"><b>0' + step + '</b> / ' + s.k + '</div><span class="step-pill">0' + step + ' / 05</span></div><h1 class="scene-h" tabindex="-1">' + s.h + '</h1>' + s.p.map(t => '<p>' + t + '</p>').join('') + (s.beat ? '<p><strong>' + s.beat + '</strong></p>' : '') + '</div>';
+  const pro = '<div class="prose"><div class="step-head-meta"><div class="k"><b>0' + step + '</b> / ' + s.k + '</div><span class="step-pill">0' + step + ' / 05</span></div><h1 class="scene-h" id="scene-heading" tabindex="-1">' + s.h + '</h1>' + s.p.map(t => '<p>' + t + '</p>').join('') + (s.beat ? '<p><strong>' + s.beat + '</strong></p>' : '') + '</div>';
   const waitingReveal = Boolean(s.show && !opened);
   const res = s.result && opened ? '<div tabindex="-1" id="result" class="moment pulse" aria-live="polite">' + s.result[0] + (step === 1 ? '<span class="end">' + s.result[1] + '</span></div>' : '</div><p><strong>' + s.result[1] + '</strong></p>') : '';
   const conclusion = step === 5 ? '<p>' + s.lead + '</p><blockquote class="end">' + s.finish[0] + '<span>' + s.finish[1] + '</span></blockquote>' : '';
@@ -2025,15 +2093,15 @@ function render() {
 
   const back = btn('back', '← ' + a.back, 'back');
   const advance = waitingReveal ? btn('reveal', s.show) : step === 5 ? btn('restart', a.again) : s.q && n === undefined ? '' : btn('next', s.after);
-  const ledgerBlock = renderLedgerMarkup(a);
-  const calibBlock = renderCalibrationMarkup(a);
-  const acts = '<div class="actions">' + res + ledgerBlock + calibBlock + quiz(s, a) + conclusion + note + '<div class="bar">' + back + advance + '</div></div>';
+  const predictBlock = renderPreCtPrediction(a);
+  const reflectionBlock = renderPostCtReflection(a);
+  const acts = '<div class="actions">' + res + reflectionBlock + quiz(s, a) + conclusion + note + predictBlock + '<div class="bar">' + back + advance + '</div></div>';
   m.innerHTML = '<div class="left stage-enter">' + pro + acts + '</div>' + figure();
 
   const at = step;
   const noteEl = $('main .note');
   if (noteEl) noteEl.ontoggle = e => { notes[at] = e.target.open; };
-  if (n !== undefined || (step === 2 || step === 5)) renderConsensus();
+  if (n !== undefined) renderConsensus();
 }
 
 function openSources() {
@@ -2149,9 +2217,9 @@ function copyText(text, done) {
 document.addEventListener('click', e => {
   const langLink = e.target.closest('a[data-act="lang"]');
   if (langLink) {
-    try {
-      sessionStorage.setItem(STATE_KEY, JSON.stringify({ step, opened, picks, mode, notes, hasPlayed }));
-    } catch {}
+    if (CallState) {
+      CallState.writeHandoff(STATE_KEY, Object.assign(snapshot(historyDepth), { ts: Date.now() }));
+    }
     return;
   }
 
@@ -2206,41 +2274,72 @@ document.addEventListener('click', e => {
     }
     return;
   }
+  if (c === 'share-question') {
+    const btnEl = $('#share-question');
+    const a = L();
+    const url = window.location.origin + (lang === 'fr' ? '/fr/la-balle-sans-sortie/#step-4' : '/bullet-with-no-exit/#step-4');
+    const flash = () => {
+      btnEl.textContent = a.shareQuestionDone;
+      btnEl.dataset.copied = 'true';
+      announce(a.shareQuestionDone);
+      if (shareQTimer) clearTimeout(shareQTimer);
+      shareQTimer = setTimeout(() => {
+        btnEl.textContent = a.shareQuestion;
+        delete btnEl.dataset.copied;
+      }, 2000);
+    };
+    if (navigator.share) {
+      navigator.share({ title: a.title, text: a.shareQuestionText, url }).catch(err => {
+        if (err && err.name !== 'AbortError') copyText(url, flash);
+      });
+    } else {
+      copyText(url, flash);
+    }
+    return;
+  }
 
-  if (c === 'ledger-hyp' && step === 1 && !opened) {
-    ledger.hyp = ledger.hyp === b.dataset.val ? null : b.dataset.val;
-    saveLedger();
+  if (c === 'predict-location' && step === 4 && !opened && !ctOpenedInAttempt) {
+    const val = b.dataset.val;
+    if (!VALID_PREDS.includes(val)) return;
+    if (draftPred === val) {
+      draftPred = null;
+      draftPredConf = null;
+    } else {
+      draftPred = val;
+      draftPredConf = null;
+    }
+    try { history.replaceState(snapshot(historyDepth), '', urlFor(step, opened)); } catch {}
     render();
+    const refocused = $('[data-act="predict-location"][data-val="' + val + '"]');
+    if (refocused) refocused.focus({ preventScroll: true });
     return;
   }
-  if (c === 'ledger-threat' && step === 1 && !opened) {
-    ledger.threat = ledger.threat === b.dataset.val ? null : b.dataset.val;
-    saveLedger();
+  if (c === 'predict-conf' && step === 4 && !opened && !ctOpenedInAttempt && draftPred) {
+    const val = CallState ? CallState.normalizeConfidence(b.dataset.val) : null;
+    if (!val) return;
+    draftPredConf = draftPredConf === val ? null : val;
+    try { history.replaceState(snapshot(historyDepth), '', urlFor(step, opened)); } catch {}
     render();
-    return;
-  }
-  if (c === 'ledger-conf' && step === 1 && !opened) {
-    ledger.conf = ledger.conf === b.dataset.val ? null : b.dataset.val;
-    saveLedger();
-    render();
-    return;
-  }
-  if (c === 'ledger-reset' && step === 1 && !opened) {
-    ledger = { hyp: null, threat: null, conf: null };
-    saveLedger();
-    render();
+    const refocused = $('[data-act="predict-conf"][data-val="' + val + '"]');
+    if (refocused) refocused.focus({ preventScroll: true });
     return;
   }
 
   let shouldPush = false;
   if (c === 'restart') {
+    attemptId = CallState ? CallState.createAttemptId() : String(Date.now());
     step = 0;
     opened = false;
     picks = {};
     notes = {};
     mode = 'route';
     hasPlayed = false;
+    draftPred = null;
+    draftPredConf = null;
+    committedPred = null;
+    ctOpenedInAttempt = false;
     shouldPush = true;
+    if (CallState) CallState.clearCommitted(CALL_KEY);
     try { sessionStorage.removeItem(STATE_KEY); } catch {}
     document.querySelectorAll('#cite').forEach(d => { d.open = false; });
   } else if (c === 'next') {
@@ -2269,13 +2368,24 @@ document.addEventListener('click', e => {
     target = '#question';
     try { history.replaceState(snapshot(historyDepth), '', urlFor(step, opened)); } catch {}
   } else if (c === 'reveal') {
+    if (opened) return;
+    if (step === 4 && !ctOpenedInAttempt) {
+      ctOpenedInAttempt = true;
+      ctOpenedByAttempt[attemptId] = true;
+      if (draftPred) {
+        committedPred = { choice: draftPred, confidence: draftPredConf };
+        committedByAttempt[attemptId] = committedPred;
+        if (CallState) {
+          CallState.writeCommitted(CALL_KEY, attemptId, committedPred.choice, committedPred.confidence, VALID_PREDS);
+        }
+        draftPred = null;
+        draftPredConf = null;
+      }
+      try { history.replaceState(snapshot(historyDepth), '', urlFor(4, false)); } catch {}
+    }
     opened = true;
     target = '#result';
     shouldPush = true;
-    if (step === 1) {
-      if (ledger.hyp) submitVote('ledger_hyp', ledger.hyp);
-      else if (!voteCache) fetchVotes();
-    }
   } else if (c.startsWith('pick') || c === 'skip') {
     const choiceIdx = c === 'skip' ? -1 : Number(c.slice(-1));
     picks[step] = choiceIdx;
@@ -2319,17 +2429,20 @@ window.addEventListener('popstate', e => {
   const st = e.state;
   if (st && typeof st.step === 'number') {
     historyDepth = typeof st.depth === 'number' ? st.depth : 0;
-    step = Math.max(0, Math.min(5, st.step));
-    opened = Boolean(st.opened);
-    picks = st.picks && typeof st.picks === 'object' ? { ...st.picks } : {};
-    mode = st.mode === 'images' ? 'images' : 'route';
-    notes = st.notes && typeof st.notes === 'object' ? { ...st.notes } : {};
-    hasPlayed = Boolean(st.hasPlayed);
+    restoreState002(st);
   } else {
     const parsed = parseHash(window.location.hash);
     historyDepth = 0;
+    attemptId = CallState ? CallState.createAttemptId() : String(Date.now());
     step = parsed.step;
     opened = parsed.opened;
+    picks = {};
+    notes = {};
+    draftPred = null;
+    draftPredConf = null;
+    committedPred = null;
+    ctOpenedInAttempt = step === 4 && opened;
+    if (ctOpenedInAttempt) ctOpenedByAttempt[attemptId] = true;
   }
   render();
   window.scrollTo(0, 0);
@@ -2353,4 +2466,4 @@ render();
 </script>
 </body>
 </html>
-<!-- sync-checksum:ab90fdb8ced94d2df3dc73bf505ca0322bb69b3113f777e59668ba0ff9bebe0e -->
+<!-- sync-checksum:ab4f4a9d7717e309e24ffc6aac4d6e3b0216779fa077d621f40ffee7587f5c17 -->

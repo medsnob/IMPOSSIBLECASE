@@ -7,13 +7,11 @@ export const POLL_ALLOWLIST = {
   'wide-awake': {
     q1: ['A', 'B'] as const,
     q2: ['A', 'B', 'C'] as const,
-    ledger_hyp: ['A', 'B', 'C'] as const,
   },
   'bullet-with-no-exit': {
     q2: ['A', 'B'] as const,
     q3: ['A', 'B'] as const,
     q4: ['A', 'B'] as const,
-    ledger_hyp: ['A', 'B', 'C'] as const,
   },
 } as const;
 
