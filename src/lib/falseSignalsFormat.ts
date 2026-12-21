@@ -1,4 +1,4 @@
-import { model, type PulseOxOutput } from './pulseOxModel';
+import type { PulseOxOutput } from './pulseOxModel.ts';
 
 export function roundTenths(value: number): number {
   const tenths = Math.sign(value) * Math.floor(Math.abs(value) * 10 + 0.5 + 1e-9);
@@ -48,11 +48,11 @@ export interface InstrumentDisplayState {
 export function evaluateDisplayState(
   lang: 'fr' | 'en',
   M: number,
-  S: number
+  S: number,
+  output: PulseOxOutput
 ): InstrumentDisplayState {
   const fr = lang === 'fr';
   const { n, pct, prettyPct, signedTenths } = fmt(lang);
-  const output = model(M, S);
   const fo = ((100 - M) * S) / 100;
   const fh = ((100 - M) * (100 - S)) / 100;
   const deltaFunctionalTenths = roundTenths(output.vsFunctional);

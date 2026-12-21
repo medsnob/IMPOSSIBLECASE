@@ -61,7 +61,9 @@
 .fs .feature .feature-sub{margin-top:.55rem;font-style:italic;font-size:clamp(.95rem,1.15vw,1.06rem);color:var(--soft);text-wrap:pretty}
 .fs .vignette{max-width:62ch;margin:0 0 clamp(22px,2.8vw,32px);padding:2px 0 2px 16px;border-inline-start:2px solid var(--amber);color:#e4e1d9;font:400 clamp(1.02rem,1.25vw,1.14rem)/1.58 var(--sans);text-wrap:pretty}
 .fs .fs-optics{width:100%;max-width:390px;justify-self:end;display:block}
-.fs .footnote{font:.8rem/1.6 var(--mono);color:#aeafb3;display:flex;justify-content:space-between;gap:14px;margin-top:14px}
+.fs .footnote{font:.8rem/1.6 var(--mono);color:#aeafb3;display:flex;justify-content:space-between;gap:14px;margin:0 0 12px}
+.fs .mast sup{font:.78rem var(--mono);margin-left:4px;vertical-align:super}
+.fs .mast sup a{color:var(--amber);padding:4px 1px}
 .fs .body-text{max-width:63ch;margin:clamp(52px,6vw,90px) auto 0;font:1.135rem/1.76 var(--sans);color:#dededb;overflow-wrap:anywhere;text-wrap:pretty}
 .fs h2,.fs h3{color:var(--ink);font-size:clamp(2rem,3.5vw,3.05rem);letter-spacing:-.04em;margin:.36em 0 .55em}
 .fs h3{font-size:1.65rem;margin-top:1.7em}

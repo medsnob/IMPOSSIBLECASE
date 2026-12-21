@@ -80,7 +80,7 @@ for(const page of pages){
     const entity=get('WebPage');
     person(entity.author);
     ensure(entity.url===canonical && entity.mainEntity?.['@type']==='LearningResource' && entity.mainEntity.url===canonical,path+' LearningResource');
-    ensure(Array.isArray(entity.mainEntity.citation) && entity.mainEntity.citation.length===5,path+' LearningResource citations');
+    ensure(Array.isArray(entity.mainEntity.citation) && entity.mainEntity.citation.length===6,path+' LearningResource citations');
   } else if(kind!=='errata'){
     ensure(anchors.some(a=>a.href===profile(lang) && a.text===name),path+' missing visible byline');
     const entity=get(kind==='home'?'CollectionPage':kind==='issue'?'Article':'WebPage');

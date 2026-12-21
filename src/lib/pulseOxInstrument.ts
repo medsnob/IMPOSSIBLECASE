@@ -105,7 +105,7 @@ export class PulseInstrument extends HTMLElement {
     const updateFields = (announce = true) => {
       const M = m.valueAsNumber;
       const S = s.valueAsNumber;
-      const state = evaluateDisplayState(lang, M, S);
+      const state = evaluateDisplayState(lang, M, S, model(M, S));
       const v = state.output;
       const val = (key: string, value: string) => {
         el(key).textContent = value;

@@ -30,37 +30,53 @@ const t = editions[lang];
             </>
           )}
         </h1>
-        <p>{t.hook}</p>
+        <p>
+          {t.opener}
+          <sup>
+            <a aria-label={(fr ? 'Référence ' : 'Reference ') + 6} href="#ref6">
+              6
+            </a>
+          </sup>
+        </p>
       </div>
       <PulseOxOptics fr={fr} />
     </div>
-    <p class="vignette">
-      {fr
-        ? 'Quelques minutes après une anesthésie locale à la benzocaïne avant une ETO, le patient devient gris ardoise. La SpO₂ reste bloquée autour de 85\u00A0% malgré 100\u00A0% d’oxygène, alors que la PaO₂ artérielle revient à 290\u00A0mmHg.'
-        : 'Minutes after topical benzocaine for a bedside transesophageal echo, the patient turns slate-gray. SpO₂ locks near 85% despite 100% oxygen, yet arterial PaO₂ returns at 290 mmHg.'}
-    </p>
-    <PulseOxInstrument lang={lang} />
+    <p class="vignette">{t.openerQuestion}</p>
     <div class="footnote">
-      <span>{fr ? 'Simulation pédagogique · Aucune utilisation clinique' : 'Teaching model · No clinical use'}</span>
-      <span>{fr ? 'Pointillés sous 70\u00A0%\u00A0: extrapolation' : 'Dashed curve below 70% indicates extrapolation'}</span>
+      <span>
+        {fr
+          ? 'Modèle pédagogique indépendant · Valeurs simulées · Aucune utilisation clinique'
+          : 'Independent teaching model · Simulated values only · No clinical use'}
+      </span>
     </div>
+    <PulseOxInstrument lang={lang} />
     <div class="body-text">
       <div class="kicker">{fr ? 'Le mécanisme' : 'The mechanism'}</div>
       <h2>{fr ? 'Un seul rapport pour trois formes' : 'Three forms, one ratio'}</h2>
-      {t.paragraphs.map(([p, refIds], i) => (
-        <>
-          {i === t.paragraphs.length - 1 && <h3>{fr ? 'Au lit du patient' : 'At the bedside'}</h3>}
-          <p>
-            {p}
-            {refIds.map((id) => (
-              <sup>
-                <a aria-label={(fr ? 'Référence ' : 'Reference ') + id} href={'#ref' + id}>
-                  {id}
-                </a>
-              </sup>
-            ))}
-          </p>
-        </>
+      {t.paragraphs.map(([p, refIds]) => (
+        <p>
+          {p}
+          {refIds.map((id) => (
+            <sup>
+              <a aria-label={(fr ? 'Référence ' : 'Reference ') + id} href={'#ref' + id}>
+                {id}
+              </a>
+            </sup>
+          ))}
+        </p>
+      ))}
+      <h3>{fr ? 'Au lit du patient' : 'At the bedside'}</h3>
+      {t.bedside.map(([p, refIds]) => (
+        <p>
+          {p}
+          {refIds.map((id) => (
+            <sup>
+              <a aria-label={(fr ? 'Référence ' : 'Reference ') + id} href={'#ref' + id}>
+                {id}
+              </a>
+            </sup>
+          ))}
+        </p>
       ))}
       <details>
         <summary>{fr ? 'Comment fonctionne le modèle\u00A0?' : 'How the model works'}</summary>
@@ -71,10 +87,12 @@ const t = editions[lang];
         </p>
         <p>
           {fr
-            ? 'm est la fraction de MetHb et s la saturation fonctionnelle, entre 0 et 1. Le modèle ne comprend que trois formes. La co-oxymétrie simulée affiche les fractions utilisées pour le calcul.'
-            : 'm is the MetHb fraction and s is functional saturation, expressed from 0 to 1. The model includes only three species. The simulated co-oximetry panel reveals the fractions used as inputs.'}
+            ? 'm désigne la fraction de MetHb et s la saturation fonctionnelle, entre 0 et 1. Saturation fonctionnelle = O₂Hb / (O₂Hb + HHb). FO₂Hb = O₂Hb / Hb totale, dans les mêmes unités. Seules l’O₂Hb, la HHb et la MetHb sont prises en compte. Les autres formes, comme la COHb, ainsi que les variations d’affinité, la perfusion, les mouvements et le bruit sortent du cadre de ce modèle. Les coefficients optiques sont illustratifs et ne proviennent ni de coefficients d’extinction mesurés ni d’un ajustement sur un appareil. Le panneau de co-oxymétrie affiche la composition connue du mélange simulé. Un rapport à deux longueurs d’onde ne permet pas, à lui seul, de retrouver les trois fractions.'
+            : 'm is the MetHb fraction and s is functional saturation, expressed from 0 to 1. Functional sO₂ = O₂Hb / (O₂Hb + HHb). FO₂Hb = O₂Hb / total Hb in the same units. Only O₂Hb, HHb and MetHb are included here. Other species such as COHb, affinity changes, perfusion, motion and noise are outside this model. The optical weights are illustrative, with no measured extinction coefficients or device fit. The co-oximetry panel shows the known composition of the simulated mixture. A two-wavelength ratio alone cannot recover all three fractions.'}
         </p>
         <div class="math">
+          <div>sO₂ = O₂Hb / (O₂Hb + HHb)</div>
+          <div>FO₂Hb = O₂Hb / (O₂Hb + HHb + MetHb)</div>
           <div>o = FO₂Hb = (1 − m) × s</div>
           <div>h = FHHb = (1 − m) × (1 − s)</div>
           <div>{fr ? 'A₆₆₀ = 0,43o + 3,88h + 5,20m' : 'A₆₆₀ = 0.43o + 3.88h + 5.20m'}</div>
@@ -89,16 +107,29 @@ const t = editions[lang];
         </div>
         <p>
           {fr
-            ? 'Les deux tracés partagent un même gain. La courbe représente la conversion pour deux formes, même en présence de MetHb. À R = 1, elle donne exactement 85\u00A0% par construction. La convergence clinique est approximative\u00A0: l’analyse spectrale humaine de Zijlstra indiquait un point d’égalité distinct proche de 70\u00A0%, tandis que le plateau à 84–86\u00A0% rapporté par Barker concernait cinq chiens anesthésiés et trois appareils sous 100\u00A0% d’oxygène. L’exemple à 88,4\u00A0% est une illustration indépendante.'
-            : 'Both traces use the same gain. The curve converts the ratio under a two-species assumption, even when MetHb is present. R = 1 gives exactly 85% by design. Clinical convergence is approximate: Zijlstra’s human spectral analysis reported a different crossover near 70%, whereas Barker’s 84–86% plateau involved five anesthetized dogs and three devices under 100% inspired oxygen. Our 88.4% benzocaine example is an independent illustration.'}
+            ? 'Les tracés montrent les amplitudes relatives des pulsations. Une même échelle s’applique aux deux tracés et s’ajuste à chaque mélange. Le rythme de 74\u00A0battements par minute est fictif. La courbe suppose deux formes d’hémoglobine. Par construction, R = 1 donne exactement 85\u00A0%. L’arrondi peut aussi donner un affichage à 85\u00A0%.'
+            : 'The traces show relative pulse amplitudes. Each pair shares one scale, reset for each mixture. The 74 bpm rhythm is illustrative. The curve assumes two forms of hemoglobin. R = 1 gives exactly 85% by design. Rounding can also produce an 85% display.'}
+        </p>
+        <p>
+          {fr ? (
+            <>
+              La réponse varie selon l’appareil. Barker et ses collègues ont observé un plateau de 84 à 86&nbsp;% avec trois oxymètres chez cinq chiens anesthésiés respirant de l’oxygène à 100&nbsp;%.<sup><a aria-label="Référence 3" href="#ref3">3</a></sup> D’après l’analyse de Zijlstra sur les spectres d’absorption du sang humain, le sens de l’erreur dépendait de la saturation en oxygène.<sup><a aria-label="Référence 2" href="#ref2">2</a></sup> Aucune plage de ce modèle n’a été validée en clinique.
+            </>
+          ) : (
+            <>
+              Real devices vary. Barker and colleagues observed a plateau of 84–86% with three oximeters in five anesthetized dogs breathing 100% oxygen.<sup><a aria-label="Reference 3" href="#ref3">3</a></sup> Zijlstra’s analysis of human blood spectra found that the direction of error depended on oxygen saturation.<sup><a aria-label="Reference 2" href="#ref2">2</a></sup> This model has no clinically validated range.
+            </>
+          )}
         </p>
         <p>
           {fr
-            ? 'Les écarts en points de pourcentage sont calculés avant arrondi. L’affichage orange signale un écart d’au moins cinq points entre SpO₂ et FO₂Hb. C’est un repère graphique sans valeur diagnostique. Le second curseur règle la saturation fonctionnelle. La fraction inspirée en oxygène (FiO₂) ne figure pas dans le modèle. La simulation ne prédit ni la PaO₂, ni le transport d’oxygène, ni la réponse au traitement.'
-            : 'Differences are in percentage points, calculated before rounding. Orange marks a difference of at least five points between SpO₂ and FO₂Hb. This visual cue has no diagnostic significance. Functional saturation is a model input separate from inspired oxygen (FiO₂). The simulation predicts neither PaO₂, oxygen delivery nor response to treatment.'}
+            ? 'Les écarts sont calculés avant arrondi. L’orange signale un écart affiché d’au moins cinq points de pourcentage entre la SpO₂ simulée et la FO₂Hb. Ce repère n’a aucune valeur diagnostique. La saturation fonctionnelle se règle indépendamment de la fraction inspirée en oxygène. Le modèle ne prédit ni la PaO₂, ni le contenu du sang en oxygène, ni l’apport d’oxygène aux tissus, ni la réponse au traitement.'
+            : 'Differences are calculated before rounding. Orange marks a displayed difference of at least five percentage points between simulated SpO₂ and FO₂Hb. It has no diagnostic significance. Functional saturation is set independently of inspired oxygen. The model cannot predict PaO₂, blood oxygen content, tissue oxygen delivery or treatment response.'}
         </p>
         <a href="https://www.fda.gov/media/162986/download#page=18" target="_blank" rel="noopener noreferrer">
-          {fr ? 'Plage habituelle de précision des oxymètres · FDA, p. 18 ↗' : 'Typical accuracy range for pulse oximeters · FDA, p. 18 ↗'}
+          {fr
+            ? 'Plage de saturation de référence pour les essais de précision · FDA, p. 18 ↗'
+            : 'Reference saturation range for accuracy testing · FDA, p. 18 ↗'}
         </a>
       </details>
       <details id="sources">
@@ -114,6 +145,14 @@ const t = editions[lang];
                 </a>{' '}
                 {ref.journal}
               </span>
+              {ref.fullText && (
+                <>
+                  {' '}
+                  <a href={ref.fullText} target="_blank" rel="noopener noreferrer">
+                    {fr ? 'Texte intégral ↗' : 'Full text ↗'}
+                  </a>
+                </>
+              )}
             </li>
           ))}
         </ol>

@@ -984,7 +984,7 @@ function verifySocialMetadata() {
 }
 
 async function verifyFalseSignals(sitemapXml, rssXml) {
-  const { paths: fsPaths, editions } = await import('../src/lib/falseSignalsEdition.ts');
+  const { paths: fsPaths, editions, refs } = await import('../src/lib/falseSignalsEdition.ts');
   const { cases, model } = await import('../src/lib/pulseOxModel.ts');
   const { fmt } = await import('../src/lib/falseSignalsFormat.ts');
 
@@ -1101,15 +1101,15 @@ async function verifyFalseSignals(sitemapXml, rssXml) {
         }
         const sourcesMatch = html.match(/<details\b[^>]*\bid=["']sources["'][^>]*>([\s\S]*?)<\/details>/i);
         const sourceItems = sourcesMatch ? sourcesMatch[1].match(/<li\b[^>]*>/gi) || [] : [];
-        if (sourceItems.length !== 5) {
-          throw new Error(`${relHtml} #sources must list 5 references (found ${sourceItems.length}).`);
+        if (sourceItems.length !== refs.length) {
+          throw new Error(`${relHtml} #sources must list ${refs.length} references (found ${sourceItems.length}).`);
         }
-        const words = editions[lang].paragraphs
+        const words = [...editions[lang].paragraphs, ...editions[lang].bedside]
           .map(([p]) => p)
           .join(' ')
           .split(/\s+/).length;
-        if (words < 250 || words > 350) {
-          throw new Error(`${relHtml} prose word count ${words} out of [250, 350].`);
+        if (words < 250 || words > 400) {
+          throw new Error(`${relHtml} prose word count ${words} out of [250, 400].`);
         }
       }
     }

@@ -18,6 +18,7 @@ export interface FalseSignalsRef {
   readonly title: string;
   readonly journal: string;
   readonly doi: string;
+  readonly fullText?: string;
 }
 
 export const refs: readonly FalseSignalsRef[] = [
@@ -51,7 +52,25 @@ export const refs: readonly FalseSignalsRef[] = [
     journal: 'Am J Hematol. 2021;96(12):1666–1678.',
     doi: '10.1002/ajh.26340',
   },
+  {
+    authors: 'Mir WAY, Shrestha DB, Reddy VK, Gaire S, Verda L.',
+    title: 'A Case Report of Acute Transient Encephalopathy Following a Trans-esophageal Echocardiography.',
+    journal: 'Cureus. 2021;13(10):e18580.',
+    doi: '10.7759/cureus.18580',
+    fullText: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8572029/',
+  },
 ];
+
+export const falseSignalsChangelog = [
+  {
+    date: '2026-12-19',
+    kind: 'clinical' as const,
+    noteEn:
+      'Replaced the opener with the case reported by Mir et al. (2021). Clarified the independent model, the 70% caution and how displayed differences are rounded.',
+    noteFr:
+      'La vignette reprend le cas publié par Mir et al. (2021). Les limites du modèle indépendant, l’avertissement à 70\u00A0% et l’arrondi des écarts ont été précisés.',
+  },
+] as const;
 
 export const editions = {
   en: {
@@ -59,35 +78,44 @@ export const editions = {
     type: 'Pulse oximetry',
     title: 'The 85% Ceiling',
     intro:
-      'What happens when a bedside instrument meets something it cannot measure? Change one variable at a time and see what the monitor misses.',
+      'We trust the monitor because it measures what we cannot see. But what happens when the measurement itself becomes the diagnostic trap?',
     hook: 'Can you halve the fraction of hemoglobin carrying oxygen without changing the reading?',
-    desc: 'Explore methemoglobinemia with two live optical traces. Compare a simulated pulse oximeter with blood co-oximetry and see why SpO₂ can drift toward 85%.',
+    opener:
+      'Minutes after a transesophageal echocardiogram, a 73-year-old man turns blue and becomes confused. His SpO₂ is 76% on room air. With intermittent bag ventilation and 100% oxygen, it rises to 85%. His arterial blood gas shows a PaO₂ of 185 mmHg.',
+    openerQuestion: 'How can those two numbers coexist?',
+    desc: 'A pulse oximeter reads 85%. The blood gas shows a PaO₂ of 185 mmHg. Explore the two light signals behind a single number.',
     subline: 'When the diagnostic trap is built into the monitor itself.',
     short: 'Inspect the signal →',
-    scenario: ['Room air', 'After benzocaine', 'Severe desaturation'] as const,
+    scenario: ['Baseline', 'Test mixture', 'Low sO₂'] as const,
     paragraphs: [
       [
-        'A finger probe shines red and infrared light through a fingertip. With each beat, a little more arterial blood crosses the light path. The probe divides the pulsating part of each signal by its steady background, then divides the red result by the infrared result. That leaves one number, R.',
+        'With every heartbeat, arterial blood volume in the fingertip changes. A conventional two-wavelength pulse oximeter divides the pulse amplitude by the steady signal at each wavelength. It divides the red result by the infrared result. That leaves one number, R.',
         [1],
       ],
       [
-        'When oxygenated and deoxygenated hemoglobin are the only two forms present, knowing one fraction tells you the other. A manufacturer can map R to an estimate of functional saturation, SpO₂. Add a third form, methemoglobin (MetHb), and different mixtures can produce the same ratio.',
-        [1, 2],
+        'With just oxyhemoglobin and deoxyhemoglobin, knowing one fraction tells you the other. The probe uses a calibration curve to estimate functional saturation. Add a third form, methemoglobin (MetHb), and different mixtures can give the same R.',
+        [1, 4],
       ],
       [
-        'When iron in a heme group is oxidized from Fe²⁺ to Fe³⁺, that site loses its ability to bind oxygen. Here, MetHb contributes equally to both signals. As its share rises, R moves toward 1. The simulated reading approaches 85% from either side. The title’s “ceiling” is a point of convergence. In a classic experiment with five dogs and three pulse oximeters, readings leveled off at 84–86% while the animals breathed pure oxygen. The exact response varies by device.',
-        [2, 3],
+        'When iron in a heme group changes from Fe²⁺ to Fe³⁺, that site can no longer bind oxygen. In this model, MetHb contributes equally to both signals. As its share rises at a fixed functional saturation, R tends toward 1. At R = 1, the display reads 85%. The surprise is that the reading can approach that “ceiling” from either side.',
+        [2],
       ],
       [
-        'Try the benzocaine example. All the hemoglobin that can bind oxygen is saturated. That makes functional saturation 100%. But 38 of every 100 sites are unavailable, leaving just 62 oxygenated. Fractional oxyhemoglobin (FO₂Hb) counts all forms in the denominator. The probe reads about 88%, below the first value and above the second.',
+        'Look at the test mixture. All the hemoglobin still able to bind oxygen is saturated. Functional saturation is 100%. But MetHb makes up 38% of the total. The fraction of all hemoglobin carrying oxygen, FO₂Hb, is only 62%. The probe reads 88%.',
         [4],
       ],
       [
-        'Now hold MetHb at 50%. Lower functional saturation from 100% to 60%. The display barely moves, from 87% to 81%.',
+        'Now hold MetHb at 50% and lower functional saturation from 100% to 60%. The display falls from 87% to 81%. FO₂Hb falls from 50% to 30%.',
         [],
       ],
+    ] as [string, number[]][],
+    bedside: [
       [
-        'Persistent cyanosis or an unexpectedly low SpO₂ despite oxygen warrants urgent assessment. PaO₂ reflects dissolved oxygen in arterial blood and can remain normal or high. A saturation calculated from that pressure can look reassuring. After an oxidant exposure such as benzocaine, consider methemoglobinemia and request blood co-oximetry to measure MetHb using multiple wavelengths. The display alone cannot establish the diagnosis or severity.',
+        'His arterial blood was chocolate brown. Methemoglobin accounted for 70% of his hemoglobin. His throat had been sprayed with benzocaine before the procedure. Within 15 minutes of receiving methylene blue, his cyanosis and confusion began to ease.',
+        [6],
+      ],
+      [
+        'His PaO₂ of 185 mmHg reflected the partial pressure of oxygen dissolved in arterial plasma. The probe estimated 85% from a light ratio altered by MetHb. A high PaO₂ can coexist with a severe loss of oxygen-carrying capacity. Persistent cyanosis despite oxygen warrants urgent assessment. If you suspect methemoglobinemia, request blood co-oximetry to measure MetHb. SpO₂ alone cannot establish the diagnosis or its severity.',
         [4, 5],
       ],
     ] as [string, number[]][],
@@ -97,6 +125,7 @@ export const editions = {
       'Probe behavior · Animal experiment',
       'Oxygenation measures · Clinical cases',
       'Diagnosis · Expert recommendations',
+      'Opening vignette · Published case report',
     ] as const,
   },
   fr: {
@@ -104,35 +133,44 @@ export const editions = {
     type: 'Oxymétrie de pouls',
     title: 'Le plafond des 85\u00A0%',
     intro:
-      'Que se passe-t-il quand un appareil rencontre un phénomène qu’il ne sait pas mesurer\u00A0? Faites varier un paramètre à la fois et observez ce qui échappe au moniteur.',
+      'Nous faisons confiance au moniteur parce qu’il mesure ce qui nous échappe. Mais que se passe-t-il lorsque la mesure elle-même devient le piège diagnostique\u00A0?',
     hook: 'Peut-on diviser par deux la fraction d’hémoglobine oxygénée sans que la valeur affichée ne bouge\u00A0?',
-    desc: 'Explorez la méthémoglobinémie grâce à deux tracés optiques. Comparez l’oxymétrie de pouls à la co-oxymétrie sanguine et découvrez pourquoi la SpO₂ tend vers 85\u00A0%.',
+    opener:
+      'Quelques minutes après une échocardiographie transœsophagienne, un homme de 73 ans devient cyanosé et confus. Sa SpO₂ est de 76\u00A0% à l’air ambiant. Sous ventilation intermittente au ballon avec de l’oxygène à 100\u00A0%, elle remonte à 85\u00A0%. La gazométrie artérielle indique une PaO₂ de 185\u00A0mmHg.',
+    openerQuestion: 'Comment ces deux valeurs peuvent-elles coexister\u00A0?',
+    desc: 'L’oxymètre affiche 85\u00A0%. La PaO₂ est de 185\u00A0mmHg. Explorez les deux signaux lumineux à l’origine d’un seul chiffre.',
     subline: 'Quand le piège diagnostique est inscrit dans le moniteur lui-même.',
     short: 'Inspecter le signal →',
-    scenario: ['Air ambiant', 'Après benzocaïne', 'Désaturation sévère'] as const,
+    scenario: ['Départ', 'Mélange test', 'sO₂ basse'] as const,
     paragraphs: [
       [
-        'Au bout du doigt, deux diodes émettent une lumière rouge et une lumière infrarouge. À chaque battement, un peu plus de sang artériel traverse le faisceau. Pour chaque signal, le capteur divise la composante pulsatile par la composante stable. Il rapporte ensuite le résultat du rouge à celui de l’infrarouge. Il reste un seul nombre, R.',
+        'À chaque battement, le volume de sang artériel varie au bout du doigt. À chacune de ses deux longueurs d’onde, l’oxymètre de pouls classique rapporte l’amplitude du signal pulsatile à sa composante continue. Il divise le résultat obtenu dans le rouge par celui obtenu dans l’infrarouge. Il reste un seul nombre, R.',
         [1],
       ],
       [
-        'Si le sang ne contient que de l’oxyhémoglobine et de la désoxyhémoglobine, connaître une fraction suffit pour déduire l’autre. Le fabricant peut alors relier R à une estimation de la saturation fonctionnelle, la SpO₂. Avec une troisième forme, la méthémoglobine (MetHb), plusieurs mélanges donnent le même rapport.',
-        [1, 2],
+        'Avec seulement deux formes, l’oxyhémoglobine et la désoxyhémoglobine, connaître une fraction suffit pour déduire l’autre. L’oxymètre estime la saturation fonctionnelle grâce à une courbe d’étalonnage. Ajoutez une troisième forme, la méthémoglobine (MetHb), et plusieurs mélanges peuvent donner le même rapport R.',
+        [1, 4],
       ],
       [
-        'Quand le fer de l’hème passe de Fe²⁺ à Fe³⁺, il ne peut plus fixer l’oxygène. Dans ce modèle, la MetHb contribue autant aux deux signaux. Quand sa proportion augmente, R tend vers 1. La SpO₂ se rapproche de 85\u00A0%, par le haut ou par le bas. Le «\u00A0plafond\u00A0» du titre est un point de convergence. Lors d’une expérience menée chez cinq chiens sous oxygène pur, trois oxymètres ont affiché un plateau entre 84 et 86\u00A0%. La réponse exacte dépend de l’appareil.',
-        [2, 3],
+        'Quand le fer d’un hème passe de Fe²⁺ à Fe³⁺, ce site ne peut plus fixer l’oxygène. Dans ce modèle, la MetHb contribue autant aux deux signaux. À saturation fonctionnelle constante, plus sa proportion augmente, plus R tend vers 1. À R = 1, l’écran affiche 85\u00A0%. La surprise, c’est qu’on peut se rapprocher de ce «\u00A0plafond\u00A0» en montant comme en descendant.',
+        [2],
       ],
       [
-        'Prenez l’exemple de la benzocaïne. Tous les sites encore capables de fixer l’oxygène sont occupés. La saturation fonctionnelle atteint donc 100\u00A0%. Mais sur cent sites, 38 sont indisponibles. La fraction d’oxyhémoglobine (FO₂Hb), calculée sur l’ensemble des formes, vaut seulement 62\u00A0%. Le capteur affiche environ 88\u00A0%, entre ces deux valeurs.',
+        'Prenez le mélange test. Toute l’hémoglobine encore capable de fixer l’oxygène est saturée. La saturation fonctionnelle est de 100\u00A0%. Mais la MetHb représente 38\u00A0% du total. L’oxyhémoglobine ne représente donc que 62\u00A0% de l’hémoglobine totale. C’est la FO₂Hb. L’oxymètre affiche 88\u00A0%.',
         [4],
       ],
       [
-        'Fixez la MetHb à 50\u00A0%. Abaissez la saturation fonctionnelle de 100 à 60\u00A0%. L’écran passe seulement de 87 à 81\u00A0%.',
+        'Fixez maintenant la MetHb à 50\u00A0% et abaissez la saturation fonctionnelle de 100 à 60\u00A0%. L’écran passe de 87 à 81\u00A0%. La FO₂Hb passe de 50 à 30\u00A0%.',
         [],
       ],
+    ] as [string, number[]][],
+    bedside: [
       [
-        'Une cyanose persistante ou une SpO₂ anormalement basse malgré l’oxygène impose une évaluation urgente. La PaO₂ reflète l’oxygène dissous dans le sang artériel. Même si elle est normale ou élevée, la saturation calculée à partir de cette pression peut rassurer à tort. Après exposition à un oxydant comme la benzocaïne, évoquez une méthémoglobinémie et demandez une co-oxymétrie sanguine à plusieurs longueurs d’onde pour mesurer la MetHb. La SpO₂ seule ne permet ni de poser le diagnostic ni de juger de sa gravité.',
+        'Le sang artériel était brun chocolat. La méthémoglobine représentait 70\u00A0% de son hémoglobine. Avant l’examen, le patient avait reçu une pulvérisation de benzocaïne dans la gorge. Dans les quinze minutes suivant l’administration de bleu de méthylène, la cyanose et la confusion ont commencé à régresser.',
+        [6],
+      ],
+      [
+        'La PaO₂ de 185\u00A0mmHg correspondait à la pression partielle de l’oxygène dissous dans le plasma artériel. L’oxymètre affichait 85\u00A0% à partir d’un rapport de signaux modifié par la MetHb. La PaO₂ peut rester élevée alors que la capacité du sang à transporter l’oxygène chute. Une cyanose persistante malgré l’oxygène impose une évaluation urgente. En cas de suspicion de méthémoglobinémie, demandez une co-oxymétrie sanguine pour mesurer la MetHb. La SpO₂ seule ne permet ni de poser le diagnostic ni d’en évaluer la gravité.',
         [4, 5],
       ],
     ] as [string, number[]][],
@@ -142,6 +180,7 @@ export const editions = {
       'Oxymètres · Expérience animale',
       'Mesures de l’oxygénation · Cas cliniques',
       'Diagnostic · Recommandations d’experts',
+      'Vignette d’ouverture · Cas clinique publié',
     ] as const,
   },
 } as const;
