@@ -10,7 +10,7 @@ interface Props {
 const { lang } = Astro.props;
 const fr = lang === 'fr';
 const t = editions[lang];
-const { n, pct } = fmt(lang);
+const { n, pct, prettyPct } = fmt(lang);
 const initial = model(...cases[0]);
 
 const segment = (a: number, b: number) =>
@@ -199,7 +199,7 @@ const segment = (a: number, b: number) =>
             <td>{m}</td>
             <td>{s}</td>
             <td>{n(model(m, s).spo2, 1)}</td>
-            <td>{n(model(m, s).fO2Hb * 100, 2)}</td>
+            <td>{prettyPct(model(m, s).fO2Hb * 100).replace(/[\s\u00A0]*%$/, '')}</td>
           </tr>
         ))}
       </tbody>

@@ -136,3 +136,19 @@
 @media(prefers-reduced-motion:reduce){
   .fs *{transition:none!important}
 }
+@media print{
+  .fs{
+    --paper:#fff;
+    --ink:#111;
+    --amber:#8a4300;
+    --soft:#444;
+    --line:#bbb;
+    background:#fff!important;
+    color:#111!important;
+    color-scheme:light;
+  }
+  .fs .fs-skip,.fs header,.fs .foot-links{display:none!important}
+  .fs .fs-wrap{width:100%;max-width:none}
+  .fs .mast p,.fs .index-intro p,.fs .feature p,.fs .vignette,.fs .body-text,.fs .footnote,.fs details,.fs summary,.fs footer{color:#111!important}
+  .fs a{text-decoration:underline;color:#111!important}
+}

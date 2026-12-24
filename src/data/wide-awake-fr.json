@@ -170,7 +170,7 @@
           "name": "Mohamed Hamadi",
           "affiliation": {
             "@type": "EducationalOrganization",
-            "name": "Faculté de Médecine, de Pharmacie et de Médecine Dentaire de Fès (FMPDF)"
+            "name": "Faculté de médecine, de pharmacie et de médecine dentaire de Fès (FMPDF)"
           },
           "url": "https://www.readimpossiblecase.com/fr/editorial/"
         },
@@ -184,23 +184,23 @@
           }
         },
         "about": [
-          "Artéfact de tremblement imitant une fibrillation ventriculaire sur ECG",
-          "Patient conscient en fibrillation ventriculaire sur ECG",
-          "Transplantation cardiaque hétérotopique et tachycardie ventriculaire polymorphe",
-          "Comparaison ECG monocanal et ECG 12 dérivations"
+          "Patient conscient avec tracé ECG alarmant",
+          "Comparaison ECG monocanal et ECG 12 dérivations",
+          "Cas clinique interactif"
         ],
         "keywords": [
-          "artefact tremblement fibrillation ventriculaire",
-          "patient conscient fibrillation ventriculaire ECG",
-          "transplantation cardiaque hétérotopique tachycardie ventriculaire",
-          "ECG 12 dérivations"
+          "patient conscient ECG alarmant",
+          "moniteur FV patient éveillé",
+          "ECG monocanal et 12 dérivations",
+          "cas clinique interactif"
         ],
         "citation": [
           "Abdelghani et al., Heart Views 2021, DOI: 10.4103/HEARTVIEWS.HEARTVIEWS_221_20",
           "Zernikow et al., JACC Case Reports 2026, DOI: 10.1016/j.jaccas.2026.107732",
           "Kligfield et al., J Am Coll Cardiol 2007, DOI: 10.1016/j.jacc.2007.01.024",
           "American Heart Association, 2025 Adult BLS Guidelines (Part 7)",
-          "American Heart Association, 2025 Adult ALS Guidelines (Part 9)"
+          "American Heart Association, 2025 Adult ALS Guidelines (Part 9)",
+          "NCBI Bookshelf, NBK549803 (ECG fundamentals: standard precordial electrode positions V1–V6)"
         ]
       },
       {

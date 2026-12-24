@@ -1,0 +1,76 @@
+name: QA — Full Bilingual E2E & Regression Suite
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qa-e2e-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    name: Build, Verify & Playwright (${{ matrix.project }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - desktop-chromium
+          - desktop-firefox
+          - desktop-webkit
+          - mobile-chrome
+          - mobile-safari
+          - mobile-small
+          - tablet
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        id: pw-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium firefox webkit
+
+      - name: Run typechecks, build, and existing checks
+        run: npm run check:all
+
+      - name: Run Playwright suite (${{ matrix.project }})
+        run: npx playwright test --project=${{ matrix.project }} --grep-invert=@visual
+
+      - name: Upload Playwright report & failure artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-${{ matrix.project }}
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+
+      - name: Write summary
+        if: always()
+        run: |
+          echo "### Playwright QA — \`${{ matrix.project }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "Status: **${{ job.status }}**" >> "$GITHUB_STEP_SUMMARY"

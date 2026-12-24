@@ -58,7 +58,7 @@ const isFr = language === 'fr';
     <link rel="icon" type="image/png" href="/IC_Obsidian.png" />
     <link rel="apple-touch-icon" href="/IC_Obsidian.png" />
     {noindex && <meta name="robots" content="noindex, follow" />}
-    <link rel="canonical" href={canonicalUrl} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
 
     {alternates.map((alt) => (
       <link

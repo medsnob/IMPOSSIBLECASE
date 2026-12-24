@@ -68,7 +68,7 @@
         "name": "Mohamed Hamadi",
         "affiliation": {
           "@type": "EducationalOrganization",
-          "name": "Faculté de Médecine, de Pharmacie et de Médecine Dentaire de Fès (FMPDF)"
+          "name": "Faculté de médecine, de pharmacie et de médecine dentaire de Fès (FMPDF)"
         },
         "url": "https://www.readimpossiblecase.com/fr/editorial/"
       },
@@ -1116,7 +1116,7 @@ dialog .minor{margin:6px 0 0;font-size:13px;overflow-wrap:anywhere}
       <details><summary>Note clinique · Comment a-t-il survécu à la blessure cardiaque&nbsp;?</summary><p>Le scanner initial montre aussi un hémothorax droit modéré et un petit épanchement autour du cœur. Les auteurs avancent l’hypothèse qu’une plaie de l’oreillette aurait pu se refermer spontanément après un saignement initial&nbsp;; ni cette fermeture ni la vitesse du projectile n’ont été observées ou mesurées. [1] · p. 2–4, fig. 1c–d</p></details>
       <h2>03 / Trois semaines après la blessure — Il se sent bien.</h2>
       <p>L’écho-Doppler abdominal n’a pas retrouvé la balle. Le drainage a cessé. L’équipe a retiré le drain au bout de cinq jours. À trois semaines, l’angioscanner situe la balle au contact des artères iliaques, en dehors de l’arbre artériel, très probablement dans la veine iliaque interne droite. Aucun signe d’occlusion vasculaire. Aucun symptôme. L’hôpital ne dispose pas du matériel nécessaire à une extraction par cathéter. Ici, retirer la balle suppose une intervention à ciel ouvert.</p>
-      <details><summary>Décision · À discuter sans score</summary><p>L’équipe recommande une intervention chirurgicale. Il la refuse et quitte l’hôpital avec la balle.</p></details>
+      <details><summary>Décision · À discuter sans score</summary><p>L’équipe recommande une chirurgie à ciel ouvert. Il la refuse et quitte l’hôpital avec la balle.</p></details>
       <details><summary>Note clinique · Ce qu’on savait au moment de choisir</summary><p>Un projectile qui se déplace dans la circulation provoque une embolie balistique. Ici, le premier trajet aurait été rétrograde, à contre-courant. Les données sur les embolies veineuses asymptomatiques proviennent surtout de cas publiés&nbsp;; la revue de 2024 portait sur les cas aigus et excluait les migrations après la sortie [2]. La localisation, le risque de migration, les moyens d’extraction locaux et les préférences du patient pèsent dans la décision, et ce cas illustre un retour tardif après la sortie [1]. [1] · p. 1–4, fig. 1e · [2] · Méthodes et discussion</p></details>
       <h2>04 / Trois mois plus tard · Réadmission — Où est‑elle aujourd’hui&nbsp;?</h2>
       <p>Il est de nouveau essoufflé. Cette fois, le manque d’air est brutal. Il a mal à la poitrine et transpire. Les symptômes s’aggravent. Son cœur bat vite. Sa tension est normale. Sur la dernière image dont on dispose, la balle se trouvait à droite, dans le bassin. L’équipe refait un scanner du thorax.</p>
@@ -1225,7 +1225,7 @@ const DATA = {
     shareDone: 'Copied link ✓',
     shareQuestion: 'Share this question',
     shareQuestionDone: 'Link copied',
-    shareQuestionText: 'The last image put the bullet on the right side of his pelvis. Where is it today?',
+    shareQuestionText: 'The chest X-ray shows a right hemothorax. No bullet. A chest tube drains 400 mL of blood. Where would you look next?',
     read: 'Read the story',
     time: '3 min read',
     issue: 'Issue 002',
@@ -1417,7 +1417,7 @@ const DATA = {
     shareDone: 'Lien copié ✓',
     shareQuestion: 'Partager la question',
     shareQuestionDone: 'Lien copié',
-    shareQuestionText: 'Sur la dernière image dont on dispose, la balle se trouvait à droite, dans le bassin. Où est‑elle aujourd’hui\u00A0?',
+    shareQuestionText: 'La radio du thorax montre un hémothorax droit. Aucune trace de la balle. Le drain évacue 400 mL de sang. Où la chercheriez-vous\u00A0?',
     read: 'Lire l’histoire',
     time: '3 min de lecture',
     issue: 'Numéro 002',
@@ -1534,12 +1534,12 @@ const DATA = {
           'L’hôpital ne dispose pas du matériel nécessaire à une extraction par cathéter. Ici, retirer la balle suppose une intervention à ciel ouvert.'
         ],
         q: 'Quelle option proposeriez-vous en premier à cet homme\u00A0?',
-        options: ['Une opération pour retirer la balle', 'Une surveillance avec un suivi organisé'],
+        options: ['Une chirurgie à ciel ouvert pour retirer la balle', 'Une surveillance avec un suivi organisé'],
         feedback: [
           'La balle a déjà changé de place. L’extraire écarterait le risque d’une nouvelle migration, au prix d’une opération chez un homme qui se sent bien.',
           'Il éviterait une opération dans l’immédiat. Il faudrait aussi discuter du risque de migration, du suivi et des symptômes qui devraient l’amener à consulter en urgence.'
         ],
-        reply: 'L’équipe recommande une intervention chirurgicale. Il la refuse et quitte l’hôpital avec la balle.',
+        reply: 'L’équipe recommande une chirurgie à ciel ouvert. Il la refuse et quitte l’hôpital avec la balle.',
         skip: 'Voir sa décision',
         after: 'Poursuivre l’histoire',
         note: 'Ce qu’on savait au moment de choisir',
@@ -2374,7 +2374,7 @@ document.addEventListener('click', e => {
   if (c === 'share-question') {
     const btnEl = $('#share-question');
     const a = L();
-    const url = window.location.origin + (lang === 'fr' ? '/fr/la-balle-sans-sortie/#step-4' : '/bullet-with-no-exit/#step-4');
+    const url = window.location.origin + (lang === 'fr' ? '/fr/la-balle-sans-sortie/' : '/bullet-with-no-exit/');
     const flash = () => {
       btnEl.textContent = a.shareQuestionDone;
       btnEl.dataset.copied = 'true';

@@ -263,6 +263,7 @@ function verifyAllHtmlMetadataAndLandmarks(htmlFiles) {
     }
 
     const expectedCanonical = expectedCanonicalForDistHtml(htmlFile);
+    const normalizedRelForCanonical = relSource.replaceAll(path.sep, '/');
     let canonicalHref = '';
     const linkTagPattern = /<link\b[^>]*>/gi;
     let lMatch;
@@ -273,7 +274,11 @@ function verifyAllHtmlMetadataAndLandmarks(htmlFiles) {
         break;
       }
     }
-    if (canonicalHref !== expectedCanonical) {
+    if (normalizedRelForCanonical === 'dist/404.html') {
+      if (canonicalHref) {
+        throw new Error(`${relSource} must not emit a self-canonical link (found "${canonicalHref}").`);
+      }
+    } else if (canonicalHref !== expectedCanonical) {
       throw new Error(
         `${relSource} canonical mismatch: expected "${expectedCanonical}", found "${canonicalHref}".`
       );
@@ -1003,8 +1008,15 @@ async function verifyFalseSignals(sitemapXml, rssXml) {
           `False Signals route ${canonical} must appear once in dist/sitemap-0.xml (found ${sitemapHits?.length ?? 0}).`
         );
       }
-      if (rssXml.includes(canonical)) {
-        throw new Error(`False Signals route ${canonical} must not appear in issue-only dist/rss.xml.`);
+      if (lang === 'en' && kind === 'entry') {
+        if (!rssXml.includes(`<link>${canonical}</link>`)) {
+          throw new Error(`False Signals EN entry ${canonical} must appear in dist/rss.xml.`);
+        }
+        if (/methemoglobin|méthémoglobin/i.test(rssXml)) {
+          throw new Error('dist/rss.xml must not spoil methemoglobinemia in False Signals description.');
+        }
+      } else if (rssXml.includes(`<link>${canonical}</link>`)) {
+        throw new Error(`False Signals route ${canonical} must not appear in EN entry-level dist/rss.xml.`);
       }
 
       const relHtml = `dist${route}index.html`;
@@ -1072,7 +1084,7 @@ async function verifyFalseSignals(sitemapXml, rssXml) {
         if (rows.length !== 3) {
           throw new Error(`${relHtml} .fallback tbody must have 3 rows (found ${rows.length}).`);
         }
-        const { n } = fmt(lang);
+        const { n, prettyPct } = fmt(lang);
         rows.forEach((row, i) => {
           const cells = [...row[1].matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map((m) =>
             m[1].replace(/<[^>]+>/g, '').trim()
@@ -1082,7 +1094,7 @@ async function verifyFalseSignals(sitemapXml, rssXml) {
             String(cases[i][0]),
             String(cases[i][1]),
             n(v.spo2, 1),
-            n(v.fO2Hb * 100, 2),
+            prettyPct(v.fO2Hb * 100).replace(/[\s\u00A0]*%$/, ''),
           ];
           if (JSON.stringify(cells) !== JSON.stringify(expectedCells)) {
             throw new Error(

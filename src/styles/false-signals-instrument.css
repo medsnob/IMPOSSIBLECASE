@@ -138,3 +138,8 @@ fs-oximeter .wave-key .red:before{border-top-width:3px}
   fs-oximeter .readout:has(.three){column-gap:5px}
   fs-oximeter .reading:has(.three){font-size:2.25rem}
 }
+@media print{
+  fs-oximeter .machine,fs-oximeter .controls,fs-oximeter .examples,fs-oximeter .motion,fs-oximeter .reveal{display:none!important}
+  .fs fs-oximeter .fallback,.fs fs-oximeter .fallback[hidden]{display:block!important;color:#111!important}
+  fs-oximeter table,fs-oximeter th,fs-oximeter td,fs-oximeter caption{color:#111!important;border-color:#999!important}
+}

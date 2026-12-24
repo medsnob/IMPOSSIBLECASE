@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
+    "dev": "node scripts/dev-watch.mjs --with-dev",
+    "dev:no-watch": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
@@ -12,6 +13,15 @@
     "verify:seo": "node ic-seo/verify.mjs dist",
     "test:call": "node scripts/test-call-flow.mjs",
     "test:ox": "node --test scripts/test-pulse-ox.mjs",
+    "test:smoke": "playwright test --project=desktop-chromium --project=mobile-chrome --grep=@smoke",
+    "test:e2e": "playwright test --grep-invert=@visual",
+    "test:en": "playwright test --grep=@en --grep-invert=@visual",
+    "test:fr": "playwright test --grep=@fr --grep-invert=@visual",
+    "test:mobile": "playwright test --project=mobile-chrome --project=mobile-safari --project=mobile-small --project=tablet --grep-invert=@visual",
+    "test:visual": "playwright test tests/e2e/visual.spec.ts --project=desktop-chromium",
+    "test:performance": "playwright test tests/e2e/performance.spec.ts --project=desktop-chromium --project=mobile-chrome",
+    "test:report": "playwright show-report",
+    "test:all": "npm run check:all && npm run test:e2e",
     "check:functions": "tsc -p functions/tsconfig.json --noEmit",
     "check:all": "tsc -p functions/tsconfig.json --noEmit && astro check && astro build && node scripts/verify-site.mjs && node ic-seo/verify.mjs dist && node scripts/test-call-flow.mjs && node --test scripts/test-pulse-ox.mjs"
   },
@@ -31,6 +41,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@cloudflare/workers-types": "^5.20261217.1",
+    "@playwright/test": "^1.66.1",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "typescript": "^5.9.3",
